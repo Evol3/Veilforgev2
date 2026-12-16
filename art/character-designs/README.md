@@ -6,7 +6,14 @@ Grok owns character design. Claude owns code, sprites, and wiring. Nothing here 
 
 ## Current women
 
-`women/` holds the latest set of 16 new adult women, four per sheet, left to right. They are unnamed on purpose, so they do not collide with existing or retired names.
+`women/` holds the latest set of 16 new adult women, four per sheet, left to right. Names and rarities are on the sprite sheets in `art/spritesheets/women/`.
+
+| Sheet | Name | Rarity |
+|---|---|---|
+| sheet-1, left to right | Suzume Kogane, Hinata Ori, Emiri Hisui, Shirase Kuren | SR, R, SSR, UR |
+| sheet-2 | Mao Enka, Kotone Kin, Yoru Shiro, Himari Rosa | SSR, SR, SR, SR |
+| sheet-3 | Shizuku Rei, Hotaru Ame, Renka Kuro, Sumire Hai | SR, SSR, UR, R |
+| sheet-4 | Mio Aoba, Beniko Ran, Sora Ao, Gin Nekomata | SSR, SSR, SR, SR |
 
 Each is an adult with a large bust and a very big sword. Eight were revised toward flashier gacha card art, with more revealing outfits and glowing swords. The other eight stay in their original armour and coats.
 
