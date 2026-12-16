@@ -1,0 +1,175 @@
+{
+  "target": "creature",
+  "mode": "idle",
+  "prompt": "",
+  "role": "",
+  "input": "/workspace/public/veilforge/sprites/aoi/idle/raw-sheet.png",
+  "threshold": 190,
+  "edge_threshold": 210,
+  "duration": 200,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 256,
+  "fit_scale": 0.72,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "feet",
+  "shared_scale": true,
+  "component_mode": "largest",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "idle-1",
+    "idle-2",
+    "idle-3",
+    "idle-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        704,
+        704
+      ],
+      "component_mode": "largest",
+      "component_count": 27,
+      "selected_component_area": 76411,
+      "selected_component_bbox": [
+        304,
+        28,
+        499,
+        674
+      ],
+      "crop_bbox": [
+        304,
+        28,
+        499,
+        674
+      ],
+      "edge_touch": false,
+      "output_size": [
+        55,
+        184
+      ],
+      "paste_position": [
+        100,
+        37
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        704,
+        0,
+        1408,
+        704
+      ],
+      "component_mode": "largest",
+      "component_count": 25,
+      "selected_component_area": 80566,
+      "selected_component_bbox": [
+        156,
+        28,
+        396,
+        674
+      ],
+      "crop_bbox": [
+        156,
+        28,
+        396,
+        674
+      ],
+      "edge_touch": false,
+      "output_size": [
+        68,
+        184
+      ],
+      "paste_position": [
+        94,
+        37
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        704,
+        704,
+        1408
+      ],
+      "component_mode": "largest",
+      "component_count": 40,
+      "selected_component_area": 76836,
+      "selected_component_bbox": [
+        278,
+        13,
+        518,
+        651
+      ],
+      "crop_bbox": [
+        278,
+        13,
+        518,
+        651
+      ],
+      "edge_touch": false,
+      "output_size": [
+        68,
+        182
+      ],
+      "paste_position": [
+        94,
+        39
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        704,
+        704,
+        1408,
+        1408
+      ],
+      "component_mode": "largest",
+      "component_count": 21,
+      "selected_component_area": 73893,
+      "selected_component_bbox": [
+        199,
+        13,
+        394,
+        653
+      ],
+      "crop_bbox": [
+        199,
+        13,
+        394,
+        653
+      ],
+      "edge_touch": false,
+      "output_size": [
+        55,
+        182
+      ],
+      "paste_position": [
+        100,
+        39
+      ]
+    }
+  ],
+  "edge_touch_frames": []
+}

@@ -1,0 +1,15 @@
+Sprite sheet of the man in <IMAGE_0>, not a diagram. <IMAGE_1> is an invisible spacing hint only: four equal slots, character centered, lots of empty margin. Erase every part of <IMAGE_1>. Do not draw boxes, rectangles, crosshairs, green marks, words, the word SAFE, the word CENTER, numbers, or any guide background.
+
+Square image. Exactly four full-body copies of the same young man arranged in a 2x2 grid on a perfectly flat chroma-key magenta background, hex #FF00FF. No seams, no panel borders, no floor, no shadow, no scenery.
+
+Painted HD fantasy game sprite, cel-shaded, crisp silhouette, smooth surfaces, matching the portrait's painted style. Not pixel art, not a photograph, not chibi, not a bust.
+
+Same person in all four cells: pale skin, short messy black hair, sharp gold eyes, long black high-collared coat with gold dragon-scale embroidery, dark clothes underneath, black boots with gold trim. Human hands only. Unarmed. One person. No dragon creature, no wings, no sword, no blade, no staff, no flame, no fireball, no energy burst, no dust, no projectile.
+
+Compact unarmed attack, three-quarter view facing forward, body the same height as a calm standing pose:
+top-left shoulders coil and both fists stay near the chest;
+top-right a short punch with the elbow still bent and the fist close to the torso;
+bottom-left follow-through, arm still close to the body, coat barely moving;
+bottom-right recovers to a calm standing pose with arms down.
+
+Each figure is small, only the middle 60 percent of its quadrant, same height, feet lined up, fists and boots far from the quadrant edges. Magenta surrounds every figure. No magenta pixels on the coat or skin.

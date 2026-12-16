@@ -1,0 +1,324 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Russo One", ui-sans-serif, sans-serif;
+  --font-sans: "Outfit", ui-sans-serif, sans-serif;
+
+  --color-ink: #07080c;
+  --color-deep: #10131a;
+  --color-panel: #171b26;
+  --color-line: #2c3344;
+  --color-bone: #f3efe4;
+  --color-mist: #9aa3b5;
+  --color-gold: #e8c56b;
+  --color-gold-dim: #8c7040;
+  --color-rift: #e23d4a;
+  --color-spark: #c5cedb;
+  --color-blaze: #e08a45;
+  --color-nova: #3ec6c2;
+  --color-flame: #e07a3d;
+  --color-tide: #3aa0d8;
+  --color-storm: #d6b15a;
+  --color-void: #b9a6e8;
+  --color-bloom: #6dbf7a;
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    min-height: 100%;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.frame-eclipse {
+  border-color: var(--color-gold);
+  box-shadow: 0 0 22px color-mix(in oklab, var(--color-gold) 42%, transparent);
+}
+.frame-nova {
+  border-color: var(--color-nova);
+  box-shadow: 0 0 16px color-mix(in oklab, var(--color-nova) 38%, transparent);
+}
+.frame-blaze {
+  border-color: var(--color-blaze);
+}
+.frame-spark {
+  border-color: color-mix(in oklab, var(--color-spark) 55%, transparent);
+}
+
+.nav-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes vf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.vf-rise {
+  animation: vf-rise 420ms ease-out both;
+}
+
+@keyframes vf-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+.vf-shake {
+  animation: vf-shake 180ms ease-in-out;
+}
+
+.cast-idle .cast-body {
+  transform-box: view-box;
+  transform-origin: 80px 188px;
+  animation: cast-bob 1.2s ease-in-out infinite;
+}
+.cast-idle .cast-arm {
+  transform-box: view-box;
+  transform-origin: 98px 100px;
+  animation: cast-guard 1.2s ease-in-out infinite;
+}
+.cast-strike .cast-arm,
+.cast-skill .cast-arm,
+.cast-ult .cast-arm {
+  transform-box: view-box;
+  transform-origin: 98px 100px;
+  animation: cast-slash 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.cast-ult .cast-arm {
+  animation-duration: 1.05s;
+}
+.cast-rush {
+  animation: cast-rush 0.78s cubic-bezier(0.18, 0.8, 0.2, 1);
+}
+@keyframes cast-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes cast-guard {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes cast-slash {
+  0% {
+    transform: rotate(-40deg);
+  }
+  38% {
+    transform: rotate(-62deg);
+  }
+  58% {
+    transform: rotate(28deg);
+  }
+  100% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes cast-rush {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  40% {
+    transform: translate3d(var(--rush), var(--hop), 0);
+  }
+  62% {
+    transform: translate3d(var(--rush), 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+@keyframes vf-breathe {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+.vf-breathe {
+  animation: vf-breathe 1.15s ease-in-out infinite;
+}
+
+@keyframes vf-dash-up {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(0, -58%, 0) scale(1.14);
+  }
+  58% {
+    transform: translate3d(0, -64%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.vf-dash-up {
+  animation: vf-dash-up 640ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes vf-dash-down {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(0, 46%, 0) scale(1.14);
+  }
+  58% {
+    transform: translate3d(0, 52%, 0) scale(1.18);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.vf-dash-down {
+  animation: vf-dash-down 640ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes vf-ult-up {
+  0% {
+    transform: translate3d(0, 8%, 0) scale(0.92);
+  }
+  22% {
+    transform: translate3d(0, 10%, 0) scale(1.05);
+  }
+  48% {
+    transform: translate3d(0, -78%, 0) scale(1.45);
+  }
+  72% {
+    transform: translate3d(0, -70%, 0) scale(1.38);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.vf-ult-up {
+  animation: vf-ult-up 1100ms cubic-bezier(0.16, 0.84, 0.24, 1);
+  z-index: 20;
+}
+
+@keyframes vf-ult-down {
+  0% {
+    transform: translate3d(0, -6%, 0) scale(0.94);
+  }
+  22% {
+    transform: translate3d(0, -8%, 0) scale(1.08);
+  }
+  48% {
+    transform: translate3d(0, 62%, 0) scale(1.42);
+  }
+  72% {
+    transform: translate3d(0, 54%, 0) scale(1.34);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+.vf-ult-down {
+  animation: vf-ult-down 1100ms cubic-bezier(0.16, 0.84, 0.24, 1);
+  z-index: 20;
+}
+
+@keyframes vf-struck {
+  0% {
+    transform: translateX(0);
+    filter: brightness(2.2);
+  }
+  35% {
+    transform: translateX(14px) rotate(4deg);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+.vf-struck {
+  animation: vf-struck 420ms ease-out;
+}
+
+@keyframes dmg-pop {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -28px);
+  }
+}
+.dmg-pop {
+  animation: dmg-pop 700ms ease-out forwards;
+}
+
+@keyframes rift-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.rift-spin {
+  animation: rift-spin 14s linear infinite;
+}
+
+@keyframes rift-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.rift-pulse {
+  animation: rift-pulse 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cast-idle .cast-body,
+  .cast-idle .cast-arm,
+  .cast-rush,
+  .vf-rise,
+  .vf-shake,
+  .vf-breathe,
+  .vf-dash-up,
+  .vf-dash-down,
+  .vf-ult-up,
+  .vf-ult-down,
+  .vf-struck,
+  .dmg-pop,
+  .rift-spin,
+  .rift-pulse {
+    animation: none;
+  }
+}

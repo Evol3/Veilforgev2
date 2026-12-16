@@ -1,0 +1,5 @@
+Brine idle was regenerated once after the first sheet used a dark plum background (about RGB 179,30,120, chroma distance ~158) that the default magenta key did not remove, so every cell bbox touched the edge.
+
+The second sheet is fluorescent magenta (corner distance ~25) and the character body sits inside each cell. A dark non-magenta vertical seam remains on the center split (about x=701-705, RGB ~40,0,50, full height). That seam is not part of the body, but frame getbbox includes it, so --reject-edge-touch still reported all four frames: [0,0], [0,1], [1,0], [1,1].
+
+Reprocessed without --reject-edge-touch. component-mode largest drops the seam. The kept body component does not cross a cell edge.

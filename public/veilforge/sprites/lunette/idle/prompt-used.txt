@@ -1,0 +1,17 @@
+Use <IMAGE_0> ONLY as the character identity lock for a full-body battle sprite. Use <IMAGE_1> ONLY as an invisible layout guide for a 2x2 grid: four equal slots, centering, and safe padding. Do not draw the guide. No boxes, crosshairs, labels, numbers, borders, or frames.
+
+Square sprite sheet, exactly 4 equal cells, 2x2, no grid lines, no text, no UI.
+
+STYLE: clean hand-painted HD 2D game sprite, cel-shaded, crisp silhouette, matching the portrait's painted face. NOT pixel art, NOT a photo, NOT a bust, NOT chibi.
+
+IDENTITY, same in every cell: one young fox-featured ribbon thief. Pale freckled skin, sharp golden-amber eyes, slight smile. Pointed fox ears, orange-red outside, cream inside. White-blonde messy updo with cream and gold ribbons. Dusty rose and cream high collar with gold embroidery and a small gold pendant. Full body: fitted dusty-rose tunic, cream sash, blush ribbons at waist and sleeves, dark-rose boots. One fluffy orange fox tail with a cream tip, curled close to the calves, never stretched wide. Human hands. No second person.
+
+3/4 view facing the viewer. Subtle body-only idle. No magic, no sparkles.
+(1) top-left: still stance, ribbons and tail calm.
+(2) top-right: waist ribbons shift slightly.
+(3) bottom-left: ribbons and tail lift a little but stay close to the body.
+(4) bottom-right: ease back down so it loops.
+
+Full body including ears and tail in the central 60% of each cell only. Same scale. Feet on one shared baseline with a large empty margin below the boots. Ears, ribbons, and tail never cross a cell edge. No magenta pixels on fur, cloth, or skin.
+
+BACKGROUND RULE, critical: every pixel that is not the character is a perfectly flat, unshaded, untextured chroma-key magenta exactly #FF00FF (RGB 255, 0, 255). Fluorescent pure magenta, maximum saturation, as bright as a digital key screen. NOT dark plum, NOT dusty rose, NOT burgundy, NOT purple, NOT pink, NOT a gradient, NOT a vignette, NOT a shadow, NOT a floor. The same exact color fills all gaps. Her costume is muted dusty rose, never the same color as the background.

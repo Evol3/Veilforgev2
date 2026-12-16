@@ -1,0 +1,16 @@
+Use the first reference image only as the character identity and painted fantasy art style. Use the second reference image ONLY as invisible geometry: exactly 2 columns by 2 rows of equal cells, each subject centered, generous safe padding. Do NOT draw the guide. No boxes, no safe-area rectangles, no center marks, no labels, no borders, no guide lines, no guide background.
+
+A project-native clean hand-painted HD 2D game sprite sheet, cel-shaded, crisp silhouette, matching the portrait's painted fantasy look. NOT pixel art, NOT a photograph, NOT a bust, NOT chibi, NOT a 3D render.
+
+Exactly 4 equal cells in a 2x2 grid. Read left-to-right, then next row. One continuous subtle idle loop of the SAME full-body character in every cell.
+
+Identity locked from the portrait: large gray-blue oni, broad and heavy, two dark horns, red eyes, white hair and full white beard, gold hoop earrings, heavy dark coat with gold trim and gold buttons, thick chains with star-shaped pendants hanging close to the body. Full body from horns to feet, three-quarter battle view facing left, large feet visible, standing solidly.
+
+Frame 1 top-left: neutral heavy idle stance, chains hanging still close to the coat.
+Frame 2 top-right: small weight shift, coat and shoulders settle slightly, chains stay close to the body.
+Frame 3 bottom-left: signature accent only — the thick chains sway once, star pendants swing a short distance but remain close to the body and well inside the cell.
+Frame 4 bottom-right: chains and weight ease back toward the neutral stance so the loop returns cleanly to frame 1.
+
+Same character identity, same height, same pixel scale, same bounding box in every cell. Full body stays in the central 60–70% of each cell. Feet rest on the same baseline in every cell. Nothing crosses a cell edge: no horns, hair, beard, coat hem, chains, or star pendants may touch or cross a cell boundary. Generous solid magenta margin on all four sides of every cell.
+
+Background is 100% solid flat magenta #FF00FF only. No gradients, no scenery, no floor, no shadow, no text, no labels, no UI, no frames, no borders. No pure magenta on the character, coat, chains, horns, or skin. Body-only. No detached spells, no floating particles, no ground FX.

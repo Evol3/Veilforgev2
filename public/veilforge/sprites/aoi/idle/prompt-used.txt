@@ -1,0 +1,19 @@
+Use <IMAGE_0> ONLY as the character identity lock for a full-body battle sprite. Use <IMAGE_1> ONLY as an invisible layout guide for slot count, equal spacing, centering, and safe padding. Do not reproduce the guide boxes, safe-area rectangles, center marks, crosshairs, labels, numbers, borders, or the guide background.
+
+Create one square sprite sheet of exactly 4 equal cells in a 2x2 grid. No visible grid lines, no frames, no borders, no text, no numbers, no labels, no UI.
+
+Project-native clean hand-painted HD 2D game sprite, cel-shaded, crisp silhouette, smooth painted surfaces, controlled lighting, same painted fantasy look as the portrait. NOT pixel art, NOT a photo, NOT a bust crop, NOT chibi, NOT a comic panel.
+
+IDENTITY LOCK, identical in every cell: one young woman matching the portrait face exactly — fair skin, dark eyes, slight closed-mouth smile, long straight black hair with bangs and a few loose strands. Costume lock: charcoal-grey high stand-collar coat, white shirt collar visible at the neck, thin silver necklace with a small teardrop pendant. The portrait is a bust — continue the same charcoal high-collar coat downward to about knee length over dark slim trousers and simple dark boots, white shirt still visible only at the collar. Full body, head to boots, visible in every cell. Human hands. No second person. No weapon. No wings. No magic.
+
+3/4 view facing the viewer, feet planted. Subtle idle loop, body-only. No glow, no particles, no detached effects.
+
+Frame order left-to-right, top row then bottom row:
+(1) top-left: neutral standing stance, weight even, coat hanging calm, arms relaxed at her sides, facing the viewer in a slight 3/4 turn.
+(2) top-right: small cloth shift — coat hem and long hair sway slightly to one side, pendant stays on the chest, same stance otherwise.
+(3) bottom-left: the pose's far point — a small weight change onto one foot, coat hem and hair at the widest gentle swing.
+(4) bottom-right: coat, hair, and weight settle back toward the neutral stance so frame 4 flows cleanly into frame 1.
+
+Full body occupies only the central 60–70% of each cell. Same height and same scale in every cell. Feet rest on the same baseline. Generous solid magenta padding on all four sides of every cell. Nothing — hair, coat hem, pendant, hands, boots — crosses a cell edge. No pure magenta on the character, hair, coat, white shirt, pendant, eyes, or boots.
+
+Background is 100% solid flat magenta #FF00FF filling every gap. No gradient, no floor, no cast shadow, no scenery, no vignette.

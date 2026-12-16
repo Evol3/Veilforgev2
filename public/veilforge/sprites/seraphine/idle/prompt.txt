@@ -1,0 +1,16 @@
+Use the first reference image only as the character identity and painted fantasy art style. Use the second reference image ONLY as invisible geometry: exactly 2 columns by 2 rows of equal cells, each subject centered, generous safe padding. Do NOT draw the guide. No boxes, no safe-area rectangles, no center marks, no labels, no borders, no guide lines, no guide background.
+
+A project-native clean hand-painted HD 2D game sprite sheet, cel-shaded, crisp silhouette, matching the portrait's painted fantasy look. NOT pixel art, NOT a photograph, NOT a bust, NOT chibi, NOT a 3D render, NOT an anime sticker.
+
+Exactly 4 equal cells in a 2x2 grid. Read left-to-right, then next row. One continuous subtle idle loop of the SAME full-body character in every cell.
+
+Identity locked from the portrait: young woman, pale skin, long wavy dark brown hair with small gold ornaments, green eyes, thin gold halo ring behind the head, cream and gold robes with gold filigree, holding a closed ornate book. Continue the robes fully to the floor so the full body is visible from halo to hem. Three-quarter battle view facing left, feet visible, standing.
+
+Frame 1 top-left: neutral idle stance, calm, book held close to the body, thin gold halo, robes hanging still.
+Frame 2 top-right: small weight shift onto one foot, robes and hair drift slightly, book still close to the torso.
+Frame 3 bottom-left: signature accent only — the thin gold halo and the closed book glow a little brighter. Soft bloom light clings only to the book and halo and stays attached to her, not a detached spell.
+Frame 4 bottom-right: ease back toward the neutral stance so the loop returns cleanly to frame 1, glow fading.
+
+Same character identity, same height, same pixel scale, same bounding box in every cell. Full body stays in the central 60–70% of each cell. Feet rest on the same baseline in every cell. Nothing crosses a cell edge: no hair, halo, robe hem, book, glow, or ornament may touch or cross a cell boundary. Generous solid magenta margin on all four sides of every cell.
+
+Background is 100% solid flat magenta #FF00FF only. No gradients, no scenery, no floor, no shadow, no text, no labels, no UI, no frames, no borders. No pure magenta on the character, robes, hair, book, or halo. Body-only. No detached spells, no floating particles, no ground FX.

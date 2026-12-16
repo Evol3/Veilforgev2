@@ -1,0 +1,155 @@
+{
+  "target": "asset",
+  "mode": "fx",
+  "prompt": "",
+  "role": "",
+  "input": "/workspace/public/veilforge/sprites/fx/storm/raw-sheet.png",
+  "threshold": 190,
+  "edge_threshold": 220,
+  "duration": 200,
+  "rows": 2,
+  "cols": 2,
+  "cell_size": 256,
+  "fit_scale": 0.7,
+  "trim_border": 4,
+  "edge_clean_depth": 3,
+  "align": "center",
+  "shared_scale": true,
+  "component_mode": "all",
+  "component_padding": 0,
+  "min_component_area": 1,
+  "edge_touch_margin": 0,
+  "frame_labels": [
+    "fx-1",
+    "fx-2",
+    "fx-3",
+    "fx-4"
+  ],
+  "frames": [
+    {
+      "grid": [
+        0,
+        0
+      ],
+      "source_box": [
+        0,
+        0,
+        704,
+        704
+      ],
+      "component_mode": "all",
+      "component_count": 22,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        306,
+        300,
+        398,
+        383
+      ],
+      "edge_touch": false,
+      "output_size": [
+        73,
+        66
+      ],
+      "paste_position": [
+        91,
+        95
+      ]
+    },
+    {
+      "grid": [
+        0,
+        1
+      ],
+      "source_box": [
+        704,
+        0,
+        1408,
+        704
+      ],
+      "component_mode": "all",
+      "component_count": 71,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        263,
+        256,
+        444,
+        424
+      ],
+      "edge_touch": false,
+      "output_size": [
+        145,
+        135
+      ],
+      "paste_position": [
+        55,
+        60
+      ]
+    },
+    {
+      "grid": [
+        1,
+        0
+      ],
+      "source_box": [
+        0,
+        704,
+        704,
+        1408
+      ],
+      "component_mode": "all",
+      "component_count": 133,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        246,
+        235,
+        469,
+        456
+      ],
+      "edge_touch": false,
+      "output_size": [
+        179,
+        177
+      ],
+      "paste_position": [
+        38,
+        39
+      ]
+    },
+    {
+      "grid": [
+        1,
+        1
+      ],
+      "source_box": [
+        704,
+        704,
+        1408,
+        1408
+      ],
+      "component_mode": "all",
+      "component_count": 61,
+      "selected_component_area": null,
+      "selected_component_bbox": null,
+      "crop_bbox": [
+        272,
+        271,
+        438,
+        415
+      ],
+      "edge_touch": false,
+      "output_size": [
+        133,
+        115
+      ],
+      "paste_position": [
+        61,
+        70
+      ]
+    }
+  ],
+  "edge_touch_frames": []
+}

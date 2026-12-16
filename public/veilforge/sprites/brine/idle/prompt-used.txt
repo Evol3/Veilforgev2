@@ -1,0 +1,17 @@
+Use <IMAGE_0> ONLY as the character identity lock for a full-body battle sprite. Use <IMAGE_1> ONLY as an invisible layout guide for a 2x2 grid: four equal slots, centering, and safe padding. Do not draw the guide. No boxes, crosshairs, labels, numbers, borders, or frames.
+
+Square sprite sheet, exactly 4 equal cells, 2x2, no grid lines, no text, no UI.
+
+STYLE: clean hand-painted HD 2D game sprite, cel-shaded, crisp silhouette, matching the portrait's painted face. NOT pixel art, NOT a photo, NOT a bust, NOT chibi.
+
+IDENTITY, same in every cell: one young woman tide captain. Pale freckled skin. Sharp amber-gold eyes. Dark auburn chestnut hair with reddish highlights, damp windswept strands, not black. Deep navy high-collared captain coat, gold piping, gold buttons, round gold throat medallion. Full body: navy coat to below the knee, dark trousers, black sea boots. Short sheathed cutlass tight at the left hip, scabbard ending above the knee. Human hands. No second person. No sea, no ship.
+
+3/4 view facing the viewer. Subtle body-only idle. No magic, no glow, no splash.
+(1) top-left: still stance, coat calm, arms relaxed.
+(2) top-right: coat hem shifts slightly.
+(3) bottom-left: coat and sheathed cutlass settle, tiny weight change.
+(4) bottom-right: ease back to the still stance so it loops.
+
+Full body in the central 60% of each cell only. Same scale. Feet on one shared baseline with a large empty margin below the boots. Nothing crosses a cell edge. No magenta pixels on the character.
+
+BACKGROUND RULE, critical: every pixel that is not the character is a perfectly flat, unshaded, untextured chroma-key magenta exactly #FF00FF (RGB 255, 0, 255). Fluorescent pure magenta, maximum saturation, as bright as a digital key screen. NOT dark plum, NOT dusty rose, NOT burgundy, NOT purple, NOT pink, NOT a gradient, NOT a vignette, NOT a shadow, NOT a floor. The same exact color fills all gaps.
