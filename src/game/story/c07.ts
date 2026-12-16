@@ -17,7 +17,7 @@ export const chapter: StoryChapter = {
     {
       id: "7-2",
       title: "Carts on the Span",
-      body: "Carts and a goat jammed the boards, sitting inside the defense Lette had drawn to the inch. \"Get them off my line,\" she said. Ylva kept her arrow on the far bank. \"Your perfect stance is standing on their road.\"",
+      body: "Carts and a goat jammed the boards, sitting inside the defense Lette had drawn to the inch. \"Get them off my line,\" she said. Fuyuka kept her arrow on the far bank. \"Your perfect stance is standing on their road.\"",
     },
     {
       id: "7-3",
@@ -52,7 +52,7 @@ export const chapter: StoryChapter = {
     {
       id: "7-9",
       title: "Until Dusk",
-      body: "They held the span while the light went thin. Caldera tested the cart-lane twice and met Ylva's shafts and the hook off Brine's arm. Pell's hawk would not cross to the burned trees. \"Until dusk,\" Lette said, and she did not decorate it.",
+      body: "They held the span while the light went thin. Caldera tested the cart-lane twice and met Fuyuka's shafts and the hook off Kairi's arm. Tsubame's hawk would not cross to the burned trees. \"Until dusk,\" Lette said, and she did not decorate it.",
     },
     {
       id: "7-10",
@@ -61,18 +61,18 @@ export const chapter: StoryChapter = {
     },
     {
       id: "7-11",
-      title: "Wynn on the Carts",
-      body: "Sister Wynn worked between two carts with her sleeves rolled and her voice plain. A child arrived before the hour turned. An old man died in the next, one hand still on a wheel. She washed once, tied both cloths, and went to the next call.",
+      title: "Akari on the Carts",
+      body: "Akari worked between two carts with her sleeves rolled and her voice plain. A child arrived before the hour turned. An old man died in the next, one hand still on a wheel. She washed once, tied both cloths, and went to the next call.",
     },
     {
       id: "7-12",
       title: "The Answer Is No",
-      body: "Soren wrote it himself. No place. No trade. He would come for Juniper another way, on a road the map did not have yet, and Pell's hawk carried that refusal to the far bank.",
+      body: "Soren wrote it himself. No place. No trade. He would come for Juniper another way, on a road the map did not have yet, and Tsubame's hawk carried that refusal to the far bank.",
     },
     {
       id: "7-13",
       title: "The Bridge Holds",
-      body: "The span stayed theirs until the last cart made the ford. It cost the rail, two of Brine's crew, and Lette's careful boards split to the nails. Nobody cheered on the wood. Soren counted the living and kept the number to himself.",
+      body: "The span stayed theirs until the last cart made the ford. It cost the rail, two of Kairi's crew, and Lette's careful boards split to the nails. Nobody cheered on the wood. Soren counted the living and kept the number to himself.",
     },
     {
       id: "7-14",

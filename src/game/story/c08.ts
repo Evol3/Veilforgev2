@@ -12,7 +12,7 @@ export const chapter: StoryChapter = {
     {
       id: "8-1",
       title: "The Name on the Hull",
-      body: "The hull of the hospital ship Mercy lay broken on the black coast, white paint blistered to iron and the name still readable where the reef had not chewed it. Soren Hale stopped in the splinters and did not call the finding a victory. Toma Quill kept his compass-knife out and pointed at the dark slot of water ahead, which was not a map yet.",
+      body: "The hull of the hospital ship Mercy lay broken on the black coast, white paint blistered to iron and the name still readable where the reef had not chewed it. Soren Hale stopped in the splinters and did not call the finding a victory. Toma Arata kept his compass-knife out and pointed at the dark slot of water ahead, which was not a map yet.",
     },
     {
       id: "8-2",
@@ -32,22 +32,22 @@ export const chapter: StoryChapter = {
     {
       id: "8-5",
       title: "She Chooses Anyway",
-      body: "Caldera had hung the dead of Mercy on a banner and called the wreck proof, and Juniper would not wear their coat. She looked at Wynn's lantern, Pell's hawk, and the salt on Lette Rowan's sleeves, and she chose in front of all of them. \"Vesper,\" she said, \"and I am saying lesser.\"",
+      body: "Caldera had hung the dead of Mercy on a banner and called the wreck proof, and Juniper would not wear their coat. She looked at Akari's lantern, Tsubame's hawk, and the salt on Lette Rowan's sleeves, and she chose in front of all of them. \"Vesper,\" she said, \"and I am saying lesser.\"",
     },
     {
       id: "8-6",
       title: "Three Sailors",
-      body: "Dren Halix came up the wet sand in his tide-green coat with the chain-needle already singing. He pinned three surviving sailors into a tear between the ribs, stitches of light holding them so they could not step back. One man still wore a hospital blanket. Pell's hawk screamed and would not stoop.",
+      body: "Kaien came up the wet sand in his tide-green coat with the chain-needle already singing. He pinned three surviving sailors into a tear between the ribs, stitches of light holding them so they could not step back. One man still wore a hospital blanket. Tsubame's hawk screamed and would not stoop.",
     },
     {
       id: "8-7",
-      title: "Wynn's Knife",
-      body: "Sister Wynn did not pray first. She cut two of the living free with a short knife and the lantern's edge, and Ivyne Cross caught them still breathing. The third stitch pulled the last sailor through before the blade arrived, and he did not come. Wynn left the dead thread hanging where Dren had set it.",
+      title: "Akari's Knife",
+      body: "Akari did not pray first. She cut two of the living free with a short knife and the lantern's edge, and Seiran caught them still breathing. The third stitch pulled the last sailor through before the blade arrived, and he did not come. Akari left the dead thread hanging where Kaien had set it.",
     },
     {
       id: "8-8",
       title: "Kael Swings Once",
-      body: "Kael came off the rib without a word and struck Dren's chain once, heat snapping the links where they met the tear. He did not follow the blow with a speech. Dren looked at the broken line and the two sailors on the sand, then left with the work unfinished, which was his way.",
+      body: "Kael came off the rib without a word and struck Kaien's chain once, heat snapping the links where they met the tear. He did not follow the blow with a speech. Kaien looked at the broken line and the two sailors on the sand, then left with the work unfinished, which was his way.",
     },
     {
       id: "8-9",
@@ -62,7 +62,7 @@ export const chapter: StoryChapter = {
     {
       id: "8-11",
       title: "Not a Legend",
-      body: "Juniper wanted the strait shut, and she did not want a song about the people who shut it. \"If anyone starts a verse, it goes in the tide,\" she told Soren. Lunette listened from the timber and kept her ribbons still, and Seraphine closed her book without giving the night a title.",
+      body: "Juniper wanted the strait shut, and she did not want a song about the people who shut it. \"If anyone starts a verse, it goes in the tide,\" she told Soren. Kohaku listened from the timber and kept her ribbons still, and Seraphine closed her book without giving the night a title.",
     },
     {
       id: "8-12",
@@ -72,7 +72,7 @@ export const chapter: StoryChapter = {
     {
       id: "8-13",
       title: "A Marker for the Dead",
-      body: "They cut the names of the dead into the remaining timber of Mercy, where the paint still held a little white. Lunette wrote each name twice, once low where the sea would take it and once higher where it might last the night. Toma checked the letters against a torn manifest and did not joke. Wynn set her lantern at the foot of the board and refused to call the light a miracle.",
+      body: "They cut the names of the dead into the remaining timber of Mercy, where the paint still held a little white. Kohaku wrote each name twice, once low where the sea would take it and once higher where it might last the night. Toma checked the letters against a torn manifest and did not joke. Akari set her lantern at the foot of the board and refused to call the light a miracle.",
     },
     {
       id: "8-14",

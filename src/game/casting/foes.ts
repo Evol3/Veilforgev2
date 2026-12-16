@@ -25,7 +25,7 @@ export const FOES: Foe[] = [
   { id: "g-signal", name: "False Flare", rank: "grunt", element: "storm", kit: "Lights the wrong color. Friendly fire starts itself." },
   { id: "g-oar", name: "Strait Rower", rank: "grunt", element: "tide", kit: "Oars in a mile too narrow to turn." },
   { id: "e-second", name: "The Second Sword", rank: "elite", element: "void", kit: "The echo's own blade. It does not obey Hold." },
-  { id: "e-chain", name: "Chain Left Behind", rank: "elite", element: "tide", kit: "Dren's work without Dren. Three pins, then it slackens." },
+  { id: "e-chain", name: "Chain Left Behind", rank: "elite", element: "tide", kit: "Kaien's work without Kaien. Three pins, then it slackens." },
   { id: "e-gun", name: "Lighthouse Gun", rank: "elite", element: "tide", kit: "One polite shot. The tender, not the town." },
   { id: "e-driver", name: "Herd Driver", rank: "elite", element: "storm", kit: "Boot-tracks at the edge of the beasts. Kill the driver and the herd stalls." },
   { id: "e-square", name: "Square Captain", rank: "elite", element: "bloom", kit: "Keeps the sick between you and the shields." },

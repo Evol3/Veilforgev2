@@ -6,13 +6,13 @@ export const chapter: StoryChapter = {
   title: "Harbor Oath",
   region: "Saltkettle, the Vesper coast",
   summary:
-    "At Saltkettle, Soren Hale holds the docks against Admiral Maris Kade until Captain Brine swears her kraken to the company, not to Vesper's navy.",
-  joins: ["Captain Brine"],
+    "At Saltkettle, Soren Hale holds the docks against Admiral Maris Kade until Kairi swears her kraken to the company, not to Vesper's navy.",
+  joins: ["Kairi"],
   levels: [
     {
       id: "4-1",
       title: "Salt and Tar",
-      body: "Saltkettle took the levy in with tar smoke, wet rope, and a harbor already giving up its boats. Saltwife sat against the wharf, paint blistered, no navy jack on the mast. Captain Brine waited at the gangway with the kraken dark under her sleeve, and she did not salute. \"You wanted a flag, Hale, and I have a ship and a bad bargain instead.\"",
+      body: "Saltkettle took the levy in with tar smoke, wet rope, and a harbor already giving up its boats. Saltwife sat against the wharf, paint blistered, no navy jack on the mast. Kairi waited at the gangway with the kraken dark under her sleeve, and she did not salute. \"You wanted a flag, Hale, and I have a ship and a bad bargain instead.\"",
     },
     {
       id: "4-2",
@@ -22,7 +22,7 @@ export const chapter: StoryChapter = {
     {
       id: "4-3",
       title: "Horizon",
-      body: "At first light the Sundering was black with canvas, masts packed until they stopped being a number. Toma shut his book and said, \"That is not a raid, that is a coast.\" Pell's hawk refused the harbor mouth and dug into her glove. Lunette wrote the line down before the wind could take it.",
+      body: "At first light the Sundering was black with canvas, masts packed until they stopped being a number. Toma shut his book and said, \"That is not a raid, that is a coast.\" Tsubame's hawk refused the harbor mouth and dug into her glove. Kohaku wrote the line down before the wind could take it.",
     },
     {
       id: "4-4",
@@ -32,22 +32,22 @@ export const chapter: StoryChapter = {
     {
       id: "4-5",
       title: "A Share of the Fight",
-      body: "Brine found Soren while the broken pier still burned under the tide. \"I will not sail for your navy, Hale — I hate it, and I hate theirs worse.\" Her price was the share: the kraken fought when the company fought, Saltwife stayed hers, and no officer got to call the help a commission. Soren agreed in front of the levy, because the horizon was not going to wait for a cleaner bargain.",
+      body: "Kairi found Soren while the broken pier still burned under the tide. \"I will not sail for your navy, Hale — I hate it, and I hate theirs worse.\" Her price was the share: the kraken fought when the company fought, Saltwife stayed hers, and no officer got to call the help a commission. Soren agreed in front of the levy, because the horizon was not going to wait for a cleaner bargain.",
     },
     {
       id: "4-6",
       title: "A Polite Cannon",
-      body: "Admiral Maris Kade's letter regretted the inconvenience to Saltkettle and asked the levy to strike by noon, and the hand was courteous enough to keep. Then one gun holed the lighthouse tender and left the town unshot, the hull settling in the channel it had been meant to mark. Lunette read the page twice. \"The manners were the aim,\" she said.",
+      body: "Admiral Maris Kade's letter regretted the inconvenience to Saltkettle and asked the levy to strike by noon, and the hand was courteous enough to keep. Then one gun holed the lighthouse tender and left the town unshot, the hull settling in the channel it had been meant to mark. Kohaku read the page twice. \"The manners were the aim,\" she said.",
     },
     {
       id: "4-7",
       title: "The Lighthouse",
-      body: "By morning the lighthouse was a chimney, lamp-oil gone up the stair and out through the glass. The headland stood blind over the Sundering. Sister Wynn came down with ash on her cuffs and two keepers who could still walk. \"Juniper is not in the cottage,\" she said, \"and no boat has her either.\"",
+      body: "By morning the lighthouse was a chimney, lamp-oil gone up the stair and out through the glass. The headland stood blind over the Sundering. Akari came down with ash on her cuffs and two keepers who could still walk. \"Juniper is not in the cottage,\" she said, \"and no boat has her either.\"",
     },
     {
       id: "4-8",
       title: "Names of the Crew",
-      body: "Brine stopped the next count and made the levy hear three sailors instead of a sum. \"Hedd Quay went down with the pier, Nessa Moor lost the fingers and kept the line, and Tam Linnet is nineteen — same as you — and still asked if the kettle had bread.\" Soren said the names back until they sat in his mouth like people. Under her sleeve the ink shifted, taking attendance.",
+      body: "Kairi stopped the next count and made the levy hear three sailors instead of a sum. \"Hedd Quay went down with the pier, Nessa Moor lost the fingers and kept the line, and Tam Linnet is nineteen — same as you — and still asked if the kettle had bread.\" Soren said the names back until they sat in his mouth like people. Under her sleeve the ink shifted, taking attendance.",
     },
     {
       id: "4-9",
@@ -57,12 +57,12 @@ export const chapter: StoryChapter = {
     {
       id: "4-10",
       title: "One Ugly Second",
-      body: "A landing boat found the gap and came in low, packed with marines. The tattoo left Brine's arm, stove the hull in one ugly second, and crawled back into the skin before the wreck had finished settling. She stood shaking, sleeve whole again and her mouth bloody where she had bitten it. \"That was its share,\" she said.",
+      body: "A landing boat found the gap and came in low, packed with marines. The tattoo left Kairi's arm, stove the hull in one ugly second, and crawled back into the skin before the wreck had finished settling. She stood shaking, sleeve whole again and her mouth bloody where she had bitten it. \"That was its share,\" she said.",
     },
     {
       id: "4-11",
       title: "The Admiral on the Water",
-      body: "On the glass-dark quarterdeck Admiral Maris Kade stood in a grey coat buttoned to the throat, hair pinned flat against the wind off the Sundering. She did not come ashore. She looked at the broken boat, then at Brine, and bowed the way you close a meeting. Soren bowed back, because pretending she had not been precise would have been the smaller lie.",
+      body: "On the glass-dark quarterdeck Admiral Maris Kade stood in a grey coat buttoned to the throat, hair pinned flat against the wind off the Sundering. She did not come ashore. She looked at the broken boat, then at Kairi, and bowed the way you close a meeting. Soren bowed back, because pretending she had not been precise would have been the smaller lie.",
     },
     {
       id: "4-12",
@@ -72,17 +72,17 @@ export const chapter: StoryChapter = {
     {
       id: "4-13",
       title: "Harbor Mouths",
-      body: "Toma spent the dark on the headland with a lamp and a board while Lunette called soundings out of a stolen harbor book. He marked three mouths a deep fleet could use and one that would gut a keel. \"Maris already knows two,\" he said. \"She only needs us not to hold the third.\"",
+      body: "Toma spent the dark on the headland with a lamp and a board while Kohaku called soundings out of a stolen harbor book. He marked three mouths a deep fleet could use and one that would gut a keel. \"Maris already knows two,\" he said. \"She only needs us not to hold the third.\"",
     },
     {
       id: "4-14",
       title: "The Oath",
-      body: "At the harbor mouth, Saltwife cleared and the levy faced inland, Brine gave the oath with no flag in her hand. \"I join the company, Hale, not Vesper's navy, not a desk, and not a saint's roll.\" The kraken moved once under the skin, satisfied, and she hated that some part of her was glad. Soren took the bargain in front of witnesses and did not give her any rank but the one Saltwife already knew.",
+      body: "At the harbor mouth, Saltwife cleared and the levy faced inland, Kairi gave the oath with no flag in her hand. \"I join the company, Hale, not Vesper's navy, not a desk, and not a saint's roll.\" The kraken moved once under the skin, satisfied, and she hated that some part of her was glad. Soren took the bargain in front of witnesses and did not give her any rank but the one Saltwife already knew.",
     },
     {
       id: "4-15",
       title: "The Road Turns White",
-      body: "Snow took the inland road before noon, and the refugee carts climbed into it with the harbor still smoking at their backs. Sister Juniper was not in the line, and Nyxara stayed gone on her lone hunt for Cassian Reeve. The mileposts ahead wore old antlers under the new white. Pell said, \"Antler Mile — keep them in the ruts, or we lose them between the poles.\"",
+      body: "Snow took the inland road before noon, and the refugee carts climbed into it with the harbor still smoking at their backs. Sister Juniper was not in the line, and Nyxara stayed gone on her lone hunt for Cassian Reeve. The mileposts ahead wore old antlers under the new white. Tsubame said, \"Antler Mile — keep them in the ruts, or we lose them between the poles.\"",
     },
   ],
 };

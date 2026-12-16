@@ -22,7 +22,7 @@ export const chapter: StoryChapter = {
     {
       id: "10-3",
       title: "Orla Venn",
-      body: "Orla Venn burned the charts from a skiff, flame taking coastlines Toma had inked all night. Pell's hawk cut the smoke, and Ylva's shot pinned the last map to the rail before the next headland vanished. Orla laughed once, not wild, only professional, and opened her empty hands. \"The mile is yours, and you can keep the paper,\" she said.",
+      body: "Orla Venn burned the charts from a skiff, flame taking coastlines Toma had inked all night. Tsubame's hawk cut the smoke, and Fuyuka's shot pinned the last map to the rail before the next headland vanished. Orla laughed once, not wild, only professional, and opened her empty hands. \"The mile is yours, and you can keep the paper,\" she said.",
     },
     {
       id: "10-4",
@@ -32,22 +32,22 @@ export const chapter: StoryChapter = {
     {
       id: "10-5",
       title: "Maris Kade",
-      body: "Narrow Mercy was too tight for Admiral Maris Kade to turn, so Captain Brine took the only water left and stopped the line where it stood. Oars snapped against the hulls as Maris watched her flag come down. She bowed from the quarterdeck, the same bow as at Saltkettle, deep and exact. \"The fleet is yours for this mile, but the sea is not,\" she said.",
+      body: "Narrow Mercy was too tight for Admiral Maris Kade to turn, so Kairi took the only water left and stopped the line where it stood. Oars snapped against the hulls as Maris watched her flag come down. She bowed from the quarterdeck, the same bow as at Saltkettle, deep and exact. \"The fleet is yours for this mile, but the sea is not,\" she said.",
     },
     {
       id: "10-6",
-      title: "Dren Halix",
-      body: "Dren Halix had three sailors pinned to the rail with his chain-needle, thread bright as wet wire. Kael broke the chain on his scaled arm. Sister Wynn cut the living stitches free, and then the last loop came off Dren himself. He stood in the slack of it and said, \"The stitch was only ever a way to make people stay for the lesson.\"",
+      title: "Kaien",
+      body: "Kaien had three sailors pinned to the rail with his chain-needle, thread bright as wet wire. Kael broke the chain on his scaled arm. Akari cut the living stitches free, and then the last loop came off Kaien himself. He stood in the slack of it and said, \"The stitch was only ever a way to make people stay for the lesson.\"",
     },
     {
       id: "10-7",
-      title: "Sable Marrow",
-      body: "They fought Sable Marrow in noise, which she hates: bells, boots, Brine's crew shouting names so the Mute Hook had too much to drink. The hook still took one shout out of the air. The threat was the door under her stitched eye, a pale seam aimed at the dead moon and at both fleets. Nyxara met her again, cut only that seam, and Sable lived with her side of it shut.",
+      title: "Kuroha",
+      body: "They fought Kuroha in noise, which she hates: bells, boots, Kairi's crew shouting names so the Mute Hook had too much to drink. The hook still took one shout out of the air. The threat was the door under her stitched eye, a pale seam aimed at the dead moon and at both fleets. Nyxara met her again, cut only that seam, and Kuroha lived with her side of it shut.",
     },
     {
       id: "10-8",
       title: "Isolde Quen",
-      body: "Isolde Quen never lies, so no one liked the sound of her falling. Seraphine's ink and Ivyne's lance put her on the boards without a killing stroke, and she kept talking, exact as a clerk. \"Cassian finished his door yesterday,\" she said. \"Beating me does not unmake it.\"",
+      body: "Isolde Quen never lies, so no one liked the sound of her falling. Seraphine's ink and Seiran's lance put her on the boards without a killing stroke, and she kept talking, exact as a clerk. \"Cassian finished his door yesterday,\" she said. \"Beating me does not unmake it.\"",
     },
     {
       id: "10-9",
@@ -62,7 +62,7 @@ export const chapter: StoryChapter = {
     {
       id: "10-11",
       title: "The Hinge",
-      body: "Lunette read the seal Cassian had written in Vesper's hand, letter by letter, ribbons tight on her wrists. Soren set his palms on the hinge and broke the working where the script held. Nyxara cut the moon-colored seam with Moonfall, one stroke, and it was not a swordfight with him. The door came apart in strips of pale water while he watched, still undrawn.",
+      body: "Kohaku read the seal Cassian had written in Vesper's hand, letter by letter, ribbons tight on her wrists. Soren set his palms on the hinge and broke the working where the script held. Nyxara cut the moon-colored seam with Moonfall, one stroke, and it was not a swordfight with him. The door came apart in strips of pale water while he watched, still undrawn.",
     },
     {
       id: "10-12",

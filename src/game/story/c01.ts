@@ -7,12 +7,12 @@ export const chapter: StoryChapter = {
   region: "Ash Academy, Vesper",
   summary:
     "During morning drill at Ash Academy, an echo speaks Soren Hale's name, leaves Caldera's split crown in the yard, and draws a stranger to the steps for the runner who answered.",
-  joins: ["Pell Harth", "Sister Wynn", "Toma Quill"],
+  joins: ["Tsubame", "Akari", "Toma Arata"],
   levels: [
     {
       id: "1-1",
       title: "Morning Drill",
-      body: "Soren Hale took the outer stair with the morning packet under his arm. In the yard the drill struck the same step twice, and the second time no boot was on the stone. Pell Harth's hawk locked its wings and would not open them. The drill master called the count again, and the empty step took it first.",
+      body: "Soren Hale took the outer stair with the morning packet under his arm. In the yard the drill struck the same step twice, and the second time no boot was on the stone. Tsubame's hawk locked its wings and would not open them. The drill master called the count again, and the empty step took it first.",
     },
     {
       id: "1-2",
@@ -32,17 +32,17 @@ export const chapter: StoryChapter = {
     {
       id: "1-5",
       title: "Ink Mile",
-      body: "Toma Quill, the friend who ran with him, took the edge with a slate and a bottle that would not stay corked. Ink hit the flags ahead of his feet and mapped the tear while he was still moving. \"It's a line, not a hole,\" he said. Soren shoved a first-year back from the wet marks and stayed on the hard stone.",
+      body: "Toma Arata, the friend who ran with him, took the edge with a slate and a bottle that would not stay corked. Ink hit the flags ahead of his feet and mapped the tear while he was still moving. \"It's a line, not a hole,\" he said. Soren shoved a first-year back from the wet marks and stayed on the hard stone.",
     },
     {
       id: "1-6",
       title: "The Cut",
-      body: "Sister Wynn came from the chapel with bandage shears and the keys still on her belt. She cut the three free at the boot-line and left a gray thread hanging where the stone had been. They fell onto hard flags, skin whole, boots gone. \"Don't pull it — I cut the living loose, and that thread can finish dying on its own,\" she said.",
+      body: "Akari came from the chapel with bandage shears and the keys still on her belt. She cut the three free at the boot-line and left a gray thread hanging where the stone had been. They fell onto hard flags, skin whole, boots gone. \"Don't pull it — I cut the living loose, and that thread can finish dying on its own,\" she said.",
     },
     {
       id: "1-7",
       title: "Caldera Cloth",
-      body: "Soren looked, because no one had ordered him off it yet. The thread was woven, black glass in the warp and tight cloth in the weft, the even work of a loom and a pair of hands. Not a beast, a people. Wynn held the shears at her side and did not cut a second time.",
+      body: "Soren looked, because no one had ordered him off it yet. The thread was woven, black glass in the warp and tight cloth in the weft, the even work of a loom and a pair of hands. Not a beast, a people. Akari held the shears at her side and did not cut a second time.",
     },
     {
       id: "1-8",
@@ -57,7 +57,7 @@ export const chapter: StoryChapter = {
     {
       id: "1-10",
       title: "Salt on the Beak",
-      body: "Pell buttoned her coat to the throat and sent the hawk high, not far. It came back before the next bell with salt white on the beak. She wiped the crust on her sleeve. \"Salt — the sea is already wrong,\" she said.",
+      body: "Tsubame buttoned her coat to the throat and sent the hawk high, not far. It came back before the next bell with salt white on the beak. She wiped the crust on her sleeve. \"Salt — the sea is already wrong,\" she said.",
     },
     {
       id: "1-11",
@@ -67,12 +67,12 @@ export const chapter: StoryChapter = {
     {
       id: "1-12",
       title: "Chapel Watch",
-      body: "That night Wynn set him on the chapel bench with a basin and told him to watch the door, not the dark. He asked if the cut meant they had won. She wrung the cloth once, hung it straight, and said mending a thing is not the same as winning. \"You are nineteen, so stay a runner long enough to learn which is which.\"",
+      body: "That night Akari set him on the chapel bench with a basin and told him to watch the door, not the dark. He asked if the cut meant they had won. She wrung the cloth once, hung it straight, and said mending a thing is not the same as winning. \"You are nineteen, so stay a runner long enough to learn which is which.\"",
     },
     {
       id: "1-13",
       title: "Flat Grass",
-      body: "Before dawn Pell walked him along the practice field and stopped where the grass lay flat, combed toward the coast, with no wind to have done it. Her hawk would not land. She marked the line with her boot and said something had passed low, had not fed, and had gone to look at the water. \"Remember the angle,\" she said.",
+      body: "Before dawn Tsubame walked him along the practice field and stopped where the grass lay flat, combed toward the coast, with no wind to have done it. Her hawk would not land. She marked the line with her boot and said something had passed low, had not fed, and had gone to look at the water. \"Remember the angle,\" she said.",
     },
     {
       id: "1-14",

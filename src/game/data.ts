@@ -67,7 +67,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "seraphine",
-    name: "Seraphine Quill",
+    name: "Seraphine Shion",
     title: "Archivist of Unwritten Deaths",
     rarity: "eclipse",
     element: "bloom",
@@ -103,7 +103,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "mira",
-    name: "Mira Tideheart",
+    name: "Mizuki",
     title: "Duelist of the Black Tide",
     rarity: "nova",
     element: "tide",
@@ -121,7 +121,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "rook",
-    name: "Rook Ashen",
+    name: "Shiden",
     title: "The Feathered Barrel",
     rarity: "nova",
     element: "storm",
@@ -139,7 +139,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "lunette",
-    name: "Lunette",
+    name: "Kohaku",
     title: "Nine-Ribbon Thief",
     rarity: "nova",
     element: "bloom",
@@ -175,7 +175,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "halden",
-    name: "Brother Halden",
+    name: "Garan",
     title: "The Walking Shrine",
     rarity: "nova",
     element: "bloom",
@@ -193,7 +193,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "brine",
-    name: "Captain Brine",
+    name: "Kairi",
     title: "Kraken Oath",
     rarity: "blaze",
     element: "tide",
@@ -211,7 +211,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "ylva",
-    name: "Ylva Frostkin",
+    name: "Fuyuka",
     title: "Antler Mile",
     rarity: "blaze",
     element: "tide",
@@ -229,7 +229,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "ivyne",
-    name: "Ivyne Cross",
+    name: "Seiran",
     title: "The Last Dose",
     rarity: "blaze",
     element: "void",
@@ -247,7 +247,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "puck",
-    name: "Puck Gearwhistle",
+    name: "Tetsu",
     title: "Workshop Saint",
     rarity: "blaze",
     element: "flame",
@@ -283,7 +283,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "pell",
-    name: "Pell Harth",
+    name: "Tsubame",
     title: "The Hawk's Errand",
     rarity: "spark",
     element: "storm",
@@ -301,7 +301,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "sable",
-    name: "Sable Marrow",
+    name: "Kuroha",
     title: "The Quiet Gate",
     rarity: "eclipse",
     element: "void",
@@ -319,7 +319,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "dren",
-    name: "Dren Halix",
+    name: "Kaien",
     title: "Split Current",
     rarity: "nova",
     element: "tide",
@@ -337,7 +337,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "toma",
-    name: "Toma Quill",
+    name: "Toma Arata",
     title: "Ink Mile",
     rarity: "spark",
     element: "storm",
@@ -355,7 +355,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "wynn",
-    name: "Sister Wynn",
+    name: "Akari",
     title: "Mend of the Gate",
     rarity: "blaze",
     element: "bloom",
@@ -444,8 +444,8 @@ export const STAGES: Stage[] = [
     id: "1-2",
     chapter: 1,
     chapterName: "Ash Academy",
-    name: "Gearwhistle Alley",
-    blurb: "Puck is repairing a rift with a hammer. It is going poorly.",
+    name: "Tetsu's Alley",
+    blurb: "Tetsu is repairing a rift with a hammer. It is going poorly.",
     power: 1500,
     enemies: [
       { unitId: "puck", level: 8 },
@@ -461,7 +461,7 @@ export const STAGES: Stage[] = [
     chapter: 1,
     chapterName: "Ash Academy",
     name: "Captain on the Dock",
-    blurb: "Brine's ship came through the water instead of the harbor.",
+    blurb: "Kairi's ship came through the water instead of the harbor.",
     power: 2200,
     enemies: [
       { unitId: "brine", level: 11, boss: true },
@@ -493,7 +493,7 @@ export const STAGES: Stage[] = [
     chapter: 2,
     chapterName: "Moonwell",
     name: "Lantern Market",
-    blurb: "Lunette is selling names she does not own. Yet.",
+    blurb: "Kohaku is selling names she does not own. Yet.",
     power: 3400,
     enemies: [
       { unitId: "lunette", level: 15 },
@@ -567,7 +567,7 @@ export const STAGES: Stage[] = [
     chapter: 4,
     chapterName: "The Unsealed",
     name: "The Quiet Gate",
-    blurb: "Sable asks the academy to stop mending. Dren has already started stitching people to the tear.",
+    blurb: "Kuroha asks the academy to stop mending. Kaien has already started stitching people to the tear.",
     power: 9400,
     enemies: [
       { unitId: "dren", level: 24 },

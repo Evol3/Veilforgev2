@@ -27,12 +27,12 @@ export const chapter: StoryChapter = {
     {
       id: "3-4",
       title: "The Hymn",
-      body: "Scouts crossed the picket with mud to the knee and a hymn copied in a shaking hand. Lunette read it once. The lines thanked the Crown for opening, and they meant thanks. \"Gratitude is the part you should fear,\" she said.",
+      body: "Scouts crossed the picket with mud to the knee and a hymn copied in a shaking hand. Kohaku read it once. The lines thanked the Crown for opening, and they meant thanks. \"Gratitude is the part you should fear,\" she said.",
     },
     {
       id: "3-5",
       title: "No Drums",
-      body: "No drums came with the next arrival. Sable Marrow walked the far edge with twenty soldiers whose feet barely troubled the frost. Mute Hook drank the small sounds ahead of them, bird and buckle and breath. \"Still mending,\" she called across the quiet, pleasant as a neighbor.",
+      body: "No drums came with the next arrival. Kuroha walked the far edge with twenty soldiers whose feet barely troubled the frost. Mute Hook drank the small sounds ahead of them, bird and buckle and breath. \"Still mending,\" she called across the quiet, pleasant as a neighbor.",
     },
     {
       id: "3-6",
@@ -42,27 +42,27 @@ export const chapter: StoryChapter = {
     {
       id: "3-7",
       title: "Hawk Marks",
-      body: "Pell Harth threw her hawk and did not call it back. It stooped on the thin places, shadow marking grass that would not hold a boot. \"There, and there,\" Pell said. Soren hauled people off those marks until the circles were empty and the hawk wheeled higher.",
+      body: "Tsubame threw her hawk and did not call it back. It stooped on the thin places, shadow marking grass that would not hold a boot. \"There, and there,\" Tsubame said. Soren hauled people off those marks until the circles were empty and the hawk wheeled higher.",
     },
     {
       id: "3-8",
       title: "Our Own Hand",
-      body: "Lunette went to her knees in the torn chalk and lifted a seal still biting one corner of the field. The stamp was Vesper's, and the script beneath was Cassian's from the year he still wore their grey. \"Our own hand,\" she said, \"written while he was still ours.\"",
+      body: "Kohaku went to her knees in the torn chalk and lifted a seal still biting one corner of the field. The stamp was Vesper's, and the script beneath was Cassian's from the year he still wore their grey. \"Our own hand,\" she said, \"written while he was still ours.\"",
     },
     {
       id: "3-9",
       title: "Best of the Yard",
-      body: "Soren had copied that hand in the binder's yard until his wrist cramped. Cassian had not left in a rage, and he had not been thrown. He had been the best of the yard, and he had graduated into the other idea with his tools packed and his voice still polite. Lunette said, \"Remember it without the rage, because rage would have been easier to hate.\"",
+      body: "Soren had copied that hand in the binder's yard until his wrist cramped. Cassian had not left in a rage, and he had not been thrown. He had been the best of the yard, and he had graduated into the other idea with his tools packed and his voice still polite. Kohaku said, \"Remember it without the rage, because rage would have been easier to hate.\"",
     },
     {
       id: "3-10",
       title: "Hook and Moon",
-      body: "Nyxara said, \"The song, not the arm,\" and Moonfall came down on Mute Hook's quiet. Moonlight broke the glaive's song and left the woman inside the ivory standing. Sound crashed back over the rank, boots and breath and hawk. Sable reset her grip and did not fall.",
+      body: "Nyxara said, \"The song, not the arm,\" and Moonfall came down on Mute Hook's quiet. Moonlight broke the glaive's song and left the woman inside the ivory standing. Sound crashed back over the rank, boots and breath and hawk. Kuroha reset her grip and did not fall.",
     },
     {
       id: "3-11",
       title: "Don't Slam a Door",
-      body: "Sable retreated with silver thread bleeding from the notch in Mute Hook's song, twenty quiet soldiers folding back with her. Nyxara lowered Moonfall and did not take one step after them. \"Don't slam a door,\" she told Soren. \"Doors slammed in haste stay open.\"",
+      body: "Kuroha retreated with silver thread bleeding from the notch in Mute Hook's song, twenty quiet soldiers folding back with her. Nyxara lowered Moonfall and did not take one step after them. \"Don't slam a door,\" she told Soren. \"Doors slammed in haste stay open.\"",
     },
     {
       id: "3-12",

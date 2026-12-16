@@ -32,7 +32,7 @@ export const chapter: StoryChapter = {
     {
       id: "9-5",
       title: "The Near Coup",
-      body: "By dark a knot of officers wanted Juniper traded back to Caldera for a ceasefire they could write on clean paper. They spoke of her as a banner that could be returned, not as a woman with a cutlass in the rain. Pell heard it on the hawk-line and brought the talk to Soren before the ink was dry. \"They think a sister is a ceasefire,\" Pell said.",
+      body: "By dark a knot of officers wanted Juniper traded back to Caldera for a ceasefire they could write on clean paper. They spoke of her as a banner that could be returned, not as a woman with a cutlass in the rain. Tsubame heard it on the hawk-line and brought the talk to Soren before the ink was dry. \"They think a sister is a ceasefire,\" Tsubame said.",
     },
     {
       id: "9-6",
@@ -52,27 +52,27 @@ export const chapter: StoryChapter = {
     {
       id: "9-9",
       title: "The Price",
-      body: "Juniper and Odessa argued over a crate of bandages while Ivyne counted vials and kept her mouth shut. \"Shut the strait,\" Juniper said, \"and do not massacre our own wounded to do it.\" Odessa's answer did not dress itself as comfort. \"I can close the door,\" she said, \"and I cannot promise you the shape of it.\"",
+      body: "Juniper and Odessa argued over a crate of bandages while Seiran counted vials and kept her mouth shut. \"Shut the strait,\" Juniper said, \"and do not massacre our own wounded to do it.\" Odessa's answer did not dress itself as comfort. \"I can close the door,\" she said, \"and I cannot promise you the shape of it.\"",
     },
     {
       id: "9-10",
       title: "Night Orders",
-      body: "Brine's ships were late, and the night orders went out without them. A signal torch climbed over the south water in Caldera's green, not theirs. Ylva Frostkin put one shaft through the flame before a second flare could catch, small and sharp. Lette Rowan marked the bearing and did not raise her voice.",
+      body: "Kairi's ships were late, and the night orders went out without them. A signal torch climbed over the south water in Caldera's green, not theirs. Fuyuka put one shaft through the flame before a second flare could catch, small and sharp. Lette Rowan marked the bearing and did not raise her voice.",
     },
     {
       id: "9-11",
       title: "Moon-Colored Water",
-      body: "A crack of veil-light opened on the strait, moon-colored and thin as a scar deciding to split. People in the near tents wanted to call it a sign. \"It is not a miracle,\" Seraphine said, \"it is a date arriving early.\" Lunette wrote the hour in the margin and dated it twice.",
+      body: "A crack of veil-light opened on the strait, moon-colored and thin as a scar deciding to split. People in the near tents wanted to call it a sign. \"It is not a miracle,\" Seraphine said, \"it is a date arriving early.\" Kohaku wrote the hour in the margin and dated it twice.",
     },
     {
       id: "9-12",
       title: "Late and Angry",
-      body: "Captain Brine came in on the turning tide, late, the kraken dark on her forearm where the sleeve was shoved up, and she refused Odessa's tone at the first word. \"You do not sail my people with a coal on a map,\" Brine said. She stayed anyway, anchors down inside the lamp-line, because the strait was still the work.",
+      body: "Kairi came in on the turning tide, late, the kraken dark on her forearm where the sleeve was shoved up, and she refused Odessa's tone at the first word. \"You do not sail my people with a coal on a map,\" Kairi said. She stayed anyway, anchors down inside the lamp-line, because the strait was still the work.",
     },
     {
       id: "9-13",
       title: "Whole Enough",
-      body: "The company counted itself against the names that had left Glassmarket, and not all of them were on the sand. Toma, Wynn, Pell, Seraphine, Lunette, Brine, Ylva, Ivyne, and Lette stood in the rain, with Juniper and Kael among them now. A nurse called Ilen was not in the count. Soren said Ilen's name once, so the loss would stay a person.",
+      body: "The company counted itself against the names that had left Glassmarket, and not all of them were on the sand. Toma, Akari, Tsubame, Seraphine, Kohaku, Kairi, Fuyuka, Seiran, and Lette stood in the rain, with Juniper and Kael among them now. A nurse called Ilen was not in the count. Soren said Ilen's name once, so the loss would stay a person.",
     },
     {
       id: "9-14",
