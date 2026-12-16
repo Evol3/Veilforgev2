@@ -1,0 +1,99 @@
+# Character designs for Claude
+
+This folder is concept art only. Do not copy these sheets into `public/veilforge/` and do not treat them as finished sprites, cards, or roster entries. Claude wires art that is already approved for the game. These designs are references for new characters.
+
+Grok owns character design. Claude owns code, sprites, and wiring. Nothing here changes an existing fighter id.
+
+## Current women
+
+`women/` holds the latest set of 16 new adult women, four per sheet, left to right. They are unnamed on purpose, so they do not collide with existing or retired names.
+
+Each is an adult with a large bust and a very big sword. Eight were revised toward flashier gacha card art, with more revealing outfits and glowing swords. The other eight stay in their original armour and coats.
+
+### women/sheet-1.jpg
+1. Short copper hair, cream coat. Unchanged.
+2. Honey-blonde braid, olive armour. Unchanged.
+3. Orange side braid, cropped emerald top, short skirt, glowing jade greatsword. Revised.
+4. Black hair with a white streak, burgundy dress-armour with cut-outs, high slit, crimson glowing sword. Revised.
+
+### women/sheet-2.jpg
+1. Spiky magenta hair, cropped jacket, short skirt, magenta energy. Revised.
+2. Wavy chestnut hair, light bronze armour, bare midriff, short skirt, gold glowing curved sword. Revised.
+3. Platinum undercut, midnight coat. Unchanged.
+4. Rose-gold braids. Unchanged.
+
+### women/sheet-3.jpg
+1. Icy-blue undercut, white armour. Unchanged.
+2. Curly auburn ponytail, open mustard coat, cropped top, amber glowing sword. Revised.
+3. Black bob, short crimson and gold dress, high slit, ruby glowing sword. Revised.
+4. Lavender-silver hair, grey coat. Unchanged.
+
+### women/sheet-4.jpg
+1. Mint hair, cropped black top, short skirt, teal glowing sword. Revised.
+2. Long dark-red hair, light gold and red armour, bare midriff, gold-crimson glowing sword. Revised.
+3. Cobalt ponytail. Unchanged.
+4. Grey hair, eyepatch, cat ears. Unchanged. The cat ears were flagged for Raf and are not decided.
+
+## Style
+
+`style-reference/raf-anime-sheet.jpg` is the anime sheet Raf gave as the look to match: painted anime portrait cards, dramatic lighting, detailed costumes, atmospheric backgrounds.
+
+## Variety designs
+
+`variety/` holds newer designs that are not all greatsword fighters. They are unnamed, adult, and concept art only. Raf has not reviewed this set yet.
+
+### variety/mages.jpg
+Four adult mages with staffs, magic circles and spell effects. No greatswords.
+1. Long silver-blue hair, pointed ears, sapphire robe, crystal staff, blue magic.
+2. Auburn hair, crimson coat, fire orbs and a floating book.
+3. Honey-blonde braid, white and gold robes, golden staff and light magic.
+4. Long black hair, purple dress, staff, violet magic rings.
+
+### variety/assassins.jpg
+Four adult fighters without greatswords.
+1. Platinum undercut, dark leather, twin daggers. Close to the platinum undercut woman on women/sheet-2.jpg.
+2. Wine-red ponytail, black and crimson outfit, curved knives and a chain.
+3. Teal ponytail, scarf, crossbow and a knife.
+4. Black bob, silver armour, slim blade. Close to the black bob woman on women/sheet-3.jpg.
+
+### variety/cat-and-dog-ladies.jpg
+1. Cream-haired cat lady, cat ears and tail, twin short blades.
+2. Black-haired cat lady, cat ears and tail, bell staff and blue magic.
+3. Brown-haired dog lady, dog ears and tail, spear.
+4. Blonde dog lady, dog ears and tail, sword. The sword is large but not a greatsword.
+
+### variety/elves-and-wolf-ladies.jpg
+1. Pale-gold elf, pointed ears, bow and green nature magic.
+2. Silver-haired elf, pointed ears, staff and ice magic.
+3. Silver wolf lady, wolf ears and tail, claw gauntlet.
+4. Auburn wolf lady, wolf ears and tail, bow and a short sword.
+
+
+## Pixel sprite concepts
+
+`pixel-sprites/` holds one pixel-art sprite concept per character, so the sprites can be worked on from these. They are concepts only, not finished game sprites. The rejected men sheets are not included.
+
+- `pixel-sprites/women/` is the 16 new women, one file each, named by sheet and look.
+- `pixel-sprites/variety/` is the 16 variety designs: mages, assassins, cat ladies, dog ladies, elves and wolf ladies.
+- `pixel-sprites/cast/` is the existing roster, one file each.
+- `pixel-sprites/sheets/` is overview sheets rebuilt from those individual sprites.
+
+## Weapons
+
+`weapons/` is a concept catalogue of 239 weapons across 42 types, including greatswords, swords, katanas, bows, guns, staffs, daggers, chains, claws, fans, scythes, shields and more. The extra weapons are mostly basic ones.
+
+- `weapons/WEAPONS.md` is the readable list, grouped by rarity: N, R, SR, SSR, UR, LR. Banner-specific weapons are listed first.
+- `weapons/weapons.csv` and `weapons/weapons.json` are the same list for Claude to load.
+- `weapons/weapon-art-blades-and-polearms.jpg` and `weapons/weapon-art-ranged-magic-and-other.jpg` are sample weapon art, not one picture per weapon.
+
+Weapon rarities use N, R, SR, SSR, UR and LR, as Raf asked. N and R are the basic weapons.
+
+Banner-specific weapons are for the UR and LR characters in Claude's prototype:
+- LR Nyxara Mikazuki: Moonfall, Banner and Moonhunt Eclipse.
+- UR Homura Infernum (Kael): Ember Throne and Dragonheat Edge.
+- UR Seraphine Shion: Margin Note and Unwritten Deaths.
+- UR Vorr: Star Chain and Unnamed Bolt.
+
+Sable / Kuroha is Eclipse in this repo, but Claude's 15-fighter list does not mark Sable as UR or LR, so no banner weapon is assigned to Sable.
+
+These are concepts. Do not add them to the game until Raf approves them.
