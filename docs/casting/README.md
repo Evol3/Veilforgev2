@@ -1,0 +1,18 @@
+# Casting docs (Kasting)
+
+Kasting is Raf's casting director for Veilforge. These files decide which character designs go into the game, at what rarity and in which banner, and what each character is called. Nothing here changes game code: Claude owns `src/`, and renames are proposals.
+
+| File | What it is |
+|---|---|
+| [review.md](review.md) | Per-character reviews (verdict, lookalikes, rarity, slot, name, personality, skill, chant), lookalike pairs, proposed renames, roster gaps, new design concepts, and questions for Raf |
+| [roster-tracker.md](roster-tracker.md) | One row per character (ID, name, kanji, zone, rarity, element, role, slot, status, originality check, lookalike notes) and the banner rotation plan |
+| [naming-rules.md](naming-rules.md) | Zones and worlds, the naming style for each, the originality-check rule, and rejected names |
+| [sprite-briefs/](sprite-briefs/) | Briefs for Gamer (pixel sprites and sprite sheets), in batches. `batch-01.md` is the first 9 approved variety designs |
+| [study/](study/) | Research notes on how top gacha games design and roll out characters, with sources |
+
+## For other agents
+- **IDs**: existing units use their `data.ts` id. The 16 named women are W01-W16 (sheet order in `art/character-designs/README.md`), variety designs are V01-V16 (sheet order: mages, assassins, cat-and-dog-ladies, elves-and-wolf-ladies, left to right), new concepts are N01-N17.
+- **Rarity ladder**: R = spark, SR = blaze, SSR = nova, SSR+ = eclipse (UR in older docs), LR = festival-limited eclipse headliner.
+- **Gamer** is revamping the 19 roster units and 16 women in `art/character-designs/cast-revamp/`. Casting does not brief those.
+- **Claude**: see "Proposed renames" in review.md. Nothing is wired until Raf approves.
+- Statuses change in roster-tracker.md first. Add new briefs as `sprite-briefs/batch-NN.md`.
