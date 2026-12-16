@@ -6,8 +6,8 @@ export const chapter: StoryChapter = {
   title: "Mercy, Wrecked",
   region: "The black coast",
   summary:
-    "On the black coast, Soren Hale's company finds the broken hospital ship Mercy, and Juniper Hale and Kael Infernum leave Cassian's useful wreck for the tents at Narrow Mercy.",
-  joins: ["Juniper Hale", "Kael Infernum"],
+    "On the black coast, Soren Hale's company finds the broken hospital ship Mercy, and Juniper Hale and Homura Infernum leave Cassian's useful wreck for the tents at Narrow Mercy.",
+  joins: ["Juniper Hale", "Homura Infernum"],
   levels: [
     {
       id: "8-1",
@@ -17,7 +17,7 @@ export const chapter: StoryChapter = {
     {
       id: "8-2",
       title: "He Didn't Ask",
-      body: "Kael Infernum sat on a sprung rib of the ship, heat wavering off his left arm, guarding the gap because he had been told to. He did not stand when the company came up the beach. \"They said hold it, so I held it,\" he said, \"and don't make a speech about it.\"",
+      body: "Homura Infernum sat on a sprung rib of the ship, heat wavering off his left arm, guarding the gap because he had been told to. He did not stand when the company came up the beach. \"They said hold it, so I held it,\" he said, \"and don't make a speech about it.\"",
     },
     {
       id: "8-3",
@@ -46,8 +46,8 @@ export const chapter: StoryChapter = {
     },
     {
       id: "8-8",
-      title: "Kael Swings Once",
-      body: "Kael came off the rib without a word and struck Kaien's chain once, heat snapping the links where they met the tear. He did not follow the blow with a speech. Kaien looked at the broken line and the two sailors on the sand, then left with the work unfinished, which was his way.",
+      title: "Homura Swings Once",
+      body: "Homura came off the rib without a word and struck Kaien's chain once, heat snapping the links where they met the tear. He did not follow the blow with a speech. Kaien looked at the broken line and the two sailors on the sand, then left with the work unfinished, which was his way.",
     },
     {
       id: "8-9",

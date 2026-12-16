@@ -11,7 +11,7 @@ export type ChronicleCast = {
 export const CHRONICLE: ChronicleCast[] = [
   {
     id: "nyxara",
-    name: "Nyxara Vale",
+    name: "Nyxara Mikazuki",
     title: "The Moon That Hunts",
     role: "hero",
     blurb: "She left a dead moon and now hunts anyone who tries to open it again.",
@@ -72,6 +72,6 @@ export const CHAPTERS: { id: string; title: string; body: string }[] = [
   {
     id: "the-moon-decides",
     title: "The moon decides",
-    body: "Nyxara Vale arrived uninvited, and the lantern-light left the steps. She did not join Ash Academy, and she did not ask for a place. She told Kuroha the moon was already dead, and that she was what had walked out of it.",
+    body: "Nyxara Mikazuki arrived uninvited, and the lantern-light left the steps. She did not join Ash Academy, and she did not ask for a place. She told Kuroha the moon was already dead, and that she was what had walked out of it.",
   },
 ];

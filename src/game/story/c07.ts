@@ -37,7 +37,7 @@ export const chapter: StoryChapter = {
     {
       id: "7-6",
       title: "The Trade",
-      body: "\"For Cassian Reeve,\" Rhea said, and the gentleness stayed. \"Juniper Hale, alive and returned, for the place Nyxara Vale has gone.\" A cart-wheel ticked in the quiet. Soren's hand closed on the rail.",
+      body: "\"For Cassian Reeve,\" Rhea said, and the gentleness stayed. \"Juniper Hale, alive and returned, for the place Nyxara Mikazuki has gone.\" A cart-wheel ticked in the quiet. Soren's hand closed on the rail.",
     },
     {
       id: "7-7",

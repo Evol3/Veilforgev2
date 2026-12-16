@@ -7,12 +7,12 @@ export const chapter: StoryChapter = {
   region: "The strait",
   summary:
     "They shut Cassian's Crown on Narrow Mercy, and the war paused without ending.",
-  joins: ["Nyxara Vale"],
+  joins: ["Nyxara Mikazuki"],
   levels: [
     {
       id: "10-1",
       title: "Moon on the Water",
-      body: "Dawn laid a thin silver on Narrow Mercy. Nyxara Vale was already on the bow, crescent pale on her brow, Moonfall quiet against her leg. The dead moon sat in the water under her boots. \"It followed,\" she said, and nothing more.",
+      body: "Dawn laid a thin silver on Narrow Mercy. Nyxara Mikazuki was already on the bow, crescent pale on her brow, Moonfall quiet against her leg. The dead moon sat in the water under her boots. \"It followed,\" she said, and nothing more.",
     },
     {
       id: "10-2",
@@ -37,7 +37,7 @@ export const chapter: StoryChapter = {
     {
       id: "10-6",
       title: "Kaien",
-      body: "Kaien had three sailors pinned to the rail with his chain-needle, thread bright as wet wire. Kael broke the chain on his scaled arm. Akari cut the living stitches free, and then the last loop came off Kaien himself. He stood in the slack of it and said, \"The stitch was only ever a way to make people stay for the lesson.\"",
+      body: "Kaien had three sailors pinned to the rail with his chain-needle, thread bright as wet wire. Homura broke the chain on his scaled arm. Akari cut the living stitches free, and then the last loop came off Kaien himself. He stood in the slack of it and said, \"The stitch was only ever a way to make people stay for the lesson.\"",
     },
     {
       id: "10-7",

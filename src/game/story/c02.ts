@@ -6,7 +6,7 @@ export const chapter: StoryChapter = {
   title: "The Quiet Gate",
   region: "The lantern road under Ash Academy",
   summary:
-    "Nyxara Vale drags Soren under Ash Academy for the name that taught the stones her moon, and the Quiet Gate answers with a ribbon that should still be at sea.",
+    "Nyxara Mikazuki drags Soren under Ash Academy for the name that taught the stones her moon, and the Quiet Gate answers with a ribbon that should still be at sea.",
   joins: ["Kohaku"],
   levels: [
     {

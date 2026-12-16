@@ -31,7 +31,7 @@ export const ELEMENT_LABEL: Record<Element, string> = {
 export const UNITS: Unit[] = [
   {
     id: "nyxara",
-    name: "Nyxara Vale",
+    name: "Nyxara Mikazuki",
     title: "The Moon That Hunts",
     rarity: "eclipse",
     element: "void",
@@ -49,7 +49,7 @@ export const UNITS: Unit[] = [
   },
   {
     id: "kael",
-    name: "Kael Infernum",
+    name: "Homura Infernum",
     title: "Heir of the Ember Throne",
     rarity: "eclipse",
     element: "flame",
@@ -391,7 +391,7 @@ export const BANNERS: Banner[] = [
     kind: "featured",
     featuredId: "nyxara",
     kicker: "Featured Eclipse",
-    blurb: "Nyxara Vale is hunting through this rift. Half of every Eclipse is hers — unless the moon already owes you.",
+    blurb: "Nyxara Mikazuki is hunting through this rift. Half of every Eclipse is hers — unless the moon already owes you.",
     ends: "6 days",
     rates: FESTIVAL,
   },
@@ -401,7 +401,7 @@ export const BANNERS: Banner[] = [
     kind: "featured",
     featuredId: "kael",
     kicker: "Featured Eclipse",
-    blurb: "Kael Infernum stands in the heat of a throne that no longer exists. Festival pity carries over from Moonhunt.",
+    blurb: "Homura Infernum stands in the heat of a throne that no longer exists. Festival pity carries over from Moonhunt.",
     ends: "6 days",
     rates: FESTIVAL,
   },
@@ -538,7 +538,7 @@ export const STAGES: Stage[] = [
     chapter: 3,
     chapterName: "Eclipse Festival",
     name: "Dragonheat",
-    blurb: "The throne room is a memory. Kael is not.",
+    blurb: "The throne room is a memory. Homura is not.",
     power: 6600,
     enemies: [
       { unitId: "kael", level: 22, boss: true },

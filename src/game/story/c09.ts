@@ -27,7 +27,7 @@ export const chapter: StoryChapter = {
     {
       id: "9-4",
       title: "A Riot From the Truth",
-      body: "Isolde said a Vesper captain had rammed Mercy, said Nyxara Vale was coming back, and said Cassian Reeve would not fight Soren today. The camp tore itself for an hour, with fists at the mess line and Juniper's name shouted as if she were a coin. Isolde watched from the flap, satisfied, and she did not gloat.",
+      body: "Isolde said a Vesper captain had rammed Mercy, said Nyxara Mikazuki was coming back, and said Cassian Reeve would not fight Soren today. The camp tore itself for an hour, with fists at the mess line and Juniper's name shouted as if she were a coin. Isolde watched from the flap, satisfied, and she did not gloat.",
     },
     {
       id: "9-5",
@@ -42,12 +42,12 @@ export const chapter: StoryChapter = {
     {
       id: "9-7",
       title: "The Wall",
-      body: "Kael stepped out of the center of the story and held the north canvas wall, heat in the mud under his arm, keeping anger from turning into a rush. He told Soren not to make a thanks of it. \"Don't make it noble,\" he said, \"hold your ground and I will hold this.\"",
+      body: "Homura stepped out of the center of the story and held the north canvas wall, heat in the mud under his arm, keeping anger from turning into a rush. He told Soren not to make a thanks of it. \"Don't make it noble,\" he said, \"hold your ground and I will hold this.\"",
     },
     {
       id: "9-8",
       title: "She Doesn't Lie",
-      body: "When the riot sank into wet ash, the ram and Cassian's refusal to fight today were facts Soren could set down. Isolde's warning about Nyxara was the true sentence he could not stop turning over. Nyxara Vale was coming back, and she was not in the camp to be asked what that meant.",
+      body: "When the riot sank into wet ash, the ram and Cassian's refusal to fight today were facts Soren could set down. Isolde's warning about Nyxara was the true sentence he could not stop turning over. Nyxara Mikazuki was coming back, and she was not in the camp to be asked what that meant.",
     },
     {
       id: "9-9",
@@ -72,7 +72,7 @@ export const chapter: StoryChapter = {
     {
       id: "9-13",
       title: "Whole Enough",
-      body: "The company counted itself against the names that had left Glassmarket, and not all of them were on the sand. Toma, Akari, Tsubame, Seraphine, Kohaku, Kairi, Fuyuka, Seiran, and Lette stood in the rain, with Juniper and Kael among them now. A nurse called Ilen was not in the count. Soren said Ilen's name once, so the loss would stay a person.",
+      body: "The company counted itself against the names that had left Glassmarket, and not all of them were on the sand. Toma, Akari, Tsubame, Seraphine, Kohaku, Kairi, Fuyuka, Seiran, and Lette stood in the rain, with Juniper and Homura among them now. A nurse called Ilen was not in the count. Soren said Ilen's name once, so the loss would stay a person.",
     },
     {
       id: "9-14",
@@ -82,7 +82,7 @@ export const chapter: StoryChapter = {
     {
       id: "9-15",
       title: "Tomorrow the Door",
-      body: "Rain thinned over the camp at Narrow Mercy, and the strait held a moon-colored crack on black water. Nyxara Vale was not on the shore and not in the tents, not yet. The water was. Morning would be the battle.",
+      body: "Rain thinned over the camp at Narrow Mercy, and the strait held a moon-colored crack on black water. Nyxara Mikazuki was not on the shore and not in the tents, not yet. The water was. Morning would be the battle.",
     },
   ],
 };

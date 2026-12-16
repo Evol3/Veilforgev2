@@ -20,7 +20,7 @@ export const story: CastingFighter[] = [
   },
   {
     id: "nyxara",
-    name: "Nyxara Vale",
+    name: "Nyxara Mikazuki",
     title: "What Walked Out",
     side: "stray",
     element: "void",
@@ -196,7 +196,7 @@ export const story: CastingFighter[] = [
   },
   {
     id: "kael",
-    name: "Kael Infernum",
+    name: "Homura Infernum",
     title: "Don't Make It Noble",
     side: "vesper",
     element: "flame",

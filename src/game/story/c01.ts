@@ -82,7 +82,7 @@ export const chapter: StoryChapter = {
     {
       id: "1-15",
       title: "On the Steps",
-      body: "Nyxara Vale stood on the academy steps, and she had not knocked. A pale crescent sat in the stone under her boots, as if someone had taught the steps her moon, and the same mark sat on her brow above violet eyes. Her black hair was long and silver at the tips, and her sword was not yet drawn. \"I came for the one who answered,\" she said, and she meant Soren Hale.",
+      body: "Nyxara Mikazuki stood on the academy steps, and she had not knocked. A pale crescent sat in the stone under her boots, as if someone had taught the steps her moon, and the same mark sat on her brow above violet eyes. Her black hair was long and silver at the tips, and her sword was not yet drawn. \"I came for the one who answered,\" she said, and she meant Soren Hale.",
     },
   ],
 };
