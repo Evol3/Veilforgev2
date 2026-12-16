@@ -9,5 +9,6 @@ Read `art/character-designs/README.md` first. Those images are concept art for n
 - `art/character-designs/pixel-sprites/` is one pixel-art sprite concept per woman, variety design, and existing roster character. Concepts only. The rejected men sheets are not included.
 - `art/character-designs/style-reference/` is the anime sheet that sets the look.
 - `art/character-designs/weapons/` is a concept catalogue of 239 weapons, listed as N, R, SR, SSR, UR and LR. Start with `WEAPONS.md`. Banner-specific weapons for LR Nyxara and UR Homura Infernum, Seraphine and Vorr are at the top of that file. Do not wire these into the game until Raf approves them.
+- `art/character-designs/grunts/`, `pixel-sprites/grunts/` and `grunt-spritesheets/` are the Ashen Legion grunts: eight faceless common enemy soldiers with anime designs, pixel concepts and chibi sprite sheets (4x4 grid, 298x201 cells, idle/walk/attack/hurt/defeat). Not wired in yet. See the READMEs in those folders and the GitHub issue "Grunt enemy sprites ready for wiring".
 
 Existing game art stays where it is: `art/cards`, `art/full`, `art/ults`, and `public/veilforge/`.

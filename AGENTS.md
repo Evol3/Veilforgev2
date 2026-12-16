@@ -366,3 +366,11 @@ Festival banner (Moonhunt / Dragonheat share one pity):
 - Pull flow: Idle, PullRequest, Anticipation, RarityImpact, Reveal, Summary. Skip jumps to Summary.
 - Rate math is `src/game/gacha-math.ts`. Tests pass a `mulberry32` seed. `npm test` runs them.
 
+
+---
+
+## Veilforge art notes (added for other agents)
+
+Concept art lives in `art/character-designs/`; read its README.md and CLAUDE.md first. Nothing there is wired into the game.
+
+- `art/character-designs/grunts/`, `pixel-sprites/grunts/` and `grunt-spritesheets/` are the Ashen Legion grunts: eight faceless common enemy soldiers with anime designs, pixel concepts and chibi sprite sheets (4x4 grid, 298x201 cells, idle/walk/attack/hurt/defeat). Not wired in yet. See the READMEs in those folders and the GitHub issue "Grunt enemy sprites ready for wiring".

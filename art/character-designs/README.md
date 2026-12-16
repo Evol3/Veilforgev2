@@ -104,3 +104,22 @@ Banner-specific weapons are for the UR and LR characters in Claude's prototype:
 Sable / Kuroha is Eclipse in this repo, but Claude's 15-fighter list does not mark Sable as UR or LR, so no banner weapon is assigned to Sable.
 
 These are concepts. Do not add them to the game until Raf approves them.
+
+## Grunts (enemy soldiers)
+
+Common enemy troops of one faction, the Ashen Legion. They are faceless and masked, in matching gunmetal and crimson uniforms. They are not playable characters. Concept art only, not wired into the game.
+
+- `grunts/`: anime designs, one PNG each, plus `overview.jpg`.
+- `pixel-sprites/grunts/`: pixel concepts, plus `pixel-sprites/sheets/grunts.jpg`.
+- `grunt-spritesheets/<name>/`: chibi sheet (`sheet.png`, 4x4 grid of 298x201 cells), single frames, `idle.gif` and `attack.gif`.
+
+| Name | Role |
+|---|---|
+| ash-footsoldier | Sword footsoldier. Basic line infantry with a one-handed sword and round buckler. |
+| ash-pikeman | Spearman. Long spear, keeps enemies at reach with forward thrusts. |
+| ash-bulwark | Shield bearer. Tower shield and spiked mace, the tank of the squad. |
+| ash-crossbowman | Crossbowman. Hooded ranged shooter with a heavy crossbow and goggle visor. |
+| ash-acolyte | Acolyte caster. Hooded robed mage with a bone staff and red crystal, casts blood-red runes. |
+| ash-skulker | Dagger skirmisher. Fast hooded scout with twin curved daggers. |
+| ash-brute | Heavy brute. Huge horned heavy with a two-handed war hammer and ground smash. |
+| ash-sergeant | Squad leader. Ornate armour, red plume, single falchion and a signal horn. |
