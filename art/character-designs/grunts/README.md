@@ -21,3 +21,7 @@ The faction is the Ashen Legion: gunmetal plate, crimson tabards and wraps, bone
 | ash-skulker | Dagger skirmisher. Fast hooded scout with twin curved daggers. |
 | ash-brute | Heavy brute. Huge horned heavy with a two-handed war hammer and ground smash. |
 | ash-sergeant | Squad leader. Ornate armour, red plume, single falchion and a signal horn. |
+
+## Other factions
+
+Four more grunt factions sit in subfolders here: `rimeguard/`, `onikage/`, `thornwild/` and `voidsworn/`. Each has eight anime designs, an `overview.jpg` and its own README. The Ashen Legion files above are unchanged.

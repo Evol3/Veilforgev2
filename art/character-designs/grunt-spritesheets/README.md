@@ -37,3 +37,18 @@ The in-game fighters use `public/veilforge/sprites/<name>/idle-1..4.png`. To wir
 - ash-pikeman: hurt-1 still shows the thrust effect on the spear tip.
 - ash-sergeant and ash-footsoldier: on attack-3 the blade turns into a slash smear.
 - ash-footsoldier: the buckler from the anime design is dropped in the chibi frames.
+
+## Other factions
+
+Four more factions have the same sheet format, one subfolder each: `rimeguard/`, `onikage/`, `thornwild/` and `voidsworn/`. Each holds eight `<faction>-<role>` folders. The Ashen Legion folders above are unchanged.
+
+### Known weak frames in the new factions
+
+- Walk rows show a clearer stride than the Ashen Legion, but several are still small steps (for example rimeguard-bulwark, voidsworn-footsoldier, voidsworn-crossbowman, thornwild-shaman).
+- rimeguard-sergeant: the sword is missing in idle-1, idle-2 and walk-1.
+- rimeguard-bulwark, rimeguard-pikeman, onikage-skulker and voidsworn-crossbowman: the attack row barely changes.
+- onikage-bulwark: the shield is missing in walk-1 to walk-3.
+- thornwild-bulwark: the turtle-shell shield is missing in attack-1 to attack-3.
+- thornwild-footsoldier: on attack-3 the sword turns into a green smear.
+- voidsworn-sergeant: attack-1 shows the sword as broken floating shards above the head.
+- rimeguard-brute: attack-1 holds the axe raised behind, then attack-2 onward holds it forward, so the axe changes pose abruptly.

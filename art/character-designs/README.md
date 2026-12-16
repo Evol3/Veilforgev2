@@ -123,3 +123,22 @@ Common enemy troops of one faction, the Ashen Legion. They are faceless and mask
 | ash-skulker | Dagger skirmisher. Fast hooded scout with twin curved daggers. |
 | ash-brute | Heavy brute. Huge horned heavy with a two-handed war hammer and ground smash. |
 | ash-sergeant | Squad leader. Ornate armour, red plume, single falchion and a signal horn. |
+
+### Four more grunt factions
+
+Four new factions, each with its own palette and armour style (not a recolour of the Ashen Legion). Same eight roles, with weapons and silhouettes adapted to each faction.
+
+| Faction | Folder slug | Palette and armour |
+|---|---|---|
+| Rimeguard | `rimeguard` | white and icy pale blue; fur-trimmed scale mail and lamellar, wolf-fur mantles, horned helmets, ice-blue visors or bone face-guards |
+| Onikage Host | `onikage` | glossy black lacquer and gold with small teal cords; Japanese lamellar armour, kabuto helmets, red-eyed oni menpo masks |
+| Thornwild | `thornwild` | forest green, moss and bone white; hardened leather, bark and carved wood plates, bone pieces, beast skull masks and antlers |
+| Voidsworn | `voidsworn` | deep purple and glossy black with glowing violet trim; sleek angular arcane plate, faceless helmets with glowing violet crystal visors |
+
+Each faction lives in its own subfolder, and the Ashen Legion files stay where they were:
+
+- `grunts/<faction>/`: anime designs, one PNG each, plus `overview.jpg` and a README.
+- `pixel-sprites/grunts/<faction>/`: pixel concepts, plus `pixel-sprites/sheets/grunts-<faction>.jpg`.
+- `grunt-spritesheets/<faction>/<name>/`: chibi sheet (`sheet.png`, 4x4 grid of 298x201 cells), single frames, `idle.gif` and `attack.gif`.
+
+The ranged role is `onikage-archer` and `thornwild-archer` (bows), and the Thornwild caster is `thornwild-shaman`.
