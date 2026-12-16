@@ -71,6 +71,18 @@
   animation: vf-rise 420ms ease-out both;
 }
 
+@keyframes vf-entrance {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.vf-entrance {
+  animation: vf-entrance 7.5s ease-out both;
+}
+
 @keyframes vf-shake {
   0%,
   100% {
@@ -309,6 +321,7 @@
   .cast-idle .cast-arm,
   .cast-rush,
   .vf-rise,
+  .vf-entrance,
   .vf-shake,
   .vf-breathe,
   .vf-dash-up,

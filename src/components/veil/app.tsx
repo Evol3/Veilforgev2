@@ -25,6 +25,8 @@ const NAV: { id: Tab; label: string; icon: typeof House }[] = [
 
 export function VeilApp() {
   const [ready, setReady] = useState(false);
+  const [holdEntrance, setHoldEntrance] = useState(true);
+  const [skipEntrance, setSkipEntrance] = useState(false);
   const [tab, setTab] = useState<Tab>("home");
   const [bannerId, setBannerId] = useState("nyxara");
   const [reveal, setReveal] = useState<PullCard[] | null>(null);
@@ -35,6 +37,12 @@ export function VeilApp() {
   useEffect(() => {
     void useGame.persist.rehydrate().finally(() => setReady(true));
   }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const timer = window.setTimeout(() => setHoldEntrance(false), 4800);
+    return () => window.clearTimeout(timer);
+  }, [ready]);
 
   const seenIntro = useGame((state) => state.seenIntro);
   const pull = useGame((state) => state.pull);
@@ -59,15 +67,8 @@ export function VeilApp() {
     }
   }
 
-  if (!ready) {
-    return (
-      <div className="flex min-h-dvh items-center justify-center bg-ink text-bone">
-        <div className="text-center">
-          <p className="font-display text-2xl tracking-widest text-gold">VEILFORGE</p>
-          <p className="mt-2 text-sm text-mist">Opening the rift…</p>
-        </div>
-      </div>
-    );
+  if ((!ready || holdEntrance) && !(skipEntrance && ready)) {
+    return <Entrance onEnter={() => setSkipEntrance(true)} waiting={!ready} />;
   }
 
   return (
@@ -213,7 +214,7 @@ export function VeilApp() {
 function Intro({ onTear }: { onTear: () => void }) {
   return (
     <div className="relative flex h-full flex-col">
-      <img src="/veilforge/altar.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src="/veilforge/entrance.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/25" />
       <div className="relative mt-auto space-y-4 p-6 pb-8">
         <p className="vf-rise font-display text-sm tracking-widest text-gold">A BINDING RITE</p>
@@ -229,5 +230,31 @@ function Intro({ onTear }: { onTear: () => void }) {
         </div>
       </div>
     </div>
+  );
+}
+
+function Entrance({ onEnter, waiting }: { onEnter: () => void; waiting: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onEnter}
+      className="relative block h-dvh w-full overflow-hidden bg-ink text-left text-bone"
+    >
+      <img
+        src="/veilforge/entrance.jpg"
+        alt=""
+        className="vf-entrance absolute inset-0 h-full w-full object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/35 to-ink/50" />
+      <div className="relative flex h-full flex-col justify-end p-6 pb-10">
+        <p className="vf-rise font-display text-sm tracking-widest text-gold">THE BINDING RITE</p>
+        <h1 className="vf-rise mt-2 font-display text-5xl tracking-wide" style={{ animationDelay: "180ms" }}>
+          VEILFORGE
+        </h1>
+        <p className="vf-rise mt-3 max-w-xs text-sm leading-relaxed text-bone" style={{ animationDelay: "360ms" }}>
+          {waiting ? "The rift is opening." : "A moon tore. A throne burned. Tap to enter."}
+        </p>
+      </div>
+    </button>
   );
 }
