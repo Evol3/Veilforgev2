@@ -1,0 +1,561 @@
+{
+ "id": "kael",
+ "name": "Homura Infernum",
+ "spec": "movesets/SPEC.md v2",
+ "element": "flame",
+ "role": "Vanguard",
+ "body_cell": {
+  "w": 768,
+  "h": 512
+ },
+ "body_anchor": [
+  320,
+  488
+ ],
+ "fx_cell": {
+  "w": 1280,
+  "h": 768
+ },
+ "fx_anchor": [
+  512,
+  704
+ ],
+ "cutin_cell": {
+  "w": 1024,
+  "h": 576
+ },
+ "cutin_anchor": [
+  512,
+  220
+ ],
+ "facing": "right",
+ "stagehand": {
+  "framing": "art/presentation/framing/framing.json",
+  "key": "revamp.kael",
+  "pivot_norm": [
+   0.4564,
+   0.9801
+  ]
+ },
+ "sheets": {
+  "idle": {
+   "label": "Idle: showboat, sword on shoulder",
+   "kit_move": "-",
+   "body": "sheets/idle.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 8,
+   "loop": true,
+   "hit_frames": [],
+   "gif": "gifs/idle.gif",
+   "moves_ref": "MOVES.md kael Stance and idle"
+  },
+  "move": {
+   "label": "Walk: heavy royal stride",
+   "kit_move": "-",
+   "body": "sheets/move.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 12,
+   "loop": true,
+   "hit_frames": [],
+   "gif": "gifs/move.gif"
+  },
+  "hurt": {
+   "label": "Hurt",
+   "kit_move": "-",
+   "body": "sheets/hurt.png",
+   "frames": 4,
+   "columns": 4,
+   "fps": 12,
+   "loop": false,
+   "hit_frames": [],
+   "gif": "gifs/hurt.gif"
+  },
+  "ko": {
+   "label": "KO: drops to a knee on the planted sword, falls",
+   "kit_move": "-",
+   "body": "sheets/ko.png",
+   "frames": 7,
+   "columns": 7,
+   "fps": 10,
+   "loop": false,
+   "holds": {
+    "6": 2
+   },
+   "hit_frames": [],
+   "gif": "gifs/ko.gif",
+   "hold_last": true
+  },
+  "victory": {
+   "label": "Victory: sword up, then onto the shoulder",
+   "kit_move": "-",
+   "body": "sheets/victory.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 8,
+   "loop": false,
+   "loop_from": 6,
+   "hit_frames": [],
+   "gif": "gifs/victory.gif",
+   "hold_last": true
+  },
+  "basic-a": {
+   "label": "Shoulder drop",
+   "kit_move": "basic",
+   "body": "sheets/basic-a.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "4": 1
+   },
+   "hit_frames": [
+    4
+   ],
+   "gif": "gifs/basic-a.gif",
+   "moves_ref": "MOVES.md kael Basics (B)",
+   "fx_cues": [
+    {
+     "frame": 4,
+     "fx": "impacts/heavy-impact-burst",
+     "at": "target",
+     "fx_hit_frames": [
+      1
+     ]
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 3,
+     "sfx": "kael/shoulder-drop-swing"
+    },
+    {
+     "frame": 4,
+     "sfx": "impacts/heavy-impact-burst"
+    }
+   ]
+  },
+  "basic-b": {
+   "label": "Royal backhand (dragon-claw rake)",
+   "kit_move": "basic",
+   "body": "sheets/basic-b.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "7": 2
+   },
+   "hit_frames": [
+    3
+   ],
+   "gif": "gifs/basic-b.gif",
+   "moves_ref": "MOVES.md kael Basics (C)",
+   "fx_cues": [
+    {
+     "frame": 3,
+     "fx": "impacts/hit-spark",
+     "at": "target",
+     "fx_hit_frames": [
+      1
+     ]
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 2,
+     "sfx": "kael/backhand-whoosh"
+    },
+    {
+     "frame": 3,
+     "sfx": "impacts/hit-spark"
+    }
+   ]
+  },
+  "skill-ember-fist": {
+   "label": "Ember Fist",
+   "kit_move": "s0",
+   "body": "sheets/skill-ember-fist.png",
+   "fx_front": "sheets/skill-ember-fist.fx-front.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "1": 1,
+    "4": 2
+   },
+   "hit_frames": [
+    4
+   ],
+   "gif": "gifs/skill-ember-fist.gif",
+   "moves_ref": "MOVES.md kael Skill 1",
+   "offsets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     28,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "fx_cues": [
+    {
+     "frame": 4,
+     "fx": "magic/fire-burst",
+     "at": "target",
+     "fx_hit_frames": [
+      1
+     ]
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 3,
+     "sfx": "kael/ember-fist-swing"
+    },
+    {
+     "frame": 4,
+     "sfx": "magic/fire-burst"
+    }
+   ]
+  },
+  "skill-thrones-decree": {
+   "label": "Throne’s Decree",
+   "kit_move": "s1",
+   "body": "sheets/skill-thrones-decree.png",
+   "fx_back": "sheets/skill-thrones-decree.fx-back.png",
+   "frames": 12,
+   "columns": 12,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "6": 1,
+    "11": 3
+   },
+   "hit_frames": [
+    6
+   ],
+   "gif": "gifs/skill-thrones-decree.gif",
+   "moves_ref": "MOVES.md kael Skill 2",
+   "fx_cues": [
+    {
+     "frame": 6,
+     "fx": "magic/fire-burst",
+     "at": "target",
+     "fx_hit_frames": [
+      1
+     ],
+     "note": "all enemies; burn chance"
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 2,
+     "sfx": "kael/decree-drag"
+    },
+    {
+     "frame": 6,
+     "sfx": "magic/fire-burst"
+    },
+    {
+     "frame": 8,
+     "sfx": "kael/sword-plant"
+    }
+   ],
+   "notes": "Ends with the sword planted like a throne he leans on (drawn on the body layer)."
+  },
+  "ult": {
+   "label": "Dragonwake",
+   "kit_move": "ult",
+   "body": "sheets/ult.png",
+   "fx_back": "sheets/ult.fx-back.png",
+   "fx_front": "sheets/ult.fx-front.png",
+   "frames": 22,
+   "columns": 12,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "6": 2,
+    "9": 3,
+    "21": 6
+   },
+   "hit_frames": [
+    9
+   ],
+   "gif": "gifs/ult.gif",
+   "moves_ref": "MOVES.md kael Ult",
+   "offsets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -16
+    ],
+    [
+     0,
+     -32
+    ],
+    [
+     0,
+     -48
+    ],
+    [
+     0,
+     -56
+    ],
+    [
+     0,
+     -56
+    ],
+    [
+     0,
+     -36
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "fx_cues": [
+    {
+     "frame": 1,
+     "fx": "abilities/buff-power-up",
+     "at": "self"
+    },
+    {
+     "frame": 9,
+     "fx": "signature/homura-infernum/dragonwake",
+     "at": "target",
+     "fx_hit_frames": [
+      2,
+      4
+     ],
+     "note": "under the whole enemy line; burns and breaks guard"
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 1,
+     "sfx": "abilities/buff-power-up"
+    },
+    {
+     "frame": 4,
+     "sfx": "kael/ult-lift-roar"
+    },
+    {
+     "frame": 9,
+     "sfx": "signature/homura-infernum/dragonwake"
+    },
+    {
+     "frame": 21,
+     "sfx": "kael/ult-point"
+    }
+   ],
+   "hold_last": true,
+   "notes": "AIR: offsets 3-8 lift him on the pillar, feet stay on the ground line. The greatsword is planted as a prop on fx-back for frames 1-16 (charge and slam use the dragon arm) and is back on his shoulder from frame 17."
+  },
+  "ult-cutin": {
+   "label": "Dragonwake cut-in",
+   "kit_move": "ult",
+   "body": "sheets/ult-cutin.png",
+   "frames": 6,
+   "columns": 6,
+   "fps": 12,
+   "loop": false,
+   "hold_last": true,
+   "notes": "Plays in the ult cut-in band before ult. Cell 1024x576, eye line about [512,220]. Push-in made in code from one drawn bust.",
+   "hit_frames": [],
+   "gif": "gifs/ult-cutin.gif"
+  }
+ },
+ "game_export": {
+  "file": "game-sheet.png",
+  "cell": {
+   "w": 512,
+   "h": 384
+  },
+  "anchor": [
+   210,
+   346
+  ],
+  "scale": 0.8407,
+  "rows": {
+   "idle": {
+    "sheet": "idle",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6
+    ]
+   },
+   "walk": {
+    "sheet": "move",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "atk": {
+    "sheet": "basic-a",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ]
+   },
+   "cast": {
+    "sheet": "skill-ember-fist",
+    "frames": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ]
+   },
+   "cast2": {
+    "sheet": "skill-thrones-decree",
+    "frames": [
+     1,
+     3,
+     5,
+     6,
+     8,
+     11
+    ]
+   },
+   "ult": {
+    "sheet": "ult",
+    "frames": [
+     0,
+     2,
+     5,
+     7,
+     9,
+     13,
+     17,
+     21
+    ]
+   },
+   "hurt": {
+    "sheet": "hurt",
+    "frames": [
+     0,
+     1,
+     2
+    ]
+   },
+   "ko": {
+    "sheet": "ko",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     5,
+     6
+    ]
+   }
+  }
+ }
+}
