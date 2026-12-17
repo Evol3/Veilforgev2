@@ -16,5 +16,5 @@
 - vs **Yaeko (N01, red oni horns):** her horns are ivory-gold dragon horns swept back under a crown, and she has wings; no lacquer black.
 - vs **Gekka (N04, bat wings):** red dragon wings with gold ribs vs black bat wings; gold/scarlet vs black/bone-white.
 
-## Open choices
-- Wings are folded behind her in the front view, so the halberd reads first. The ult could have them spread.
+## Review decisions (Kasting, 02A review)
+- Wings stay folded in idle so the halberd reads first, and spread for the ult (Throneflame Decree).

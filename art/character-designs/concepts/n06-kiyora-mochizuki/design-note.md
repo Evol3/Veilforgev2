@@ -4,8 +4,8 @@
 - **Source:** new concept (review.md N06) · Sheet: `concept-sheet.png` (1280×720)
 
 ## Design pillars
-- **Silhouette hook:** very long straight seafoam hair with a hime-cut fringe, wide detached sleeves with crescent tassels, and a round silver moon mirror worn on her back.
-- **Palette (60/30/10):** shrine white #E9E6E8 / seafoam hair #9FD0C0 and silver-blue #9599AF / navy-silver obi #636984 + moon-mirror silver #ABABB6. No red anywhere.
+- **Silhouette hook:** very long straight silvery-seafoam hair with a hime-cut fringe, wide detached sleeves with crescent tassels, and a round silver moon mirror worn on her back.
+- **Palette (60/30/10):** shrine white #E9E6E8 / silvery seafoam hair #B8DDD2 and silver-blue #9599AF / navy-silver obi #636984 + moon-mirror silver #ABABB6. No red anywhere.
 - **Shape language:** circles (mirror, crescents, round tassels); soft and calm.
 - **Motif:** the full moon and the well: moon mirror, crescent hair ornament, moon-phase embroidery, paper ofuda with moon glyphs for Full Moon Purification.
 - **Appeal:** serene, graceful shrine maiden with a gentle smile; off-shoulder robe, a side slit in the hakama showing white stockings. Slender-curvy adult. Nothing explicit.
@@ -14,8 +14,8 @@
 ## Lookalike fixes verified
 - vs **Kohaku (lunette; orange fox, red/white kimono):** white + silver-blue only, no red, no fox features, seafoam hair.
 - vs **Amane (V03, Moonwell healer; honey-gold braid, white + sunrise coral, sun staff):** Amane is sun (gold, coral, sun disc). Kiyora is moon (seafoam, silver-blue, moon mirror). Straight loose hair vs braid. Same temple, opposite halves.
-- vs **Mio Aoba (bright mint-teal hair, black crop top, green sword):** Kiyora's hair is paler and greyer seafoam, and the robe silhouette and lack of a sword separate them. ⚠ Hair hue is the closest overlap; see open choices.
+- vs **Mio Aoba (bright mint-teal hair, black crop top, green sword):** Hair recoloured (02A review) to pale silvery seafoam #B8DDD2, much lighter and less saturated than Mio's mint-teal, and the robe silhouette and lack of a sword separate them.
 
-## Open choices
-- If Kasting wants more distance from Mio Aoba, shift the hair a step paler toward silvery seafoam (#B8DDD2).
-- The mirror sits low on her back. It could be moved up and made larger to act as a halo for the ult.
+## Review decisions (Kasting, 02A review)
+- Hair shifted paler to silvery seafoam #B8DDD2 on the sheet (hair and swatch) for distance from Mio Aoba.
+- Ultimate: her moon mirror rises and grows into a halo behind her head.

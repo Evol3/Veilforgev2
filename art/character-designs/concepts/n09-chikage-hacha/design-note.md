@@ -17,5 +17,5 @@
 - vs **Kairi (tan, teal braid):** black braids, green/bone tribal gear, flame not tide.
 - vs **Yaeko (N01) and Homura (flame Vanguards):** no armour plates, no black/red or black/gold. Green, bone and ember instead.
 
-## Open choices
-- Barefoot sandal wraps vs fur boots: drawn barefoot to suit the dance. Either works.
+## Review decisions (Kasting, 02A review)
+- Barefoot with sandal wraps is locked (no fur boots).

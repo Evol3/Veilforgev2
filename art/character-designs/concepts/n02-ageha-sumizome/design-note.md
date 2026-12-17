@@ -18,5 +18,5 @@
 - vs **Seiran (ivyne; maroon hair, black bodysuit + long coat, syringe):** teal hair, gold obi and sheer teal sleeves, no coat.
 - vs **Yaeko (N01, Onikage cohesion):** shares the black-lacquer + gold + teal Onikage palette but is slim, hornless and agile vs Yaeko's tall oni and kanabō.
 
-## Open choices
-- The side slits run high to the hip. Kasting/Raf can keep them, or at the sprite stage add a visible bodysuit leg-line under the slit for a safer read.
+## Review decisions (Kasting, 02A review)
+- Cut approved as drawn (high side slits kept).
