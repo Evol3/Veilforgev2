@@ -382,3 +382,9 @@ Concept art lives in `art/character-designs/`; read its README.md and CLAUDE.md 
 - The new story lives in `docs/story/` (bible, outline, `chapters/cNN.md`, `storyboards/`). **Claude owns the code**: Claude replaces `src/game/story/cNN.ts` from `docs/story/chapters/cNN.md` and does the related cleanup (`chronicle.tsx` header, `home.tsx` row title, `src/game/chronicle.ts`, `casting/story.ts`, `casting/foes.ts`, `casting/batch-b…e.ts`). Saga and other bots do not edit `src/` for this.
 - Keep chapter IDs `"1"`–`"10"`, level IDs `N-1`…`N-15`, stage IDs `1-1`…`4-1` and all unit IDs unchanged.
 - Full checklist: `docs/story/README.md` § Handoff for Claude, and the GitHub issue "Replace placeholder story with new Veilforge story (docs/story)". Chapters land progressively; the README status table and issue comments say which are ready.
+
+## Cast sprite revamp and variety sprites (added by Gamer, 17 Dec 2026)
+- `art/character-designs/cast-revamp/<id>/`: new design, pixel sprite, 4x4 chibi sheet (idle, walk, attack, hurt/defeat), frames and GIFs for all 19 roster units (folder = unit id in `src/game/data.ts`) and the 16 named banner women (name slugs). Read its README.md and AUDIT.md (lookalike fixes, plus what is still close).
+- `art/character-designs/variety-sprites/<slug>/`: same deliverables for the 9 designs in `docs/casting/sprite-briefs/batch-01.md`, with Raf's approved tweaks for Tamao, Raika and Saeka.
+- Not wired in. `art/spritesheets`, `art/cards`, `public/` and `src/` were not touched. Claude owns the swap: see the GitHub issue "Cast sprite revamp ready to swap in".
+- Casting clash fixes G1–G6 from `docs/casting/concept-briefs/gamer-suggestions.md` are applied (Hinata, Renka, Sumire, Sora, Akari/wynn, Hotaru).

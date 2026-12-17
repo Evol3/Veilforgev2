@@ -142,3 +142,8 @@ Each faction lives in its own subfolder, and the Ashen Legion files stay where t
 - `grunt-spritesheets/<faction>/<name>/`: chibi sheet (`sheet.png`, 4x4 grid of 298x201 cells), single frames, `idle.gif` and `attack.gif`.
 
 The ranged role is `onikage-archer` and `thornwild-archer` (bows), and the Thornwild caster is `thornwild-shaman`.
+
+## Cast sprite revamp and variety sprites
+- `cast-revamp/`: new designs, pixel sprites and 4x4 chibi sheets (1192x804, 298x201 cells) for the 19 roster units and 16 named banner women. See `cast-revamp/README.md`, `cast-revamp/AUDIT.md` and `cast-revamp/overview.png`.
+- `variety-sprites/`: the same for the 9 designs in `docs/casting/sprite-briefs/batch-01.md`.
+- Not wired into the game yet.
