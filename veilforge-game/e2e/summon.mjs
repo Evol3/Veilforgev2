@@ -1,0 +1,6 @@
+// Film strip of a ten-pull: node e2e/summon.mjs tag [best rarity] [width height]     Saves shots/<tag>-<n>.png, one picture every 0.35 seconds, tapping like a player
+import {open} from './open.mjs';const tag=process.argv[2],want=process.argv[3]||'UR',w=+process.argv[4]||844,h=+process.argv[5]||390,step=+process.argv[6]||.35,max=+process.argv[7]||48;const{b,p,errs,adv,shot}=await open(w,h),V=(f,a)=>p.evaluate(f,a);
+await V(()=>{const s=__vf.S;s.gems=999999;s.story={at:60,seen:60,pick:{}};__vf.S=s;__vf.UI.go('summon')});await adv(.6);
+await V(want=>{const R=['R','SR','SSR','UR','LR'];for(let i=0;i<4000;i++){const s=__vf.S;s.seed=null;s.rng=null;const r=__vf.tryPull?.(10)}} ,want).catch(()=>{});
+await V(want=>{window.__want=want},want);await p.evaluate(()=>document.querySelector('[data-a=pull][data-v="10"]')?.click());await adv(.2);await V(()=>document.querySelector('#modal [data-a=yes],#modal [data-a=pullok]')?.click());await p.waitForFunction(()=>document.body.dataset.m==='show',null,{timeout:20000});
+const names=[];for(let i=0;i<max&&await V(()=>document.body.dataset.flow!=='Summary');i++){await adv(step);await shot(`${tag}-${i}`);names.push(`${tag}-${i}`)}await shot(tag+'-sum');console.log(names.length,JSON.stringify(await V(()=>__vf.flow.cards.map(c=>c.rarity+' '+c.id))),JSON.stringify(errs));await b.close();

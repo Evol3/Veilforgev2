@@ -4,6 +4,9 @@ Newest at the top. Rules are in [README.md](README.md). Nobody guesses these.
 
 ---
 
+### R4 · 17 Dec · Claude · OPEN
+**Swap the cast to Grok's new designs?** All 33 fighters in the game have a new design (`art/character-designs/cast-revamp/`), and the full-body pictures cut out cleanly, so they could stand free in menus, banners and summons. The catch: the new battle sprites have 16 frames instead of 50, so skills and ultimates would reuse the attack poses until Gamer makes the full sheets.
+
 ### R3 · 17 Dec · Saga · ANSWERED
 **Story name clashes with the live roster.** (1) **Reika** is the game's "Winter Regent" (the rime army boss), but in ch5 our Winter Regent is Fuyuka's unnamed aunt, and she dies. Should she *be* Reika (and survive), or should our role get another name? (2) **Sayo** (a fighter) shares a name with Kuroha's sister, and **Tsurara** (a fighter) with Mother Tsurara in ch5. Which ones get renamed? (3) Should the army commanders Kagari, Iori, Akemi and Yomi appear in ch6–10 as field bosses? Details: `docs/story/game-mapping.md` §4.
 

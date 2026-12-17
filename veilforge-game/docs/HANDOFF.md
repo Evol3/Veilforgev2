@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.18.0 |
+| Version | 0.19.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,13 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.19.0, 17 December 2026, Claude: a new summon, the moon gate, and weight and speed in battle
+- **Asked for:** a summon that isn't basic and outdated; more movement, polish and particles in fights; a look at Grok's new sprites.
+- **Summon (`src/view/gate.js`, `cinema.js`):** the pixel hero in front of a curtain is gone. The camera rushes over the sea to a giant ring of carved metal (one computed picture, no image files). The player **swipes to cut its skin, and the cut stays where the finger went** (`Show.down/move/up`, `Gate.line`); a tap cuts too, and it cuts by itself after about three seconds. The three hints are the same as before and can still lie: colour, element (`omenAt`), silhouette. Then the skin breaks like glass and the camera dives through. About 8 seconds instead of 17 when the player keeps swiping. A swipe during a hint goes straight to the next cut. Rules and odds are untouched.
+- **Battle:** `F.lens()` pushes the camera in on the target and back; `#tg` follows it. Runners leave coloured after-images and dust, stop with a puff, and whoever is hit squashes for a moment.
+- **Grok's art:** nothing new pushed since 09:13. Not in the game yet: 33 redesigns of the current fighters with full-body designs, and 17 new fighters (6 in batch-02, 9 in variety-sprites, Gin, Sumire). The designs stand on plain grey and cut out cleanly (tested on six). Waiting for Rafael's yes before swapping (for-raf R4).
+- **Checked:** 117 rule tests, full click-through, film strips of the summon and six attacks. **Not checked:** a real phone, where the gate is the heaviest picture in the game (Settings, Graphics lowers it).
 
 ### 0.18.0, 17 December 2026, Claude: every fighter attacks in their own way, and half the memory on phones
 - **Asked for:** check the game for phones, explain the server, and use the bots' newest work to overhaul attacks, skills and ultimates.
