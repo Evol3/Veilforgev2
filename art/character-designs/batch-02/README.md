@@ -12,3 +12,5 @@ Nothing here is wired into the game. Claude imports it.
 |---|---|---|---|
 | 02a | `asahi` | Amane Kiyomiya (V03) | done |
 | 02a | `yomi` | Miya Veneficia (V04) | done |
+| 02a | `rin` | Otoha Sagiri (V05) | done |
+| 02a | `toki` | Kozue Shiokaze (V07) | done |
