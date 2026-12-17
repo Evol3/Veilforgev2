@@ -36,14 +36,14 @@
     },
     "body_anchor": {
       "$ref": "#/$defs/pt",
-      "description": "feet pivot in body cell px, [160,244]"
+      "description": "feet pivot in body cell px, [320,488]"
     },
     "fx_cell": {
       "$ref": "#/$defs/size"
     },
     "fx_anchor": {
       "$ref": "#/$defs/pt",
-      "description": "same pivot in fx cell px, [256,352]"
+      "description": "same pivot in fx cell px, [512,704]"
     },
     "cutin_cell": {
       "$ref": "#/$defs/size"
@@ -62,6 +62,43 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/sheet"
+      }
+    },
+    "game_export": {
+      "type": "object",
+      "description": "frames picked into game-sheet.png (SPEC section 8)",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "cell": {
+          "$ref": "#/$defs/size"
+        },
+        "anchor": {
+          "$ref": "#/$defs/pt"
+        },
+        "rows": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "sheet",
+              "frames"
+            ],
+            "properties": {
+              "sheet": {
+                "type": "string"
+              },
+              "frames": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
       }
     }
   },
@@ -107,12 +144,14 @@
         },
         "kit_move": {
           "enum": [
-            "strike",
-            "skill",
+            "basic",
+            "s0",
+            "s1",
+            "s2",
             "ult",
-            "passive",
-            null
-          ]
+            "-"
+          ],
+          "description": "which veilforge-game/src/core/kits.js move this sheet shows: basic attack, s[i] skill, ult, or - for idle/move/hurt/ko/victory/cut-in"
         },
         "moves_ref": {
           "type": "string",
