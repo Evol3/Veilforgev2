@@ -3,11 +3,11 @@
 Raf's direction: names are **Japanese by default** (kanji + meaning). Beastfolk and characters from other zones or worlds can use a **Japanese given name + Latin/Spanish epithet** (Raf's favourite example: "Haruma Infernum"). Each zone keeps one consistent style.
 
 ## Zones and worlds (worked out from the repo)
-Sources: `src/game/data.ts` (stage chapters Ash Academy, Moonwell, Eclipse Festival, The Unsealed; Nyxara's dead moon; Homura's burned Ember Throne; Vorr's storm-eaten city), the five grunt factions in `art/character-designs/grunts/`, and the new story bible `docs/story/bible.md` §4.1 and `docs/story/outline.md` (regions: Vesper with Ash Academy, the Moonwell and Raikō, the Drowned Reach, Shirofuyu and the Rime Throne, Cinderhold and the Ashen Crown, the Thornwild, Stormgate and the Onikage Host, and the violet citadel built from Nyxara's dead moon). These are **casting zones**; if the story renames a region, keep the naming style and just rename the zone.
+Sources: `src/game/data.ts` (stage chapters Ash Academy, Moonwell, Eclipse Festival, The Unsealed; Nyxara's dead moon; Homura's burned Ember Throne; Vorr's storm-eaten city), the five grunt factions in `art/character-designs/grunts/`, and the new story bible `docs/story/bible.md` §4.1 and `docs/story/outline.md` (regions: Tomoshibi with Ash Academy, the Moonwell and Raikō, the Drowned Reach, Shirofuyu and the Rime Throne, Cinderhold and the Ashen Crown, the Thornwild, Stormgate and the Onikage Host, and the violet citadel built from Nyxara's dead moon). These are **casting zones**; if the story renames a region, keep the naming style and just rename the zone.
 
 | Story-bible place | Casting zone |
 |---|---|
-| Vesper, Ash Academy, Moonwell, Raikō | Veil Heartland (Raikō natives may take Onikage-style names) |
+| Tomoshibi (the free city, formerly called Vesper), Ash Academy, Moonwell, Raikō | Veil Heartland (Raikō natives may take Onikage-style names) |
 | Stormgate, Onikage Host | Onikage Isles |
 | Cinderhold, Ashen Crown, Ashen Legion; Homura's Ember Throne | Ember Throne |
 | Nyxara's dead moon, the violet moon citadel, Voidsworn | Dead Moon and the Void |
