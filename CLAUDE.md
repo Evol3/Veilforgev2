@@ -37,3 +37,9 @@ Existing game art stays where it is: `art/cards`, `art/full`, `art/ults`, and `p
 - Pilots: `movesets/kael/` and `movesets/seraphine/`: `sheets/` (768x512 body cells, feet (320, 488), fx-back/fx-front layers), `gifs/`, `contact.png`, `choreography.md`, `manifest.json`, and `game-sheet.png` for veilforge-game (8x8 of 512x384, feet (210, 346), rows idle 6, walk 8, atk 7, cast 6, cast2 6, ult 8, hurt 3, ko 6).
 - Names follow the live kits in `veilforge-game/src/core/kits.js` and `data.js`; element and colours follow Kasting's roster tracker. Anchors are meant to line up with Stagehand's framing in `art/presentation/` (pivot x from `revamp.<id>.pivot_norm`).
 - Not wired in. Claude imports them (docs/messages/to-claude.md C1). Build scripts: `movesets/tools/`.
+
+## Sprite batch 02 (added by Gamer, 17 Dec 2026)
+- Battle sprites for `docs/casting/sprite-briefs/batch-02.md` are in `art/character-designs/batch-02/<code id>/` (`asahi`, `yomi`, `rin`, `toki`, `sayo`, `kohana` so far). Folder = code id in `veilforge-game/src/core/data.js`; fighters with no code id yet use a name slug.
+- Each has `game-sheet.png` in the G7 format: 8 x 8, 512x384 cells, feet at (210, 346), facing right, transparent; rows idle 6, walk 8, atk 7, cast 6, cast2 6, ult 8, hurt 3, ko 6. One scale per fighter (standing about 280 px). No 4x5 sheet, no game-frames/.
+- Rows follow each fighter's live kit (`veilforge-game/src/core/kits.js`); elements and colours follow Kasting's tracker. Per-folder README lists the rows, the lookalike check and weak frames.
+- Not wired into the game: Claude imports (see docs/messages/to-claude.md). Bots: don't edit veilforge-game/.

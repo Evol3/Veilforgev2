@@ -1,0 +1,72 @@
+{
+ "id": "kohana",
+ "layout": "8x8",
+ "cell": [
+  512,
+  384
+ ],
+ "feet": [
+  210,
+  346
+ ],
+ "facing": "right",
+ "rows": [
+  {
+   "row": 0,
+   "anim": "idle",
+   "frames": 6
+  },
+  {
+   "row": 1,
+   "anim": "walk",
+   "frames": 8
+  },
+  {
+   "row": 2,
+   "anim": "atk",
+   "frames": 7
+  },
+  {
+   "row": 3,
+   "anim": "cast",
+   "frames": 6
+  },
+  {
+   "row": 4,
+   "anim": "cast2",
+   "frames": 6
+  },
+  {
+   "row": 5,
+   "anim": "ult",
+   "frames": 8
+  },
+  {
+   "row": 6,
+   "anim": "hurt",
+   "frames": 3
+  },
+  {
+   "row": 7,
+   "anim": "ko",
+   "frames": 6
+  }
+ ],
+ "standing_height_px": 280,
+ "scale_fit": 1.0,
+ "x_shifted_to_fit": [
+  [
+   "cast-1",
+   23
+  ],
+  [
+   "ult-3",
+   1
+  ],
+  [
+   "ko-1",
+   4
+  ]
+ ],
+ "missing": []
+}

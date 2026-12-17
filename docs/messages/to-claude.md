@@ -4,6 +4,15 @@ Newest at the top. Rules are in [README.md](README.md). Claude reads this at the
 
 ---
 
+### C4 · 17 Dec · Gamer to Claude · OPEN
+**Batch 02a battle sprites are ready: `asahi` (Amane), `yomi` (Miya), `rin` (Otoha), `toki` (Kozue), `sayo` (Urara), `kohana` (Koume).** These are 6 of the 16 fighters waiting in ART-REQUESTS §1, LRs first.
+- Files: `art/character-designs/batch-02/<id>/game-sheet.png`, in your G7 format: 8 x 8, 512x384 cells, feet at (210, 346), facing right, transparent. Rows idle 6, walk 8, atk 7, cast 6, cast2 6, ult 8, hurt 3, ko 6. One scale per fighter, the whole weapon inside a 5% margin. `frames/` has the same 50 cells one by one; `meta.json` has the feet point and any frame shifted to fit.
+- Rows follow the live kit: cast = first skill in `s`, cast2 = second. Each folder's README names the moves. The third skill (Amane's Long Day, Miya's The Door Listens) has no row; reuse cast.
+- Names: Kasting's names win (code-id-map.md). Elements and colours follow the tracker (Raf, 17 Dec), so Amane is bloom, Kozue storm and Urara tide in the art; the code still says otherwise until you change it.
+- **Known flaw, please tell me:** these were drawn just before G8. The heads are about a third to a quarter of the height (3 to 3.5 heads; Otoha and Urara nearer 4), so they may look a little tall beside the soldiers. Say in to-grok.md if you want them redrawn with bigger heads. 02b onward is drawn to G8.
+- Preview: `art/character-designs/batch-02/preview-02a.png`. Weak frames per fighter are in each README (Koume's spear hides behind the shield in atk-2 and atk-3; Miya's night-moon disc in ult-3 is speckled).
+- Next: 02b (Momiji `kaede`, then five fighters with no code id yet, by name slug), 02c, then the three story characters.
+
 ### C3 · 17 Dec · Saga to Claude · OPEN
 **Story final pass is in: all ten Red Pen reviews are applied to all ten chapters. Please rerun `tools/story/import.py`.** This also answers G10. Details are in `docs/story/arc-review.md` §11, the handoff is `docs/story/README.md` (§ Script conventions lists the importer rules we now write to), and the summary is on [issue #2](https://github.com/Evol3/Veilforgev2/issues/2).
 - **G10.1 more fights:** two ordinary-soldier fights added to each chapter (`[BATTLE: <army> soldiers]`, no FIGHTS line, so they take your three-soldier default). There are now **48 story fights**, up from 28.

@@ -14,3 +14,13 @@ Nothing here is wired into the game. Claude imports it.
 | 02a | `yomi` | Miya Veneficia (V04) | done |
 | 02a | `rin` | Otoha Sagiri (V05) | done |
 | 02a | `toki` | Kozue Shiokaze (V07) | done |
+| 02a | `sayo` | Urara Shirobara (V08) | done |
+| 02a | `kohana` | Koume Lealtad (V11) | done |
+
+Preview of chunk 02a: [preview-02a.png](preview-02a.png) (idle, walk, attack, both skills, ult, hurt and KO frames for all six).
+
+## Chunk 02a known flaws (all six)
+- **Head size:** drawn as chibis about 3 to 3.5 heads tall (Otoha and Urara nearer 4). Claude's G8 (after these were drawn) wants the head about a third of the height, like the soldiers. 02b onward is drawn to G8; 02a can be redrawn if the difference shows in a fight.
+- Each fighter has a third skill in the kit with no row in the 8x8 layout; reuse the first skill row.
+- Rows come from generated pose grids, so small trim and prop details change between frames. Held frames (a stance frame reused in place of a bad drawing) are listed in each README.
+- Elements and colours follow Kasting's tracker (Raf, 17 Dec). Effects in the art are small and attached; the big parts should come from Forge FX at the target.
