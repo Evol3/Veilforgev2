@@ -45,3 +45,5 @@ That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
 | 17 Dec | Echo | Improved and new sounds | `Veilforge-SFX` | Not yet |
 | 17 Dec | Forge FX | Improved effects, batch 3 | `Veilforge-Attacks` | Not yet |
+| 17 Dec | Kasting | Names and code-id map | `docs/casting/code-id-map.md` | |
+| 17 Dec | Kasting | Sprite briefs batch 02 | `docs/casting/sprite-briefs/batch-02.md` | |
