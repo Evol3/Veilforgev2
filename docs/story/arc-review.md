@@ -74,3 +74,38 @@ Red Pen (c01 S10, c02 S2, c03 S6) asked for one decision about the readable nume
 - Kanata's redemption after ch10 is mostly offscreen (good material for Part Two).
 - Ch10 L9's eighteen oaths depend on the 1.5s-per-oath storyboard rhythm.
 - Chapters 4–10 haven't been reviewed by Red Pen yet. Apply new reviews as they land.
+
+## 9. Red Pen c04 review (46df0b6) and the 32af85e / b9274e7 checks
+
+**c04: no must-fixes. All 8 should-fixes applied:**
+- **S1** the ch3 cliffhanger "vault open from the inside" is answered in 4-7: the outer vault door hangs open with its bolt burst *outward*; Toma: "This one opened from *this* side"; Seraphine: "The outer seal failed when the siege began. The inner door did not." Continuity-log entry added. What broke the outer seal is left unshown on purpose.
+- **S2** 4-11: the students know about "I'm home" from Tsumugi's drone recording, not by hearing it through the dome. {binder}: "*The drone saw that?*"
+- **S3** 4-15: he scrolls to the first, oldest voicemail (matches c01, c08, c10). Storyboard panel 14 updated.
+- **S4** 4-7: "four small symbols" (ただいま).
+- **S5** 4-1: the trailer caption "Not until she'd earned it." is cut; the ring match-cut carries it.
+- **S6** "That's right." cut. **S7** "It's a ceiling. A page." cut from the stage direction. **S8** the laugh explanation cut to "*…Nobody heard it.*"
+
+**Nitpicks applied:** 1, 3, 4, 5, 6, 8, 9, 11 (coinage only), 12, 13.
+**Declined:**
+- Nit 2: the "promise to the future" motif stays as is; nothing to change.
+- Nit 7: kept "died for a door". The bitterness is the point, and it turns into grief later.
+- Nit 10: kept "Nobody at the Academy ever taught that." It's Aoi's clipped voice, and it sets up "Teach me that."
+- Nit 11 (Garan reaction): Garan isn't in the cabin in 4-13, so no reaction was added.
+- Nit 14: kept both "The Quiet Gate" titles, because 4-8 is the stage's namesake (Stage 4-1 · The Quiet Gate); 4-4 is the dome falling. Renaming is optional for Claude if the Chronicle list confuses players.
+- Nit 15: no "Hoodie" added; Akari is grieving, which is a fair reason for it to be absent.
+- Nits 16–17: notes only.
+
+**32af85e (concept sheets 02a + 01c tweaks):**
+- **Lord Shirobara (S03)** was tweaked to a **navy-black** robe and a **white rose with a silver outline** on the fan. Synced in c03 L2, bible §6.15 and the two c03 storyboard art refs. This settles the plum vs navy question from the last report: it's navy-black now.
+- **Chikage Hacha (N09):** synced to black box braids with red feathers, a horned beast-skull pauldron and twin *flaming* axes (was "twin bone axes"), with the art path.
+- **Hazuki Tamaru (N08):** added the tousled bob and white feather on the black tricorne, with the art path.
+- **Mineko (N07):** locked design is a steel clipboard-shield plus floating cyan holo status panels. Synced the c06 description and asset note.
+- **Ageha (N02):** already matched (lacquer-black bodysuit, gold swallowtail obi, dark-teal side ponytail).
+- **Ryōka Draconia (N03)** and **Kiyora Mochizuki (N06):** not in the story, so no change.
+- **S01/S02:** unchanged in this commit.
+
+**b9274e7 (MOVES.md move bible):**
+- No clash in the scripts. Every skill and Veil Art the story names (Moonfall, Dead Moon, Star Chain, Ribbon Theft, Nine-Tail Encore, Mend Lamp, Margin Run, Ink Mile, Academy Form, Form Zero, Kraken Wake, Share's Due, Mute Hook, Quiet Gate, Chain Needle, Split Current, Ash Line, Rain Cut, Planet Bead, Antler Shot, Green Measure, Steam Hammer, Hawk Dive) matches MOVES.md.
+- **For Claude/Raf, not a story change:** kits.ts names the kit ults differently from the story's Veil Arts: Moonfall vs Dead Moon, Dragonwake vs Dragonheat Ascension, Unwritten End vs Unwritten Deaths, Star Chain vs Thunder Without a Name, plus Mizuki's Third Tide. MOVES.md treats the kit name as the ult and the Veil Art as the cut-in aria, which works for the story.
+- **Look notes outside this pass's scope (flagged only):** the bible gives Mizuki "black hair, teal jacket" and Shiden "black hair", but the revamp art has Mizuki with azure hair in a white-and-navy coat and Shiden with ash-grey hair. Ch5 L2 and ch6 L3 repeat those descriptions. Left as is pending Raf, since roster looks weren't part of this request.
+- Jin "never sheathed" in MOVES.md describes his battle stance. The story's eleven-year arc (he finally sheathes in ch10) fits it.

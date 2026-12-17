@@ -2,7 +2,7 @@
 
 **Chapter:** [c03](../chapters/c03.md) · **Levels:** 3-9 · **Scene:** {binder} walks into the fire and asks
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9). Shot sizes: EWS · WS · MS · MCU · CU · ECU. Placement L/C/R = VN sprite slots.
-**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone) · Lord Shirobara `art/character-designs/concepts/s03-lord-shirobara/concept-sheet.png` (swept-back silver hair, rose-crest fan, plum-black robe with a white rose)
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone) · Lord Shirobara `art/character-designs/concepts/s03-lord-shirobara/concept-sheet.png` (swept-back silver hair, rose-crest fan with a white, silver-outlined rose, navy-black robe)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |

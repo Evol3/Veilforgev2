@@ -30,7 +30,7 @@
 | 11 | insert, the last page | grey, shaking ink: "P.S. … I'm not me anymore … Don't come to Cinderhold. — K." | — | — | low cello | 4s | cut |
 | 12 | CU, {binder} | — | — | "…Senpai." | — | 2s | flash |
 | 13 | flash inserts, 0.5s each, desaturated | Kaien (ch1): "welcome home, kouhai"; Headmaster (ch1): "He is the Ashen Sovereign now." | — | — | — | 1s | cut |
-| 14 | ECU, phone face-up | 3%, 62 voicemails, newest highlighted | table | — | buzz, buzz | 2s | cut |
+| 14 | ECU, phone face-up | 3%, 62 voicemails; he scrolls to the first, oldest one at the bottom | table | — | buzz, buzz | 2s | cut |
 | 15 | ECU, his thumb pressing PLAY | — | — | — | — | 1s | cut |
 | 16 | CU, {binder}, phone at his ear | — | — | MUM (voicemail): "{binder}… it's Mum. You haven't —" | static burst, then nothing | 3s | hold |
 | 17 | insert, phone | 0:04 of 0:52; still 3% | — | "Haven't *what*, Mum —" | — | 2s | cut |
