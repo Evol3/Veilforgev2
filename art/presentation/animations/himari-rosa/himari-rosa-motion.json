@@ -1,0 +1,15 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "folder": "himari-rosa",
+ "game_id": "himari",
+ "name": "Himari Rosa",
+ "painting": "himari.full",
+ "face": [
+  49.0,
+  26.0
+ ],
+ "clips": "../clips.json",
+ "preview": "himari-rosa-preview.gif",
+ "status": "ready to use with the painting now in the game",
+ "note": "The painting in the game is the old look; G1 asks for new paintings. The clips are relative to the eye line, so they carry over."
+}

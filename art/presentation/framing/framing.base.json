@@ -1,0 +1,198 @@
+{
+ "schema": "veilforge.framing/2",
+ "by": "Stagehand, 17 Dec 2026",
+ "target": {
+  "game": "veilforge-game/",
+  "version": "0.10.1",
+  "commit": "13fd501",
+  "note": "Replaces the prototype framing (now in audit/prototype-obsolete/). Measured on local builds of veilforge-game."
+ },
+ "coordinates": {
+  "stage": "Every screen is a stage 900 units tall. Width G.W = 900 * screenWidth / screenHeight. x/y in this file are stage units unless they say px.",
+  "orientation": "Always landscape. On an upright phone the page is turned on its side, so 390x844 plays as 844x390 and 360x640 plays as 640x360.",
+  "viewports_checked": {
+   "844x390": {
+    "stage_W": 1948,
+    "px_per_unit": 0.4333
+   },
+   "740x360": {
+    "stage_W": 1850,
+    "px_per_unit": 0.4
+   },
+   "640x360": {
+    "stage_W": 1600,
+    "px_per_unit": 0.4
+   }
+  }
+ },
+ "paintings": {
+  "code": "veilforge-game/src/view/places.js:19 person(id,o)",
+  "texture": "<id>.full, 800x1200 (dist/art/<id>.js). Authoring size for new paintings (G1): 1152x1728 in art/paintings/<id>/full.jpg",
+  "rule": "w = max(o.w*1.12, 900*aspect*1.02); h = w/aspect; top y = clamp(o.fy - face[1]/100*h, 900-h, 0). Drawn in a slanted frame: slant 0.16, side margin 0.085 of the width.",
+  "face": "byId[id].face = [x%, y%] eye line of the picture (data.js u(...) last argument). Only y is used for placement.",
+  "ignored_options": {
+   "dy": "multiplied by 0, so stand() bob (app.js:118) never shows",
+   "flip": "vn.js passes flip for the right slot but person() never reads it"
+  },
+  "safe_area_for_new_paintings": {
+   "eye_line_pct": [
+    18,
+    30
+   ],
+   "head_top_pct_min": 4,
+   "keep_face_x_pct": [
+    30,
+    70
+   ],
+   "keep_weapon_and_hands_above_pct": 75,
+   "why": "At 844x390 a slot painting is about 1145 units tall, so the bottom ~21% falls below the screen and the dialogue box covers the next ~25%. The slanted frame trims about 8.5% + 8% at the top and bottom corners."
+  },
+  "slots": {
+   "vn": {
+    "code": "src/view/vn.js:17",
+    "x_frac": {
+     "left": 0.28,
+     "right": 0.72,
+     "alone": 0.5
+    },
+    "fy": 265,
+    "w": "G.W*0.35*(1+lit*0.03)",
+    "enter": "slides in from 200 units outside the slot, alpha 0 to 1",
+    "speaker": "lit 1, listener tint 0.42",
+    "z": "listener first, speaker on top"
+   },
+   "hub": {
+    "code": "src/view/hub.js:10",
+    "fy": 255,
+    "w": "G.W*0.33",
+    "who": "squad leader"
+   },
+   "roster": {
+    "code": "src/view/app.js:118 stand()",
+    "x_frac": 0.83,
+    "fy": 270,
+    "w": "G.W*0.34"
+   },
+   "detail": {
+    "code": "src/view/app.js:118 stand()",
+    "x_frac": 0.78,
+    "fy": 270,
+    "w": "G.W*0.34"
+   }
+  },
+  "story_rule": "Scenes show paintings only. Anyone without a painting speaks by name. Never put pixel sprites in a scene (AGENTS.md, vn.js)."
+ },
+ "battle": {
+  "code": {
+   "form": "src/view/fight.js:4 FORM",
+   "pos_size": "src/view/fight.js:13 pos(), size(u)=3.1+y*0.0017",
+   "bars_gl": "src/view/fight.js:65 by = y - size*62",
+   "chips_dom": "src/view/fight.js:40 .elb/.over top = y - size*62",
+   "sprite": "src/view/sprite.js:12-14 spr(), FW 112 FH 84"
+  },
+  "rows": "Two rows per side. Front row feet y 632-640, back row y 455-480. x is 0..1 of G.W, enemy side mirrored (1-x).",
+  "cells": {
+   "game_now": {
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ]
+   },
+   "authoring_G7": {
+    "cell": [
+     512,
+     384
+    ],
+    "feet": [
+     210,
+     346
+    ],
+    "packed_to": [
+     384,
+     288
+    ]
+   },
+   "code_drawn": {
+    "cell": [
+     112,
+     84
+    ],
+    "feet": [
+     46,
+     76
+    ]
+   }
+  },
+  "sheet_rows": {
+   "idle": 6,
+   "walk": 8,
+   "atk": 7,
+   "cast": 6,
+   "cast2": 6,
+   "ult": 8,
+   "hurt": 3,
+   "ko": 6
+  },
+  "scale": "on screen one 256-cell pixel = 112*size/256 units: 1.83 (front row), 1.69 (back row)",
+  "measured": {
+   "844x390": {
+    "front_spacing_units": 302,
+    "back_to_front_offset_units": 146,
+    "panel_top_units": 674,
+    "front_feet_to_panel_units": 34,
+    "bars_crossing_back_row_now": 4
+   },
+   "740x360": {
+    "front_spacing_units": 287,
+    "back_to_front_offset_units": 139,
+    "panel_top_units": 657,
+    "front_feet_to_panel_units": 17,
+    "bars_crossing_back_row_now": 4
+   },
+   "640x360": {
+    "front_spacing_units": 248,
+    "back_to_front_offset_units": 120,
+    "panel_top_units": 657,
+    "front_feet_to_panel_units": 17,
+    "bars_crossing_back_row_now": 5
+   }
+  },
+  "limits_for_sprites": {
+   "idle_body_width_max": {
+    "cell_256": 120,
+    "cell_512": 240,
+    "why": "front-row fighters touch at 640x360 above ~135 px (256 cell); keep a gap"
+   },
+   "head_top_min_y": {
+    "cell_256": 30,
+    "cell_512": 60,
+    "why": "HP bar line sits 141 px (256 cell) above the feet"
+   },
+   "weapons": "may leave these limits in atk/cast/ult, not in idle/walk/hurt"
+  },
+  "z_order": [
+   "background + weather (weather.js air)",
+   "back row, left to right",
+   "front row",
+   "bars and chips (always on top)",
+   "toasts (#tot, skin.css:66, top 23%)",
+   "bottom panel"
+  ],
+  "proposal": "See issue: front-row bars under the feet and front row lifted 25 units (or to panel top - 42), so no bar crosses a back-row body."
+ },
+ "z_bands": {
+  "stage_bg": 0,
+  "weather_back": 10,
+  "back_row": 20,
+  "front_row": 30,
+  "weather_front": 40,
+  "bars_chips": 50,
+  "toasts": 60,
+  "hud_panel": 70,
+  "modal": 90
+ }
+}

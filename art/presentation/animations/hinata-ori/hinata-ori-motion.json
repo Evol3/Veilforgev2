@@ -1,0 +1,15 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "folder": "hinata-ori",
+ "game_id": "hinata",
+ "name": "Hinata Ori",
+ "painting": "hinata.full",
+ "face": [
+  53.0,
+  25.0
+ ],
+ "clips": "../clips.json",
+ "preview": "hinata-ori-preview.gif",
+ "status": "ready to use with the painting now in the game",
+ "note": "The painting in the game is the old look; G1 asks for new paintings. The clips are relative to the eye line, so they carry over."
+}

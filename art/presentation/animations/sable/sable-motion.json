@@ -1,0 +1,15 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "folder": "sable",
+ "game_id": "sable",
+ "name": "Kuroha",
+ "painting": "sable.full",
+ "face": [
+  51.0,
+  27.0
+ ],
+ "clips": "../clips.json",
+ "preview": "sable-preview.gif",
+ "status": "ready to use with the painting now in the game",
+ "note": "The painting in the game is the old look; G1 asks for new paintings. The clips are relative to the eye line, so they carry over."
+}

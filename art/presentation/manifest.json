@@ -1,3912 +1,959 @@
 {
- "schema": "veilforge.presentation-manifest/1",
+ "schema": "veilforge.presentation-manifest/2",
+ "target": "veilforge-game 0.10.1 (13fd501)",
  "generated_by": "art/presentation/tools/manifest.py",
- "count": 238,
+ "count": 125,
  "items": [
   {
-   "path": "art/presentation/animations/aoi/aoi-story.png",
-   "character": "aoi",
-   "type": "story-sheet",
-   "size": [
-    2750,
-    3408
-   ],
-   "pivot": [
-    158.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/aoi/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/aoi/aoi-story.json"
+   "path": "art/presentation/README.md",
+   "type": "doc",
+   "bytes": 4026
   },
   {
-   "path": "art/presentation/animations/aoi/aoi-story.json",
-   "character": "aoi",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    158.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/aoi/pixel.png"
+   "path": "art/presentation/animations/aoi/aoi-motion.json",
+   "type": "story-motion",
+   "bytes": 413,
+   "folder": "aoi"
   },
   {
    "path": "art/presentation/animations/aoi/aoi-preview.gif",
-   "character": "aoi",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 180162,
    "size": [
-    115,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/aoi/pixel.png"
+   "folder": "aoi"
   },
   {
-   "path": "art/presentation/animations/aoi/aoi-contact.jpg",
-   "character": "aoi",
-   "type": "contact-sheet",
-   "size": [
-    1140,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/aoi/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/beniko-ran/beniko-ran-story.png",
-   "character": "beniko-ran",
-   "type": "story-sheet",
-   "size": [
-    3320,
-    2982
-   ],
-   "pivot": [
-    203.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/beniko-ran/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/beniko-ran/beniko-ran-story.json"
-  },
-  {
-   "path": "art/presentation/animations/beniko-ran/beniko-ran-story.json",
-   "character": "beniko-ran",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    203.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/beniko-ran/pixel.png"
+   "path": "art/presentation/animations/beniko-ran/beniko-ran-motion.json",
+   "type": "story-motion",
+   "bytes": 436,
+   "folder": "beniko-ran"
   },
   {
    "path": "art/presentation/animations/beniko-ran/beniko-ran-preview.gif",
-   "character": "beniko-ran",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 179411,
    "size": [
-    139,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/beniko-ran/pixel.png"
+   "folder": "beniko-ran"
   },
   {
-   "path": "art/presentation/animations/beniko-ran/beniko-ran-contact.jpg",
-   "character": "beniko-ran",
-   "type": "contact-sheet",
-   "size": [
-    1350,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/beniko-ran/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/brine/brine-story.png",
-   "character": "brine",
-   "type": "story-sheet",
-   "size": [
-    3340,
-    3408
-   ],
-   "pivot": [
-    122.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/brine/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": "blink and mouth work but are low-contrast (weak)"
-   },
-   "meta": "art/presentation/animations/brine/brine-story.json"
-  },
-  {
-   "path": "art/presentation/animations/brine/brine-story.json",
-   "character": "brine",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    122.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/brine/pixel.png"
+   "path": "art/presentation/animations/brine/brine-motion.json",
+   "type": "story-motion",
+   "bytes": 419,
+   "folder": "brine"
   },
   {
    "path": "art/presentation/animations/brine/brine-preview.gif",
-   "character": "brine",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 215906,
    "size": [
-    140,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/brine/pixel.png"
+   "folder": "brine"
   },
   {
-   "path": "art/presentation/animations/brine/brine-contact.jpg",
-   "character": "brine",
-   "type": "contact-sheet",
-   "size": [
-    1360,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/brine/pixel.png"
+   "path": "art/presentation/animations/clips.json",
+   "type": "story-clips",
+   "bytes": 6061
   },
   {
-   "path": "art/presentation/animations/dren/dren-story.png",
-   "character": "dren",
-   "type": "story-sheet",
-   "size": [
-    3300,
-    3408
-   ],
-   "pivot": [
-    101.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/dren/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": false,
-    "feature_marks": "manual",
-    "limits": "profile view: mouth sits on the face edge, flap off; one-eye blink kept (weak)"
-   },
-   "meta": "art/presentation/animations/dren/dren-story.json"
-  },
-  {
-   "path": "art/presentation/animations/dren/dren-story.json",
-   "character": "dren",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    101.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/dren/pixel.png"
+   "path": "art/presentation/animations/dren/dren-motion.json",
+   "type": "story-motion",
+   "bytes": 415,
+   "folder": "dren"
   },
   {
    "path": "art/presentation/animations/dren/dren-preview.gif",
-   "character": "dren",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 193729,
    "size": [
-    138,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/dren/pixel.png"
+   "folder": "dren"
   },
   {
-   "path": "art/presentation/animations/dren/dren-contact.jpg",
-   "character": "dren",
-   "type": "contact-sheet",
-   "size": [
-    1340,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/dren/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/emiri-hisui/emiri-hisui-story.png",
-   "character": "emiri-hisui",
-   "type": "story-sheet",
-   "size": [
-    3010,
-    2982
-   ],
-   "pivot": [
-    152.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/emiri-hisui/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/emiri-hisui/emiri-hisui-story.json"
-  },
-  {
-   "path": "art/presentation/animations/emiri-hisui/emiri-hisui-story.json",
-   "character": "emiri-hisui",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    152.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/emiri-hisui/pixel.png"
+   "path": "art/presentation/animations/emiri-hisui/emiri-hisui-motion.json",
+   "type": "story-motion",
+   "bytes": 437,
+   "folder": "emiri-hisui"
   },
   {
    "path": "art/presentation/animations/emiri-hisui/emiri-hisui-preview.gif",
-   "character": "emiri-hisui",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 177097,
    "size": [
-    126,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/emiri-hisui/pixel.png"
+   "folder": "emiri-hisui"
   },
   {
-   "path": "art/presentation/animations/emiri-hisui/emiri-hisui-contact.jpg",
-   "character": "emiri-hisui",
-   "type": "contact-sheet",
-   "size": [
-    1240,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/emiri-hisui/pixel.png"
+   "path": "art/presentation/animations/gin-nekomata/gin-nekomata-motion.json",
+   "type": "story-motion",
+   "bytes": 362,
+   "folder": "gin-nekomata"
   },
   {
-   "path": "art/presentation/animations/gin-nekomata/gin-nekomata-story.png",
-   "character": "gin-nekomata",
-   "type": "story-sheet",
-   "size": [
-    3100,
-    2982
-   ],
-   "pivot": [
-    117.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/gin-nekomata/gin-nekomata-story.json"
-  },
-  {
-   "path": "art/presentation/animations/gin-nekomata/gin-nekomata-story.json",
-   "character": "gin-nekomata",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    117.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/gin-nekomata/gin-nekomata-preview.gif",
-   "character": "gin-nekomata",
-   "type": "preview-gif",
-   "size": [
-    130,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/gin-nekomata/gin-nekomata-contact.jpg",
-   "character": "gin-nekomata",
-   "type": "contact-sheet",
-   "size": [
-    1270,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/halden/halden-story.png",
-   "character": "halden",
-   "type": "story-sheet",
-   "size": [
-    3250,
-    3408
-   ],
-   "pivot": [
-    99.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/halden/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/halden/halden-story.json"
-  },
-  {
-   "path": "art/presentation/animations/halden/halden-story.json",
-   "character": "halden",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    99.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/halden/pixel.png"
+   "path": "art/presentation/animations/halden/halden-motion.json",
+   "type": "story-motion",
+   "bytes": 423,
+   "folder": "halden"
   },
   {
    "path": "art/presentation/animations/halden/halden-preview.gif",
-   "character": "halden",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 202370,
    "size": [
-    136,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/halden/pixel.png"
+   "folder": "halden"
   },
   {
-   "path": "art/presentation/animations/halden/halden-contact.jpg",
-   "character": "halden",
-   "type": "contact-sheet",
-   "size": [
-    1330,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/halden/pixel.png"
+   "path": "art/presentation/animations/hiiro-favilla/hiiro-favilla-motion.json",
+   "type": "story-motion",
+   "bytes": 482,
+   "folder": "hiiro-favilla"
   },
   {
-   "path": "art/presentation/animations/hiiro-favilla/hiiro-favilla-story.png",
-   "character": "hiiro-favilla",
-   "type": "story-sheet",
-   "size": [
-    3170,
-    2982
-   ],
-   "pivot": [
-    112.3,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/hiiro-favilla/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/hiiro-favilla/hiiro-favilla-story.json"
-  },
-  {
-   "path": "art/presentation/animations/hiiro-favilla/hiiro-favilla-story.json",
-   "character": "hiiro-favilla",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    112.3,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/hiiro-favilla/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/hiiro-favilla/hiiro-favilla-preview.gif",
-   "character": "hiiro-favilla",
-   "type": "preview-gif",
-   "size": [
-    133,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/hiiro-favilla/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/hiiro-favilla/hiiro-favilla-contact.jpg",
-   "character": "hiiro-favilla",
-   "type": "contact-sheet",
-   "size": [
-    1300,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/hiiro-favilla/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/himari-rosa/himari-rosa-story.png",
-   "character": "himari-rosa",
-   "type": "story-sheet",
-   "size": [
-    3420,
-    2982
-   ],
-   "pivot": [
-    127.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/himari-rosa/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/himari-rosa/himari-rosa-story.json"
-  },
-  {
-   "path": "art/presentation/animations/himari-rosa/himari-rosa-story.json",
-   "character": "himari-rosa",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    127.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/himari-rosa/pixel.png"
+   "path": "art/presentation/animations/himari-rosa/himari-rosa-motion.json",
+   "type": "story-motion",
+   "bytes": 439,
+   "folder": "himari-rosa"
   },
   {
    "path": "art/presentation/animations/himari-rosa/himari-rosa-preview.gif",
-   "character": "himari-rosa",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 195487,
    "size": [
-    143,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/himari-rosa/pixel.png"
+   "folder": "himari-rosa"
   },
   {
-   "path": "art/presentation/animations/himari-rosa/himari-rosa-contact.jpg",
-   "character": "himari-rosa",
-   "type": "contact-sheet",
-   "size": [
-    1390,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/himari-rosa/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/hinata-ori/hinata-ori-story.png",
-   "character": "hinata-ori",
-   "type": "story-sheet",
-   "size": [
-    2740,
-    2982
-   ],
-   "pivot": [
-    87.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/hinata-ori/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/hinata-ori/hinata-ori-story.json"
-  },
-  {
-   "path": "art/presentation/animations/hinata-ori/hinata-ori-story.json",
-   "character": "hinata-ori",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    87.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/hinata-ori/pixel.png"
+   "path": "art/presentation/animations/hinata-ori/hinata-ori-motion.json",
+   "type": "story-motion",
+   "bytes": 436,
+   "folder": "hinata-ori"
   },
   {
    "path": "art/presentation/animations/hinata-ori/hinata-ori-preview.gif",
-   "character": "hinata-ori",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 204220,
    "size": [
-    115,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/hinata-ori/pixel.png"
+   "folder": "hinata-ori"
   },
   {
-   "path": "art/presentation/animations/hinata-ori/hinata-ori-contact.jpg",
-   "character": "hinata-ori",
-   "type": "contact-sheet",
-   "size": [
-    1130,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/hinata-ori/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/hotaru-ame/hotaru-ame-story.png",
-   "character": "hotaru-ame",
-   "type": "story-sheet",
-   "size": [
-    3080,
-    2982
-   ],
-   "pivot": [
-    133.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/hotaru-ame/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/hotaru-ame/hotaru-ame-story.json"
-  },
-  {
-   "path": "art/presentation/animations/hotaru-ame/hotaru-ame-story.json",
-   "character": "hotaru-ame",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    133.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/hotaru-ame/pixel.png"
+   "path": "art/presentation/animations/hotaru-ame/hotaru-ame-motion.json",
+   "type": "story-motion",
+   "bytes": 436,
+   "folder": "hotaru-ame"
   },
   {
    "path": "art/presentation/animations/hotaru-ame/hotaru-ame-preview.gif",
-   "character": "hotaru-ame",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 180156,
    "size": [
-    129,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/hotaru-ame/pixel.png"
+   "folder": "hotaru-ame"
   },
   {
-   "path": "art/presentation/animations/hotaru-ame/hotaru-ame-contact.jpg",
-   "character": "hotaru-ame",
-   "type": "contact-sheet",
-   "size": [
-    1260,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/hotaru-ame/pixel.png"
+   "path": "art/presentation/animations/inaho-dorada/inaho-dorada-motion.json",
+   "type": "story-motion",
+   "bytes": 481,
+   "folder": "inaho-dorada"
   },
   {
-   "path": "art/presentation/animations/inaho-dorada/inaho-dorada-story.png",
-   "character": "inaho-dorada",
-   "type": "story-sheet",
-   "size": [
-    2810,
-    2982
-   ],
-   "pivot": [
-    160.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/inaho-dorada/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/inaho-dorada/inaho-dorada-story.json"
-  },
-  {
-   "path": "art/presentation/animations/inaho-dorada/inaho-dorada-story.json",
-   "character": "inaho-dorada",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    160.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/inaho-dorada/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/inaho-dorada/inaho-dorada-preview.gif",
-   "character": "inaho-dorada",
-   "type": "preview-gif",
-   "size": [
-    118,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/inaho-dorada/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/inaho-dorada/inaho-dorada-contact.jpg",
-   "character": "inaho-dorada",
-   "type": "contact-sheet",
-   "size": [
-    1160,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/inaho-dorada/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/ivyne/ivyne-story.png",
-   "character": "ivyne",
-   "type": "story-sheet",
-   "size": [
-    2570,
-    3408
-   ],
-   "pivot": [
-    80.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/ivyne/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/ivyne/ivyne-story.json"
-  },
-  {
-   "path": "art/presentation/animations/ivyne/ivyne-story.json",
-   "character": "ivyne",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    80.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/ivyne/pixel.png"
+   "path": "art/presentation/animations/ivyne/ivyne-motion.json",
+   "type": "story-motion",
+   "bytes": 420,
+   "folder": "ivyne"
   },
   {
    "path": "art/presentation/animations/ivyne/ivyne-preview.gif",
-   "character": "ivyne",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 195683,
    "size": [
-    107,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/ivyne/pixel.png"
+   "folder": "ivyne"
   },
   {
-   "path": "art/presentation/animations/ivyne/ivyne-contact.jpg",
-   "character": "ivyne",
-   "type": "contact-sheet",
-   "size": [
-    1070,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/ivyne/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/jin/jin-story.png",
-   "character": "jin",
-   "type": "story-sheet",
-   "size": [
-    3480,
-    2982
-   ],
-   "pivot": [
-    140.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/jin/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": "eyes under hat shadow and bangs: blink did not read, so off; mouth flap kept (weak)"
-   },
-   "meta": "art/presentation/animations/jin/jin-story.json"
-  },
-  {
-   "path": "art/presentation/animations/jin/jin-story.json",
-   "character": "jin",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    140.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/jin/pixel.png"
+   "path": "art/presentation/animations/jin/jin-motion.json",
+   "type": "story-motion",
+   "bytes": 418,
+   "folder": "jin"
   },
   {
    "path": "art/presentation/animations/jin/jin-preview.gif",
-   "character": "jin",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 182211,
    "size": [
-    146,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/jin/pixel.png"
+   "folder": "jin"
   },
   {
-   "path": "art/presentation/animations/jin/jin-contact.jpg",
-   "character": "jin",
-   "type": "contact-sheet",
-   "size": [
-    1410,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/jin/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/kael/kael-story.png",
-   "character": "kael",
-   "type": "story-sheet",
-   "size": [
-    3450,
-    2982
-   ],
-   "pivot": [
-    220.0,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/kael/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "manual",
-    "limits": "tilted face in heavy shadow; eye/mouth overlays did not read cleanly in the check, so blink and mouth flap are off (bob only)"
-   },
-   "meta": "art/presentation/animations/kael/kael-story.json"
-  },
-  {
-   "path": "art/presentation/animations/kael/kael-story.json",
-   "character": "kael",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    220.0,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/kael/pixel.png"
+   "path": "art/presentation/animations/kael/kael-motion.json",
+   "type": "story-motion",
+   "bytes": 425,
+   "folder": "kael"
   },
   {
    "path": "art/presentation/animations/kael/kael-preview.gif",
-   "character": "kael",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 201691,
    "size": [
-    144,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/kael/pixel.png"
+   "folder": "kael"
   },
   {
-   "path": "art/presentation/animations/kael/kael-contact.jpg",
-   "character": "kael",
-   "type": "contact-sheet",
-   "size": [
-    1400,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/kael/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/kotone-kin/kotone-kin-story.png",
-   "character": "kotone-kin",
-   "type": "story-sheet",
-   "size": [
-    2940,
-    2982
-   ],
-   "pivot": [
-    136.3,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/kotone-kin/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/kotone-kin/kotone-kin-story.json"
-  },
-  {
-   "path": "art/presentation/animations/kotone-kin/kotone-kin-story.json",
-   "character": "kotone-kin",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    136.3,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/kotone-kin/pixel.png"
+   "path": "art/presentation/animations/kotone-kin/kotone-kin-motion.json",
+   "type": "story-motion",
+   "bytes": 436,
+   "folder": "kotone-kin"
   },
   {
    "path": "art/presentation/animations/kotone-kin/kotone-kin-preview.gif",
-   "character": "kotone-kin",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 195888,
    "size": [
-    123,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/kotone-kin/pixel.png"
+   "folder": "kotone-kin"
   },
   {
-   "path": "art/presentation/animations/kotone-kin/kotone-kin-contact.jpg",
-   "character": "kotone-kin",
-   "type": "contact-sheet",
-   "size": [
-    1210,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/kotone-kin/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/lunette/lunette-story.png",
-   "character": "lunette",
-   "type": "story-sheet",
-   "size": [
-    3380,
-    3408
-   ],
-   "pivot": [
-    107.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/lunette/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/lunette/lunette-story.json"
-  },
-  {
-   "path": "art/presentation/animations/lunette/lunette-story.json",
-   "character": "lunette",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    107.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/lunette/pixel.png"
+   "path": "art/presentation/animations/lunette/lunette-motion.json",
+   "type": "story-motion",
+   "bytes": 428,
+   "folder": "lunette"
   },
   {
    "path": "art/presentation/animations/lunette/lunette-preview.gif",
-   "character": "lunette",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 189186,
    "size": [
-    141,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/lunette/pixel.png"
+   "folder": "lunette"
   },
   {
-   "path": "art/presentation/animations/lunette/lunette-contact.jpg",
-   "character": "lunette",
-   "type": "contact-sheet",
-   "size": [
-    1370,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/lunette/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/mao-enka/mao-enka-story.png",
-   "character": "mao-enka",
-   "type": "story-sheet",
-   "size": [
-    2800,
-    2982
-   ],
-   "pivot": [
-    212.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/mao-enka/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/mao-enka/mao-enka-story.json"
-  },
-  {
-   "path": "art/presentation/animations/mao-enka/mao-enka-story.json",
-   "character": "mao-enka",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    212.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/mao-enka/pixel.png"
+   "path": "art/presentation/animations/mao-enka/mao-enka-motion.json",
+   "type": "story-motion",
+   "bytes": 424,
+   "folder": "mao-enka"
   },
   {
    "path": "art/presentation/animations/mao-enka/mao-enka-preview.gif",
-   "character": "mao-enka",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 178007,
    "size": [
-    117,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/mao-enka/pixel.png"
+   "folder": "mao-enka"
   },
   {
-   "path": "art/presentation/animations/mao-enka/mao-enka-contact.jpg",
-   "character": "mao-enka",
-   "type": "contact-sheet",
-   "size": [
-    1160,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/mao-enka/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/mio-aoba/mio-aoba-story.png",
-   "character": "mio-aoba",
-   "type": "story-sheet",
-   "size": [
-    2800,
-    2982
-   ],
-   "pivot": [
-    128.1,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/mio-aoba/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/mio-aoba/mio-aoba-story.json"
-  },
-  {
-   "path": "art/presentation/animations/mio-aoba/mio-aoba-story.json",
-   "character": "mio-aoba",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    128.1,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/mio-aoba/pixel.png"
+   "path": "art/presentation/animations/mio-aoba/mio-aoba-motion.json",
+   "type": "story-motion",
+   "bytes": 424,
+   "folder": "mio-aoba"
   },
   {
    "path": "art/presentation/animations/mio-aoba/mio-aoba-preview.gif",
-   "character": "mio-aoba",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 182794,
    "size": [
-    117,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/mio-aoba/pixel.png"
+   "folder": "mio-aoba"
   },
   {
-   "path": "art/presentation/animations/mio-aoba/mio-aoba-contact.jpg",
-   "character": "mio-aoba",
-   "type": "contact-sheet",
-   "size": [
-    1160,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/mio-aoba/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/mira/mira-story.png",
-   "character": "mira",
-   "type": "story-sheet",
-   "size": [
-    2940,
-    3408
-   ],
-   "pivot": [
-    119.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/mira/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/mira/mira-story.json"
-  },
-  {
-   "path": "art/presentation/animations/mira/mira-story.json",
-   "character": "mira",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    119.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/mira/pixel.png"
+   "path": "art/presentation/animations/mira/mira-motion.json",
+   "type": "story-motion",
+   "bytes": 416,
+   "folder": "mira"
   },
   {
    "path": "art/presentation/animations/mira/mira-preview.gif",
-   "character": "mira",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 183691,
    "size": [
-    123,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/mira/pixel.png"
+   "folder": "mira"
   },
   {
-   "path": "art/presentation/animations/mira/mira-contact.jpg",
-   "character": "mira",
-   "type": "contact-sheet",
-   "size": [
-    1210,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/mira/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/nyxara/nyxara-story.png",
-   "character": "nyxara",
-   "type": "story-sheet",
-   "size": [
-    3400,
-    3408
-   ],
-   "pivot": [
-    155.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/nyxara/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/nyxara/nyxara-story.json"
-  },
-  {
-   "path": "art/presentation/animations/nyxara/nyxara-story.json",
-   "character": "nyxara",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    155.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/nyxara/pixel.png"
+   "path": "art/presentation/animations/nyxara/nyxara-motion.json",
+   "type": "story-motion",
+   "bytes": 433,
+   "folder": "nyxara"
   },
   {
    "path": "art/presentation/animations/nyxara/nyxara-preview.gif",
-   "character": "nyxara",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 197972,
    "size": [
-    142,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/nyxara/pixel.png"
+   "folder": "nyxara"
   },
   {
-   "path": "art/presentation/animations/nyxara/nyxara-contact.jpg",
-   "character": "nyxara",
-   "type": "contact-sheet",
-   "size": [
-    1380,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/nyxara/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/pell/pell-story.png",
-   "character": "pell",
-   "type": "story-sheet",
-   "size": [
-    3140,
-    3408
-   ],
-   "pivot": [
-    102.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/pell/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/pell/pell-story.json"
-  },
-  {
-   "path": "art/presentation/animations/pell/pell-story.json",
-   "character": "pell",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    102.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/pell/pixel.png"
+   "path": "art/presentation/animations/pell/pell-motion.json",
+   "type": "story-motion",
+   "bytes": 417,
+   "folder": "pell"
   },
   {
    "path": "art/presentation/animations/pell/pell-preview.gif",
-   "character": "pell",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 191248,
    "size": [
-    131,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/pell/pixel.png"
+   "folder": "pell"
   },
   {
-   "path": "art/presentation/animations/pell/pell-contact.jpg",
-   "character": "pell",
-   "type": "contact-sheet",
-   "size": [
-    1280,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/pell/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/puck/puck-story.png",
-   "character": "puck",
-   "type": "story-sheet",
-   "size": [
-    3330,
-    3408
-   ],
-   "pivot": [
-    79.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/puck/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/puck/puck-story.json"
-  },
-  {
-   "path": "art/presentation/animations/puck/puck-story.json",
-   "character": "puck",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    79.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/puck/pixel.png"
+   "path": "art/presentation/animations/puck/puck-motion.json",
+   "type": "story-motion",
+   "bytes": 415,
+   "folder": "puck"
   },
   {
    "path": "art/presentation/animations/puck/puck-preview.gif",
-   "character": "puck",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 187118,
    "size": [
-    139,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/puck/pixel.png"
+   "folder": "puck"
   },
   {
-   "path": "art/presentation/animations/puck/puck-contact.jpg",
-   "character": "puck",
-   "type": "contact-sheet",
-   "size": [
-    1360,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/puck/pixel.png"
+   "path": "art/presentation/animations/raika-de-ventisca/raika-de-ventisca-motion.json",
+   "type": "story-motion",
+   "bytes": 490,
+   "folder": "raika-de-ventisca"
   },
   {
-   "path": "art/presentation/animations/raika-de-ventisca/raika-de-ventisca-story.png",
-   "character": "raika-de-ventisca",
-   "type": "story-sheet",
-   "size": [
-    3070,
-    2982
-   ],
-   "pivot": [
-    126.0,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/raika-de-ventisca/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/raika-de-ventisca/raika-de-ventisca-story.json"
-  },
-  {
-   "path": "art/presentation/animations/raika-de-ventisca/raika-de-ventisca-story.json",
-   "character": "raika-de-ventisca",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    126.0,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/raika-de-ventisca/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/raika-de-ventisca/raika-de-ventisca-preview.gif",
-   "character": "raika-de-ventisca",
-   "type": "preview-gif",
-   "size": [
-    128,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/raika-de-ventisca/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/raika-de-ventisca/raika-de-ventisca-contact.jpg",
-   "character": "raika-de-ventisca",
-   "type": "contact-sheet",
-   "size": [
-    1260,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/raika-de-ventisca/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/renka-kuro/renka-kuro-story.png",
-   "character": "renka-kuro",
-   "type": "story-sheet",
-   "size": [
-    3380,
-    2982
-   ],
-   "pivot": [
-    97.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/renka-kuro/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/renka-kuro/renka-kuro-story.json"
-  },
-  {
-   "path": "art/presentation/animations/renka-kuro/renka-kuro-story.json",
-   "character": "renka-kuro",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    97.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/renka-kuro/pixel.png"
+   "path": "art/presentation/animations/renka-kuro/renka-kuro-motion.json",
+   "type": "story-motion",
+   "bytes": 434,
+   "folder": "renka-kuro"
   },
   {
    "path": "art/presentation/animations/renka-kuro/renka-kuro-preview.gif",
-   "character": "renka-kuro",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 178634,
    "size": [
-    141,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/renka-kuro/pixel.png"
+   "folder": "renka-kuro"
   },
   {
-   "path": "art/presentation/animations/renka-kuro/renka-kuro-contact.jpg",
-   "character": "renka-kuro",
-   "type": "contact-sheet",
-   "size": [
-    1370,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/renka-kuro/pixel.png"
+   "path": "art/presentation/animations/rin-campana/rin-campana-motion.json",
+   "type": "story-motion",
+   "bytes": 482,
+   "folder": "rin-campana"
   },
   {
-   "path": "art/presentation/animations/rin-campana/rin-campana-story.png",
-   "character": "rin-campana",
-   "type": "story-sheet",
-   "size": [
-    2860,
-    2982
-   ],
-   "pivot": [
-    111.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/presentation/assets/sprite-fixes/rin-campana/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/rin-campana/rin-campana-story.json"
-  },
-  {
-   "path": "art/presentation/animations/rin-campana/rin-campana-story.json",
-   "character": "rin-campana",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    111.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/presentation/assets/sprite-fixes/rin-campana/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/rin-campana/rin-campana-preview.gif",
-   "character": "rin-campana",
-   "type": "preview-gif",
-   "size": [
-    120,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/presentation/assets/sprite-fixes/rin-campana/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/rin-campana/rin-campana-contact.jpg",
-   "character": "rin-campana",
-   "type": "contact-sheet",
-   "size": [
-    1180,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/presentation/assets/sprite-fixes/rin-campana/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/rook/rook-story.png",
-   "character": "rook",
-   "type": "story-sheet",
-   "size": [
-    3340,
-    3408
-   ],
-   "pivot": [
-    196.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/rook/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": false,
-    "feature_marks": "manual",
-    "limits": "masked lower face: no mouth flap"
-   },
-   "meta": "art/presentation/animations/rook/rook-story.json"
-  },
-  {
-   "path": "art/presentation/animations/rook/rook-story.json",
-   "character": "rook",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    196.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/rook/pixel.png"
+   "path": "art/presentation/animations/rook/rook-motion.json",
+   "type": "story-motion",
+   "bytes": 416,
+   "folder": "rook"
   },
   {
    "path": "art/presentation/animations/rook/rook-preview.gif",
-   "character": "rook",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 186449,
    "size": [
-    140,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/rook/pixel.png"
+   "folder": "rook"
   },
   {
-   "path": "art/presentation/animations/rook/rook-contact.jpg",
-   "character": "rook",
-   "type": "contact-sheet",
-   "size": [
-    1360,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/rook/pixel.png"
+   "path": "art/presentation/animations/ruri-caelestis/ruri-caelestis-motion.json",
+   "type": "story-motion",
+   "bytes": 486,
+   "folder": "ruri-caelestis"
   },
   {
-   "path": "art/presentation/animations/ruri-caelestis/ruri-caelestis-story.png",
-   "character": "ruri-caelestis",
-   "type": "story-sheet",
-   "size": [
-    2770,
-    2982
-   ],
-   "pivot": [
-    106.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/ruri-caelestis/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/ruri-caelestis/ruri-caelestis-story.json"
-  },
-  {
-   "path": "art/presentation/animations/ruri-caelestis/ruri-caelestis-story.json",
-   "character": "ruri-caelestis",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    106.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/ruri-caelestis/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/ruri-caelestis/ruri-caelestis-preview.gif",
-   "character": "ruri-caelestis",
-   "type": "preview-gif",
-   "size": [
-    116,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/ruri-caelestis/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/ruri-caelestis/ruri-caelestis-contact.jpg",
-   "character": "ruri-caelestis",
-   "type": "contact-sheet",
-   "size": [
-    1150,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/ruri-caelestis/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/sable/sable-story.png",
-   "character": "sable",
-   "type": "story-sheet",
-   "size": [
-    3330,
-    2982
-   ],
-   "pivot": [
-    116.0,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/sable/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": "eyes drawn half-shut / one hidden by the void glow: no blink"
-   },
-   "meta": "art/presentation/animations/sable/sable-story.json"
-  },
-  {
-   "path": "art/presentation/animations/sable/sable-story.json",
-   "character": "sable",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    116.0,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/sable/pixel.png"
+   "path": "art/presentation/animations/sable/sable-motion.json",
+   "type": "story-motion",
+   "bytes": 420,
+   "folder": "sable"
   },
   {
    "path": "art/presentation/animations/sable/sable-preview.gif",
-   "character": "sable",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 191186,
    "size": [
-    139,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/sable/pixel.png"
+   "folder": "sable"
   },
   {
-   "path": "art/presentation/animations/sable/sable-contact.jpg",
-   "character": "sable",
-   "type": "contact-sheet",
-   "size": [
-    1360,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/sable/pixel.png"
+   "path": "art/presentation/animations/saeka-de-colmillo/saeka-de-colmillo-motion.json",
+   "type": "story-motion",
+   "bytes": 486,
+   "folder": "saeka-de-colmillo"
   },
   {
-   "path": "art/presentation/animations/saeka-de-colmillo/saeka-de-colmillo-story.png",
-   "character": "saeka-de-colmillo",
-   "type": "story-sheet",
-   "size": [
-    2950,
-    2982
-   ],
-   "pivot": [
-    164.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/saeka-de-colmillo/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/saeka-de-colmillo/saeka-de-colmillo-story.json"
-  },
-  {
-   "path": "art/presentation/animations/saeka-de-colmillo/saeka-de-colmillo-story.json",
-   "character": "saeka-de-colmillo",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    164.4,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/saeka-de-colmillo/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/saeka-de-colmillo/saeka-de-colmillo-preview.gif",
-   "character": "saeka-de-colmillo",
-   "type": "preview-gif",
-   "size": [
-    123,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/saeka-de-colmillo/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/saeka-de-colmillo/saeka-de-colmillo-contact.jpg",
-   "character": "saeka-de-colmillo",
-   "type": "contact-sheet",
-   "size": [
-    1210,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/saeka-de-colmillo/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/seraphine/seraphine-story.png",
-   "character": "seraphine",
-   "type": "story-sheet",
-   "size": [
-    3210,
-    3408
-   ],
-   "pivot": [
-    155.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/seraphine/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/seraphine/seraphine-story.json"
-  },
-  {
-   "path": "art/presentation/animations/seraphine/seraphine-story.json",
-   "character": "seraphine",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    155.7,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/seraphine/pixel.png"
+   "path": "art/presentation/animations/seraphine/seraphine-motion.json",
+   "type": "story-motion",
+   "bytes": 445,
+   "folder": "seraphine"
   },
   {
    "path": "art/presentation/animations/seraphine/seraphine-preview.gif",
-   "character": "seraphine",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 202734,
    "size": [
-    134,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/seraphine/pixel.png"
+   "folder": "seraphine"
   },
   {
-   "path": "art/presentation/animations/seraphine/seraphine-contact.jpg",
-   "character": "seraphine",
-   "type": "contact-sheet",
-   "size": [
-    1310,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/seraphine/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/shirase-kuren/shirase-kuren-story.png",
-   "character": "shirase-kuren",
-   "type": "story-sheet",
-   "size": [
-    3360,
-    2982
-   ],
-   "pivot": [
-    133.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/shirase-kuren/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/shirase-kuren/shirase-kuren-story.json"
-  },
-  {
-   "path": "art/presentation/animations/shirase-kuren/shirase-kuren-story.json",
-   "character": "shirase-kuren",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    133.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/shirase-kuren/pixel.png"
+   "path": "art/presentation/animations/shirase-kuren/shirase-kuren-motion.json",
+   "type": "story-motion",
+   "bytes": 447,
+   "folder": "shirase-kuren"
   },
   {
    "path": "art/presentation/animations/shirase-kuren/shirase-kuren-preview.gif",
-   "character": "shirase-kuren",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 195271,
    "size": [
-    141,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/shirase-kuren/pixel.png"
+   "folder": "shirase-kuren"
   },
   {
-   "path": "art/presentation/animations/shirase-kuren/shirase-kuren-contact.jpg",
-   "character": "shirase-kuren",
-   "type": "contact-sheet",
-   "size": [
-    1370,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/shirase-kuren/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/shizuku-rei/shizuku-rei-story.png",
-   "character": "shizuku-rei",
-   "type": "story-sheet",
-   "size": [
-    3160,
-    2982
-   ],
-   "pivot": [
-    185.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/shizuku-rei/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/shizuku-rei/shizuku-rei-story.json"
-  },
-  {
-   "path": "art/presentation/animations/shizuku-rei/shizuku-rei-story.json",
-   "character": "shizuku-rei",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    185.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/shizuku-rei/pixel.png"
+   "path": "art/presentation/animations/shizuku-rei/shizuku-rei-motion.json",
+   "type": "story-motion",
+   "bytes": 441,
+   "folder": "shizuku-rei"
   },
   {
    "path": "art/presentation/animations/shizuku-rei/shizuku-rei-preview.gif",
-   "character": "shizuku-rei",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 192103,
    "size": [
-    132,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/shizuku-rei/pixel.png"
+   "folder": "shizuku-rei"
   },
   {
-   "path": "art/presentation/animations/shizuku-rei/shizuku-rei-contact.jpg",
-   "character": "shizuku-rei",
-   "type": "contact-sheet",
-   "size": [
-    1290,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/shizuku-rei/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/sora-ao/sora-ao-story.png",
-   "character": "sora-ao",
-   "type": "story-sheet",
-   "size": [
-    3130,
-    2982
-   ],
-   "pivot": [
-    109.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/sora-ao/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/sora-ao/sora-ao-story.json"
-  },
-  {
-   "path": "art/presentation/animations/sora-ao/sora-ao-story.json",
-   "character": "sora-ao",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    109.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/sora-ao/pixel.png"
+   "path": "art/presentation/animations/sora-ao/sora-ao-motion.json",
+   "type": "story-motion",
+   "bytes": 423,
+   "folder": "sora-ao"
   },
   {
    "path": "art/presentation/animations/sora-ao/sora-ao-preview.gif",
-   "character": "sora-ao",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 195933,
    "size": [
-    131,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/sora-ao/pixel.png"
+   "folder": "sora-ao"
   },
   {
-   "path": "art/presentation/animations/sora-ao/sora-ao-contact.jpg",
-   "character": "sora-ao",
-   "type": "contact-sheet",
-   "size": [
-    1280,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/sora-ao/pixel.png"
+   "path": "art/presentation/animations/sumire-hai/sumire-hai-motion.json",
+   "type": "story-motion",
+   "bytes": 360,
+   "folder": "sumire-hai"
   },
   {
-   "path": "art/presentation/animations/sumire-hai/sumire-hai-story.png",
-   "character": "sumire-hai",
-   "type": "story-sheet",
-   "size": [
-    3170,
-    2982
-   ],
-   "pivot": [
-    126.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/sumire-hai/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/sumire-hai/sumire-hai-story.json"
-  },
-  {
-   "path": "art/presentation/animations/sumire-hai/sumire-hai-story.json",
-   "character": "sumire-hai",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    126.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/sumire-hai/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/sumire-hai/sumire-hai-preview.gif",
-   "character": "sumire-hai",
-   "type": "preview-gif",
-   "size": [
-    133,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/sumire-hai/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/sumire-hai/sumire-hai-contact.jpg",
-   "character": "sumire-hai",
-   "type": "contact-sheet",
-   "size": [
-    1300,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/sumire-hai/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/suzume-kogane/suzume-kogane-story.png",
-   "character": "suzume-kogane",
-   "type": "story-sheet",
-   "size": [
-    3170,
-    2982
-   ],
-   "pivot": [
-    82.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/suzume-kogane/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/suzume-kogane/suzume-kogane-story.json"
-  },
-  {
-   "path": "art/presentation/animations/suzume-kogane/suzume-kogane-story.json",
-   "character": "suzume-kogane",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    82.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/suzume-kogane/pixel.png"
+   "path": "art/presentation/animations/suzume-kogane/suzume-kogane-motion.json",
+   "type": "story-motion",
+   "bytes": 445,
+   "folder": "suzume-kogane"
   },
   {
    "path": "art/presentation/animations/suzume-kogane/suzume-kogane-preview.gif",
-   "character": "suzume-kogane",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 187671,
    "size": [
-    133,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/suzume-kogane/pixel.png"
+   "folder": "suzume-kogane"
   },
   {
-   "path": "art/presentation/animations/suzume-kogane/suzume-kogane-contact.jpg",
-   "character": "suzume-kogane",
-   "type": "contact-sheet",
-   "size": [
-    1300,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/suzume-kogane/pixel.png"
+   "path": "art/presentation/animations/tamao-zarpa/tamao-zarpa-motion.json",
+   "type": "story-motion",
+   "bytes": 482,
+   "folder": "tamao-zarpa"
   },
   {
-   "path": "art/presentation/animations/tamao-zarpa/tamao-zarpa-story.png",
-   "character": "tamao-zarpa",
-   "type": "story-sheet",
-   "size": [
-    2880,
-    2982
-   ],
-   "pivot": [
-    229.3,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/tamao-zarpa/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/tamao-zarpa/tamao-zarpa-story.json"
-  },
-  {
-   "path": "art/presentation/animations/tamao-zarpa/tamao-zarpa-story.json",
-   "character": "tamao-zarpa",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    229.3,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/tamao-zarpa/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/tamao-zarpa/tamao-zarpa-preview.gif",
-   "character": "tamao-zarpa",
-   "type": "preview-gif",
-   "size": [
-    120,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/tamao-zarpa/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/tamao-zarpa/tamao-zarpa-contact.jpg",
-   "character": "tamao-zarpa",
-   "type": "contact-sheet",
-   "size": [
-    1190,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/tamao-zarpa/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/toma/toma-story.png",
-   "character": "toma",
-   "type": "story-sheet",
-   "size": [
-    2940,
-    3408
-   ],
-   "pivot": [
-    73.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/toma/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": "blink low-contrast on dark eyes (weak)"
-   },
-   "meta": "art/presentation/animations/toma/toma-story.json"
-  },
-  {
-   "path": "art/presentation/animations/toma/toma-story.json",
-   "character": "toma",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    73.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/toma/pixel.png"
+   "path": "art/presentation/animations/toma/toma-motion.json",
+   "type": "story-motion",
+   "bytes": 420,
+   "folder": "toma"
   },
   {
    "path": "art/presentation/animations/toma/toma-preview.gif",
-   "character": "toma",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 197458,
    "size": [
-    123,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/toma/pixel.png"
+   "folder": "toma"
   },
   {
-   "path": "art/presentation/animations/toma/toma-contact.jpg",
-   "character": "toma",
-   "type": "contact-sheet",
-   "size": [
-    1210,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/toma/pixel.png"
+   "path": "art/presentation/animations/tsubaki-catenata/tsubaki-catenata-motion.json",
+   "type": "story-motion",
+   "bytes": 486,
+   "folder": "tsubaki-catenata"
   },
   {
-   "path": "art/presentation/animations/tsubaki-catenata/tsubaki-catenata-story.png",
-   "character": "tsubaki-catenata",
-   "type": "story-sheet",
-   "size": [
-    2900,
-    2982
-   ],
-   "pivot": [
-    166.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/tsubaki-catenata/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/tsubaki-catenata/tsubaki-catenata-story.json"
-  },
-  {
-   "path": "art/presentation/animations/tsubaki-catenata/tsubaki-catenata-story.json",
-   "character": "tsubaki-catenata",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    166.5,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/tsubaki-catenata/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/tsubaki-catenata/tsubaki-catenata-preview.gif",
-   "character": "tsubaki-catenata",
-   "type": "preview-gif",
-   "size": [
-    121,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/tsubaki-catenata/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/tsubaki-catenata/tsubaki-catenata-contact.jpg",
-   "character": "tsubaki-catenata",
-   "type": "contact-sheet",
-   "size": [
-    1190,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/tsubaki-catenata/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/vorr/vorr-story.png",
-   "character": "vorr",
-   "type": "story-sheet",
-   "size": [
-    3280,
-    2982
-   ],
-   "pivot": [
-    95.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/vorr/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "manual",
-    "limits": "oni face: eyes and mouth not clear enough at this size; talk = bob only"
-   },
-   "meta": "art/presentation/animations/vorr/vorr-story.json"
-  },
-  {
-   "path": "art/presentation/animations/vorr/vorr-story.json",
-   "character": "vorr",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    95.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/vorr/pixel.png"
+   "path": "art/presentation/animations/vorr/vorr-motion.json",
+   "type": "story-motion",
+   "bytes": 414,
+   "folder": "vorr"
   },
   {
    "path": "art/presentation/animations/vorr/vorr-preview.gif",
-   "character": "vorr",
-   "type": "preview-gif",
-   "size": [
-    137,
-    178
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/vorr/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/vorr/vorr-contact.jpg",
-   "character": "vorr",
-   "type": "contact-sheet",
-   "size": [
-    1340,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/vorr/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/wakaba-espina/wakaba-espina-story.png",
-   "character": "wakaba-espina",
-   "type": "story-sheet",
-   "size": [
-    2960,
-    2982
-   ],
-   "pivot": [
-    173.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/wakaba-espina/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/wakaba-espina/wakaba-espina-story.json"
-  },
-  {
-   "path": "art/presentation/animations/wakaba-espina/wakaba-espina-story.json",
-   "character": "wakaba-espina",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    173.9,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/variety-sprites/wakaba-espina/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/wakaba-espina/wakaba-espina-preview.gif",
-   "character": "wakaba-espina",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 211830,
    "size": [
     124,
-    178
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/wakaba-espina/pixel.png"
+   "folder": "vorr"
   },
   {
-   "path": "art/presentation/animations/wakaba-espina/wakaba-espina-contact.jpg",
-   "character": "wakaba-espina",
-   "type": "contact-sheet",
-   "size": [
-    1220,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/variety-sprites/wakaba-espina/pixel.png"
+   "path": "art/presentation/animations/wakaba-espina/wakaba-espina-motion.json",
+   "type": "story-motion",
+   "bytes": 482,
+   "folder": "wakaba-espina"
   },
   {
-   "path": "art/presentation/animations/wynn/wynn-story.png",
-   "character": "wynn",
-   "type": "story-sheet",
-   "size": [
-    3060,
-    3408
-   ],
-   "pivot": [
-    150.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/wynn/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/wynn/wynn-story.json"
-  },
-  {
-   "path": "art/presentation/animations/wynn/wynn-story.json",
-   "character": "wynn",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    150.8,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/wynn/pixel.png"
+   "path": "art/presentation/animations/wynn/wynn-motion.json",
+   "type": "story-motion",
+   "bytes": 415,
+   "folder": "wynn"
   },
   {
    "path": "art/presentation/animations/wynn/wynn-preview.gif",
-   "character": "wynn",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 187387,
    "size": [
-    128,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/wynn/pixel.png"
+   "folder": "wynn"
   },
   {
-   "path": "art/presentation/animations/wynn/wynn-contact.jpg",
-   "character": "wynn",
-   "type": "contact-sheet",
-   "size": [
-    1250,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/wynn/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/ylva/ylva-story.png",
-   "character": "ylva",
-   "type": "story-sheet",
-   "size": [
-    3060,
-    3408
-   ],
-   "pivot": [
-    96.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/ylva/pixel.png",
-   "animations": [
-    "idle",
-    "blink",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": true,
-    "mouth_flap": true,
-    "feature_marks": "manual",
-    "limits": null
-   },
-   "meta": "art/presentation/animations/ylva/ylva-story.json"
-  },
-  {
-   "path": "art/presentation/animations/ylva/ylva-story.json",
-   "character": "ylva",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    96.6,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/ylva/pixel.png"
+   "path": "art/presentation/animations/ylva/ylva-motion.json",
+   "type": "story-motion",
+   "bytes": 416,
+   "folder": "ylva"
   },
   {
    "path": "art/presentation/animations/ylva/ylva-preview.gif",
-   "character": "ylva",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 213137,
    "size": [
-    128,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/ylva/pixel.png"
+   "folder": "ylva"
   },
   {
-   "path": "art/presentation/animations/ylva/ylva-contact.jpg",
-   "character": "ylva",
-   "type": "contact-sheet",
-   "size": [
-    1250,
-    1280
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/ylva/pixel.png"
-  },
-  {
-   "path": "art/presentation/animations/yoru-shiro/yoru-shiro-story.png",
-   "character": "yoru-shiro",
-   "type": "story-sheet",
-   "size": [
-    3050,
-    2982
-   ],
-   "pivot": [
-    117.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/yoru-shiro/pixel.png",
-   "animations": [
-    "idle",
-    "talk",
-    "emote_happy",
-    "emote_surprised",
-    "emote_angry",
-    "enter",
-    "exit"
-   ],
-   "effects": {
-    "breathing": true,
-    "blink": false,
-    "mouth_flap": false,
-    "feature_marks": "none",
-    "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-   },
-   "meta": "art/presentation/animations/yoru-shiro/yoru-shiro-story.json"
-  },
-  {
-   "path": "art/presentation/animations/yoru-shiro/yoru-shiro-story.json",
-   "character": "yoru-shiro",
-   "type": "story-meta",
-   "size": null,
-   "pivot": [
-    117.2,
-    422
-   ],
-   "screen": "story/VN, dialogue",
-   "source": "art/character-designs/cast-revamp/yoru-shiro/pixel.png"
+   "path": "art/presentation/animations/yoru-shiro/yoru-shiro-motion.json",
+   "type": "story-motion",
+   "bytes": 432,
+   "folder": "yoru-shiro"
   },
   {
    "path": "art/presentation/animations/yoru-shiro/yoru-shiro-preview.gif",
-   "character": "yoru-shiro",
-   "type": "preview-gif",
+   "type": "motion-preview-gif",
+   "bytes": 183407,
    "size": [
-    128,
-    178
+    124,
+    140
    ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/yoru-shiro/pixel.png"
+   "folder": "yoru-shiro"
   },
   {
-   "path": "art/presentation/animations/yoru-shiro/yoru-shiro-contact.jpg",
-   "character": "yoru-shiro",
-   "type": "contact-sheet",
-   "size": [
-    1250,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": "art/character-designs/cast-revamp/yoru-shiro/pixel.png"
+   "path": "art/presentation/assets/sprite-fixes/fixes.json",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 3901
   },
   {
-   "path": "art/presentation/assets/portraits/brine.jpg",
-   "character": "brine",
-   "type": "portrait-padded",
-   "size": [
-    1152,
-    1935
-   ],
-   "pivot": null,
-   "screen": "every portrait slot (use crops.<screen>.fixed)",
-   "source": "public/veilforge/brine.jpg",
-   "pad_top": 207,
-   "redraw": true
-  },
-  {
-   "path": "art/presentation/assets/portraits/lunette.jpg",
-   "character": "lunette",
-   "type": "portrait-padded",
-   "size": [
-    1152,
-    1935
-   ],
-   "pivot": null,
-   "screen": "every portrait slot (use crops.<screen>.fixed)",
-   "source": "public/veilforge/lunette.jpg",
-   "pad_top": 207,
-   "redraw": true
-  },
-  {
-   "path": "art/presentation/assets/portraits/vorr.jpg",
-   "character": "vorr",
-   "type": "portrait-padded",
-   "size": [
-    1152,
-    1935
-   ],
-   "pivot": null,
-   "screen": "every portrait slot (use crops.<screen>.fixed)",
-   "source": "public/veilforge/vorr.jpg",
-   "pad_top": 207,
-   "redraw": true
-  },
-  {
-   "path": "art/presentation/assets/portraits/ylva.jpg",
-   "character": "ylva",
-   "type": "portrait-padded",
-   "size": [
-    1152,
-    1935
-   ],
-   "pivot": null,
-   "screen": "every portrait slot (use crops.<screen>.fixed)",
-   "source": "public/veilforge/ylva.jpg",
-   "pad_top": 207,
-   "redraw": true
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/aoi/idle/sheet-transparent.png",
-   "character": "aoi",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/aoi/idle/sheet-transparent.png",
-   "specks_removed_px": 3,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/brine/idle/sheet-transparent.png",
-   "character": "brine",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/brine/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 14,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/halden/attack/sheet-transparent.png",
-   "character": "halden",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/halden/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/halden/idle/sheet-transparent.png",
-   "character": "halden",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/halden/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/ivyne/attack/sheet-transparent.png",
-   "character": "ivyne",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/ivyne/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/ivyne/idle/sheet-transparent.png",
-   "character": "ivyne",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/ivyne/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/jin/attack/sheet-transparent.png",
-   "character": "jin",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/jin/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/jin/idle/sheet-transparent.png",
-   "character": "jin",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/jin/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/kael/attack/sheet-transparent.png",
-   "character": "kael",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/kael/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/kael/idle/sheet-transparent.png",
-   "character": "kael",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/kael/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/kael/ult/sheet-transparent.png",
-   "character": "kael",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/kael/ult/sheet-transparent.png",
-   "specks_removed_px": 44,
-   "magenta_edge_before": 151,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/lunette/idle/sheet-transparent.png",
-   "character": "lunette",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/lunette/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 89,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/mira/attack/sheet-transparent.png",
-   "character": "mira",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/mira/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/mira/idle/sheet-transparent.png",
-   "character": "mira",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/mira/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/mira/ult/sheet-transparent.png",
-   "character": "mira",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/mira/ult/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 9,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/nyxara/attack/sheet-transparent.png",
-   "character": "nyxara",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/nyxara/attack/sheet-transparent.png",
-   "specks_removed_px": 79,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/nyxara/idle/sheet-transparent.png",
-   "character": "nyxara",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/nyxara/idle/sheet-transparent.png",
-   "specks_removed_px": 162,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/nyxara/ult/sheet-transparent.png",
-   "character": "nyxara",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/nyxara/ult/sheet-transparent.png",
-   "specks_removed_px": 44,
-   "magenta_edge_before": 193,
-   "magenta_edge_after": 6
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/pell/idle/sheet-transparent.png",
-   "character": "pell",
-   "type": "sheet-defringed",
-   "size": [
-    512,
-    512
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/pell/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/pell/ult/sheet-transparent.png",
-   "character": "pell",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/pell/ult/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 25,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/puck/attack/sheet-transparent.png",
-   "character": "puck",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/puck/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/puck/idle/sheet-transparent.png",
-   "character": "puck",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/puck/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/rook/attack/sheet-transparent.png",
-   "character": "rook",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/rook/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/rook/idle/sheet-transparent.png",
-   "character": "rook",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/rook/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/seraphine/attack/sheet-transparent.png",
-   "character": "seraphine",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/seraphine/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 3,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/seraphine/idle/sheet-transparent.png",
-   "character": "seraphine",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/seraphine/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/seraphine/ult/sheet-transparent.png",
-   "character": "seraphine",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/seraphine/ult/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/vorr/attack/sheet-transparent.png",
-   "character": "vorr",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/vorr/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/vorr/idle/sheet-transparent.png",
-   "character": "vorr",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/vorr/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 1,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/vorr/ult/sheet-transparent.png",
-   "character": "vorr",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/vorr/ult/sheet-transparent.png",
-   "specks_removed_px": 29,
-   "magenta_edge_before": 12,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/ylva/attack/sheet-transparent.png",
-   "character": "ylva",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/ylva/attack/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprites-defringed/ylva/idle/sheet-transparent.png",
-   "character": "ylva",
-   "type": "sheet-defringed",
-   "size": [
-    256,
-    256
-   ],
-   "pivot": null,
-   "screen": "battle (old sheets, only if still used)",
-   "source": "public/veilforge/sprites/ylva/idle/sheet-transparent.png",
-   "specks_removed_px": 0,
-   "magenta_edge_before": 0,
-   "magenta_edge_after": 0
-  },
-  {
-   "path": "art/presentation/assets/sprite-fixes/shirase-kuren/frames/idle-1.png",
-   "character": "shirase-kuren",
-   "type": "sprite-fix",
+   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-1.png",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 38407,
    "size": [
     298,
     201
    ],
-   "pivot": [
-    175.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/shirase-kuren/frames/idle-1.png",
-   "status": "fixed (approximate)",
-   "redraw": false
+   "folder": "gin-nekomata"
   },
   {
-   "path": "art/presentation/assets/sprite-fixes/shirase-kuren/sheet.png",
-   "character": "shirase-kuren",
-   "type": "sprite-fix-sheet",
+   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-2.png",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 39827,
+   "size": [
+    298,
+    201
+   ],
+   "folder": "gin-nekomata"
+  },
+  {
+   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-3.png",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 38636,
+   "size": [
+    298,
+    201
+   ],
+   "folder": "gin-nekomata"
+  },
+  {
+   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-4.png",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 38839,
+   "size": [
+    298,
+    201
+   ],
+   "folder": "gin-nekomata"
+  },
+  {
+   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/sheet.png",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 599270,
    "size": [
     1192,
     804
    ],
-   "pivot": [
-    175.0,
-    197
-   ],
-   "screen": "battle",
-   "source": "art/character-designs/cast-revamp/shirase-kuren/sheet.png"
+   "folder": "gin-nekomata"
   },
   {
    "path": "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-1.png",
-   "character": "himari-rosa",
-   "type": "sprite-fix",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 49675,
    "size": [
     298,
     201
    ],
-   "pivot": [
-    155.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/himari-rosa/frames/idle-1.png",
-   "status": "fixed",
-   "redraw": false
+   "folder": "himari-rosa"
   },
   {
    "path": "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-2.png",
-   "character": "himari-rosa",
-   "type": "sprite-fix",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 50530,
    "size": [
     298,
     201
    ],
-   "pivot": [
-    155.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/himari-rosa/frames/idle-2.png",
-   "status": "fixed",
-   "redraw": false
+   "folder": "himari-rosa"
   },
   {
    "path": "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-3.png",
-   "character": "himari-rosa",
-   "type": "sprite-fix",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 49310,
    "size": [
     298,
     201
    ],
-   "pivot": [
-    155.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/himari-rosa/frames/idle-3.png",
-   "status": "fixed",
-   "redraw": false
+   "folder": "himari-rosa"
   },
   {
    "path": "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-4.png",
-   "character": "himari-rosa",
-   "type": "sprite-fix",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 49198,
    "size": [
     298,
     201
    ],
-   "pivot": [
-    155.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/himari-rosa/frames/idle-4.png",
-   "status": "fixed",
-   "redraw": false
+   "folder": "himari-rosa"
   },
   {
    "path": "art/presentation/assets/sprite-fixes/himari-rosa/sheet.png",
-   "character": "himari-rosa",
-   "type": "sprite-fix-sheet",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 737792,
    "size": [
     1192,
     804
    ],
-   "pivot": [
-    155.0,
-    197
-   ],
-   "screen": "battle",
-   "source": "art/character-designs/cast-revamp/himari-rosa/sheet.png"
+   "folder": "himari-rosa"
   },
   {
    "path": "art/presentation/assets/sprite-fixes/rin-campana/pixel.png",
-   "character": "rin-campana",
-   "type": "sprite-fix",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 896603,
    "size": [
     678,
     1124
    ],
-   "pivot": null,
-   "screen": "battle + story",
-   "source": "art/character-designs/variety-sprites/rin-campana/pixel.png",
-   "status": "fixed (stopgap)",
-   "redraw": true
+   "folder": "rin-campana"
   },
   {
-   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-1.png",
-   "character": "gin-nekomata",
-   "type": "sprite-fix",
+   "path": "art/presentation/assets/sprite-fixes/shirase-kuren/frames/idle-1.png",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 43148,
    "size": [
     298,
     201
    ],
-   "pivot": [
-    164.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/frames/idle-1.png",
-   "status": "stopgap",
-   "redraw": true
+   "folder": "shirase-kuren"
   },
   {
-   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-2.png",
-   "character": "gin-nekomata",
-   "type": "sprite-fix",
-   "size": [
-    298,
-    201
-   ],
-   "pivot": [
-    164.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/frames/idle-2.png",
-   "status": "stopgap",
-   "redraw": true
-  },
-  {
-   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-3.png",
-   "character": "gin-nekomata",
-   "type": "sprite-fix",
-   "size": [
-    298,
-    201
-   ],
-   "pivot": [
-    164.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/frames/idle-3.png",
-   "status": "stopgap",
-   "redraw": true
-  },
-  {
-   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-4.png",
-   "character": "gin-nekomata",
-   "type": "sprite-fix",
-   "size": [
-    298,
-    201
-   ],
-   "pivot": [
-    164.0,
-    197
-   ],
-   "screen": "battle + story",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/frames/idle-4.png",
-   "status": "stopgap",
-   "redraw": true
-  },
-  {
-   "path": "art/presentation/assets/sprite-fixes/gin-nekomata/sheet.png",
-   "character": "gin-nekomata",
-   "type": "sprite-fix-sheet",
+   "path": "art/presentation/assets/sprite-fixes/shirase-kuren/sheet.png",
+   "type": "sprite-fix (4x4 revamp layout, reference for redraws)",
+   "bytes": 692752,
    "size": [
     1192,
     804
    ],
-   "pivot": [
-    164.0,
-    197
-   ],
-   "screen": "battle",
-   "source": "art/character-designs/cast-revamp/gin-nekomata/sheet.png"
+   "folder": "shirase-kuren"
   },
   {
-   "path": "art/presentation/previews/battle-spacing-before-after.png",
-   "character": null,
-   "type": "preview",
-   "size": [
-    1484,
-    1514
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+   "path": "art/presentation/audit/AUDIT.md",
+   "type": "audit",
+   "bytes": 6029
   },
   {
-   "path": "art/presentation/previews/defringe-before-after.png",
-   "character": null,
-   "type": "preview",
-   "size": [
-    1134,
-    1014
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+   "path": "art/presentation/audit/battle-proof.json",
+   "type": "audit",
+   "bytes": 1199
   },
   {
-   "path": "art/presentation/previews/defringe-zoom-before-after.png",
-   "character": null,
-   "type": "preview",
+   "path": "art/presentation/audit/images/eyeline-check.png",
+   "type": "audit",
+   "bytes": 452183,
    "size": [
-    1038,
-    1140
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+    1342,
+    564
+   ]
   },
   {
-   "path": "art/presentation/previews/feature-check.png",
-   "character": null,
-   "type": "preview",
+   "path": "art/presentation/audit/images/screens-360x640.png",
+   "type": "audit",
+   "bytes": 485462,
    "size": [
-    638,
-    3458
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+    1278,
+    1044
+   ]
   },
   {
-   "path": "art/presentation/previews/glitch-gin-nekomata.png",
-   "character": null,
-   "type": "preview",
+   "path": "art/presentation/audit/images/screens-740x360.png",
+   "type": "audit",
+   "bytes": 422373,
    "size": [
-    2408,
-    1304
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+    1278,
+    916
+   ]
   },
   {
-   "path": "art/presentation/previews/glitch-himari-rosa.png",
-   "character": null,
-   "type": "preview",
+   "path": "art/presentation/audit/images/screens-844x390.png",
+   "type": "audit",
+   "bytes": 400771,
    "size": [
-    2408,
-    1724
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+    1278,
+    876
+   ]
   },
   {
-   "path": "art/presentation/previews/glitch-rin-campana.png",
-   "character": null,
-   "type": "preview",
-   "size": [
-    2408,
-    1120
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+   "path": "art/presentation/audit/inventory.json",
+   "type": "audit",
+   "bytes": 2757
   },
   {
-   "path": "art/presentation/previews/glitch-shirase-kuren.png",
-   "character": null,
-   "type": "preview",
-   "size": [
-    2408,
-    884
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+   "path": "art/presentation/framing/FRAMING_SPEC.md",
+   "type": "framing",
+   "bytes": 4229
   },
   {
-   "path": "art/presentation/previews/glitch-shizuku-rei.png",
-   "character": null,
-   "type": "preview",
-   "size": [
-    2408,
-    884
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+   "path": "art/presentation/framing/eyeline-check.json",
+   "type": "framing",
+   "bytes": 5896
   },
   {
-   "path": "art/presentation/previews/lineup-before-after.png",
-   "character": null,
-   "type": "preview",
-   "size": [
-    2112,
-    1040
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
-  },
-  {
-   "path": "art/presentation/previews/portrait-topcut-before-after.png",
-   "character": null,
-   "type": "preview",
-   "size": [
-    1130,
-    1410
-   ],
-   "pivot": null,
-   "screen": "review only",
-   "source": null
+   "path": "art/presentation/framing/framing.base.json",
+   "type": "framing",
+   "bytes": 5392
   },
   {
    "path": "art/presentation/framing/framing.json",
-   "character": null,
    "type": "framing",
-   "size": null,
-   "pivot": null,
-   "screen": "all",
-   "source": "tools/framing.py"
+   "bytes": 50878
   },
   {
-   "path": "art/presentation/framing/lineup-fix.css",
-   "character": null,
-   "type": "css-proof",
-   "size": null,
-   "pivot": null,
-   "screen": "lineup",
-   "source": "src/components/veil/lineup.tsx"
+   "path": "art/presentation/manifest.json",
+   "type": "doc",
+   "bytes": 93997
+  },
+  {
+   "path": "art/presentation/previews/battle-bars-640x360-before-after.png",
+   "type": "preview",
+   "bytes": 626653,
+   "size": [
+    640,
+    724
+   ]
+  },
+  {
+   "path": "art/presentation/previews/battle-bars-740x360-before-after.png",
+   "type": "preview",
+   "bytes": 715557,
+   "size": [
+    740,
+    724
+   ]
+  },
+  {
+   "path": "art/presentation/previews/battle-bars-844x390-before-after.png",
+   "type": "preview",
+   "bytes": 860963,
+   "size": [
+    844,
+    784
+   ]
+  },
+  {
+   "path": "art/presentation/previews/glitch-gin-nekomata.png",
+   "type": "preview",
+   "bytes": 184659,
+   "size": [
+    2408,
+    1304
+   ]
+  },
+  {
+   "path": "art/presentation/previews/glitch-himari-rosa.png",
+   "type": "preview",
+   "bytes": 328037,
+   "size": [
+    2408,
+    1724
+   ]
+  },
+  {
+   "path": "art/presentation/previews/glitch-rin-campana.png",
+   "type": "preview",
+   "bytes": 153778,
+   "size": [
+    2408,
+    1120
+   ]
+  },
+  {
+   "path": "art/presentation/previews/glitch-shirase-kuren.png",
+   "type": "preview",
+   "bytes": 129779,
+   "size": [
+    2408,
+    884
+   ]
+  },
+  {
+   "path": "art/presentation/previews/glitch-shizuku-rei.png",
+   "type": "preview",
+   "bytes": 169029,
+   "size": [
+    2408,
+    884
+   ]
+  },
+  {
+   "path": "art/presentation/previews/story-motion-nyxara.gif",
+   "type": "preview",
+   "bytes": 808298,
+   "size": [
+    210,
+    240
+   ]
+  },
+  {
+   "path": "art/presentation/tools/battle_proof.py",
+   "type": "tool",
+   "bytes": 4046
+  },
+  {
+   "path": "art/presentation/tools/common.py",
+   "type": "tool",
+   "bytes": 2576
+  },
+  {
+   "path": "art/presentation/tools/face_overrides.json",
+   "type": "tool",
+   "bytes": 1059
+  },
+  {
+   "path": "art/presentation/tools/fix_glitches.py",
+   "type": "tool",
+   "bytes": 15138
+  },
+  {
+   "path": "art/presentation/tools/lbpcascade_animeface.xml",
+   "type": "tool",
+   "bytes": 246945
+  },
+  {
+   "path": "art/presentation/tools/live_common.py",
+   "type": "tool",
+   "bytes": 3138
+  },
+  {
+   "path": "art/presentation/tools/live_framing.py",
+   "type": "tool",
+   "bytes": 4603
+  },
+  {
+   "path": "art/presentation/tools/manifest.py",
+   "type": "tool",
+   "bytes": 3372
+  },
+  {
+   "path": "art/presentation/tools/requirements.txt",
+   "type": "tool",
+   "bytes": 66
+  },
+  {
+   "path": "art/presentation/tools/story_motion.py",
+   "type": "tool",
+   "bytes": 9603
+  },
+  {
+   "path": "art/presentation/audit/prototype-obsolete/",
+   "type": "obsolete",
+   "note": "prototype audit, kept for history"
   }
  ]
 }

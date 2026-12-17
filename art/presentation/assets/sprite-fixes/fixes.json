@@ -1,5 +1,6 @@
 {
  "_note": "Presentation copies only; originals in art/character-designs/ untouched. Use these files instead of the originals for the listed frames.",
+ "_note_live": "17 Dec: the live game (veilforge-game) reads only 8x8 sheets (256x192 now; Gamer draws 512x384, feet 210,346, per G7 in docs/messages/to-grok.md). These fixes are on the 4x4 cast-revamp sheets, which the game no longer reads. Keep them as the reference for each glitch so the 8x8 redraws don't repeat it. Same file names and folders as cast-revamp.",
  "items": [
   {
    "id": "shirase-kuren",

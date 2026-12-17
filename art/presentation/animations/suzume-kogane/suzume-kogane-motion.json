@@ -1,0 +1,15 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "folder": "suzume-kogane",
+ "game_id": "suzume",
+ "name": "Suzume Kogane",
+ "painting": "suzume.full",
+ "face": [
+  54.0,
+  24.0
+ ],
+ "clips": "../clips.json",
+ "preview": "suzume-kogane-preview.gif",
+ "status": "ready to use with the painting now in the game",
+ "note": "The painting in the game is the old look; G1 asks for new paintings. The clips are relative to the eye line, so they carry over."
+}

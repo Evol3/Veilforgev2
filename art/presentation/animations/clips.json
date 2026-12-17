@@ -1,0 +1,418 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "applies_to": "person(id,o) in veilforge-game/src/view/places.js:19",
+ "fields": {
+  "dx": "stage units added to o.x",
+  "dy": "stage units added after the clamp (needs (o.dy||0)*0 changed to o.dy||0)",
+  "s": "multiplies o.w; person() keeps the eye line fixed, so it scales around the eyes",
+  "a": "multiplies o.alpha",
+  "tint": "multiplies o.tint",
+  "flash": "added to o.flash"
+ },
+ "clips": {
+  "idle_breathe": {
+   "loop": true,
+   "dur": 4.0,
+   "keys": [
+    {
+     "t": 0,
+     "s": 1,
+     "dy": 0
+    },
+    {
+     "t": 2.0,
+     "s": 1.008,
+     "dy": -2
+    },
+    {
+     "t": 4.0,
+     "s": 1,
+     "dy": 0
+    }
+   ],
+   "use": "always, every painting on screen; phase-shift each slot"
+  },
+  "talk": {
+   "loop": true,
+   "dur": 0.6,
+   "keys": [
+    {
+     "t": 0,
+     "dy": 0
+    },
+    {
+     "t": 0.15,
+     "dy": -5
+    },
+    {
+     "t": 0.3,
+     "dy": 0
+    },
+    {
+     "t": 0.45,
+     "dy": -2
+    },
+    {
+     "t": 0.6,
+     "dy": 0
+    }
+   ],
+   "use": "while the line is typing, speaker only"
+  },
+  "quiet": {
+   "loop": false,
+   "dur": 0.5,
+   "keys": [
+    {
+     "t": 0,
+     "s": 1,
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": 0.5,
+     "s": 0.99,
+     "tint": [
+      0.9,
+      0.9,
+      0.95
+     ]
+    }
+   ],
+   "use": "whisper, quietly, barely, low: no talk bob, slightly smaller and dimmer"
+  },
+  "happy": {
+   "loop": false,
+   "dur": 0.5,
+   "keys": [
+    {
+     "t": 0,
+     "dy": 0
+    },
+    {
+     "t": 0.12,
+     "dy": -18,
+     "s": 1.01
+    },
+    {
+     "t": 0.25,
+     "dy": 0
+    },
+    {
+     "t": 0.35,
+     "dy": -8
+    },
+    {
+     "t": 0.5,
+     "dy": 0,
+     "s": 1
+    }
+   ],
+   "use": "delighted, smiling, laughing, cheerful"
+  },
+  "surprised": {
+   "loop": false,
+   "dur": 0.35,
+   "keys": [
+    {
+     "t": 0,
+     "dy": 0,
+     "s": 1,
+     "flash": 0
+    },
+    {
+     "t": 0.06,
+     "dy": -14,
+     "s": 1.025,
+     "flash": 0.25
+    },
+    {
+     "t": 0.35,
+     "dy": -4,
+     "s": 1.01,
+     "flash": 0
+    }
+   ],
+   "use": "surprised, startled, shocked; hold the end pose until the line ends"
+  },
+  "angry": {
+   "loop": false,
+   "dur": 0.45,
+   "keys": [
+    {
+     "t": 0,
+     "dx": 0,
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": 0.05,
+     "dx": 7.111111111111111,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.1,
+     "dx": -6.222222222222222,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.15000000000000002,
+     "dx": 5.333333333333334,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.2,
+     "dx": -4.444444444444445,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.25,
+     "dx": 3.5555555555555554,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.30000000000000004,
+     "dx": -2.666666666666667,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.35000000000000003,
+     "dx": 1.7777777777777777,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.4,
+     "dx": -0.8888888888888893,
+     "tint": [
+      1,
+      0.86,
+      0.84
+     ]
+    },
+    {
+     "t": 0.45,
+     "dx": 0,
+     "tint": [
+      1,
+      0.92,
+      0.9
+     ]
+    }
+   ],
+   "use": "angry, through her teeth, snapping, shouting"
+  },
+  "sad": {
+   "loop": false,
+   "dur": 0.8,
+   "keys": [
+    {
+     "t": 0,
+     "dy": 0,
+     "tint": [
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "t": 0.8,
+     "dy": 10,
+     "s": 0.99,
+     "tint": [
+      0.85,
+      0.88,
+      1
+     ]
+    }
+   ],
+   "use": "sad, hurt, tired, after a long time; hold"
+  },
+  "nod": {
+   "loop": false,
+   "dur": 0.5,
+   "keys": [
+    {
+     "t": 0,
+     "dy": 0
+    },
+    {
+     "t": 0.12,
+     "dy": 7
+    },
+    {
+     "t": 0.25,
+     "dy": 0
+    },
+    {
+     "t": 0.37,
+     "dy": 5
+    },
+    {
+     "t": 0.5,
+     "dy": 0
+    }
+   ],
+   "use": "agreeing, gently, calm"
+  },
+  "hit": {
+   "loop": false,
+   "dur": 0.3,
+   "keys": [
+    {
+     "t": 0,
+     "dx": 0,
+     "flash": 0
+    },
+    {
+     "t": 0.04,
+     "dx": -14,
+     "flash": 0.6
+    },
+    {
+     "t": 0.12,
+     "dx": 6,
+     "flash": 0.2
+    },
+    {
+     "t": 0.3,
+     "dx": 0,
+     "flash": 0
+    }
+   ],
+   "use": "struck, pain, recoil in a scene"
+  },
+  "enter": {
+   "loop": false,
+   "dur": 0.29,
+   "keys": [
+    {
+     "t": 0,
+     "dx": -200,
+     "a": 0
+    },
+    {
+     "t": 0.29,
+     "dx": 0,
+     "a": 1
+    }
+   ],
+   "ease": "out",
+   "use": "already in vn.js (in += dt*3.5, slide 200); listed so the curve is in one place. dx sign: away from centre"
+  },
+  "exit": {
+   "loop": false,
+   "dur": 0.3,
+   "keys": [
+    {
+     "t": 0,
+     "dx": 0,
+     "a": 1
+    },
+    {
+     "t": 0.3,
+     "dx": -200,
+     "a": 0
+    }
+   ],
+   "ease": "in",
+   "use": "leaving the scene; dx sign: away from centre"
+  }
+ },
+ "moods": {
+  "happy": [
+   "delighted",
+   "smiling",
+   "smile",
+   "laugh",
+   "grin",
+   "cheer",
+   "bright",
+   "teasing",
+   "warm"
+  ],
+  "surprised": [
+   "surprised",
+   "startled",
+   "shock",
+   "gasp",
+   "wide-eyed",
+   "what"
+  ],
+  "angry": [
+   "angry",
+   "teeth",
+   "snap",
+   "shout",
+   "furious",
+   "cold",
+   "sharp",
+   "gruff",
+   "strained"
+  ],
+  "sad": [
+   "sad",
+   "hurt",
+   "tired",
+   "after a long time",
+   "very small",
+   "breaking",
+   "tears"
+  ],
+  "quiet": [
+   "whisper",
+   "quiet",
+   "barely",
+   "low",
+   "very still",
+   "inner",
+   "not looking",
+   "not turning",
+   "flat"
+  ],
+  "nod": [
+   "gently",
+   "calm",
+   "soft",
+   "agree"
+  ]
+ },
+ "mood_rule": "lowercase the (mood) text from **NAME** (mood): words; first clip whose keyword is in it wins; otherwise talk",
+ "not_done": {
+  "blink": "Not done: paintings are flat 800x1200 images with no eye layer. Blink needs a closed-eye overlay per painting (could be made when the new G1 paintings arrive).",
+  "mouth_flap": "Not done for the same reason; the talk bob stands in for it."
+ }
+}

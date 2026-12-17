@@ -1,8672 +1,3086 @@
 {
- "schema": "veilforge.framing/1",
- "generated": "2026-12-17",
- "generated_by": "art/presentation/tools/framing.py",
- "spec": "art/presentation/framing/FRAMING_SPEC.md",
- "snapshot_note": "revamp block = snapshot of cast-revamp/ + variety-sprites/ at generation time; re-run faces.py then framing.py when folders change",
- "screens": {
-  "banner_hero": {
-   "slot": [
-    390,
-    320
-   ],
-   "eye_y": 0.36,
-   "face_h": 0.22,
-   "face_x": 0.5,
-   "code": "src/components/veil/bits.tsx:80 (h-80 header, object-top)",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "detail_header": {
-   "slot": [
-    390,
-    320
-   ],
-   "eye_y": 0.36,
-   "face_h": 0.26,
-   "face_x": 0.5,
-   "code": "detail route header (h-80, object-top)",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "lineup_leader": {
-   "slot": [
-    124,
-    144
-   ],
-   "eye_y": 0.3,
-   "face_h": 0.3,
-   "face_x": 0.5,
-   "code": "src/components/veil/lineup.tsx:75 (slot 0)",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "lineup_member": {
-   "slot": [
-    124,
-    176
-   ],
-   "eye_y": 0.28,
-   "face_h": 0.24,
-   "face_x": 0.5,
-   "code": "src/components/veil/lineup.tsx:75 (slots 1-4)",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "roster_card": {
-   "slot": [
-    120,
-    160
-   ],
-   "eye_y": 0.3,
-   "face_h": 0.28,
-   "face_x": 0.5,
-   "code": "roster / codex grid cards",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "codex_card": {
-   "slot": [
-    120,
-    160
-   ],
-   "eye_y": 0.3,
-   "face_h": 0.28,
-   "face_x": 0.5,
-   "code": "codex grid cards",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "reveal_focus": {
-   "slot": [
-    390,
-    520
-   ],
-   "eye_y": 0.32,
-   "face_h": 0.2,
-   "face_x": 0.5,
-   "code": "summon reveal focus (object-[center_18%])",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "dialogue_portrait": {
-   "slot": [
-    96,
-    96
-   ],
-   "eye_y": 0.42,
-   "face_h": 0.5,
-   "face_x": 0.5,
-   "code": "future dialogue box bust",
-   "anchor": "eye line",
-   "source": "portrait jpg"
-  },
-  "vn_stage": {
-   "stage": "full screen 390x844 / 360x640",
-   "anchor": "feet (animation JSON pivot)",
-   "figure_h": "0.62 of viewport height",
-   "feet_y": "0.94 of viewport height (behind the dialogue box)",
-   "eye_line_max_y": 0.34,
-   "positions_x": {
-    "left": 0.27,
-    "centre": 0.5,
-    "right": 0.73
-   },
-   "max_on_stage": 3,
-   "speaker_z": "speaker above listeners; listeners dim to 70% brightness"
-  },
-  "battle": {
-   "source": "cast-revamp frames (298x201, feet 4 px above bottom)",
-   "anchor": "feet"
-  }
+ "schema": "veilforge.framing/2",
+ "by": "Stagehand, 17 Dec 2026",
+ "target": {
+  "game": "veilforge-game/",
+  "version": "0.10.1",
+  "commit": "13fd501",
+  "note": "Replaces the prototype framing (now in audit/prototype-obsolete/). Measured on local builds of veilforge-game."
  },
- "battle": {
-  "rule": "columns never overlap; same-row neighbours are 2 columns apart; leader nearest the centre; names off the figures",
-  "content_h_ref_px": 192.0,
-  "median_core_ratio": 0.482,
-  "max_core_ratio": 0.978,
-  "layouts": {
-   "390x844": {
-    "viewport": [
-     390,
-     844
-    ],
-    "stage": [
-     366,
-     405.1
-    ],
-    "stage_origin_in_viewport": [
-     12,
-     "below header"
-    ],
-    "margin": 6,
-    "centre_gap": 20,
-    "side_width": 167.0,
-    "column_width": 33.4,
-    "front_feet_y": 316.0,
-    "back_feet_y": 271.4,
-    "figure_h_front": 126.2,
-    "figure_h_back": 113.6,
-    "sprite_scale_front": 0.6573,
-    "median_core_w_px": 60.8,
-    "same_row_pitch": 66.8,
-    "same_row_clearance_px": 6.0,
-    "allies": [
-     {
-      "party_index": 0,
-      "row": "front",
-      "box": [
-       139.6,
-       189.8,
-       33.4,
-       126.2
-      ],
-      "feet": [
-       156.3,
-       316.0
-      ],
-      "sprite_scale": 0.6573,
-      "z": 20
-     },
-     {
-      "party_index": 1,
-      "row": "back",
-      "box": [
-       106.2,
-       157.8,
-       33.4,
-       113.6
-      ],
-      "feet": [
-       122.9,
-       271.4
-      ],
-      "sprite_scale": 0.5916,
-      "z": 10
-     },
-     {
-      "party_index": 2,
-      "row": "front",
-      "box": [
-       72.8,
-       189.8,
-       33.4,
-       126.2
-      ],
-      "feet": [
-       89.5,
-       316.0
-      ],
-      "sprite_scale": 0.6573,
-      "z": 20
-     },
-     {
-      "party_index": 3,
-      "row": "back",
-      "box": [
-       39.4,
-       157.8,
-       33.4,
-       113.6
-      ],
-      "feet": [
-       56.1,
-       271.4
-      ],
-      "sprite_scale": 0.5916,
-      "z": 10
-     },
-     {
-      "party_index": 4,
-      "row": "front",
-      "box": [
-       6.0,
-       189.8,
-       33.4,
-       126.2
-      ],
-      "feet": [
-       22.7,
-       316.0
-      ],
-      "sprite_scale": 0.6573,
-      "z": 20
-     }
-    ],
-    "enemies": [
-     {
-      "party_index": 0,
-      "row": "front",
-      "box": [
-       193.0,
-       189.8,
-       33.4,
-       126.2
-      ],
-      "feet": [
-       209.7,
-       316.0
-      ],
-      "sprite_scale": 0.6573,
-      "z": 20
-     },
-     {
-      "party_index": 1,
-      "row": "back",
-      "box": [
-       226.4,
-       157.8,
-       33.4,
-       113.6
-      ],
-      "feet": [
-       243.1,
-       271.4
-      ],
-      "sprite_scale": 0.5916,
-      "z": 10
-     },
-     {
-      "party_index": 2,
-      "row": "front",
-      "box": [
-       259.8,
-       189.8,
-       33.4,
-       126.2
-      ],
-      "feet": [
-       276.5,
-       316.0
-      ],
-      "sprite_scale": 0.6573,
-      "z": 20
-     },
-     {
-      "party_index": 3,
-      "row": "back",
-      "box": [
-       293.2,
-       157.8,
-       33.4,
-       113.6
-      ],
-      "feet": [
-       309.9,
-       271.4
-      ],
-      "sprite_scale": 0.5916,
-      "z": 10
-     },
-     {
-      "party_index": 4,
-      "row": "front",
-      "box": [
-       326.6,
-       189.8,
-       33.4,
-       126.2
-      ],
-      "feet": [
-       343.3,
-       316.0
-      ],
-      "sprite_scale": 0.6573,
-      "z": 20
-     }
-    ]
+ "coordinates": {
+  "stage": "Every screen is a stage 900 units tall. Width G.W = 900 * screenWidth / screenHeight. x/y in this file are stage units unless they say px.",
+  "orientation": "Always landscape. On an upright phone the page is turned on its side, so 390x844 plays as 844x390 and 360x640 plays as 640x360.",
+  "viewports_checked": {
+   "844x390": {
+    "stage_W": 1948,
+    "px_per_unit": 0.4333
    },
-   "360x640": {
-    "viewport": [
-     360,
-     640
-    ],
-    "stage": [
-     336,
-     307.2
-    ],
-    "stage_origin_in_viewport": [
-     12,
-     "below header"
-    ],
-    "margin": 6,
-    "centre_gap": 20,
-    "side_width": 152.0,
-    "column_width": 30.4,
-    "front_feet_y": 239.6,
-    "back_feet_y": 205.8,
-    "figure_h_front": 113.7,
-    "figure_h_back": 102.3,
-    "sprite_scale_front": 0.5922,
-    "median_core_w_px": 54.8,
-    "same_row_pitch": 60.8,
-    "same_row_clearance_px": 6.0,
-    "allies": [
-     {
-      "party_index": 0,
-      "row": "front",
-      "box": [
-       127.6,
-       125.9,
-       30.4,
-       113.7
-      ],
-      "feet": [
-       142.8,
-       239.6
-      ],
-      "sprite_scale": 0.5922,
-      "z": 20
-     },
-     {
-      "party_index": 1,
-      "row": "back",
-      "box": [
-       97.2,
-       103.5,
-       30.4,
-       102.3
-      ],
-      "feet": [
-       112.4,
-       205.8
-      ],
-      "sprite_scale": 0.533,
-      "z": 10
-     },
-     {
-      "party_index": 2,
-      "row": "front",
-      "box": [
-       66.8,
-       125.9,
-       30.4,
-       113.7
-      ],
-      "feet": [
-       82.0,
-       239.6
-      ],
-      "sprite_scale": 0.5922,
-      "z": 20
-     },
-     {
-      "party_index": 3,
-      "row": "back",
-      "box": [
-       36.4,
-       103.5,
-       30.4,
-       102.3
-      ],
-      "feet": [
-       51.6,
-       205.8
-      ],
-      "sprite_scale": 0.533,
-      "z": 10
-     },
-     {
-      "party_index": 4,
-      "row": "front",
-      "box": [
-       6.0,
-       125.9,
-       30.4,
-       113.7
-      ],
-      "feet": [
-       21.2,
-       239.6
-      ],
-      "sprite_scale": 0.5922,
-      "z": 20
-     }
-    ],
-    "enemies": [
-     {
-      "party_index": 0,
-      "row": "front",
-      "box": [
-       178.0,
-       125.9,
-       30.4,
-       113.7
-      ],
-      "feet": [
-       193.2,
-       239.6
-      ],
-      "sprite_scale": 0.5922,
-      "z": 20
-     },
-     {
-      "party_index": 1,
-      "row": "back",
-      "box": [
-       208.4,
-       103.5,
-       30.4,
-       102.3
-      ],
-      "feet": [
-       223.6,
-       205.8
-      ],
-      "sprite_scale": 0.533,
-      "z": 10
-     },
-     {
-      "party_index": 2,
-      "row": "front",
-      "box": [
-       238.8,
-       125.9,
-       30.4,
-       113.7
-      ],
-      "feet": [
-       254.0,
-       239.6
-      ],
-      "sprite_scale": 0.5922,
-      "z": 20
-     },
-     {
-      "party_index": 3,
-      "row": "back",
-      "box": [
-       269.2,
-       103.5,
-       30.4,
-       102.3
-      ],
-      "feet": [
-       284.4,
-       205.8
-      ],
-      "sprite_scale": 0.533,
-      "z": 10
-     },
-     {
-      "party_index": 4,
-      "row": "front",
-      "box": [
-       299.6,
-       125.9,
-       30.4,
-       113.7
-      ],
-      "feet": [
-       314.8,
-       239.6
-      ],
-      "sprite_scale": 0.5922,
-      "z": 20
-     }
-    ]
+   "740x360": {
+    "stage_W": 1850,
+    "px_per_unit": 0.4
+   },
+   "640x360": {
+    "stage_W": 1600,
+    "px_per_unit": 0.4
    }
   }
+ },
+ "paintings": {
+  "code": "veilforge-game/src/view/places.js:19 person(id,o)",
+  "texture": "<id>.full, 800x1200 (dist/art/<id>.js). Authoring size for new paintings (G1): 1152x1728 in art/paintings/<id>/full.jpg",
+  "rule": "w = max(o.w*1.12, 900*aspect*1.02); h = w/aspect; top y = clamp(o.fy - face[1]/100*h, 900-h, 0). Drawn in a slanted frame: slant 0.16, side margin 0.085 of the width.",
+  "face": "byId[id].face = [x%, y%] eye line of the picture (data.js u(...) last argument). Only y is used for placement.",
+  "ignored_options": {
+   "dy": "multiplied by 0, so stand() bob (app.js:118) never shows",
+   "flip": "vn.js passes flip for the right slot but person() never reads it"
+  },
+  "safe_area_for_new_paintings": {
+   "eye_line_pct": [
+    18,
+    30
+   ],
+   "head_top_pct_min": 4,
+   "keep_face_x_pct": [
+    30,
+    70
+   ],
+   "keep_weapon_and_hands_above_pct": 75,
+   "why": "At 844x390 a slot painting is about 1145 units tall, so the bottom ~21% falls below the screen and the dialogue box covers the next ~25%. The slanted frame trims about 8.5% + 8% at the top and bottom corners."
+  },
+  "slots": {
+   "vn": {
+    "code": "src/view/vn.js:17",
+    "x_frac": {
+     "left": 0.28,
+     "right": 0.72,
+     "alone": 0.5
+    },
+    "fy": 265,
+    "w": "G.W*0.35*(1+lit*0.03)",
+    "enter": "slides in from 200 units outside the slot, alpha 0 to 1",
+    "speaker": "lit 1, listener tint 0.42",
+    "z": "listener first, speaker on top"
+   },
+   "hub": {
+    "code": "src/view/hub.js:10",
+    "fy": 255,
+    "w": "G.W*0.33",
+    "who": "squad leader"
+   },
+   "roster": {
+    "code": "src/view/app.js:118 stand()",
+    "x_frac": 0.83,
+    "fy": 270,
+    "w": "G.W*0.34"
+   },
+   "detail": {
+    "code": "src/view/app.js:118 stand()",
+    "x_frac": 0.78,
+    "fy": 270,
+    "w": "G.W*0.34"
+   }
+  },
+  "story_rule": "Scenes show paintings only. Anyone without a painting speaks by name. Never put pixel sprites in a scene (AGENTS.md, vn.js)."
+ },
+ "battle": {
+  "code": {
+   "form": "src/view/fight.js:4 FORM",
+   "pos_size": "src/view/fight.js:13 pos(), size(u)=3.1+y*0.0017",
+   "bars_gl": "src/view/fight.js:65 by = y - size*62",
+   "chips_dom": "src/view/fight.js:40 .elb/.over top = y - size*62",
+   "sprite": "src/view/sprite.js:12-14 spr(), FW 112 FH 84"
+  },
+  "rows": "Two rows per side. Front row feet y 632-640, back row y 455-480. x is 0..1 of G.W, enemy side mirrored (1-x).",
+  "cells": {
+   "game_now": {
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ]
+   },
+   "authoring_G7": {
+    "cell": [
+     512,
+     384
+    ],
+    "feet": [
+     210,
+     346
+    ],
+    "packed_to": [
+     384,
+     288
+    ]
+   },
+   "code_drawn": {
+    "cell": [
+     112,
+     84
+    ],
+    "feet": [
+     46,
+     76
+    ]
+   }
+  },
+  "sheet_rows": {
+   "idle": 6,
+   "walk": 8,
+   "atk": 7,
+   "cast": 6,
+   "cast2": 6,
+   "ult": 8,
+   "hurt": 3,
+   "ko": 6
+  },
+  "scale": "on screen one 256-cell pixel = 112*size/256 units: 1.83 (front row), 1.69 (back row)",
+  "measured": {
+   "844x390": {
+    "front_spacing_units": 302,
+    "back_to_front_offset_units": 146,
+    "panel_top_units": 674,
+    "front_feet_to_panel_units": 34,
+    "bars_crossing_back_row_now": 4
+   },
+   "740x360": {
+    "front_spacing_units": 287,
+    "back_to_front_offset_units": 139,
+    "panel_top_units": 657,
+    "front_feet_to_panel_units": 17,
+    "bars_crossing_back_row_now": 4
+   },
+   "640x360": {
+    "front_spacing_units": 248,
+    "back_to_front_offset_units": 120,
+    "panel_top_units": 657,
+    "front_feet_to_panel_units": 17,
+    "bars_crossing_back_row_now": 5
+   }
+  },
+  "limits_for_sprites": {
+   "idle_body_width_max": {
+    "cell_256": 120,
+    "cell_512": 240,
+    "why": "front-row fighters touch at 640x360 above ~135 px (256 cell); keep a gap"
+   },
+   "head_top_min_y": {
+    "cell_256": 30,
+    "cell_512": 60,
+    "why": "HP bar line sits 141 px (256 cell) above the feet"
+   },
+   "weapons": "may leave these limits in atk/cast/ult, not in idle/walk/hurt"
+  },
+  "z_order": [
+   "background + weather (weather.js air)",
+   "back row, left to right",
+   "front row",
+   "bars and chips (always on top)",
+   "toasts (#tot, skin.css:66, top 23%)",
+   "bottom panel"
+  ],
+  "proposal": "See issue: front-row bars under the feet and front row lifted 25 units (or to panel top - 42), so no bar crosses a back-row body.",
+  "FORM_read_from_code": {
+   "1": [
+    [
+     0.3,
+     600
+    ]
+   ],
+   "2": [
+    [
+     0.37,
+     632
+    ],
+    [
+     0.2,
+     480
+    ]
+   ],
+   "3": [
+    [
+     0.39,
+     636
+    ],
+    [
+     0.255,
+     462
+    ],
+    [
+     0.12,
+     636
+    ]
+   ],
+   "4": [
+    [
+     0.4,
+     640
+    ],
+    [
+     0.21,
+     640
+    ],
+    [
+     0.31,
+     455
+    ],
+    [
+     0.12,
+     455
+    ]
+   ],
+   "5": [
+    [
+     0.41,
+     640
+    ],
+    [
+     0.255,
+     640
+    ],
+    [
+     0.335,
+     455
+    ],
+    [
+     0.178,
+     455
+    ],
+    [
+     0.1,
+     640
+    ]
+   ]
+  }
+ },
+ "z_bands": {
+  "stage_bg": 0,
+  "weather_back": 10,
+  "back_row": 20,
+  "front_row": 30,
+  "weather_front": 40,
+  "bars_chips": 50,
+  "toasts": 60,
+  "hud_panel": 70,
+  "modal": 90
  },
  "characters": {
   "nyxara": {
    "name": "Nyxara Mikazuki",
-   "portrait": {
-    "file": "public/veilforge/nyxara.jpg",
+   "rarity": "LR",
+   "element": "void",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/nyxara",
+   "presentation_folder": "art/presentation/animations/nyxara",
+   "painting": {
+    "texture": "nyxara.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     444,
-     277,
-     357,
-     357
+     55.0,
+     24.0
     ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      97,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0561,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      12.4
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      97,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0561,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      12.4
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      110,
-      81,
-      1025,
-      1190
-     ],
-     "norm": [
-      0.0955,
-      0.0469,
-      0.8898,
-      0.6887
-     ],
-     "object_position": [
-      86.5,
-      15.0
-     ],
-     "zoom": 1.124,
-     "clamped": []
-    },
-    "lineup_member": {
-     "px": [
-      98,
-      21,
-      1048,
-      1488
-     ],
-     "norm": [
-      0.0851,
-      0.0122,
-      0.9097,
-      0.8611
-     ],
-     "object_position": [
-      94.7,
-      8.8
-     ],
-     "zoom": 1.099,
-     "clamped": []
-    },
-    "roster_card": {
-     "px": [
-      144,
-      55,
-      956,
-      1275
-     ],
-     "norm": [
-      0.125,
-      0.0318,
-      0.8299,
-      0.7378
-     ],
-     "object_position": [
-      73.8,
-      12.2
-     ],
-     "zoom": 1.205,
-     "clamped": []
-    },
-    "codex_card": {
-     "px": [
-      144,
-      55,
-      956,
-      1275
-     ],
-     "norm": [
-      0.125,
-      0.0318,
-      0.8299,
-      0.7378
-     ],
-     "object_position": [
-      73.8,
-      12.2
-     ],
-     "zoom": 1.205,
-     "clamped": []
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      266,
-      138,
-      714,
-      714
-     ],
-     "norm": [
-      0.2309,
-      0.0799,
-      0.6198,
-      0.4132
-     ],
-     "object_position": [
-      60.6,
-      13.6
-     ],
-     "zoom": 1.613,
-     "clamped": []
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/nyxara/frames",
+    "sheet": "s-nyxara",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     38,
+     25,
+     162,
+     172
+    ],
+    "idle_width_px": 124,
+    "head_above_feet_px": 148,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     70,
+     4,
+     228,
+     197
+    ],
     "pivot_px": [
      146.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     3.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/nyxara/nyxara-story.json",
-    "frame": [
-     340,
-     426
-    ],
-    "pivot": [
-     155.6,
-     422
-    ],
-    "eye_line_y": 74.6,
-    "dialogue_bust": {
-     "x": 117,
-     "y": 18,
-     "w": 133,
-     "h": 142
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "kael": {
    "name": "Homura Infernum",
-   "portrait": {
-    "file": "public/veilforge/kael.jpg",
+   "rarity": "UR",
+   "element": "fire",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/kael",
+   "presentation_folder": "art/presentation/animations/kael",
+   "painting": {
+    "texture": "kael.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     440,
-     180,
-     250,
-     250
+     43.0,
+     19.0
     ],
-    "face_source": "manual",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      0,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      0,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      206,
-      42,
-      718,
-      833
-     ],
-     "norm": [
-      0.1788,
-      0.0243,
-      0.6233,
-      0.4821
-     ],
-     "object_position": [
-      47.5,
-      4.8
-     ],
-     "zoom": 1.605,
-     "clamped": []
-    },
-    "lineup_member": {
-     "px": [
-      198,
-      1,
-      734,
-      1042
-     ],
-     "norm": [
-      0.1719,
-      0.0006,
-      0.6372,
-      0.603
-     ],
-     "object_position": [
-      47.4,
-      0.1
-     ],
-     "zoom": 1.57,
-     "clamped": []
-    },
-    "roster_card": {
-     "px": [
-      230,
-      25,
-      670,
-      893
-     ],
-     "norm": [
-      0.1997,
-      0.0145,
-      0.5816,
-      0.5168
-     ],
-     "object_position": [
-      47.7,
-      3.0
-     ],
-     "zoom": 1.72,
-     "clamped": []
-    },
-    "codex_card": {
-     "px": [
-      230,
-      25,
-      670,
-      893
-     ],
-     "norm": [
-      0.1997,
-      0.0145,
-      0.5816,
-      0.5168
-     ],
-     "object_position": [
-      47.7,
-      3.0
-     ],
-     "zoom": 1.72,
-     "clamped": []
-    },
-    "reveal_focus": {
-     "px": [
-      96,
-      0,
-      938,
-      1250
-     ],
-     "norm": [
-      0.0833,
-      0.0,
-      0.8142,
-      0.7234
-     ],
-     "object_position": [
-      44.9,
-      0.0
-     ],
-     "zoom": 1.229,
-     "clamped": [
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      315,
-      82,
-      500,
-      500
-     ],
-     "norm": [
-      0.2734,
-      0.0475,
-      0.434,
-      0.2894
-     ],
-     "object_position": [
-      48.3,
-      6.7
-     ],
-     "zoom": 2.304,
-     "clamped": []
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/kael/frames",
+    "sheet": "s-kael",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     61,
+     25,
+     153,
+     172
+    ],
+    "idle_width_px": 92,
+    "head_above_feet_px": 148,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     81,
+     5,
+     216,
+     197
+    ],
     "pivot_px": [
      136.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     13.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/kael/kael-story.json",
-    "frame": [
-     345,
-     426
-    ],
-    "pivot": [
-     220.0,
-     422
-    ],
-    "eye_line_y": 73.0,
-    "dialogue_bust": {
-     "x": 130,
-     "y": 34,
-     "w": 87,
-     "h": 98
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "tilted face in heavy shadow; eye/mouth overlays did not read cleanly in the check, so blink and mouth flap are off (bob only)"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "seraphine": {
    "name": "Seraphine Shion",
-   "portrait": {
-    "file": "public/veilforge/seraphine.jpg",
+   "rarity": "UR",
+   "element": "grass",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/seraphine",
+   "presentation_folder": "art/presentation/animations/seraphine",
+   "painting": {
+    "texture": "seraphine.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     340,
-     250,
-     445,
-     445
+     48.0,
+     27.0
     ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      110,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0637,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      14.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      110,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0637,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      14.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      49,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0284,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      12.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      0,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      118,
-      76,
-      890,
-      890
-     ],
-     "norm": [
-      0.1024,
-      0.044,
-      0.7726,
-      0.515
-     ],
-     "object_position": [
-      44.8,
-      9.1
-     ],
-     "zoom": 1.294,
-     "clamped": []
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/seraphine/frames",
+    "sheet": "s-seraphine",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     45,
+     30,
+     152,
+     172
+    ],
+    "idle_width_px": 107,
+    "head_above_feet_px": 143,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     51,
+     7,
+     246,
+     197
+    ],
     "pivot_px": [
      160.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -11.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/seraphine/seraphine-story.json",
-    "frame": [
-     321,
-     426
-    ],
-    "pivot": [
-     155.7,
-     422
-    ],
-    "eye_line_y": 94.2,
-    "dialogue_bust": {
-     "x": 109,
-     "y": 47,
-     "w": 112,
-     "h": 118
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "vorr": {
    "name": "Vorr",
-   "portrait": {
-    "file": "public/veilforge/vorr.jpg",
+   "rarity": "UR",
+   "element": "storm",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/vorr",
+   "presentation_folder": "art/presentation/animations/vorr",
+   "painting": {
+    "texture": "vorr.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     480,
-     330,
-     300,
-     300
+     56.0,
+     27.0
     ],
-    "face_source": "manual",
-    "head_top_cut": true,
-    "redraw": true,
-    "fixed_file": "art/presentation/assets/portraits/vorr.jpg",
-    "fixed_pad_top": 207
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      125,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0723,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      15.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       332,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.1716,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       33.5
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "detail_header": {
-     "px": [
-      0,
-      125,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0723,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      15.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       332,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.1716,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       33.5
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "lineup_leader": {
-     "px": [
-      199,
-      165,
-      861,
-      1000
-     ],
-     "norm": [
-      0.1727,
-      0.0955,
-      0.7474,
-      0.5787
-     ],
-     "object_position": [
-      68.6,
-      22.7
-     ],
-     "zoom": 1.338,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       199,
-       372,
-       861,
-       1000
-      ],
-      "norm": [
-       0.1727,
-       0.1922,
-       0.7474,
-       0.5168
-      ],
-      "object_position": [
-       68.6,
-       39.8
-      ],
-      "zoom": 1.338,
-      "clamped": []
-     }
-    },
-    "lineup_member": {
-     "px": [
-      190,
-      115,
-      881,
-      1250
-     ],
-     "norm": [
-      0.1649,
-      0.0666,
-      0.7648,
-      0.7234
-     ],
-     "object_position": [
-      69.9,
-      24.1
-     ],
-     "zoom": 1.308,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       190,
-       322,
-       881,
-       1250
-      ],
-      "norm": [
-       0.1649,
-       0.1664,
-       0.7648,
-       0.646
-      ],
-      "object_position": [
-       69.9,
-       47.0
-      ],
-      "zoom": 1.308,
-      "clamped": []
-     }
-    },
-    "roster_card": {
-     "px": [
-      228,
-      144,
-      804,
-      1071
-     ],
-     "norm": [
-      0.1979,
-      0.0833,
-      0.6979,
-      0.6198
-     ],
-     "object_position": [
-      65.5,
-      21.9
-     ],
-     "zoom": 1.434,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       228,
-       351,
-       804,
-       1071
-      ],
-      "norm": [
-       0.1979,
-       0.1814,
-       0.6979,
-       0.5535
-      ],
-      "object_position": [
-       65.5,
-       40.6
-      ],
-      "zoom": 1.434,
-      "clamped": []
-     }
-    },
-    "codex_card": {
-     "px": [
-      228,
-      144,
-      804,
-      1071
-     ],
-     "norm": [
-      0.1979,
-      0.0833,
-      0.6979,
-      0.6198
-     ],
-     "object_position": [
-      65.5,
-      21.9
-     ],
-     "zoom": 1.434,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       228,
-       351,
-       804,
-       1071
-      ],
-      "norm": [
-       0.1979,
-       0.1814,
-       0.6979,
-       0.5535
-      ],
-      "object_position": [
-       65.5,
-       40.6
-      ],
-      "zoom": 1.434,
-      "clamped": []
-     }
-    },
-    "reveal_focus": {
-     "px": [
-      27,
-      0,
-      1125,
-      1500
-     ],
-     "norm": [
-      0.0234,
-      0.0,
-      0.9766,
-      0.8681
-     ],
-     "object_position": [
-      100.0,
-      0.0
-     ],
-     "zoom": 1.024,
-     "clamped": [
-      "right",
-      "top"
-     ],
-     "fixed": {
-      "px": [
-       27,
-       192,
-       1125,
-       1500
-      ],
-      "norm": [
-       0.0234,
-       0.0992,
-       0.9766,
-       0.7752
-      ],
-      "object_position": [
-       100.0,
-       44.1
-      ],
-      "zoom": 1.024,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "dialogue_portrait": {
-     "px": [
-      330,
-      213,
-      600,
-      600
-     ],
-     "norm": [
-      0.2865,
-      0.1233,
-      0.5208,
-      0.3472
-     ],
-     "object_position": [
-      59.8,
-      18.9
-     ],
-     "zoom": 1.92,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       330,
-       420,
-       600,
-       600
-      ],
-      "norm": [
-       0.2865,
-       0.2171,
-       0.5208,
-       0.3101
-      ],
-      "object_position": [
-       59.8,
-       31.5
-      ],
-      "zoom": 1.92,
-      "clamped": []
-     }
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/vorr/frames",
+    "sheet": "s-vorr",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     41,
+     27,
+     159,
+     172
+    ],
+    "idle_width_px": 118,
+    "head_above_feet_px": 146,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     67,
+     6,
+     231,
+     197
+    ],
     "pivot_px": [
      125.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     24.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/vorr/vorr-story.json",
-    "frame": [
-     328,
-     426
-    ],
-    "pivot": [
-     95.8,
-     422
-    ],
-    "eye_line_y": 76.2,
-    "dialogue_bust": {
-     "x": 113,
-     "y": 26,
-     "w": 108,
-     "h": 127
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "oni face: eyes and mouth not clear enough at this size; talk = bob only"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "mira": {
    "name": "Mizuki",
-   "portrait": {
-    "file": "public/veilforge/mira.jpg",
+   "rarity": "SSR",
+   "element": "water",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/mira",
+   "presentation_folder": "art/presentation/animations/mira",
+   "painting": {
+    "texture": "mira.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     446,
-     215,
-     336,
-     336
+     51.0,
+     19.0
     ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      26,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.015,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      3.3
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      26,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.015,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      3.3
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      132,
-      30,
-      964,
-      1120
-     ],
-     "norm": [
-      0.1146,
-      0.0174,
-      0.8368,
-      0.6481
-     ],
-     "object_position": [
-      70.3,
-      5.0
-     ],
-     "zoom": 1.194,
-     "clamped": []
-    },
-    "lineup_member": {
-     "px": [
-      121,
-      0,
-      986,
-      1400
-     ],
-     "norm": [
-      0.105,
-      0.0,
-      0.8559,
-      0.8102
-     ],
-     "object_position": [
-      72.9,
-      0.0
-     ],
-     "zoom": 1.168,
-     "clamped": [
-      "top"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      164,
-      6,
-      900,
-      1200
-     ],
-     "norm": [
-      0.1424,
-      0.0035,
-      0.7812,
-      0.6944
-     ],
-     "object_position": [
-      65.1,
-      1.2
-     ],
-     "zoom": 1.28,
-     "clamped": []
-    },
-    "codex_card": {
-     "px": [
-      164,
-      6,
-      900,
-      1200
-     ],
-     "norm": [
-      0.1424,
-      0.0035,
-      0.7812,
-      0.6944
-     ],
-     "object_position": [
-      65.1,
-      1.2
-     ],
-     "zoom": 1.28,
-     "clamped": []
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      278,
-      84,
-      672,
-      672
-     ],
-     "norm": [
-      0.2413,
-      0.0486,
-      0.5833,
-      0.3889
-     ],
-     "object_position": [
-      57.9,
-      8.0
-     ],
-     "zoom": 1.714,
-     "clamped": []
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/mira/frames",
+    "sheet": "s-mira",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     50,
+     23,
+     146,
+     172
+    ],
+    "idle_width_px": 96,
+    "head_above_feet_px": 150,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     67,
+     4,
+     231,
+     197
+    ],
     "pivot_px": [
      150.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -1.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/mira/mira-story.json",
-    "frame": [
-     294,
-     426
-    ],
-    "pivot": [
-     119.2,
-     422
-    ],
-    "eye_line_y": 87.2,
-    "dialogue_bust": {
-     "x": 102,
-     "y": 30,
-     "w": 135,
-     "h": 143
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "rook": {
    "name": "Shiden",
-   "portrait": {
-    "file": "public/veilforge/rook.jpg",
+   "rarity": "SSR",
+   "element": "storm",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/rook",
+   "presentation_folder": "art/presentation/animations/rook",
+   "painting": {
+    "texture": "rook.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     306,
-     168,
-     474,
-     474
+     49.0,
+     22.0
     ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      41,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0237,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      5.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      41,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0237,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      5.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      0,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      0,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      69,
-      0,
-      948,
-      948
-     ],
-     "norm": [
-      0.0599,
-      0.0,
-      0.8229,
-      0.5486
-     ],
-     "object_position": [
-      33.8,
-      0.0
-     ],
-     "zoom": 1.215,
-     "clamped": [
-      "top"
-     ]
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/rook/frames",
+    "sheet": "s-rook",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     65,
+     25,
+     161,
+     172
+    ],
+    "idle_width_px": 96,
+    "head_above_feet_px": 148,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     55,
+     4,
+     242,
+     197
+    ],
     "pivot_px": [
      118.5,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     30.5,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/rook/rook-story.json",
-    "frame": [
-     334,
-     426
-    ],
-    "pivot": [
-     196.5,
-     422
-    ],
-    "eye_line_y": 78.9,
-    "dialogue_bust": {
-     "x": 85,
-     "y": 20,
-     "w": 140,
-     "h": 148
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "masked lower face: no mouth flap"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "lunette": {
    "name": "Kohaku",
-   "portrait": {
-    "file": "public/veilforge/lunette.jpg",
+   "rarity": "SSR",
+   "element": "grass",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/lunette",
+   "presentation_folder": "art/presentation/animations/lunette",
+   "painting": {
+    "texture": "lunette.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     468,
-     352,
-     366,
-     366
+     56.0,
+     30.0
     ],
-    "face_source": "detector",
-    "head_top_cut": true,
-    "redraw": true,
-    "fixed_file": "art/presentation/assets/portraits/lunette.jpg",
-    "fixed_pad_top": 207
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      176,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1019,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      22.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       383,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.1979,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       38.7
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "detail_header": {
-     "px": [
-      0,
-      176,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1019,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      22.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       383,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.1979,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       38.7
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "lineup_leader": {
-     "px": [
-      101,
-      151,
-      1051,
-      1220
-     ],
-     "norm": [
-      0.0877,
-      0.0874,
-      0.9123,
-      0.706
-     ],
-     "object_position": [
-      100.0,
-      29.7
-     ],
-     "zoom": 1.097,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       101,
-       358,
-       1051,
-       1220
-      ],
-      "norm": [
-       0.0877,
-       0.185,
-       0.9123,
-       0.6305
-      ],
-      "object_position": [
-       100.0,
-       50.0
-      ],
-      "zoom": 1.097,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "lineup_member": {
-     "px": [
-      78,
-      90,
-      1074,
-      1525
-     ],
-     "norm": [
-      0.0677,
-      0.0521,
-      0.9323,
-      0.8825
-     ],
-     "object_position": [
-      100.0,
-      44.2
-     ],
-     "zoom": 1.072,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       78,
-       297,
-       1074,
-       1525
-      ],
-      "norm": [
-       0.0677,
-       0.1535,
-       0.9323,
-       0.7881
-      ],
-      "object_position": [
-       100.0,
-       72.4
-      ],
-      "zoom": 1.072,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "roster_card": {
-     "px": [
-      161,
-      125,
-      980,
-      1307
-     ],
-     "norm": [
-      0.1398,
-      0.0723,
-      0.8507,
-      0.7564
-     ],
-     "object_position": [
-      93.7,
-      29.6
-     ],
-     "zoom": 1.175,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       161,
-       332,
-       980,
-       1307
-      ],
-      "norm": [
-       0.1398,
-       0.1716,
-       0.8507,
-       0.6755
-      ],
-      "object_position": [
-       93.7,
-       52.8
-      ],
-      "zoom": 1.175,
-      "clamped": []
-     }
-    },
-    "codex_card": {
-     "px": [
-      161,
-      125,
-      980,
-      1307
-     ],
-     "norm": [
-      0.1398,
-      0.0723,
-      0.8507,
-      0.7564
-     ],
-     "object_position": [
-      93.7,
-      29.6
-     ],
-     "zoom": 1.175,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       161,
-       332,
-       980,
-       1307
-      ],
-      "norm": [
-       0.1398,
-       0.1716,
-       0.8507,
-       0.6755
-      ],
-      "object_position": [
-       93.7,
-       52.8
-      ],
-      "zoom": 1.175,
-      "clamped": []
-     }
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      25,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0145,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      13.1
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       232,
-       1152,
-       1536
-      ],
-      "norm": [
-       0.0,
-       0.1199,
-       1.0,
-       0.7938
-      ],
-      "object_position": [
-       50.0,
-       58.2
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "dialogue_portrait": {
-     "px": [
-      285,
-      209,
-      732,
-      732
-     ],
-     "norm": [
-      0.2474,
-      0.1209,
-      0.6354,
-      0.4236
-     ],
-     "object_position": [
-      67.9,
-      21.0
-     ],
-     "zoom": 1.574,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       285,
-       416,
-       732,
-       732
-      ],
-      "norm": [
-       0.2474,
-       0.215,
-       0.6354,
-       0.3783
-      ],
-      "object_position": [
-       67.9,
-       34.6
-      ],
-      "zoom": 1.574,
-      "clamped": []
-     }
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/lunette/frames",
+    "sheet": "s-lunette",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     42,
+     24,
+     145,
+     172
+    ],
+    "idle_width_px": 103,
+    "head_above_feet_px": 149,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     55,
+     17,
+     242,
+     197
+    ],
     "pivot_px": [
      106.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     43.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/lunette/lunette-story.json",
-    "frame": [
-     338,
-     426
-    ],
-    "pivot": [
-     107.2,
-     422
-    ],
-    "eye_line_y": 103.2,
-    "dialogue_bust": {
-     "x": 95,
-     "y": 48,
-     "w": 130,
-     "h": 138
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "jin": {
    "name": "Jin Kurogane",
-   "portrait": {
-    "file": "public/veilforge/jin.jpg",
+   "rarity": "SSR",
+   "element": "fire",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/jin",
+   "presentation_folder": "art/presentation/animations/jin",
+   "painting": {
+    "texture": "jin.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     420,
-     330,
-     340,
-     340
+     49.0,
+     25.0
     ],
-    "face_source": "manual",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      143,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0828,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      18.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      143,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0828,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      18.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      102,
-      143,
-      976,
-      1133
-     ],
-     "norm": [
-      0.0885,
-      0.0828,
-      0.8472,
-      0.6557
-     ],
-     "object_position": [
-      58.0,
-      24.0
-     ],
-     "zoom": 1.18,
-     "clamped": []
-    },
-    "lineup_member": {
-     "px": [
-      91,
-      86,
-      998,
-      1417
-     ],
-     "norm": [
-      0.079,
-      0.0498,
-      0.8663,
-      0.82
-     ],
-     "object_position": [
-      59.1,
-      27.7
-     ],
-     "zoom": 1.154,
-     "clamped": []
-    },
-    "roster_card": {
-     "px": [
-      135,
-      119,
-      911,
-      1214
-     ],
-     "norm": [
-      0.1172,
-      0.0689,
-      0.7908,
-      0.7025
-     ],
-     "object_position": [
-      55.8,
-      23.1
-     ],
-     "zoom": 1.265,
-     "clamped": []
-    },
-    "codex_card": {
-     "px": [
-      135,
-      119,
-      911,
-      1214
-     ],
-     "norm": [
-      0.1172,
-      0.0689,
-      0.7908,
-      0.7025
-     ],
-     "object_position": [
-      55.8,
-      23.1
-     ],
-     "zoom": 1.265,
-     "clamped": []
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      250,
-      197,
-      680,
-      680
-     ],
-     "norm": [
-      0.217,
-      0.114,
-      0.5903,
-      0.3935
-     ],
-     "object_position": [
-      53.0,
-      18.8
-     ],
-     "zoom": 1.694,
-     "clamped": []
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/jin/frames",
+    "sheet": "s-jin",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     29,
+     26,
+     150,
+     172
+    ],
+    "idle_width_px": 121,
+    "head_above_feet_px": 147,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     80,
+     4,
+     217,
+     197
+    ],
     "pivot_px": [
      169.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -20.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/jin/jin-story.json",
-    "frame": [
-     348,
-     426
-    ],
-    "pivot": [
-     140.7,
-     422
-    ],
-    "eye_line_y": 84.1,
-    "dialogue_bust": {
-     "x": 139,
-     "y": 46,
-     "w": 90,
-     "h": 96
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "eyes under hat shadow and bangs: blink did not read, so off; mouth flap kept (weak)"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "halden": {
    "name": "Garan",
-   "portrait": {
-    "file": "public/veilforge/halden.jpg",
+   "rarity": "SSR",
+   "element": "grass",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/halden",
+   "presentation_folder": "art/presentation/animations/halden",
+   "painting": {
+    "texture": "halden.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     410,
-     280,
-     420,
-     420
+     48.0,
+     22.0
     ],
-    "face_source": "manual",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      129,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0747,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      16.4
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      129,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0747,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      16.4
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      68,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0394,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      17.3
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      11,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0064,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      12.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      27,
-      19,
-      1125,
-      1500
-     ],
-     "norm": [
-      0.0234,
-      0.011,
-      0.9766,
-      0.8681
-     ],
-     "object_position": [
-      100.0,
-      8.3
-     ],
-     "zoom": 1.024,
-     "clamped": [
-      "right"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      27,
-      19,
-      1125,
-      1500
-     ],
-     "norm": [
-      0.0234,
-      0.011,
-      0.9766,
-      0.8681
-     ],
-     "object_position": [
-      100.0,
-      8.3
-     ],
-     "zoom": 1.024,
-     "clamped": [
-      "right"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      200,
-      116,
-      840,
-      840
-     ],
-     "norm": [
-      0.1736,
-      0.0671,
-      0.7292,
-      0.4861
-     ],
-     "object_position": [
-      64.1,
-      13.1
-     ],
-     "zoom": 1.371,
-     "clamped": []
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/halden/frames",
+    "sheet": "s-halden",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     54,
+     24,
+     147,
+     172
+    ],
+    "idle_width_px": 93,
+    "head_above_feet_px": 149,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     64,
+     4,
+     234,
+     197
+    ],
     "pivot_px": [
      160.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -11.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/halden/halden-story.json",
-    "frame": [
-     325,
-     426
-    ],
-    "pivot": [
-     99.4,
-     422
-    ],
-    "eye_line_y": 56.7,
-    "dialogue_bust": {
-     "x": 115,
-     "y": 16,
-     "w": 96,
-     "h": 102
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "brine": {
    "name": "Kairi",
-   "portrait": {
-    "file": "public/veilforge/brine.jpg",
+   "rarity": "SR",
+   "element": "water",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/brine",
+   "presentation_folder": "art/presentation/animations/brine",
+   "painting": {
+    "texture": "brine.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     333,
-     298,
-     496,
-     496
+     51.0,
+     29.0
     ],
-    "face_source": "detector",
-    "head_top_cut": true,
-    "redraw": true,
-    "fixed_file": "art/presentation/assets/portraits/brine.jpg",
-    "fixed_pad_top": 207
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      181,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1047,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      23.1
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       388,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.2005,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       39.2
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "detail_header": {
-     "px": [
-      0,
-      181,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1047,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      23.1
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       388,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.2005,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       39.2
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      120,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0694,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      30.7
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       327,
-       1152,
-       1338
-      ],
-      "norm": [
-       0.0,
-       0.169,
-       1.0,
-       0.6915
-      ],
-      "object_position": [
-       50.0,
-       54.7
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      63,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0365,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      68.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       270,
-       1152,
-       1635
-      ],
-      "norm": [
-       0.0,
-       0.1395,
-       1.0,
-       0.845
-      ],
-      "object_position": [
-       50.0,
-       90.2
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "roster_card": {
-     "px": [
-      0,
-      60,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0347,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      31.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       267,
-       1152,
-       1536
-      ],
-      "norm": [
-       0.0,
-       0.138,
-       1.0,
-       0.7938
-      ],
-      "object_position": [
-       50.0,
-       67.0
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "codex_card": {
-     "px": [
-      0,
-      60,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0347,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      31.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       267,
-       1152,
-       1536
-      ],
-      "norm": [
-       0.0,
-       0.138,
-       1.0,
-       0.7938
-      ],
-      "object_position": [
-       50.0,
-       67.0
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      30,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0174,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      15.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       237,
-       1152,
-       1536
-      ],
-      "norm": [
-       0.0,
-       0.1225,
-       1.0,
-       0.7938
-      ],
-      "object_position": [
-       50.0,
-       59.3
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "dialogue_portrait": {
-     "px": [
-      85,
-      105,
-      992,
-      992
-     ],
-     "norm": [
-      0.0738,
-      0.0608,
-      0.8611,
-      0.5741
-     ],
-     "object_position": [
-      53.1,
-      14.2
-     ],
-     "zoom": 1.161,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       85,
-       312,
-       992,
-       992
-      ],
-      "norm": [
-       0.0738,
-       0.1612,
-       0.8611,
-       0.5127
-      ],
-      "object_position": [
-       53.1,
-       33.0
-      ],
-      "zoom": 1.161,
-      "clamped": []
-     }
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/brine/frames",
+    "sheet": "s-brine",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     49,
+     26,
+     154,
+     171
+    ],
+    "idle_width_px": 105,
+    "head_above_feet_px": 147,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     81,
+     5,
+     216,
+     197
+    ],
     "pivot_px": [
      190.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -41.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/brine/brine-story.json",
-    "frame": [
-     334,
-     426
-    ],
-    "pivot": [
-     122.6,
-     422
-    ],
-    "eye_line_y": 73.1,
-    "dialogue_bust": {
-     "x": 128,
-     "y": 29,
-     "w": 104,
-     "h": 110
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "blink and mouth work but are low-contrast (weak)"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "ylva": {
    "name": "Fuyuka",
-   "portrait": {
-    "file": "public/veilforge/ylva.jpg",
+   "rarity": "SR",
+   "element": "water",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/ylva",
+   "presentation_folder": "art/presentation/animations/ylva",
+   "painting": {
+    "texture": "ylva.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     520,
-     400,
-     300,
-     300
+     57.0,
+     29.0
     ],
-    "face_source": "manual",
-    "head_top_cut": true,
-    "redraw": true,
-    "fixed_file": "art/presentation/assets/portraits/ylva.jpg",
-    "fixed_pad_top": 207
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      195,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1128,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      24.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       402,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.2078,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       40.6
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "detail_header": {
-     "px": [
-      0,
-      195,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1128,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      24.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       0,
-       402,
-       1152,
-       945
-      ],
-      "norm": [
-       0.0,
-       0.2078,
-       1.0,
-       0.4884
-      ],
-      "object_position": [
-       50.0,
-       40.6
-      ],
-      "zoom": 1.0,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "lineup_leader": {
-     "px": [
-      239,
-      235,
-      861,
-      1000
-     ],
-     "norm": [
-      0.2075,
-      0.136,
-      0.7474,
-      0.5787
-     ],
-     "object_position": [
-      82.3,
-      32.3
-     ],
-     "zoom": 1.338,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       239,
-       442,
-       861,
-       1000
-      ],
-      "norm": [
-       0.2075,
-       0.2284,
-       0.7474,
-       0.5168
-      ],
-      "object_position": [
-       82.3,
-       47.3
-      ],
-      "zoom": 1.338,
-      "clamped": []
-     }
-    },
-    "lineup_member": {
-     "px": [
-      230,
-      185,
-      881,
-      1250
-     ],
-     "norm": [
-      0.1997,
-      0.1071,
-      0.7648,
-      0.7234
-     ],
-     "object_position": [
-      84.6,
-      38.7
-     ],
-     "zoom": 1.308,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       230,
-       392,
-       881,
-       1250
-      ],
-      "norm": [
-       0.1997,
-       0.2026,
-       0.7648,
-       0.646
-      ],
-      "object_position": [
-       84.6,
-       57.2
-      ],
-      "zoom": 1.308,
-      "clamped": []
-     }
-    },
-    "roster_card": {
-     "px": [
-      268,
-      214,
-      804,
-      1071
-     ],
-     "norm": [
-      0.2326,
-      0.1238,
-      0.6979,
-      0.6198
-     ],
-     "object_position": [
-      77.0,
-      32.5
-     ],
-     "zoom": 1.434,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       268,
-       421,
-       804,
-       1071
-      ],
-      "norm": [
-       0.2326,
-       0.2176,
-       0.6979,
-       0.5535
-      ],
-      "object_position": [
-       77.0,
-       48.7
-      ],
-      "zoom": 1.434,
-      "clamped": []
-     }
-    },
-    "codex_card": {
-     "px": [
-      268,
-      214,
-      804,
-      1071
-     ],
-     "norm": [
-      0.2326,
-      0.1238,
-      0.6979,
-      0.6198
-     ],
-     "object_position": [
-      77.0,
-      32.5
-     ],
-     "zoom": 1.434,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       268,
-       421,
-       804,
-       1071
-      ],
-      "norm": [
-       0.2326,
-       0.2176,
-       0.6979,
-       0.5535
-      ],
-      "object_position": [
-       77.0,
-       48.7
-      ],
-      "zoom": 1.434,
-      "clamped": []
-     }
-    },
-    "reveal_focus": {
-     "px": [
-      27,
-      55,
-      1125,
-      1500
-     ],
-     "norm": [
-      0.0234,
-      0.0318,
-      0.9766,
-      0.8681
-     ],
-     "object_position": [
-      100.0,
-      24.1
-     ],
-     "zoom": 1.024,
-     "clamped": [
-      "right"
-     ],
-     "fixed": {
-      "px": [
-       27,
-       262,
-       1125,
-       1500
-      ],
-      "norm": [
-       0.0234,
-       0.1354,
-       0.9766,
-       0.7752
-      ],
-      "object_position": [
-       100.0,
-       60.2
-      ],
-      "zoom": 1.024,
-      "clamped": [
-       "right"
-      ]
-     }
-    },
-    "dialogue_portrait": {
-     "px": [
-      370,
-      283,
-      600,
-      600
-     ],
-     "norm": [
-      0.3212,
-      0.1638,
-      0.5208,
-      0.3472
-     ],
-     "object_position": [
-      67.0,
-      25.1
-     ],
-     "zoom": 1.92,
-     "clamped": [],
-     "fixed": {
-      "px": [
-       370,
-       490,
-       600,
-       600
-      ],
-      "norm": [
-       0.3212,
-       0.2532,
-       0.5208,
-       0.3101
-      ],
-      "object_position": [
-       67.0,
-       36.7
-      ],
-      "zoom": 1.92,
-      "clamped": []
-     }
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/ylva/frames",
+    "sheet": "s-ylva",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     44,
+     25,
+     187,
+     172
+    ],
+    "idle_width_px": 143,
+    "head_above_feet_px": 148,
+    "crowding_640x360": true
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     93,
+     4,
+     205,
+     197
+    ],
     "pivot_px": [
      169.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -20.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/ylva/ylva-story.json",
-    "frame": [
-     306,
-     426
-    ],
-    "pivot": [
-     96.6,
-     422
-    ],
-    "eye_line_y": 92.2,
-    "dialogue_bust": {
-     "x": 102,
-     "y": 44,
-     "w": 114,
-     "h": 121
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "ivyne": {
    "name": "Seiran",
-   "portrait": {
-    "file": "public/veilforge/ivyne.jpg",
+   "rarity": "SR",
+   "element": "void",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/ivyne",
+   "presentation_folder": "art/presentation/animations/ivyne",
+   "painting": {
+    "texture": "ivyne.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     410,
-     246,
-     520,
-     520
+     56.0,
+     26.0
     ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      140,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.081,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      17.8
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      140,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.081,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      17.8
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      79,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0457,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      20.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      22,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0127,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      23.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      19,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.011,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      10.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      19,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.011,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      10.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      112,
-      43,
-      1040,
-      1040
-     ],
-     "norm": [
-      0.0972,
-      0.0249,
-      0.9028,
-      0.6019
-     ],
-     "object_position": [
-      100.0,
-      6.3
-     ],
-     "zoom": 1.108,
-     "clamped": [
-      "right"
-     ]
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/ivyne/frames",
+    "sheet": "s-ivyne",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     46,
+     28,
+     168,
+     172
+    ],
+    "idle_width_px": 122,
+    "head_above_feet_px": 145,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     91,
+     6,
+     207,
+     197
+    ],
     "pivot_px": [
      178.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -29.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/ivyne/ivyne-story.json",
-    "frame": [
-     257,
-     426
-    ],
-    "pivot": [
-     80.5,
-     422
-    ],
-    "eye_line_y": 75.0,
-    "dialogue_bust": {
-     "x": 73,
-     "y": 22,
-     "w": 125,
-     "h": 132
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "puck": {
    "name": "Tetsu",
-   "portrait": {
-    "file": "public/veilforge/puck.jpg",
+   "rarity": "SR",
+   "element": "fire",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/puck",
+   "presentation_folder": "art/presentation/animations/puck",
+   "painting": {
+    "texture": "puck.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     356,
-     273,
-     546,
-     546
+     55.0,
+     28.0
     ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      178,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.103,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      22.8
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      178,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.103,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      22.8
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      117,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0677,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      30.1
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      61,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0353,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      65.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      58,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0336,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      30.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      58,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0336,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      30.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      27,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0156,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      14.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      60,
-      60,
-      1092,
-      1092
-     ],
-     "norm": [
-      0.0521,
-      0.0347,
-      0.9479,
-      0.6319
-     ],
-     "object_position": [
-      100.0,
-      9.4
-     ],
-     "zoom": 1.055,
-     "clamped": [
-      "right"
-     ]
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/puck/frames",
+    "sheet": "s-puck",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     45,
+     31,
+     168,
+     172
+    ],
+    "idle_width_px": 123,
+    "head_above_feet_px": 142,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     100,
+     9,
+     197,
+     197
+    ],
     "pivot_px": [
      158.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -9.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/puck/puck-story.json",
-    "frame": [
-     333,
-     426
-    ],
-    "pivot": [
-     79.9,
-     422
-    ],
-    "eye_line_y": 70.8,
-    "dialogue_bust": {
-     "x": 110,
-     "y": 24,
-     "w": 105,
-     "h": 118
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "aoi": {
-   "name": "Aoi Ren",
-   "portrait": {
-    "file": "public/veilforge/aoi.jpg",
-    "size": [
-     1152,
-     1728
-    ],
-    "face": [
-     326,
-     287,
-     408,
-     408
-    ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      130,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0752,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      16.6
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      130,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0752,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      16.6
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      69,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0399,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      17.7
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      13,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0075,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      13.7
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      33,
-      1093,
-      1457
-     ],
-     "norm": [
-      0.0,
-      0.0191,
-      0.9488,
-      0.8432
-     ],
-     "object_position": [
-      0.0,
-      12.4
-     ],
-     "zoom": 1.054,
-     "clamped": [
-      "left"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      33,
-      1093,
-      1457
-     ],
-     "norm": [
-      0.0,
-      0.0191,
-      0.9488,
-      0.8432
-     ],
-     "object_position": [
-      0.0,
-      12.4
-     ],
-     "zoom": 1.054,
-     "clamped": [
-      "left"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      0,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      0.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left",
-      "top"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      122,
-      128,
-      816,
-      816
-     ],
-     "norm": [
-      0.1059,
-      0.0741,
-      0.7083,
-      0.4722
-     ],
-     "object_position": [
-      36.3,
-      14.0
-     ],
-     "zoom": 1.412,
-     "clamped": []
-    }
-   },
-   "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/aoi/frames",
-    "pivot_px": [
-     156.0,
-     197
-    ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -7.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/aoi/aoi-story.json",
-    "frame": [
-     275,
-     426
-    ],
-    "pivot": [
-     158.5,
-     422
-    ],
-    "eye_line_y": 74.1,
-    "dialogue_bust": {
-     "x": 51,
-     "y": 14,
-     "w": 143,
-     "h": 151
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "pell": {
-   "name": "Tsubame",
-   "portrait": {
-    "file": "public/veilforge/pell.jpg",
-    "size": [
-     1152,
-     1728
-    ],
-    "face": [
-     364,
-     399,
-     476,
-     476
-    ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      273,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.158,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      34.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      273,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.158,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      34.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      212,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.1227,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      54.3
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      93,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0538,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      100.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right",
-      "bottom"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      152,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.088,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      79.4
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      152,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.088,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      79.4
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      122,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0706,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      63.4
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      126,
-      213,
-      952,
-      952
-     ],
-     "norm": [
-      0.1094,
-      0.1233,
-      0.8264,
-      0.5509
-     ],
-     "object_position": [
-      63.0,
-      27.5
-     ],
-     "zoom": 1.21,
-     "clamped": []
-    }
-   },
-   "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/pell/frames",
-    "pivot_px": [
-     131.0,
-     197
-    ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     18.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/pell/pell-story.json",
-    "frame": [
-     314,
-     426
-    ],
-    "pivot": [
-     102.7,
-     422
-    ],
-    "eye_line_y": 87.7,
-    "dialogue_bust": {
-     "x": 93,
-     "y": 29,
-     "w": 139,
-     "h": 148
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "sable": {
-   "name": "Kuroha",
-   "portrait": {
-    "file": "public/veilforge/sable.jpg",
-    "size": [
-     1152,
-     1728
-    ],
-    "face": [
-     376,
-     295,
-     486,
-     486
-    ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      173,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1001,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      22.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      173,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.1001,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      22.2
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      112,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0648,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      28.8
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      56,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0324,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      60.1
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      53,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0307,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      27.6
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      53,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0307,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      27.6
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      22,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0127,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      11.6
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      133,
-      105,
-      972,
-      972
-     ],
-     "norm": [
-      0.1155,
-      0.0608,
-      0.8438,
-      0.5625
-     ],
-     "object_position": [
-      73.9,
-      13.9
-     ],
-     "zoom": 1.185,
-     "clamped": []
-    }
-   },
-   "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/sable/frames",
-    "pivot_px": [
-     170.0,
-     197
-    ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     -21.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/sable/sable-story.json",
-    "frame": [
-     333,
-     426
-    ],
-    "pivot": [
-     116.0,
-     422
-    ],
-    "eye_line_y": 65.7,
-    "dialogue_bust": {
-     "x": 132,
-     "y": 30,
-     "w": 81,
-     "h": 90
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "eyes drawn half-shut / one hidden by the void glow: no blink"
-    }
-   }
-  },
-  "dren": {
-   "name": "Kaien",
-   "portrait": {
-    "file": "public/veilforge/dren.jpg",
-    "size": [
-     1152,
-     1728
-    ],
-    "face": [
-     380,
-     350,
-     280,
-     280
-    ],
-    "face_source": "manual",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      136,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0787,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      17.3
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      136,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0787,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      17.3
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      118,
-      196,
-      804,
-      933
-     ],
-     "norm": [
-      0.1024,
-      0.1134,
-      0.6979,
-      0.5399
-     ],
-     "object_position": [
-      33.9,
-      24.7
-     ],
-     "zoom": 1.433,
-     "clamped": []
-    },
-    "lineup_member": {
-     "px": [
-      109,
-      149,
-      822,
-      1167
-     ],
-     "norm": [
-      0.0946,
-      0.0862,
-      0.7135,
-      0.6753
-     ],
-     "object_position": [
-      33.0,
-      26.6
-     ],
-     "zoom": 1.402,
-     "clamped": []
-    },
-    "roster_card": {
-     "px": [
-      145,
-      176,
-      750,
-      1000
-     ],
-     "norm": [
-      0.1259,
-      0.1019,
-      0.651,
-      0.5787
-     ],
-     "object_position": [
-      36.1,
-      24.2
-     ],
-     "zoom": 1.536,
-     "clamped": []
-    },
-    "codex_card": {
-     "px": [
-      145,
-      176,
-      750,
-      1000
-     ],
-     "norm": [
-      0.1259,
-      0.1019,
-      0.651,
-      0.5787
-     ],
-     "object_position": [
-      36.1,
-      24.2
-     ],
-     "zoom": 1.536,
-     "clamped": []
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      28,
-      1050,
-      1400
-     ],
-     "norm": [
-      0.0,
-      0.0162,
-      0.9115,
-      0.8102
-     ],
-     "object_position": [
-      0.0,
-      8.5
-     ],
-     "zoom": 1.097,
-     "clamped": [
-      "left"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      240,
-      241,
-      560,
-      560
-     ],
-     "norm": [
-      0.2083,
-      0.1395,
-      0.4861,
-      0.3241
-     ],
-     "object_position": [
-      40.5,
-      20.6
-     ],
-     "zoom": 2.057,
-     "clamped": []
-    }
-   },
-   "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/dren/frames",
-    "pivot_px": [
-     108.0,
-     197
-    ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     41.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/dren/dren-story.json",
-    "frame": [
-     330,
-     426
-    ],
-    "pivot": [
-     101.5,
-     422
-    ],
-    "eye_line_y": 61.5,
-    "dialogue_bust": {
-     "x": 125,
-     "y": 22,
-     "w": 94,
-     "h": 100
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "profile view: mouth sits on the face edge, flap off; one-eye blink kept (weak)"
-    }
-   }
-  },
-  "toma": {
-   "name": "Toma Arata",
-   "portrait": {
-    "file": "public/veilforge/toma.jpg",
-    "size": [
-     1152,
-     1728
-    ],
-    "face": [
-     420,
-     350,
-     300,
-     300
-    ],
-    "face_source": "manual",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      145,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0839,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      18.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      145,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.0839,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      18.5
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "left"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      139,
-      185,
-      861,
-      1000
-     ],
-     "norm": [
-      0.1207,
-      0.1071,
-      0.7474,
-      0.5787
-     ],
-     "object_position": [
-      47.9,
-      25.4
-     ],
-     "zoom": 1.338,
-     "clamped": []
-    },
-    "lineup_member": {
-     "px": [
-      130,
-      135,
-      881,
-      1250
-     ],
-     "norm": [
-      0.1128,
-      0.0781,
-      0.7648,
-      0.7234
-     ],
-     "object_position": [
-      47.8,
-      28.2
-     ],
-     "zoom": 1.308,
-     "clamped": []
-    },
-    "roster_card": {
-     "px": [
-      168,
-      164,
-      804,
-      1071
-     ],
-     "norm": [
-      0.1458,
-      0.0949,
-      0.6979,
-      0.6198
-     ],
-     "object_position": [
-      48.3,
-      24.9
-     ],
-     "zoom": 1.434,
-     "clamped": []
-    },
-    "codex_card": {
-     "px": [
-      168,
-      164,
-      804,
-      1071
-     ],
-     "norm": [
-      0.1458,
-      0.0949,
-      0.6979,
-      0.6198
-     ],
-     "object_position": [
-      48.3,
-      24.9
-     ],
-     "zoom": 1.434,
-     "clamped": []
-    },
-    "reveal_focus": {
-     "px": [
-      8,
-      5,
-      1125,
-      1500
-     ],
-     "norm": [
-      0.0069,
-      0.0029,
-      0.9766,
-      0.8681
-     ],
-     "object_position": [
-      27.8,
-      2.2
-     ],
-     "zoom": 1.024,
-     "clamped": []
-    },
-    "dialogue_portrait": {
-     "px": [
-      270,
-      233,
-      600,
-      600
-     ],
-     "norm": [
-      0.2344,
-      0.1348,
-      0.5208,
-      0.3472
-     ],
-     "object_position": [
-      48.9,
-      20.7
-     ],
-     "zoom": 1.92,
-     "clamped": []
-    }
-   },
-   "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/toma/frames",
-    "pivot_px": [
-     144.0,
-     197
-    ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     5.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/toma/toma-story.json",
-    "frame": [
-     294,
-     426
-    ],
-    "pivot": [
-     73.8,
-     422
-    ],
-    "eye_line_y": 73.4,
-    "dialogue_bust": {
-     "x": 113,
-     "y": 29,
-     "w": 99,
-     "h": 111
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "blink low-contrast on dark eyes (weak)"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "wynn": {
    "name": "Akari",
-   "portrait": {
-    "file": "public/veilforge/wynn.jpg",
+   "rarity": "SR",
+   "element": "grass",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/wynn",
+   "presentation_folder": "art/presentation/animations/wynn",
+   "painting": {
+    "texture": "wynn.full",
     "size": [
-     1152,
-     1728
+     800,
+     1200
     ],
     "face": [
-     323,
-     319,
-     528,
-     528
+     54.0,
+     30.0
     ],
-    "face_source": "detector",
-    "head_top_cut": false,
-    "redraw": false,
-    "fixed_file": null,
-    "fixed_pad_top": 0
-   },
-   "crops": {
-    "banner_hero": {
-     "px": [
-      0,
-      216,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.125,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      27.6
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "detail_header": {
-     "px": [
-      0,
-      216,
-      1152,
-      945
-     ],
-     "norm": [
-      0.0,
-      0.125,
-      1.0,
-      0.5469
-     ],
-     "object_position": [
-      50.0,
-      27.6
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_leader": {
-     "px": [
-      0,
-      155,
-      1152,
-      1338
-     ],
-     "norm": [
-      0.0,
-      0.0897,
-      1.0,
-      0.7743
-     ],
-     "object_position": [
-      50.0,
-      39.8
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "lineup_member": {
-     "px": [
-      0,
-      93,
-      1152,
-      1635
-     ],
-     "norm": [
-      0.0,
-      0.0538,
-      1.0,
-      0.9462
-     ],
-     "object_position": [
-      50.0,
-      100.0
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right",
-      "bottom"
-     ]
-    },
-    "roster_card": {
-     "px": [
-      0,
-      96,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0556,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      49.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "codex_card": {
-     "px": [
-      0,
-      96,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0556,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      49.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "reveal_focus": {
-     "px": [
-      0,
-      65,
-      1152,
-      1536
-     ],
-     "norm": [
-      0.0,
-      0.0376,
-      1.0,
-      0.8889
-     ],
-     "object_position": [
-      50.0,
-      33.9
-     ],
-     "zoom": 1.0,
-     "clamped": [
-      "right"
-     ]
-    },
-    "dialogue_portrait": {
-     "px": [
-      59,
-      113,
-      1056,
-      1056
-     ],
-     "norm": [
-      0.0512,
-      0.0654,
-      0.9167,
-      0.6111
-     ],
-     "object_position": [
-      61.5,
-      16.8
-     ],
-     "zoom": 1.091,
-     "clamped": []
-    }
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
    },
    "battle": {
-    "frames_dir": "art/character-designs/cast-revamp/wynn/frames",
+    "sheet": "s-wynn",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     42,
+     23,
+     169,
+     172
+    ],
+    "idle_width_px": 127,
+    "head_above_feet_px": 150,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     77,
+     4,
+     220,
+     197
+    ],
     "pivot_px": [
      148.0,
      197
     ],
-    "scale_390": 0.6573,
-    "scale_360": 0.5922,
-    "offset_px": [
-     1.0,
-     0
-    ],
-    "note": "offset = shift that puts the feet on the slot centre when the frame is centred"
-   },
-   "story": {
-    "anim": "art/presentation/animations/wynn/wynn-story.json",
-    "frame": [
-     306,
-     426
-    ],
-    "pivot": [
-     150.8,
-     422
-    ],
-    "eye_line_y": 92.8,
-    "dialogue_bust": {
-     "x": 86,
-     "y": 36,
-     "w": 134,
-     "h": 142
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
-  }
- },
- "revamp": {
+  },
   "aoi": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    77,
-    4,
-    221,
-    197
-   ],
-   "all_frames_bbox": [
-    42,
-    4,
-    255,
-    197
-   ],
-   "pivot_px": [
-    156.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5235,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 94.0,
-   "face_px": null,
-   "pixel_png_face": [
-    214,
-    47,
-    130,
-    130
-   ],
-   "pixel_png_size": [
-    646,
-    1121
-   ],
-   "source_dir": "art/character-designs/cast-revamp/aoi",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/aoi/aoi-story.json",
+   "name": "Aoi Ren",
+   "rarity": "R",
+   "element": "fire",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/aoi",
+   "presentation_folder": "art/presentation/animations/aoi",
+   "painting": {
+    "texture": "aoi.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     41.0,
+     26.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
+   },
+   "battle": {
+    "sheet": "s-aoi",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     42,
+     25,
+     142,
+     171
+    ],
+    "idle_width_px": 100,
+    "head_above_feet_px": 148,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     275,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     158.5,
-     422
+    "idle_bbox": [
+     77,
+     4,
+     221,
+     197
     ],
-    "eye_line_y": 74.1,
-    "dialogue_bust": {
-     "x": 51,
-     "y": 14,
-     "w": 143,
-     "h": 151
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "beniko-ran": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    94,
-    4,
-    204,
-    197
-   ],
-   "all_frames_bbox": [
-    25,
-    4,
-    273,
-    197
-   ],
-   "pivot_px": [
-    172.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5772,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 79.0,
-   "face_px": null,
-   "pixel_png_face": [
-    415,
-    49,
-    107,
-    107
-   ],
-   "pixel_png_size": [
-    799,
-    1105
-   ],
-   "source_dir": "art/character-designs/cast-revamp/beniko-ran",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/beniko-ran/beniko-ran-story.json",
-    "frame": [
-     332,
-     426
+    "pivot_px": [
+     156.0,
+     197
     ],
-    "pivot": [
-     203.9,
-     422
-    ],
-    "eye_line_y": 71.8,
-    "dialogue_bust": {
-     "x": 130,
-     "y": 22,
-     "w": 119,
-     "h": 126
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "brine": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    81,
-    5,
-    216,
-    197
-   ],
-   "all_frames_bbox": [
-    18,
-    4,
-    280,
-    197
-   ],
-   "pivot_px": [
-    190.0,
-    197
-   ],
-   "pivot_norm": [
-    0.6376,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 84.0,
-   "face_px": null,
-   "pixel_png_face": [
-    400,
-    60,
-    95,
-    95
-   ],
-   "pixel_png_size": [
-    819,
-    1125
-   ],
-   "source_dir": "art/character-designs/cast-revamp/brine",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/brine/brine-story.json",
-    "frame": [
-     334,
-     426
-    ],
-    "pivot": [
-     122.6,
-     422
-    ],
-    "eye_line_y": 73.1,
-    "dialogue_bust": {
-     "x": 128,
-     "y": 29,
-     "w": 104,
-     "h": 110
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "blink and mouth work but are low-contrast (weak)"
-    }
-   }
-  },
-  "dren": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    49,
-    4,
-    248,
-    197
-   ],
-   "all_frames_bbox": [
-    11,
-    4,
-    287,
-    197
-   ],
-   "pivot_px": [
-    108.0,
-    197
-   ],
-   "pivot_norm": [
-    0.3624,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 103.0,
-   "face_px": null,
-   "pixel_png_face": [
-    378,
-    30,
-    85,
-    85
-   ],
-   "pixel_png_size": [
-    801,
-    1114
-   ],
-   "source_dir": "art/character-designs/cast-revamp/dren",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/dren/dren-story.json",
-    "frame": [
-     330,
-     426
-    ],
-    "pivot": [
-     101.5,
-     422
-    ],
-    "eye_line_y": 61.5,
-    "dialogue_bust": {
-     "x": 125,
-     "y": 22,
-     "w": 94,
-     "h": 100
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "profile view: mouth sits on the face edge, flap off; one-eye blink kept (weak)"
-    }
-   }
-  },
-  "emiri-hisui": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    87,
-    5,
-    211,
-    197
-   ],
-   "all_frames_bbox": [
-    31,
-    4,
-    266,
-    197
-   ],
-   "pivot_px": [
-    151.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5067,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 105.0,
-   "face_px": null,
-   "pixel_png_face": [
-    373,
-    75,
-    108,
-    108
-   ],
-   "pixel_png_size": [
-    714,
-    1110
-   ],
-   "source_dir": "art/character-designs/cast-revamp/emiri-hisui",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/emiri-hisui/emiri-hisui-story.json",
-    "frame": [
-     301,
-     426
-    ],
-    "pivot": [
-     152.2,
-     422
-    ],
-    "eye_line_y": 80.8,
-    "dialogue_bust": {
-     "x": 115,
-     "y": 30,
-     "w": 120,
-     "h": 127
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "gin-nekomata": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    89,
-    22,
-    208,
-    197
-   ],
-   "all_frames_bbox": [
-    38,
-    5,
-    259,
-    197
-   ],
-   "pivot_px": [
-    164.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5503,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 175,
-   "core_w": 74.5,
-   "face_px": null,
-   "pixel_png_face": [
-    371,
-    99,
-    103,
-    103
-   ],
-   "pixel_png_size": [
-    755,
-    1134
-   ],
-   "source_dir": "art/character-designs/cast-revamp/gin-nekomata",
-   "live_unit": false,
-   "fixed_copies": [
-    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-1.png",
-    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-2.png",
-    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-3.png",
-    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-4.png",
-    "art/presentation/assets/sprite-fixes/gin-nekomata/sheet.png"
-   ],
-   "story": {
-    "anim": "art/presentation/animations/gin-nekomata/gin-nekomata-story.json",
-    "frame": [
-     310,
-     426
-    ],
-    "pivot": [
-     117.4,
-     422
-    ],
-    "eye_line_y": 87.2,
-    "dialogue_bust": {
-     "x": 114,
-     "y": 40,
-     "w": 112,
-     "h": 119
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "halden": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    64,
-    4,
-    234,
-    197
-   ],
-   "all_frames_bbox": [
-    22,
-    4,
-    275,
-    197
-   ],
-   "pivot_px": [
-    160.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5369,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 154.0,
-   "face_px": null,
-   "pixel_png_face": [
-    345,
-    15,
-    85,
-    85
-   ],
-   "pixel_png_size": [
-    772,
-    1092
-   ],
-   "source_dir": "art/character-designs/cast-revamp/halden",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/halden/halden-story.json",
-    "frame": [
-     325,
-     426
-    ],
-    "pivot": [
-     99.4,
-     422
-    ],
-    "eye_line_y": 56.7,
-    "dialogue_bust": {
-     "x": 115,
-     "y": 16,
-     "w": 96,
-     "h": 102
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "himari-rosa": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    61,
-    4,
-    236,
-    197
-   ],
-   "all_frames_bbox": [
-    29,
-    4,
-    269,
-    197
-   ],
-   "pivot_px": [
-    155.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5201,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 144.0,
-   "face_px": null,
-   "pixel_png_face": [
-    435,
-    69,
-    107,
-    107
-   ],
-   "pixel_png_size": [
-    832,
-    1109
-   ],
-   "source_dir": "art/character-designs/cast-revamp/himari-rosa",
-   "live_unit": false,
-   "fixed_copies": [
-    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-1.png",
-    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-2.png",
-    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-3.png",
-    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-4.png",
-    "art/presentation/assets/sprite-fixes/himari-rosa/sheet.png"
-   ],
-   "story": {
-    "anim": "art/presentation/animations/himari-rosa/himari-rosa-story.json",
-    "frame": [
-     342,
-     426
-    ],
-    "pivot": [
-     127.8,
-     422
-    ],
-    "eye_line_y": 78.6,
-    "dialogue_bust": {
-     "x": 137,
-     "y": 29,
-     "w": 119,
-     "h": 126
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "hinata-ori": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    87,
-    4,
-    211,
-    197
-   ],
-   "all_frames_bbox": [
-    35,
-    4,
-    263,
-    197
-   ],
-   "pivot_px": [
-    168.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5638,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 111.0,
-   "face_px": null,
-   "pixel_png_face": [
-    297,
-    68,
-    109,
-    109
-   ],
-   "pixel_png_size": [
-    646,
-    1129
-   ],
-   "source_dir": "art/character-designs/cast-revamp/hinata-ori",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/hinata-ori/hinata-ori-story.json",
-    "frame": [
-     274,
-     426
-    ],
-    "pivot": [
-     87.5,
-     422
-    ],
-    "eye_line_y": 77.8,
-    "dialogue_bust": {
-     "x": 87,
-     "y": 28,
-     "w": 119,
-     "h": 126
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "hotaru-ame": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    80,
-    4,
-    219,
-    197
-   ],
-   "all_frames_bbox": [
-    26,
-    4,
-    272,
-    197
-   ],
-   "pivot_px": [
-    151.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5067,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 83.0,
-   "face_px": null,
-   "pixel_png_face": null,
-   "pixel_png_size": [
-    738,
-    1114
-   ],
-   "source_dir": "art/character-designs/cast-revamp/hotaru-ame",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/hotaru-ame/hotaru-ame-story.json",
-    "frame": [
-     308,
-     426
-    ],
-    "pivot": [
-     133.2,
-     422
-    ],
-    "eye_line_y": null,
-    "dialogue_bust": {
-     "x": 0,
-     "y": 38,
-     "w": 308,
-     "h": 146,
-     "guess": true
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": null
-    }
-   }
-  },
-  "ivyne": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    91,
-    6,
-    207,
-    197
-   ],
-   "all_frames_bbox": [
-    16,
-    4,
-    281,
-    197
-   ],
-   "pivot_px": [
-    178.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5973,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 191,
-   "core_w": 76.0,
-   "face_px": null,
-   "pixel_png_face": [
-    255,
-    56,
-    112,
-    112
-   ],
-   "pixel_png_size": [
-    584,
-    1105
-   ],
-   "source_dir": "art/character-designs/cast-revamp/ivyne",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/ivyne/ivyne-story.json",
-    "frame": [
-     257,
-     426
-    ],
-    "pivot": [
-     80.5,
-     422
-    ],
-    "eye_line_y": 75.0,
-    "dialogue_bust": {
-     "x": 73,
-     "y": 22,
-     "w": 125,
-     "h": 132
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "jin": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    80,
-    4,
-    217,
-    197
-   ],
-   "all_frames_bbox": [
-    21,
-    4,
-    276,
-    197
-   ],
-   "pivot_px": [
-    169.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5671,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 93.0,
-   "face_px": null,
-   "pixel_png_face": [
-    405,
-    95,
-    80,
-    80
-   ],
-   "pixel_png_size": [
-    836,
-    1091
-   ],
-   "source_dir": "art/character-designs/cast-revamp/jin",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/jin/jin-story.json",
-    "frame": [
-     348,
-     426
-    ],
-    "pivot": [
-     140.7,
-     422
-    ],
-    "eye_line_y": 84.1,
-    "dialogue_bust": {
-     "x": 139,
-     "y": 46,
-     "w": 90,
-     "h": 96
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "eyes under hat shadow and bangs: blink did not read, so off; mouth flap kept (weak)"
-    }
-   }
-  },
-  "kael": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    81,
-    5,
-    216,
-    197
-   ],
-   "all_frames_bbox": [
-    32,
-    4,
-    266,
-    197
-   ],
-   "pivot_px": [
-    136.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4564,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 89.0,
-   "face_px": null,
-   "pixel_png_face": [
-    392,
-    65,
-    80,
-    85
-   ],
-   "pixel_png_size": [
-    858,
-    1134
-   ],
-   "source_dir": "art/character-designs/cast-revamp/kael",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/kael/kael-story.json",
-    "frame": [
-     345,
-     426
-    ],
-    "pivot": [
-     220.0,
-     422
-    ],
-    "eye_line_y": 73.0,
-    "dialogue_bust": {
-     "x": 130,
-     "y": 34,
-     "w": 87,
-     "h": 98
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "tilted face in heavy shadow; eye/mouth overlays did not read cleanly in the check, so blink and mouth flap are off (bob only)"
-    }
-   }
-  },
-  "kotone-kin": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    82,
-    7,
-    215,
-    197
-   ],
-   "all_frames_bbox": [
-    14,
-    4,
-    283,
-    197
-   ],
-   "pivot_px": [
-    169.5,
-    197
-   ],
-   "pivot_norm": [
-    0.5688,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 190,
-   "core_w": 89.0,
-   "face_px": null,
-   "pixel_png_face": [
-    389,
-    71,
-    113,
-    113
-   ],
-   "pixel_png_size": [
-    695,
-    1110
-   ],
-   "source_dir": "art/character-designs/cast-revamp/kotone-kin",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/kotone-kin/kotone-kin-story.json",
-    "frame": [
-     294,
-     426
-    ],
-    "pivot": [
-     136.3,
-     422
-    ],
-    "eye_line_y": 80.2,
-    "dialogue_bust": {
-     "x": 119,
-     "y": 27,
-     "w": 125,
-     "h": 133
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "lunette": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    55,
-    17,
-    242,
-    197
-   ],
-   "all_frames_bbox": [
-    29,
-    4,
-    268,
-    197
-   ],
-   "pivot_px": [
-    106.0,
-    197
-   ],
-   "pivot_norm": [
-    0.3557,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 180,
-   "core_w": 176.0,
-   "face_px": null,
-   "pixel_png_face": [
-    325,
-    135,
-    117,
-    117
-   ],
-   "pixel_png_size": [
-    819,
-    1106
-   ],
-   "source_dir": "art/character-designs/cast-revamp/lunette",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/lunette/lunette-story.json",
-    "frame": [
-     338,
-     426
-    ],
-    "pivot": [
-     107.2,
-     422
-    ],
-    "eye_line_y": 103.2,
-    "dialogue_bust": {
-     "x": 95,
-     "y": 48,
-     "w": 130,
-     "h": 138
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "mao-enka": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    103,
-    6,
-    194,
-    197
-   ],
-   "all_frames_bbox": [
-    35,
-    4,
-    262,
-    197
-   ],
-   "pivot_px": [
-    130.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4362,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 191,
-   "core_w": 58.0,
-   "face_px": null,
-   "pixel_png_face": [
-    369,
-    44,
-    125,
-    125
-   ],
-   "pixel_png_size": [
-    652,
-    1109
-   ],
-   "source_dir": "art/character-designs/cast-revamp/mao-enka",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/mao-enka/mao-enka-story.json",
-    "frame": [
-     280,
-     426
-    ],
-    "pivot": [
-     212.9,
-     422
-    ],
-    "eye_line_y": 72.7,
-    "dialogue_bust": {
-     "x": 107,
-     "y": 14,
-     "w": 139,
-     "h": 147
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "mio-aoba": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    94,
-    5,
-    203,
-    197
-   ],
-   "all_frames_bbox": [
-    32,
-    4,
-    266,
-    197
-   ],
-   "pivot_px": [
-    183.5,
-    197
-   ],
-   "pivot_norm": [
-    0.6158,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 64.0,
-   "face_px": null,
-   "pixel_png_face": [
-    391,
-    48,
-    125,
-    125
-   ],
-   "pixel_png_size": [
-    654,
-    1109
-   ],
-   "source_dir": "art/character-designs/cast-revamp/mio-aoba",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/mio-aoba/mio-aoba-story.json",
-    "frame": [
-     280,
-     426
-    ],
-    "pivot": [
-     128.1,
-     422
-    ],
-    "eye_line_y": 74.1,
-    "dialogue_bust": {
-     "x": 115,
-     "y": 16,
-     "w": 139,
-     "h": 147
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "mira": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    67,
-    4,
-    231,
-    197
-   ],
-   "all_frames_bbox": [
-    34,
-    4,
-    263,
-    197
-   ],
-   "pivot_px": [
-    150.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5034,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 85.0,
-   "face_px": null,
-   "pixel_png_face": [
-    338,
-    84,
-    117,
-    117
-   ],
-   "pixel_png_size": [
-    665,
-    1066
-   ],
-   "source_dir": "art/character-designs/cast-revamp/mira",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/mira/mira-story.json",
-    "frame": [
-     294,
-     426
-    ],
-    "pivot": [
-     119.2,
-     422
-    ],
-    "eye_line_y": 87.2,
-    "dialogue_bust": {
-     "x": 102,
-     "y": 30,
-     "w": 135,
-     "h": 143
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "nyxara": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    70,
-    4,
-    228,
-    197
-   ],
-   "all_frames_bbox": [
-    18,
-    4,
-    279,
-    197
-   ],
-   "pivot_px": [
-    146.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4899,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 123.0,
-   "face_px": null,
-   "pixel_png_face": [
-    372,
-    49,
-    114,
-    114
-   ],
-   "pixel_png_size": [
-    783,
-    1051
-   ],
-   "source_dir": "art/character-designs/cast-revamp/nyxara",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/nyxara/nyxara-story.json",
-    "frame": [
-     340,
-     426
-    ],
-    "pivot": [
-     155.6,
-     422
-    ],
-    "eye_line_y": 74.6,
-    "dialogue_bust": {
-     "x": 117,
-     "y": 18,
-     "w": 133,
-     "h": 142
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "pell": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    71,
-    4,
-    227,
-    197
-   ],
-   "all_frames_bbox": [
-    40,
-    4,
-    258,
-    197
-   ],
-   "pivot_px": [
-    131.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4396,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 107.0,
-   "face_px": null,
-   "pixel_png_face": [
-    337,
-    89,
-    129,
-    129
-   ],
-   "pixel_png_size": [
-    771,
-    1137
-   ],
-   "source_dir": "art/character-designs/cast-revamp/pell",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/pell/pell-story.json",
+   "name": "Tsubame",
+   "rarity": "R",
+   "element": "storm",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/pell",
+   "presentation_folder": "art/presentation/animations/pell",
+   "painting": {
+    "texture": "pell.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     53.0,
+     34.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
+   },
+   "battle": {
+    "sheet": "s-pell",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     30,
+     27,
+     197,
+     172
+    ],
+    "idle_width_px": 167,
+    "head_above_feet_px": 146,
+    "crowding_640x360": true
+   },
+   "revamp_4x4": {
     "frame": [
-     314,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     102.7,
-     422
+    "idle_bbox": [
+     71,
+     4,
+     227,
+     197
     ],
-    "eye_line_y": 87.7,
-    "dialogue_bust": {
-     "x": 93,
-     "y": 29,
-     "w": 139,
-     "h": 148
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "puck": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    100,
-    9,
-    197,
-    197
-   ],
-   "all_frames_bbox": [
-    20,
-    4,
-    278,
-    197
-   ],
-   "pivot_px": [
-    158.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5302,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 188,
-   "core_w": 69.0,
-   "face_px": null,
-   "pixel_png_face": [
-    345,
-    50,
-    95,
-    100
-   ],
-   "pixel_png_size": [
-    808,
-    1111
-   ],
-   "source_dir": "art/character-designs/cast-revamp/puck",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/puck/puck-story.json",
-    "frame": [
-     333,
-     426
+    "pivot_px": [
+     131.0,
+     197
     ],
-    "pivot": [
-     79.9,
-     422
-    ],
-    "eye_line_y": 70.8,
-    "dialogue_bust": {
-     "x": 110,
-     "y": 24,
-     "w": 105,
-     "h": 118
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "renka-kuro": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    67,
-    4,
-    231,
-    197
-   ],
-   "all_frames_bbox": [
-    14,
-    4,
-    284,
-    197
-   ],
-   "pivot_px": [
-    111.5,
-    197
-   ],
-   "pivot_norm": [
-    0.3742,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 84.0,
-   "face_px": null,
-   "pixel_png_face": [
-    373,
-    57,
-    102,
-    102
-   ],
-   "pixel_png_size": [
-    836,
-    1132
-   ],
-   "source_dir": "art/character-designs/cast-revamp/renka-kuro",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/renka-kuro/renka-kuro-story.json",
-    "frame": [
-     338,
-     426
-    ],
-    "pivot": [
-     97.6,
-     422
-    ],
-    "eye_line_y": 72.9,
-    "dialogue_bust": {
-     "x": 115,
-     "y": 26,
-     "w": 111,
-     "h": 118
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "rook": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    55,
-    4,
-    242,
-    197
-   ],
-   "all_frames_bbox": [
-    8,
-    4,
-    290,
-    197
-   ],
-   "pivot_px": [
-    118.5,
-    197
-   ],
-   "pivot_norm": [
-    0.3977,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 75.0,
-   "face_px": null,
-   "pixel_png_face": [
-    304,
-    61,
-    125,
-    125
-   ],
-   "pixel_png_size": [
-    804,
-    1101
-   ],
-   "source_dir": "art/character-designs/cast-revamp/rook",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/rook/rook-story.json",
-    "frame": [
-     334,
-     426
-    ],
-    "pivot": [
-     196.5,
-     422
-    ],
-    "eye_line_y": 78.9,
-    "dialogue_bust": {
-     "x": 85,
-     "y": 20,
-     "w": 140,
-     "h": 148
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "masked lower face: no mouth flap"
-    }
-   }
-  },
-  "sable": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    67,
-    5,
-    231,
-    197
-   ],
-   "all_frames_bbox": [
-    28,
-    4,
-    269,
-    197
-   ],
-   "pivot_px": [
-    170.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5705,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 65.0,
-   "face_px": null,
-   "pixel_png_face": [
-    378,
-    45,
-    72,
-    75
-   ],
-   "pixel_png_size": [
-    794,
-    1091
-   ],
-   "source_dir": "art/character-designs/cast-revamp/sable",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/sable/sable-story.json",
-    "frame": [
-     333,
-     426
-    ],
-    "pivot": [
-     116.0,
-     422
-    ],
-    "eye_line_y": 65.7,
-    "dialogue_bust": {
-     "x": 132,
-     "y": 30,
-     "w": 81,
-     "h": 90
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "eyes drawn half-shut / one hidden by the void glow: no blink"
-    }
-   }
-  },
-  "seraphine": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    51,
-    7,
-    246,
-    197
-   ],
-   "all_frames_bbox": [
-    22,
-    4,
-    276,
-    197
-   ],
-   "pivot_px": [
-    160.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5369,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 190,
-   "core_w": 130.0,
-   "face_px": null,
-   "pixel_png_face": [
-    359,
-    121,
-    104,
-    104
-   ],
-   "pixel_png_size": [
-    797,
-    1146
-   ],
-   "source_dir": "art/character-designs/cast-revamp/seraphine",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/seraphine/seraphine-story.json",
-    "frame": [
-     321,
-     426
-    ],
-    "pivot": [
-     155.7,
-     422
-    ],
-    "eye_line_y": 94.2,
-    "dialogue_bust": {
-     "x": 109,
-     "y": 47,
-     "w": 112,
-     "h": 118
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
-    }
-   }
-  },
-  "shirase-kuren": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    94,
-    5,
-    204,
-    197
-   ],
-   "all_frames_bbox": [
-    13,
-    4,
-    285,
-    197
-   ],
-   "pivot_px": [
-    175.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5872,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 82.0,
-   "face_px": null,
-   "pixel_png_face": [
-    427,
-    45,
-    102,
-    102
-   ],
-   "pixel_png_size": [
-    801,
-    1089
-   ],
-   "source_dir": "art/character-designs/cast-revamp/shirase-kuren",
-   "live_unit": false,
-   "fixed_copies": [
-    "art/presentation/assets/sprite-fixes/shirase-kuren/frames/idle-1.png",
-    "art/presentation/assets/sprite-fixes/shirase-kuren/sheet.png"
-   ],
-   "story": {
-    "anim": "art/presentation/animations/shirase-kuren/shirase-kuren-story.json",
-    "frame": [
-     336,
-     426
-    ],
-    "pivot": [
-     133.8,
-     422
-    ],
-    "eye_line_y": 70.1,
-    "dialogue_bust": {
-     "x": 138,
-     "y": 21,
-     "w": 115,
-     "h": 122
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "shizuku-rei": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    68,
-    5,
-    229,
-    197
-   ],
-   "all_frames_bbox": [
-    18,
-    4,
-    280,
-    197
-   ],
-   "pivot_px": [
-    163.0,
-    197
-   ],
-   "pivot_norm": [
-    0.547,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 52.0,
-   "face_px": null,
-   "pixel_png_face": [
-    398,
-    50,
-    105,
-    105
-   ],
-   "pixel_png_size": [
-    746,
-    1093
-   ],
-   "source_dir": "art/character-designs/cast-revamp/shizuku-rei",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/shizuku-rei/shizuku-rei-story.json",
-    "frame": [
-     316,
-     426
-    ],
-    "pivot": [
-     185.8,
-     422
-    ],
-    "eye_line_y": 72.2,
-    "dialogue_bust": {
-     "x": 126,
-     "y": 22,
-     "w": 118,
-     "h": 125
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "sora-ao": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    54,
-    4,
-    243,
-    197
-   ],
-   "all_frames_bbox": [
-    24,
-    4,
-    274,
-    197
-   ],
-   "pivot_px": [
-    134.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4497,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 66.0,
-   "face_px": null,
-   "pixel_png_face": [
-    389,
-    56,
-    98,
-    98
-   ],
-   "pixel_png_size": [
-    749,
-    1112
-   ],
-   "source_dir": "art/character-designs/cast-revamp/sora-ao",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/sora-ao/sora-ao-story.json",
-    "frame": [
-     313,
-     426
-    ],
-    "pivot": [
-     109.5,
-     422
-    ],
-    "eye_line_y": 72.6,
-    "dialogue_bust": {
-     "x": 124,
-     "y": 27,
-     "w": 108,
-     "h": 115
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "sumire-hai": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    74,
-    9,
-    224,
-    197
-   ],
-   "all_frames_bbox": [
-    22,
-    4,
-    275,
-    197
-   ],
-   "pivot_px": [
-    199.0,
-    197
-   ],
-   "pivot_norm": [
-    0.6678,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 188,
-   "core_w": 128.0,
-   "face_px": null,
-   "pixel_png_face": [
-    380,
-    59,
-    116,
-    116
-   ],
-   "pixel_png_size": [
-    763,
-    1115
-   ],
-   "source_dir": "art/character-designs/cast-revamp/sumire-hai",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/sumire-hai/sumire-hai-story.json",
-    "frame": [
-     317,
-     426
-    ],
-    "pivot": [
-     126.9,
-     422
-    ],
-    "eye_line_y": 76.3,
-    "dialogue_bust": {
-     "x": 114,
-     "y": 22,
-     "w": 128,
-     "h": 136
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
-    }
-   }
-  },
-  "suzume-kogane": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    85,
-    4,
-    212,
-    197
-   ],
-   "all_frames_bbox": [
-    36,
-    4,
-    262,
-    197
-   ],
-   "pivot_px": [
-    127.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4262,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 93.0,
-   "face_px": null,
-   "pixel_png_face": [
-    319,
-    96,
-    119,
-    119
-   ],
-   "pixel_png_size": [
-    763,
-    1112
-   ],
-   "source_dir": "art/character-designs/cast-revamp/suzume-kogane",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/suzume-kogane/suzume-kogane-story.json",
-    "frame": [
-     317,
-     426
-    ],
-    "pivot": [
-     82.9,
-     422
-    ],
-    "eye_line_y": 89.6,
-    "dialogue_bust": {
-     "x": 92,
-     "y": 34,
-     "w": 131,
-     "h": 140
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
   "toma": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    69,
-    4,
-    228,
-    197
-   ],
-   "all_frames_bbox": [
-    17,
-    4,
-    281,
-    197
-   ],
-   "pivot_px": [
-    144.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4832,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 121.0,
-   "face_px": null,
-   "pixel_png_face": [
-    350,
-    60,
-    90,
-    95
-   ],
-   "pixel_png_size": [
-    696,
-    1115
-   ],
-   "source_dir": "art/character-designs/cast-revamp/toma",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/toma/toma-story.json",
+   "name": "Toma Arata",
+   "rarity": "R",
+   "element": "storm",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/toma",
+   "presentation_folder": "art/presentation/animations/toma",
+   "painting": {
+    "texture": "toma.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     46.0,
+     25.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
+   },
+   "battle": {
+    "sheet": "s-toma",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     32,
+     29,
+     149,
+     172
+    ],
+    "idle_width_px": 117,
+    "head_above_feet_px": 144,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     294,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     73.8,
-     422
+    "idle_bbox": [
+     69,
+     4,
+     228,
+     197
     ],
-    "eye_line_y": 73.4,
-    "dialogue_bust": {
-     "x": 113,
-     "y": 29,
-     "w": 99,
-     "h": 111
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": "blink low-contrast on dark eyes (weak)"
+    "pivot_px": [
+     144.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "vorr": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    67,
-    6,
-    231,
-    197
-   ],
-   "all_frames_bbox": [
-    32,
-    4,
-    265,
-    197
-   ],
-   "pivot_px": [
-    125.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4195,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 191,
-   "core_w": 132.0,
-   "face_px": null,
-   "pixel_png_face": [
-    345,
-    60,
-    95,
-    105
-   ],
-   "pixel_png_size": [
-    769,
-    1077
-   ],
-   "source_dir": "art/character-designs/cast-revamp/vorr",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/vorr/vorr-story.json",
+  "shirase": {
+   "name": "Shirase Kuren",
+   "rarity": "UR",
+   "element": "fire",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/shirase-kuren",
+   "presentation_folder": "art/presentation/animations/shirase-kuren",
+   "painting": {
+    "texture": "shirase.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     52.0,
+     22.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-shirase",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     48,
+     23,
+     146,
+     172
+    ],
+    "idle_width_px": 98,
+    "head_above_feet_px": 150,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     328,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     95.8,
-     422
+    "idle_bbox": [
+     94,
+     5,
+     204,
+     197
     ],
-    "eye_line_y": 76.2,
-    "dialogue_bust": {
-     "x": 113,
-     "y": 26,
-     "w": 108,
-     "h": 127
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "manual",
-     "limits": "oni face: eyes and mouth not clear enough at this size; talk = bob only"
+    "pivot_px": [
+     175.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "wynn": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    77,
-    4,
-    220,
-    197
-   ],
-   "all_frames_bbox": [
-    18,
-    4,
-    280,
-    197
-   ],
-   "pivot_px": [
-    148.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4966,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 116.0,
-   "face_px": null,
-   "pixel_png_face": [
-    311,
-    107,
-    124,
-    124
-   ],
-   "pixel_png_size": [
-    748,
-    1141
-   ],
-   "source_dir": "art/character-designs/cast-revamp/wynn",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/wynn/wynn-story.json",
+  "renka": {
+   "name": "Renka Kuro",
+   "rarity": "UR",
+   "element": "void",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/renka-kuro",
+   "presentation_folder": "art/presentation/animations/renka-kuro",
+   "painting": {
+    "texture": "renka.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     56.0,
+     20.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-renka",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     17,
+     22,
+     148,
+     171
+    ],
+    "idle_width_px": 131,
+    "head_above_feet_px": 151,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     306,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     150.8,
-     422
+    "idle_bbox": [
+     67,
+     4,
+     231,
+     197
     ],
-    "eye_line_y": 92.8,
-    "dialogue_bust": {
-     "x": 86,
-     "y": 36,
-     "w": 134,
-     "h": 142
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "pivot_px": [
+     111.5,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "ylva": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    93,
-    4,
-    205,
-    197
-   ],
-   "all_frames_bbox": [
-    29,
-    4,
-    268,
-    197
-   ],
-   "pivot_px": [
-    169.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5671,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 85.0,
-   "face_px": null,
-   "pixel_png_face": [
-    332,
-    111,
-    103,
-    103
-   ],
-   "pixel_png_size": [
-    731,
-    1115
-   ],
-   "source_dir": "art/character-designs/cast-revamp/ylva",
-   "live_unit": true,
-   "story": {
-    "anim": "art/presentation/animations/ylva/ylva-story.json",
+  "emiri": {
+   "name": "Emiri Hisui",
+   "rarity": "SSR",
+   "element": "grass",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/emiri-hisui",
+   "presentation_folder": "art/presentation/animations/emiri-hisui",
+   "painting": {
+    "texture": "emiri.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     57.0,
+     23.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-emiri",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     12,
+     26,
+     147,
+     172
+    ],
+    "idle_width_px": 135,
+    "head_above_feet_px": 147,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     306,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     96.6,
-     422
+    "idle_bbox": [
+     87,
+     5,
+     211,
+     197
     ],
-    "eye_line_y": 92.2,
-    "dialogue_bust": {
-     "x": 102,
-     "y": 44,
-     "w": 114,
-     "h": 121
-    },
-    "effects": {
-     "breathing": true,
-     "blink": true,
-     "mouth_flap": true,
-     "feature_marks": "manual",
-     "limits": null
+    "pivot_px": [
+     151.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "yoru-shiro": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    83,
-    5,
-    215,
-    197
-   ],
-   "all_frames_bbox": [
-    37,
-    4,
-    261,
-    197
-   ],
-   "pivot_px": [
-    166.0,
-    197
-   ],
-   "pivot_norm": [
-    0.557,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 60.0,
-   "face_px": null,
-   "pixel_png_face": [
-    378,
-    45,
-    72,
-    80
-   ],
-   "pixel_png_size": [
-    740,
-    1133
-   ],
-   "source_dir": "art/character-designs/cast-revamp/yoru-shiro",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/yoru-shiro/yoru-shiro-story.json",
+  "mao": {
+   "name": "Mao Enka",
+   "rarity": "SSR",
+   "element": "void",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/mao-enka",
+   "presentation_folder": "art/presentation/animations/mao-enka",
+   "painting": {
+    "texture": "mao.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     59.0,
+     24.5
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-mao",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     31,
+     23,
+     153,
+     172
+    ],
+    "idle_width_px": 122,
+    "head_above_feet_px": 150,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     305,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     117.2,
-     422
+    "idle_bbox": [
+     103,
+     6,
+     194,
+     197
     ],
-    "eye_line_y": 65.5,
-    "dialogue_bust": {
-     "x": 128,
-     "y": 29,
-     "w": 78,
-     "h": 92
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "pivot_px": [
+     130.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "hiiro-favilla": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    70,
-    4,
-    227,
-    197
-   ],
-   "all_frames_bbox": [
-    15,
-    4,
-    282,
-    197
-   ],
-   "pivot_px": [
-    153.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5134,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 129.0,
-   "face_px": null,
-   "pixel_png_face": [
-    321,
-    63,
-    127,
-    127
-   ],
-   "pixel_png_size": [
-    764,
-    1116
-   ],
-   "source_dir": "art/character-designs/variety-sprites/hiiro-favilla",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/hiiro-favilla/hiiro-favilla-story.json",
+  "hotaru": {
+   "name": "Hotaru Ame",
+   "rarity": "SSR",
+   "element": "storm",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/hotaru-ame",
+   "presentation_folder": "art/presentation/animations/hotaru-ame",
+   "painting": {
+    "texture": "hotaru.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     54.0,
+     25.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-hotaru",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     59,
+     24,
+     191,
+     172
+    ],
+    "idle_width_px": 132,
+    "head_above_feet_px": 149,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     317,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     112.3,
-     422
+    "idle_bbox": [
+     80,
+     4,
+     219,
+     197
     ],
-    "eye_line_y": 79.3,
-    "dialogue_bust": {
-     "x": 89,
-     "y": 20,
-     "w": 140,
-     "h": 149
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "pivot_px": [
+     151.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "inaho-dorada": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    64,
-    4,
-    234,
-    197
-   ],
-   "all_frames_bbox": [
-    31,
-    4,
-    267,
-    197
-   ],
-   "pivot_px": [
-    147.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4933,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 84.0,
-   "face_px": null,
-   "pixel_png_face": [
-    222,
-    64,
-    130,
-    130
-   ],
-   "pixel_png_size": [
-    652,
-    1102
-   ],
-   "source_dir": "art/character-designs/variety-sprites/inaho-dorada",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/inaho-dorada/inaho-dorada-story.json",
+  "mio": {
+   "name": "Mio Aoba",
+   "rarity": "SSR",
+   "element": "water",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/mio-aoba",
+   "presentation_folder": "art/presentation/animations/mio-aoba",
+   "painting": {
+    "texture": "mio.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     53.0,
+     23.5
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-mio",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     41,
+     30,
+     152,
+     172
+    ],
+    "idle_width_px": 111,
+    "head_above_feet_px": 143,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     281,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     160.5,
-     422
+    "idle_bbox": [
+     94,
+     5,
+     203,
+     197
     ],
-    "eye_line_y": 80.7,
-    "dialogue_bust": {
-     "x": 55,
-     "y": 20,
-     "w": 145,
-     "h": 154
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "pivot_px": [
+     183.5,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "raika-de-ventisca": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    56,
-    7,
-    241,
-    197
-   ],
-   "all_frames_bbox": [
-    14,
-    4,
-    283,
-    197
-   ],
-   "pivot_px": [
-    126.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4228,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 190,
-   "core_w": 102.0,
-   "face_px": null,
-   "pixel_png_face": [
-    322,
-    117,
-    108,
-    108
-   ],
-   "pixel_png_size": [
-    748,
-    1137
-   ],
-   "source_dir": "art/character-designs/variety-sprites/raika-de-ventisca",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/raika-de-ventisca/raika-de-ventisca-story.json",
-    "frame": [
-     307,
-     426
+  "beniko": {
+   "name": "Beniko Ran",
+   "rarity": "SSR",
+   "element": "fire",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/beniko-ran",
+   "presentation_folder": "art/presentation/animations/beniko-ran",
+   "painting": {
+    "texture": "beniko.full",
+    "size": [
+     800,
+     1200
     ],
-    "pivot": [
+    "face": [
+     52.0,
+     22.5
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-beniko",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     9,
+     29,
+     155,
+     172
+    ],
+    "idle_width_px": 146,
+    "head_above_feet_px": 144,
+    "crowding_640x360": true
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     94,
+     4,
+     204,
+     197
+    ],
+    "pivot_px": [
+     172.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "suzume": {
+   "name": "Suzume Kogane",
+   "rarity": "SR",
+   "element": "fire",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/suzume-kogane",
+   "presentation_folder": "art/presentation/animations/suzume-kogane",
+   "painting": {
+    "texture": "suzume.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     54.0,
+     24.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-suzume",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     70,
+     26,
+     136,
+     172
+    ],
+    "idle_width_px": 66,
+    "head_above_feet_px": 147,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     85,
+     4,
+     212,
+     197
+    ],
+    "pivot_px": [
+     127.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "kotone": {
+   "name": "Kotone Kin",
+   "rarity": "SR",
+   "element": "storm",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/kotone-kin",
+   "presentation_folder": "art/presentation/animations/kotone-kin",
+   "painting": {
+    "texture": "kotone.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     55.0,
+     23.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-kotone",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     31,
+     24,
+     153,
+     172
+    ],
+    "idle_width_px": 122,
+    "head_above_feet_px": 149,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     82,
+     7,
+     215,
+     197
+    ],
+    "pivot_px": [
+     169.5,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "yoru": {
+   "name": "Yoru Shiro",
+   "rarity": "SR",
+   "element": "void",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/yoru-shiro",
+   "presentation_folder": "art/presentation/animations/yoru-shiro",
+   "painting": {
+    "texture": "yoru.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     53.0,
+     22.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-yoru",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     44,
+     22,
+     182,
+     172
+    ],
+    "idle_width_px": 138,
+    "head_above_feet_px": 151,
+    "crowding_640x360": true
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     83,
+     5,
+     215,
+     197
+    ],
+    "pivot_px": [
+     166.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "himari": {
+   "name": "Himari Rosa",
+   "rarity": "SR",
+   "element": "grass",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/himari-rosa",
+   "presentation_folder": "art/presentation/animations/himari-rosa",
+   "painting": {
+    "texture": "himari.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     49.0,
+     26.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-himari",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     43,
+     25,
+     186,
+     172
+    ],
+    "idle_width_px": 143,
+    "head_above_feet_px": 148,
+    "crowding_640x360": true
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     61,
+     4,
+     236,
+     197
+    ],
+    "pivot_px": [
+     155.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "shizuku": {
+   "name": "Shizuku Rei",
+   "rarity": "SR",
+   "element": "water",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/shizuku-rei",
+   "presentation_folder": "art/presentation/animations/shizuku-rei",
+   "painting": {
+    "texture": "shizuku.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     58.0,
+     24.5
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-shizuku",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     24,
+     27,
+     203,
+     172
+    ],
+    "idle_width_px": 179,
+    "head_above_feet_px": 146,
+    "crowding_640x360": true
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     68,
+     5,
+     229,
+     197
+    ],
+    "pivot_px": [
+     163.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "sora": {
+   "name": "Sora Ao",
+   "rarity": "SR",
+   "element": "storm",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/sora-ao",
+   "presentation_folder": "art/presentation/animations/sora-ao",
+   "painting": {
+    "texture": "sora.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     54.0,
+     24.5
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-sora",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     48,
+     25,
+     151,
+     171
+    ],
+    "idle_width_px": 103,
+    "head_above_feet_px": 148,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     54,
+     4,
+     243,
+     197
+    ],
+    "pivot_px": [
+     134.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "hinata": {
+   "name": "Hinata Ori",
+   "rarity": "R",
+   "element": "grass",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/hinata-ori",
+   "presentation_folder": "art/presentation/animations/hinata-ori",
+   "painting": {
+    "texture": "hinata.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     53.0,
+     25.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut"
+    ]
+   },
+   "battle": {
+    "sheet": "s-hinata",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     50,
+     23,
+     144,
+     172
+    ],
+    "idle_width_px": 94,
+    "head_above_feet_px": 150,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     87,
+     4,
+     211,
+     197
+    ],
+    "pivot_px": [
+     168.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "asahi": {
+   "name": "Asahi Kinugasa",
+   "rarity": "LR",
+   "element": "storm",
+   "on_hold": true,
+   "folder": "art/character-designs/concepts/v03-amane-kiyomiya",
+   "presentation_folder": null,
+   "painting": null,
+   "battle": null
+  },
+  "yomi": {
+   "name": "Yomi Kurayami",
+   "rarity": "LR",
+   "element": "void",
+   "on_hold": true,
+   "folder": "art/character-designs/concepts/v04-miya-veneficia",
+   "presentation_folder": null,
+   "painting": null,
+   "battle": null
+  },
+  "kagari": {
+   "name": "Kagari Enjo",
+   "rarity": "UR",
+   "element": "fire",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/hiiro-favilla",
+   "presentation_folder": "art/presentation/animations/hiiro-favilla",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     70,
+     4,
+     227,
+     197
+    ],
+    "pivot_px": [
+     153.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "reika": {
+   "name": "Reika Shimogami",
+   "rarity": "UR",
+   "element": "water",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/ruri-caelestis",
+   "presentation_folder": "art/presentation/animations/ruri-caelestis",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     80,
+     17,
+     218,
+     197
+    ],
+    "pivot_px": [
+     132.5,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "iori": {
+   "name": "Iori Fukamori",
+   "rarity": "UR",
+   "element": "grass",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/wakaba-espina",
+   "presentation_folder": "art/presentation/animations/wakaba-espina",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     78,
+     5,
+     220,
+     197
+    ],
+    "pivot_px": [
+     161.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "akemi": {
+   "name": "Akemi Tsuruga",
+   "rarity": "UR",
+   "element": "fire",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/tsubaki-catenata",
+   "presentation_folder": "art/presentation/animations/tsubaki-catenata",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     89,
+     4,
+     208,
+     197
+    ],
+    "pivot_px": [
+     172.5,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "ginka": {
+   "name": "Ginka Oogami",
+   "rarity": "UR",
+   "element": "storm",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/saeka-de-colmillo",
+   "presentation_folder": "art/presentation/animations/saeka-de-colmillo",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     85,
+     5,
+     213,
+     197
+    ],
+    "pivot_px": [
+     137.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
+    }
+   }
+  },
+  "tsurara": {
+   "name": "Tsurara Yukimi",
+   "rarity": "SSR",
+   "element": "water",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/raika-de-ventisca",
+   "presentation_folder": "art/presentation/animations/raika-de-ventisca",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
+    "frame": [
+     298,
+     201
+    ],
+    "idle_bbox": [
+     56,
+     7,
+     241,
+     197
+    ],
+    "pivot_px": [
      126.0,
-     422
+     197
     ],
-    "eye_line_y": 93.9,
-    "dialogue_bust": {
-     "x": 96,
-     "y": 45,
-     "w": 117,
-     "h": 124
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "rin-campana": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    58,
-    5,
-    240,
-    197
-   ],
-   "all_frames_bbox": [
-    18,
-    4,
-    280,
-    197
-   ],
-   "pivot_px": [
-    132.0,
-    197
-   ],
-   "pivot_norm": [
-    0.443,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 116.0,
-   "face_px": null,
-   "pixel_png_face": [
-    254,
-    93,
-    123,
-    123
-   ],
-   "pixel_png_size": [
-    678,
-    1124
-   ],
-   "source_dir": "art/character-designs/variety-sprites/rin-campana",
-   "live_unit": false,
-   "fixed_copies": [
-    "art/presentation/assets/sprite-fixes/rin-campana/pixel.png"
-   ],
-   "story": {
-    "anim": "art/presentation/animations/rin-campana/rin-campana-story.json",
+  "suzuha": {
+   "name": "Suzuha Yonaka",
+   "rarity": "SSR",
+   "element": "water",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/rin-campana",
+   "presentation_folder": "art/presentation/animations/rin-campana",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
     "frame": [
-     286,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     111.7,
-     422
+    "idle_bbox": [
+     58,
+     5,
+     240,
+     197
     ],
-    "eye_line_y": 88.7,
-    "dialogue_bust": {
-     "x": 68,
-     "y": 32,
-     "w": 134,
-     "h": 143
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "pivot_px": [
+     132.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "ruri-caelestis": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    80,
-    17,
-    218,
-    197
-   ],
-   "all_frames_bbox": [
-    39,
-    4,
-    258,
-    197
-   ],
-   "pivot_px": [
-    132.5,
-    197
-   ],
-   "pivot_norm": [
-    0.4446,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 180,
-   "core_w": 102.0,
-   "face_px": null,
-   "pixel_png_face": null,
-   "pixel_png_size": [
-    658,
-    1131
-   ],
-   "source_dir": "art/character-designs/variety-sprites/ruri-caelestis",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/ruri-caelestis/ruri-caelestis-story.json",
+  "mikan": {
+   "name": "Mikan Nekozuka",
+   "rarity": "SSR",
+   "element": "storm",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/tamao-zarpa",
+   "presentation_folder": "art/presentation/animations/tamao-zarpa",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
     "frame": [
-     277,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     106.4,
-     422
+    "idle_bbox": [
+     74,
+     5,
+     223,
+     197
     ],
-    "eye_line_y": null,
-    "dialogue_bust": {
-     "x": 0,
-     "y": 38,
-     "w": 277,
-     "h": 146,
-     "guess": true
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": null
+    "pivot_px": [
+     169.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "saeka-de-colmillo": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    85,
-    5,
-    213,
-    197
-   ],
-   "all_frames_bbox": [
-    30,
-    4,
-    267,
-    197
-   ],
-   "pivot_px": [
-    137.0,
-    197
-   ],
-   "pivot_norm": [
-    0.4597,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 86.0,
-   "face_px": null,
-   "pixel_png_face": [
-    246,
-    105,
-    109,
-    109
-   ],
-   "pixel_png_size": [
-    712,
-    1135
-   ],
-   "source_dir": "art/character-designs/variety-sprites/saeka-de-colmillo",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/saeka-de-colmillo/saeka-de-colmillo-story.json",
+  "kohana": {
+   "name": "Kohana Inukai",
+   "rarity": "SSR",
+   "element": "grass",
+   "on_hold": true,
+   "folder": "art/character-designs/concepts/v11-koume-lealtad",
+   "presentation_folder": null,
+   "painting": null,
+   "battle": null
+  },
+  "mugi": {
+   "name": "Mugi Komahara",
+   "rarity": "SSR",
+   "element": "fire",
+   "on_hold": true,
+   "folder": "art/character-designs/variety-sprites/inaho-dorada",
+   "presentation_folder": "art/presentation/animations/inaho-dorada",
+   "painting": null,
+   "battle": null,
+   "revamp_4x4": {
     "frame": [
-     295,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     164.4,
-     422
+    "idle_bbox": [
+     64,
+     4,
+     234,
+     197
     ],
-    "eye_line_y": 90.1,
-    "dialogue_bust": {
-     "x": 70,
-     "y": 40,
-     "w": 118,
-     "h": 125
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "pivot_px": [
+     147.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "tamao-zarpa": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    74,
-    5,
-    223,
-    197
-   ],
-   "all_frames_bbox": [
-    36,
-    4,
-    261,
-    197
-   ],
-   "pivot_px": [
-    169.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5671,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 123.0,
-   "face_px": null,
-   "pixel_png_face": [
-    299,
-    119,
-    132,
-    132
-   ],
-   "pixel_png_size": [
-    691,
-    1135
-   ],
-   "source_dir": "art/character-designs/variety-sprites/tamao-zarpa",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/tamao-zarpa/tamao-zarpa-story.json",
+  "rin": {
+   "name": "Rin Hagane",
+   "rarity": "SSR",
+   "element": "void",
+   "on_hold": true,
+   "folder": "art/character-designs/concepts/v05-otoha-sagiri",
+   "presentation_folder": null,
+   "painting": null,
+   "battle": null
+  },
+  "toki": {
+   "name": "Toki Aosagi",
+   "rarity": "SSR",
+   "element": "water",
+   "on_hold": true,
+   "folder": "art/character-designs/concepts/v07-kozue-shiokaze",
+   "presentation_folder": null,
+   "painting": null,
+   "battle": null
+  },
+  "sayo": {
+   "name": "Sayo Kasugai",
+   "rarity": "SSR",
+   "element": "void",
+   "on_hold": true,
+   "folder": "art/character-designs/concepts/v08-urara-shirobara",
+   "presentation_folder": null,
+   "painting": null,
+   "battle": null
+  },
+  "kaede": {
+   "name": "Kaede Oogami",
+   "rarity": "SSR",
+   "element": "fire",
+   "on_hold": true,
+   "folder": "art/character-designs/concepts/v16-momiji-aullido",
+   "presentation_folder": null,
+   "painting": null,
+   "battle": null
+  },
+  "dren": {
+   "name": "Kaien",
+   "rarity": "SSR",
+   "element": "water",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/dren",
+   "presentation_folder": "art/presentation/animations/dren",
+   "painting": {
+    "texture": "dren.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     52.0,
+     24.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
+   },
+   "battle": {
+    "sheet": "s-dren",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     70,
+     29,
+     142,
+     172
+    ],
+    "idle_width_px": 72,
+    "head_above_feet_px": 144,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     288,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     229.3,
-     422
+    "idle_bbox": [
+     49,
+     4,
+     248,
+     197
     ],
-    "eye_line_y": 98.4,
-    "dialogue_bust": {
-     "x": 79,
-     "y": 38,
-     "w": 143,
-     "h": 152
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": "no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)"
+    "pivot_px": [
+     108.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "tsubaki-catenata": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    89,
-    4,
-    208,
-    197
-   ],
-   "all_frames_bbox": [
-    21,
-    4,
-    276,
-    197
-   ],
-   "pivot_px": [
-    172.5,
-    197
-   ],
-   "pivot_norm": [
-    0.5789,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 193,
-   "core_w": 107.0,
-   "face_px": null,
-   "pixel_png_face": null,
-   "pixel_png_size": [
-    689,
-    1120
-   ],
-   "source_dir": "art/character-designs/variety-sprites/tsubaki-catenata",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/tsubaki-catenata/tsubaki-catenata-story.json",
+  "sable": {
+   "name": "Kuroha",
+   "rarity": "UR",
+   "element": "void",
+   "on_hold": false,
+   "folder": "art/character-designs/cast-revamp/sable",
+   "presentation_folder": "art/presentation/animations/sable",
+   "painting": {
+    "texture": "sable.full",
+    "size": [
+     800,
+     1200
+    ],
+    "face": [
+     51.0,
+     27.0
+    ],
+    "flip": false,
+    "eyeline_check": "ok",
+    "also": [
+     "cut",
+     "bg"
+    ]
+   },
+   "battle": {
+    "sheet": "s-sable",
+    "cell": [
+     256,
+     192
+    ],
+    "feet": [
+     105,
+     173
+    ],
+    "in_HI": true,
+    "idle0_bbox": [
+     36,
+     26,
+     151,
+     172
+    ],
+    "idle_width_px": 115,
+    "head_above_feet_px": 147,
+    "crowding_640x360": false
+   },
+   "revamp_4x4": {
     "frame": [
-     290,
-     426
+     298,
+     201
     ],
-    "pivot": [
-     166.5,
-     422
+    "idle_bbox": [
+     67,
+     5,
+     231,
+     197
     ],
-    "eye_line_y": null,
-    "dialogue_bust": {
-     "x": 0,
-     "y": 38,
-     "w": 290,
-     "h": 146,
-     "guess": true
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": null
+    "pivot_px": [
+     170.0,
+     197
+    ],
+    "to_game_cell": {
+     "cell": [
+      512,
+      384
+     ],
+     "feet": [
+      210,
+      346
+     ],
+     "scale_note": "one scale per fighter (SPEC v3/G7); place pivot_px on feet"
     }
    }
   },
-  "wakaba-espina": {
-   "frame": [
-    298,
-    201
-   ],
-   "frames": 16,
-   "idle_bbox": [
-    78,
-    5,
-    220,
-    197
-   ],
-   "all_frames_bbox": [
-    24,
-    4,
-    274,
-    197
-   ],
-   "pivot_px": [
-    161.0,
-    197
-   ],
-   "pivot_norm": [
-    0.5403,
-    0.9801
-   ],
-   "feet_gap_px": 4,
-   "content_h": 192,
-   "core_w": 108.0,
-   "face_px": null,
-   "pixel_png_face": null,
-   "pixel_png_size": [
-    703,
-    1116
-   ],
-   "source_dir": "art/character-designs/variety-sprites/wakaba-espina",
-   "live_unit": false,
-   "story": {
-    "anim": "art/presentation/animations/wakaba-espina/wakaba-espina-story.json",
-    "frame": [
-     296,
-     426
-    ],
-    "pivot": [
-     173.9,
-     422
-    ],
-    "eye_line_y": null,
-    "dialogue_bust": {
-     "x": 0,
-     "y": 38,
-     "w": 296,
-     "h": 146,
-     "guess": true
-    },
-    "effects": {
-     "breathing": true,
-     "blink": false,
-     "mouth_flap": false,
-     "feature_marks": "none",
-     "limits": null
-    }
-   }
+  "(none):gin-nekomata": {
+   "name": "gin-nekomata",
+   "folder": "art/character-designs/cast-revamp/gin-nekomata",
+   "presentation_folder": "art/presentation/animations/gin-nekomata",
+   "painting": null,
+   "battle": null,
+   "note": "No id in the live game. ART-REQUESTS 1 asks for both sheets to be redone."
+  },
+  "(none):sumire-hai": {
+   "name": "sumire-hai",
+   "folder": "art/character-designs/cast-revamp/sumire-hai",
+   "presentation_folder": "art/presentation/animations/sumire-hai",
+   "painting": null,
+   "battle": null,
+   "note": "No id in the live game. ART-REQUESTS 1 asks for both sheets to be redone."
   }
- },
- "z_bands": {
-  "background": [
-   0,
-   9
-  ],
-  "battle_back_row": [
-   10,
-   19
-  ],
-  "battle_front_row": [
-   20,
-   29
-  ],
-  "acting_unit": [
-   30,
-   39
-  ],
-  "vfx_and_damage_numbers": [
-   40,
-   49
-  ],
-  "hud": [
-   50,
-   59
-  ],
-  "vn_listeners": [
-   10,
-   19
-  ],
-  "vn_speaker": [
-   20,
-   29
-  ],
-  "dialogue_box": [
-   50,
-   59
-  ],
-  "modal": [
-   90,
-   99
-  ]
  }
 }

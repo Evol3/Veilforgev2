@@ -1,0 +1,54 @@
+{
+ "made_by": "art/presentation/tools/battle_proof.py",
+ "game": "veilforge-game 0.10.1 (13fd501)",
+ "median_body_px_256": [
+  123,
+  147
+ ],
+ "bar_line_px_above_feet_256": 141,
+ "viewports": [
+  {
+   "viewport": [
+    844,
+    390
+   ],
+   "stage_W": 1948,
+   "front_spacing_units": 302,
+   "back_to_front_offset_units": 146,
+   "max_idle_width_px_256_before_touching": 165,
+   "panel_top_units": 674,
+   "front_feet_to_panel_units": 34,
+   "crossings_now": 4,
+   "crossings_proposed": 0
+  },
+  {
+   "viewport": [
+    740,
+    360
+   ],
+   "stage_W": 1850,
+   "front_spacing_units": 287,
+   "back_to_front_offset_units": 139,
+   "max_idle_width_px_256_before_touching": 157,
+   "panel_top_units": 657,
+   "front_feet_to_panel_units": 17,
+   "crossings_now": 4,
+   "crossings_proposed": 0
+  },
+  {
+   "viewport": [
+    640,
+    360
+   ],
+   "stage_W": 1600,
+   "front_spacing_units": 248,
+   "back_to_front_offset_units": 120,
+   "max_idle_width_px_256_before_touching": 135,
+   "panel_top_units": 657,
+   "front_feet_to_panel_units": 17,
+   "crossings_now": 5,
+   "crossings_proposed": 0
+  }
+ ],
+ "proposed_change": "front row y-25 (FORM y>=600), its bars and chips at y+18 instead of y-size*62"
+}

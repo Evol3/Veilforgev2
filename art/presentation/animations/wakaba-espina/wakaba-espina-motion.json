@@ -1,0 +1,15 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "folder": "wakaba-espina",
+ "game_id": "iori",
+ "name": "Iori Fukamori",
+ "painting": null,
+ "face": [
+  55.0,
+  24.5
+ ],
+ "clips": "../clips.json",
+ "preview": null,
+ "status": "in the game on hold, no painting yet: speaks by name only until a painting exists; clips apply unchanged when it does",
+ "note": "The painting in the game is the old look; G1 asks for new paintings. The clips are relative to the eye line, so they carry over."
+}

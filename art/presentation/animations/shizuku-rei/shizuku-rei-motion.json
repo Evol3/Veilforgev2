@@ -1,0 +1,15 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "folder": "shizuku-rei",
+ "game_id": "shizuku",
+ "name": "Shizuku Rei",
+ "painting": "shizuku.full",
+ "face": [
+  58.0,
+  24.5
+ ],
+ "clips": "../clips.json",
+ "preview": "shizuku-rei-preview.gif",
+ "status": "ready to use with the painting now in the game",
+ "note": "The painting in the game is the old look; G1 asks for new paintings. The clips are relative to the eye line, so they carry over."
+}

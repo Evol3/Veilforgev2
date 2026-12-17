@@ -1,0 +1,15 @@
+{
+ "schema": "veilforge.storymotion/1",
+ "folder": "kael",
+ "game_id": "kael",
+ "name": "Homura Infernum",
+ "painting": "kael.full",
+ "face": [
+  43.0,
+  19.0
+ ],
+ "clips": "../clips.json",
+ "preview": "kael-preview.gif",
+ "status": "ready to use with the painting now in the game",
+ "note": "The painting in the game is the old look; G1 asks for new paintings. The clips are relative to the eye line, so they carry over."
+}

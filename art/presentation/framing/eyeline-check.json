@@ -1,0 +1,574 @@
+{
+ "nyxara": {
+  "game_face": [
+   55.0,
+   24.0
+  ],
+  "detected": {
+   "box": [
+    314,
+    202,
+    236,
+    236
+   ],
+   "eye": [
+    54.0,
+    25.7
+   ]
+  },
+  "dy_pct": 1.7,
+  "verdict": "ok"
+ },
+ "kael": {
+  "game_face": [
+   43.0,
+   19.0
+  ],
+  "detected": {
+   "box": [
+    251,
+    103,
+    252,
+    252
+   ],
+   "eye": [
+    47.1,
+    18.0
+   ]
+  },
+  "dy_pct": -1.0,
+  "verdict": "ok"
+ },
+ "seraphine": {
+  "game_face": [
+   48.0,
+   27.0
+  ],
+  "detected": {
+   "box": [
+    233,
+    173,
+    310,
+    310
+   ],
+   "eye": [
+    48.5,
+    26.0
+   ]
+  },
+  "dy_pct": -1.0,
+  "verdict": "ok"
+ },
+ "vorr": {
+  "game_face": [
+   56.0,
+   27.0
+  ],
+  "detected": {
+   "box": [
+    303,
+    213,
+    310,
+    310
+   ],
+   "eye": [
+    57.2,
+    29.4
+   ]
+  },
+  "dy_pct": 2.4,
+  "verdict": "ok"
+ },
+ "mira": {
+  "game_face": [
+   51.0,
+   19.0
+  ],
+  "detected": {
+   "box": [
+    312,
+    156,
+    218,
+    218
+   ],
+   "eye": [
+    52.6,
+    21.2
+   ]
+  },
+  "dy_pct": 2.2,
+  "verdict": "ok"
+ },
+ "rook": {
+  "game_face": [
+   49.0,
+   22.0
+  ],
+  "detected": {
+   "box": [
+    220,
+    122,
+    314,
+    314
+   ],
+   "eye": [
+    47.1,
+    21.9
+   ]
+  },
+  "dy_pct": -0.1,
+  "verdict": "ok"
+ },
+ "lunette": {
+  "game_face": [
+   56.0,
+   30.0
+  ],
+  "detected": {
+   "box": [
+    321,
+    242,
+    251,
+    251
+   ],
+   "eye": [
+    55.8,
+    29.6
+   ]
+  },
+  "dy_pct": -0.4,
+  "verdict": "ok"
+ },
+ "jin": {
+  "game_face": [
+   49.0,
+   25.0
+  ],
+  "detected": {
+   "box": [
+    254,
+    179,
+    345,
+    345
+   ],
+   "eye": [
+    53.3,
+    27.9
+   ]
+  },
+  "dy_pct": 2.9,
+  "verdict": "ok"
+ },
+ "halden": {
+  "game_face": [
+   48.0,
+   22.0
+  ],
+  "detected": {
+   "box": [
+    168,
+    927,
+    105,
+    105
+   ],
+   "eye": [
+    27.6,
+    81.2
+   ]
+  },
+  "dy_pct": 59.2,
+  "verdict": "ok"
+ },
+ "brine": {
+  "game_face": [
+   51.0,
+   29.0
+  ],
+  "detected": {
+   "box": [
+    243,
+    218,
+    325,
+    325
+   ],
+   "eye": [
+    50.7,
+    30.4
+   ]
+  },
+  "dy_pct": 1.4,
+  "verdict": "ok"
+ },
+ "ylva": {
+  "game_face": [
+   57.0,
+   29.0
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "ivyne": {
+  "game_face": [
+   56.0,
+   26.0
+  ],
+  "detected": {
+   "box": [
+    282,
+    164,
+    367,
+    367
+   ],
+   "eye": [
+    58.2,
+    27.4
+   ]
+  },
+  "dy_pct": 1.4,
+  "verdict": "ok"
+ },
+ "puck": {
+  "game_face": [
+   55.0,
+   28.0
+  ],
+  "detected": {
+   "box": [
+    237,
+    162,
+    412,
+    412
+   ],
+   "eye": [
+    55.4,
+    28.9
+   ]
+  },
+  "dy_pct": 0.9,
+  "verdict": "ok"
+ },
+ "wynn": {
+  "game_face": [
+   54.0,
+   30.0
+  ],
+  "detected": {
+   "box": [
+    225,
+    213,
+    375,
+    375
+   ],
+   "eye": [
+    51.6,
+    31.8
+   ]
+  },
+  "dy_pct": 1.8,
+  "verdict": "ok"
+ },
+ "aoi": {
+  "game_face": [
+   41.0,
+   26.0
+  ],
+  "detected": {
+   "box": [
+    225,
+    195,
+    289,
+    289
+   ],
+   "eye": [
+    46.2,
+    27.1
+   ]
+  },
+  "dy_pct": 1.1,
+  "verdict": "ok"
+ },
+ "pell": {
+  "game_face": [
+   53.0,
+   34.0
+  ],
+  "detected": {
+   "box": [
+    252,
+    269,
+    336,
+    336
+   ],
+   "eye": [
+    52.5,
+    35.0
+   ]
+  },
+  "dy_pct": 1.0,
+  "verdict": "ok"
+ },
+ "toma": {
+  "game_face": [
+   46.0,
+   25.0
+  ],
+  "detected": {
+   "box": [
+    202,
+    128,
+    423,
+    423
+   ],
+   "eye": [
+    51.7,
+    26.5
+   ]
+  },
+  "dy_pct": 1.5,
+  "verdict": "ok"
+ },
+ "shirase": {
+  "game_face": [
+   52.0,
+   22.0
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "renka": {
+  "game_face": [
+   56.0,
+   20.0
+  ],
+  "detected": {
+   "box": [
+    341,
+    130,
+    199,
+    199
+   ],
+   "eye": [
+    55.1,
+    18.3
+   ]
+  },
+  "dy_pct": -1.7,
+  "verdict": "ok"
+ },
+ "emiri": {
+  "game_face": [
+   57.0,
+   23.0
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "mao": {
+  "game_face": [
+   59.0,
+   24.5
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "hotaru": {
+  "game_face": [
+   54.0,
+   25.0
+  ],
+  "detected": {
+   "box": [
+    309,
+    214,
+    229,
+    229
+   ],
+   "eye": [
+    52.9,
+    26.4
+   ]
+  },
+  "dy_pct": 1.4,
+  "verdict": "ok"
+ },
+ "mio": {
+  "game_face": [
+   53.0,
+   23.5
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "beniko": {
+  "game_face": [
+   52.0,
+   22.5
+  ],
+  "detected": {
+   "box": [
+    326,
+    160,
+    213,
+    213
+   ],
+   "eye": [
+    54.1,
+    21.3
+   ]
+  },
+  "dy_pct": -1.2,
+  "verdict": "ok"
+ },
+ "suzume": {
+  "game_face": [
+   54.0,
+   24.0
+  ],
+  "detected": {
+   "box": [
+    299,
+    184,
+    233,
+    233
+   ],
+   "eye": [
+    51.9,
+    24.1
+   ]
+  },
+  "dy_pct": 0.1,
+  "verdict": "ok"
+ },
+ "kotone": {
+  "game_face": [
+   55.0,
+   23.0
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "yoru": {
+  "game_face": [
+   53.0,
+   22.0
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "himari": {
+  "game_face": [
+   49.0,
+   26.0
+  ],
+  "detected": null,
+  "dy_pct": null,
+  "verdict": "ok"
+ },
+ "shizuku": {
+  "game_face": [
+   58.0,
+   24.5
+  ],
+  "detected": {
+   "box": [
+    337,
+    206,
+    225,
+    225
+   ],
+   "eye": [
+    56.2,
+    25.6
+   ]
+  },
+  "dy_pct": 1.1,
+  "verdict": "ok"
+ },
+ "sora": {
+  "game_face": [
+   54.0,
+   24.5
+  ],
+  "detected": {
+   "box": [
+    310,
+    218,
+    212,
+    212
+   ],
+   "eye": [
+    52.0,
+    26.1
+   ]
+  },
+  "dy_pct": 1.6,
+  "verdict": "ok"
+ },
+ "hinata": {
+  "game_face": [
+   53.0,
+   25.0
+  ],
+  "detected": {
+   "box": [
+    498,
+    261,
+    114,
+    114
+   ],
+   "eye": [
+    69.4,
+    26.0
+   ]
+  },
+  "dy_pct": 1.0,
+  "verdict": "ok"
+ },
+ "dren": {
+  "game_face": [
+   52.0,
+   24.0
+  ],
+  "detected": {
+   "box": [
+    195,
+    129,
+    394,
+    394
+   ],
+   "eye": [
+    49.0,
+    25.5
+   ]
+  },
+  "dy_pct": 1.5,
+  "verdict": "ok"
+ },
+ "sable": {
+  "game_face": [
+   51.0,
+   27.0
+  ],
+  "detected": {
+   "box": [
+    250,
+    186,
+    367,
+    367
+   ],
+   "eye": [
+    54.2,
+    29.3
+   ]
+  },
+  "dy_pct": 2.3,
+  "verdict": "ok"
+ }
+}
