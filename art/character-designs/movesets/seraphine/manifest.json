@@ -1,0 +1,493 @@
+{
+ "id": "seraphine",
+ "name": "Seraphine Shion",
+ "spec": "movesets/SPEC.md v2",
+ "element": "bloom",
+ "role": "Warden",
+ "body_cell": {
+  "w": 768,
+  "h": 512
+ },
+ "body_anchor": [
+  320,
+  488
+ ],
+ "fx_cell": {
+  "w": 1280,
+  "h": 768
+ },
+ "fx_anchor": [
+  512,
+  704
+ ],
+ "cutin_cell": {
+  "w": 1024,
+  "h": 576
+ },
+ "cutin_anchor": [
+  512,
+  220
+ ],
+ "facing": "right",
+ "stagehand": {
+  "framing": "art/presentation/framing/framing.json",
+  "key": "revamp.seraphine",
+  "pivot_norm": [
+   0.5369,
+   0.9801
+  ]
+ },
+ "sheets": {
+  "idle": {
+   "label": "Idle: writes notes in the air, adjusts her glasses",
+   "kit_move": "-",
+   "body": "sheets/idle.png",
+   "fx_front": "sheets/idle.fx-front.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 8,
+   "loop": true,
+   "hit_frames": [],
+   "gif": "gifs/idle.gif",
+   "moves_ref": "MOVES.md seraphine Stance and idle",
+   "notes": "Glyph fades on fx-front 1-5; glasses adjust 5-6."
+  },
+  "move": {
+   "label": "Walk: unhurried scholar glide, book floating",
+   "kit_move": "-",
+   "body": "sheets/move.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 12,
+   "loop": true,
+   "hit_frames": [],
+   "gif": "gifs/move.gif"
+  },
+  "hurt": {
+   "label": "Hurt",
+   "kit_move": "-",
+   "body": "sheets/hurt.png",
+   "frames": 4,
+   "columns": 4,
+   "fps": 12,
+   "loop": false,
+   "hit_frames": [],
+   "gif": "gifs/hurt.gif"
+  },
+  "ko": {
+   "label": "KO: sinks to her knees, book falls, lies down",
+   "kit_move": "-",
+   "body": "sheets/ko.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 10,
+   "loop": false,
+   "hit_frames": [],
+   "gif": "gifs/ko.gif",
+   "hold_last": true
+  },
+  "victory": {
+   "label": "Victory: closes the book, small smile",
+   "kit_move": "-",
+   "body": "sheets/victory.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 8,
+   "loop": false,
+   "loop_from": 6,
+   "hit_frames": [],
+   "gif": "gifs/victory.gif",
+   "hold_last": true
+  },
+  "basic-a": {
+   "label": "Ink prick",
+   "kit_move": "basic",
+   "body": "sheets/basic-a.png",
+   "frames": 7,
+   "columns": 7,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "4": 2
+   },
+   "hit_frames": [
+    4
+   ],
+   "gif": "gifs/basic-a.gif",
+   "moves_ref": "MOVES.md seraphine Basics (A)",
+   "fx_cues": [
+    {
+     "frame": 4,
+     "fx": "impacts/hit-spark",
+     "at": "target",
+     "fx_hit_frames": [
+      1
+     ]
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 3,
+     "sfx": "seraphine/ink-prick-jab"
+    },
+    {
+     "frame": 4,
+     "sfx": "impacts/hit-spark"
+    }
+   ]
+  },
+  "basic-b": {
+   "label": "Full stop",
+   "kit_move": "basic",
+   "body": "sheets/basic-b.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "6": 2
+   },
+   "hit_frames": [
+    2,
+    4,
+    5,
+    6
+   ],
+   "gif": "gifs/basic-b.gif",
+   "moves_ref": "MOVES.md seraphine Basics (C)",
+   "fx_cues": [
+    {
+     "frame": 6,
+     "fx": "impacts/hit-spark",
+     "at": "target",
+     "fx_hit_frames": [
+      1
+     ]
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 2,
+     "sfx": "seraphine/dot-tap"
+    },
+    {
+     "frame": 4,
+     "sfx": "seraphine/dot-tap"
+    },
+    {
+     "frame": 5,
+     "sfx": "seraphine/dot-tap"
+    },
+    {
+     "frame": 6,
+     "sfx": "seraphine/full-stop"
+    }
+   ]
+  },
+  "skill-mending-margin": {
+   "label": "Mending Margin",
+   "kit_move": "s0",
+   "body": "sheets/skill-mending-margin.png",
+   "fx_front": "sheets/skill-mending-margin.fx-front.png",
+   "frames": 12,
+   "columns": 12,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "9": 2,
+    "11": 2
+   },
+   "hit_frames": [
+    9
+   ],
+   "gif": "gifs/skill-mending-margin.gif",
+   "moves_ref": "MOVES.md seraphine Skill 1",
+   "fx_cues": [
+    {
+     "frame": 9,
+     "fx": "status/heal-sparkle",
+     "at": "allies",
+     "fx_hit_frames": [
+      3
+     ],
+     "note": "heal and regen on the squad"
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 2,
+     "sfx": "seraphine/quill-scratch"
+    },
+    {
+     "frame": 7,
+     "sfx": "seraphine/margin-tear"
+    },
+    {
+     "frame": 9,
+     "sfx": "status/heal-sparkle"
+    }
+   ],
+   "notes": "She writes the margin note in the air (fx-front glyph), it breaks loose and drifts to the squad; hand to chest as the heal lands."
+  },
+  "skill-unwritten-line": {
+   "label": "Unwritten Line",
+   "kit_move": "s1",
+   "body": "sheets/skill-unwritten-line.png",
+   "fx_front": "sheets/skill-unwritten-line.fx-front.png",
+   "frames": 8,
+   "columns": 8,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "2": 1,
+    "4": 2,
+    "7": 2
+   },
+   "hit_frames": [
+    4
+   ],
+   "gif": "gifs/skill-unwritten-line.gif",
+   "moves_ref": "MOVES.md seraphine Skill 2",
+   "offsets": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     16,
+     0
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     24,
+     0
+    ],
+    [
+     12,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "fx_cues": [
+    {
+     "frame": 4,
+     "fx": "abilities/debuff-curse",
+     "at": "target",
+     "note": "silence; the line seals shut"
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 3,
+     "sfx": "seraphine/line-stroke"
+    },
+    {
+     "frame": 6,
+     "sfx": "seraphine/line-seal"
+    }
+   ],
+   "notes": "DASH: the engine rushes her through the target; the sprite plays in place."
+  },
+  "ult": {
+   "label": "Unwritten End",
+   "kit_move": "ult",
+   "body": "sheets/ult.png",
+   "fx_back": "sheets/ult.fx-back.png",
+   "fx_front": "sheets/ult.fx-front.png",
+   "frames": 21,
+   "columns": 12,
+   "fps": 14,
+   "loop": false,
+   "holds": {
+    "5": 2,
+    "12": 3,
+    "20": 6
+   },
+   "hit_frames": [
+    12
+   ],
+   "gif": "gifs/ult.gif",
+   "moves_ref": "MOVES.md seraphine Ult",
+   "fx_cues": [
+    {
+     "frame": 1,
+     "fx": "abilities/charge-up",
+     "at": "self"
+    },
+    {
+     "frame": 12,
+     "fx": "signature/seraphine-shion/unwritten-end",
+     "at": "target",
+     "fx_hit_frames": [
+      3
+     ],
+     "note": "all enemies, weakens"
+    },
+    {
+     "frame": 16,
+     "fx": "status/heal-sparkle",
+     "at": "allies",
+     "fx_hit_frames": [
+      3
+     ],
+     "note": "heal and cleanse"
+    }
+   ],
+   "sfx_cues": [
+    {
+     "frame": 1,
+     "sfx": "abilities/charge-up"
+    },
+    {
+     "frame": 6,
+     "sfx": "seraphine/calligraphy"
+    },
+    {
+     "frame": 12,
+     "sfx": "signature/seraphine-shion/unwritten-end"
+    },
+    {
+     "frame": 16,
+     "sfx": "status/heal-sparkle"
+    },
+    {
+     "frame": 17,
+     "sfx": "seraphine/book-close"
+    }
+   ],
+   "hold_last": true,
+   "notes": "Charge: ledger opens, pages spiral (fx-back 1-12). Release 11-12: the written ending drops on the enemy line. Finisher: book closed with one finger, ink-tipped petals (fx-front 14-20), slight bow."
+  },
+  "ult-cutin": {
+   "label": "Unwritten End cut-in",
+   "kit_move": "ult",
+   "body": "sheets/ult-cutin.png",
+   "frames": 6,
+   "columns": 6,
+   "fps": 12,
+   "loop": false,
+   "hold_last": true,
+   "hit_frames": [],
+   "gif": "gifs/ult-cutin.gif",
+   "notes": "Plays in the ult cut-in band before ult. Cell 1024x576, eye line about [512,220]. Push-in made in code from one drawn bust."
+  }
+ },
+ "game_export": {
+  "file": "game-sheet.png",
+  "cell": {
+   "w": 512,
+   "h": 384
+  },
+  "anchor": [
+   210,
+   346
+  ],
+  "scale": 0.7503,
+  "rows": {
+   "idle": {
+    "sheet": "idle",
+    "frames": [
+     0,
+     1,
+     2,
+     4,
+     5,
+     6
+    ]
+   },
+   "walk": {
+    "sheet": "move",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "atk": {
+    "sheet": "basic-a",
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "cast": {
+    "sheet": "skill-mending-margin",
+    "frames": [
+     1,
+     2,
+     3,
+     5,
+     6,
+     9
+    ]
+   },
+   "cast2": {
+    "sheet": "skill-unwritten-line",
+    "frames": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "ult": {
+    "sheet": "ult",
+    "frames": [
+     0,
+     2,
+     4,
+     7,
+     11,
+     12,
+     16,
+     19
+    ]
+   },
+   "hurt": {
+    "sheet": "hurt",
+    "frames": [
+     0,
+     1,
+     2
+    ]
+   },
+   "ko": {
+    "sheet": "ko",
+    "frames": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ]
+   }
+  }
+ }
+}
