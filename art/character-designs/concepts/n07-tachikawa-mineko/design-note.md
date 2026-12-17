@@ -1,4 +1,4 @@
-# N07 Tachikawa Mineko: concept sheets (batch 01C)
+# N07 Tachikawa Mineko: concept sheets (batch 01C, decision locked batch 02A)
 
 - **Role / Rarity / Element / Zone:** Support (buffer) / SSR / Storm / Earthborn (DLC: Earthborn or event "Summoned Again"; bible §11 cameo in ch6 or ch8)
 - **Source:** new concept · Sheets: `concept-sheet.png` (**recommended, A**) and `variant-b.png` (1280×720)
@@ -19,3 +19,6 @@
 - **A (recommended):** a true rectangular clipboard-shield with a big spring clip, as briefed. Her badge glows cyan, but there is no floating status window on the sheet; add it as her buff VFX.
 - **B (`variant-b.png`):** floating holo status-screen panels drawn in, but the shield came out heater-shaped with sticky notes, which reads less "office".
 - A hybrid (A's clipboard + B's floating panels) is easy at sprite stage.
+
+## 🔒 Locked decision (Kasting, review of 01C)
+- **Combine A + B at the sprite stage:** use Version A's rectangular steel clipboard-shield (big spring clip) together with Version B's floating holo status-screen panels. Status screens are core to the game's isekai feel, so the panels are part of her design, not only a buff VFX. Cyan #5FD3E6 panels float near the shield and badge. Base sheet stays `concept-sheet.png` (A); `variant-b.png` is the reference for the panels.
