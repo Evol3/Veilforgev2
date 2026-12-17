@@ -22,7 +22,7 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 | 6 | Cinderhold Has No Faces | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 7 | Where the Thornwild Hungers | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 8 | A Name Given Back | ✅ v1.1 | ✅ 3 scenes | **yes** |
-| 9 | The Quiet War | not started | — | no |
+| 9 | The Quiet War | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 10 | Forty Bells | not started | — | no |
 
 ## Layout
