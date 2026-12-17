@@ -147,14 +147,14 @@
 ## Chapter 6: "Cinderhold Has No Faces" · id `"6"` · region: *Cinderhold, the Ashen capital*
 - **Purpose:** the *ten*, a recontextualisation. **The grunts are people.** The Loom eats worlds. The villain is partly right. Itsuki makes a secret, wrong choice.
 - **Enemy faction:** Ashen Legion (all eight roles), revealed as hollowed citizens.
-- **Proposed stages:** 6-1 *Ash Tithe Line* · 6-2 *Rooftop Saint* (rook, as a misunderstanding) · 6-3 *Mask Break* (sergeant elite).
+- **Proposed stages:** 6-1 *Rooftop Saint* (rook, as a misunderstanding) · 6-2 *Ash Tithe Line* · 6-3 *Mask Break* (sergeant elite). (Renumbered in the ch6 script so stage order follows the story.)
 - **Featuring:** Itsuki, Shiden, Seiran, Seraphine, Homura, Kairi, Kohaku, Nyxara, the Sovereign.
 - **Key beats:**
   - L1 Infiltration in Kohaku's disguises. Cinderhold is silent, and citizens queue for the **Ash Tithe**.
-  - L2 **[Stage 6-2]** A rooftop sniper pins them down: Shiden, of the resistance, who thinks they're Legion spies. After the fight: "Shot I could live with. You're welcome."
+  - L2 **[Stage 6-1]** A rooftop sniper pins them down: Shiden, of the resistance, who thinks they're Legion spies. After the fight: "Shot I could live with. You're welcome."
   - L3 The **Hollowing**: people losing the letters of their names. Seiran's clinic in the slums.
   - L4 Seiran injects a screaming patient who said no. Itsuki stops her. Seraphine sees herself in Seiran.
-  - L5 **[Stage 6-1]** In a street fight a Legion footsoldier's mask breaks, revealing **a face**: a frightened baker who asks what his name is. Held shot. Horror.
+  - L5 **[Stage 6-2]** In a street fight a Legion footsoldier's mask breaks, revealing **a face**: a frightened baker who asks what his name is. Held shot. Horror.
   - L6 Homura wants to burn the Ash Forge and the city with it. Itsuki stands in front of the fire: "They're people." The company now fights to **break masks**. Name Shards spill.
   - L7 Homura finds the record: the Sovereign brokered his father's dragon pact. Rage, held back by friendship.
   - L8 Campfire in the resistance cellar. Shiden's hollowed squad. Shiden joins (bell 13). A girl refuses the Tithe (bell 14).

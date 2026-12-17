@@ -19,7 +19,7 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 | 3 | Eclipse Festival | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 4 | The Unsealed | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 5 | Homeward, Frozen | ✅ v1.1 | ✅ 3 scenes | **yes** |
-| 6 | Cinderhold Has No Faces | not started | — | no |
+| 6 | Cinderhold Has No Faces | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 7 | Where the Thornwild Hungers | not started | — | no |
 | 8 | A Name Given Back | not started | — | no |
 | 9 | The Quiet War | not started | — | no |
@@ -70,6 +70,18 @@ Found on 17 Dec 2026 in: `src/game/story/c01–c10.ts`, `src/components/veil/chr
 
 ### 4. The swappable player name
 Bodies and summaries contain `{binder}`, `{binderFamily}` and `{binderFull}`. Please add a profile name (default Itsuki / Hayase), a rename UI, and a fill helper used wherever story text is rendered (Chronicle list, chapter view). Unfilled tokens must never show to players.
+
+### 5b. Proposed new stages (chapters 5–6, for Claude to add or map)
+| Proposed ID | Title | Enemies / boss | Chapter level |
+|---|---|---|---|
+| 5-1 | Drowned Deck | Mizuki (mira) boss; drowned-sailor hazards | 5-3 |
+| 5-2 | Rime March | Rimeguard pikeman, bulwark, brute, acolyte, sergeant (elite) | 5-7 |
+| 5-3 | The Winter Regent | Winter Regent (story-cast boss) + Rimeguard adds | 5-10 |
+| 6-1 | Rooftop Saint | Shiden (rook) boss | 6-2 |
+| 6-2 | Ash Tithe Line | Ashen footsoldier, pikeman, crossbowman, skulker, bulwark | 6-5 |
+| 6-3 | Mask Break | Ashen sergeant (elite), brute, acolyte, footsoldiers | 6-7 |
+
+These IDs don't exist in `src/` yet. If new stages can't be added, every "[NEW STAGE proposed]" battle can run as a story-only fight; the scripts still read correctly.
 
 ### 5. Proposed foe table (from bible §5 and the grunt art)
 | Ch | Title | Grunts (art file stems) | Elite | Boss |
