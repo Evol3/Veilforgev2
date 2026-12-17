@@ -126,3 +126,8 @@ Notes: "battle framing" means pivot, scale and offset are in framing.json. For t
 ## Integration issues for Claude
 
 These are listed in the commit body and on GitHub. Revamp swap handoff: #3 (not duplicated; these issues build on it).
+- #4 Battle: render cast-revamp sprites with the framing spec (F01/F03/F08)
+- #5 Lineup: Codex covered, bench overlap, 360x640 (F02/F04/F05)
+- #6 Per-character portrait crops from framing.json (F07)
+- #7 Switch to the fixed asset copies (sprite-fixes, padded portraits, defringed sheets)
+- #8 Story / VN animation player using the animation JSON (F14)
