@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.14.0 |
+| Version | 0.15.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,18 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.15.0, 17 December 2026, Claude: ability cards, a hand of cards in battle, fighters stand on the floor
+- **Asked for:** scenes that fit the characters, nobody floating, and ability cards that come with summons, go on a fighter like equipment and make skills and ultimates stronger with more animation. Possibly sold later.
+- **Ability cards (`src/core/cards.js`, text and numbers in one table):** 29 cards, four slots on every fighter. Technique is a new move in battle, Skill and Ultimate strengthen one, Passive is always on. Slots open at levels 10, 1, 15 and 5. One card serves one fighter and moves freely. Copies raise it to level 5, then turn into ore.
+- **Where they come from:** two with every ten summons and one in five singles, **on top of** the fighters, so no summon odds changed. Also every paid trial win and every tower guardian. Odds: R 55%, SR 32%, SSR 11%, UR 2%. Everybody starts with four.
+- **In battle:** each unit has its own `kit` from `kitWith(id, cards)`. Never use `kitOf` for a unit that is fighting. Moves are a hand of cards; a strengthened one shows its card's name. Using it throws the card on screen and adds its effect, more times the rarer it is (`cardHit`).
+- **Screen:** the Cards tab of a fighter (`src/view/cards.js`), slots around the painting.
+- **Strength:** measured with everybody wearing a full set at level 1: R 104, SR 112, SSR 115, UR 145 against 100 without cards. Copies to level 5 add 6 to 25 more. Techniques were raised after that run. `test/cards.test.js` has the rules.
+- **Grounding:** the back row used to stand above the horizon. Feet are lower now (`FORM`), shadows are dark and flat instead of glowing rings, and each place lights the fighters in it (`PLIGHT`).
+- **Fixed on the way:** the stage could scroll by a few pixels when something below its edge was focused.
+- **Not built:** paying with real money, a card banner, art of their own for the cards (they show their effect).
+- **Checked:** 115 rule tests, full click-through, new player to part 10, pictures at 844x390 and 667x375. **Not checked:** a real phone.
 
 ### 0.14.0, 17 December 2026, Claude: room on the battlefield, formation screen, summon strips, frames gone
 - **Asked for:** more space for fighters and enemies, less blocky screens, a party screen where you choose who comes out, summoning like other gacha games. The owner sent pictures of several.

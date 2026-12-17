@@ -6,13 +6,14 @@ import {STORY_LEN,SCENES,STORY_V,NAME} from './story.js';
 import {freshEv,cleanEv} from './events.js';
 import {TOWER_LEN} from './tower.js';
 import {freshLife,cleanLife} from './life.js';
+import {cleanCards,addCard,bonusCards,STARTER} from './cards.js';
 import {cleanHabits,freshOpt} from './habits.js';
 import {BANNERS,COST,DUPE,PRICE,HEAD,LIMITED,isLive,freshPity,pull,hints,makeRng} from './gacha.js';
 export const KEY='veilforge.v4',OLD_KEY='veilforge.v3',LOG_MAX=200,LV_MAX=40,STAR_MAX=5;
 // letters, spaces, hyphens and apostrophes of any language, up to 14 each. null means the player hasn't chosen yet
 const nm_=(x,d)=>(typeof x==='string'?x:'').replace(/[^\p{L}\p{M}\p{N} .’'-]/gu,'').trim().slice(0,14)||d;
 export const cleanName=n=>n&&typeof n==='object'?{g:nm_(n.g,NAME.g),f:nm_(n.f,NAME.f)}:null;
-export const fresh=()=>({v:4,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),...freshLife(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
+export const fresh=()=>({v:4,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,cards:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}])),deck:{},gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),...freshLife(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
 // v3 saves keep everything. Weapons, synergies and the story start fresh on top of them
 export const migrate=o=>o&&typeof o==='object'&&o.v===3?{...o,v:4}:o;
 const int=(v,d,a=0,b=1e9)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.floor(v))):d;
@@ -27,7 +28,7 @@ export function clean(o){o=migrate(o);const s=fresh();if(!o||typeof o!=='object'
   // A rewritten story gets a new STORY_V. Players start reading it from the beginning and keep everything they own
   if(o.story&&int(o.story.v,1)===STORY_V){s.story.at=int(o.story.at,0,0,STORY_LEN);s.story.seen=int(o.story.seen,s.story.at,s.story.at,STORY_LEN);if(Number.isInteger(o.story.due)&&o.story.due>=0&&o.story.due<s.story.at)s.story.due=o.story.due;for(const k of['gift'])if(typeof o.story.pick?.[k]==='string')s.story.pick[k]=o.story.pick[k].slice(0,12)}else if(o.story?.pick?.gift)s.story.pick.gift='1';
   s.name=cleanName(o.name)
-  cleanLife(s,o);
+  cleanLife(s,o);cleanCards(s,o);
   if(typeof o.seed==='string'&&o.seed){s.seed=o.seed.slice(0,40);s.rng=int(o.rng,0,0,4294967295)}return s}
 // The old save is read once and left where it is, so nothing is lost if something goes wrong
 export function load(store){const read=k=>{try{return JSON.parse(store.getItem(k)||'null')}catch{return null}};return clean(read(KEY)||read(OLD_KEY))}
@@ -37,7 +38,7 @@ export function doPull(s,bannerId,n,now=0,entropy=()=>Math.floor(Math.random()*4
   const rng=makeRng(s.seed!=null?s.rng:entropy()),r=pull(s.pity[b.pity],b,n,rng),h=hints(r.cards,rng,b),next={...s,gems:s.gems-cost,units:{...s.units},pity:{...s.pity,[b.pity]:r.st},pulls:s.pulls+n};if(s.seed!=null)next.rng=rng.state();
   const cards=r.cards.map((c,i)=>{const own=next.units[c.id];let shards=0;if(own){shards=DUPE[c.rarity];next.shards+=shards;next.units[c.id]={...own,n:own.n+1}}else next.units[c.id]={lv:1,xp:0,star:0,n:1};return{...c,isNew:!own,shards,no:s.pulls+i+1}});
   next.log=[...cards.map(c=>({id:c.id,b:bannerId,n:c.no,at:c.at,t:now,flip:c.flip})).reverse(),...s.log].slice(0,LOG_MAX);
-  for(const c of cards)if(c.isNew&&next.squad.length<5)next.squad=[...next.squad,c.id];return{save:next,cards,hints:h}}
+  for(const c of cards)if(c.isNew&&next.squad.length<5)next.squad=[...next.squad,c.id];let sv=next;const extra=[];for(const id of bonusCards(n,rng)){const a=addCard(sv,id);sv=a.save;extra.push({id,lv:a.lv,isNew:a.isNew,ore:a.ore})}if(s.seed!=null)sv={...sv,rng:rng.state()};return{save:sv,cards,hints:h,extra}}
 export const starCost=(id,star)=>DUPE[byId[id].rarity]*(star+1)*2;
 export const trainCost=lv=>10+lv*6;
 export function train(s,id){const u=s.units[id];if(!u||u.lv>=LV_MAX)return null;const c=trainCost(u.lv);if(s.dust<c)return null;return{...s,dust:s.dust-c,units:{...s.units,[id]:{...u,lv:u.lv+1}}}}

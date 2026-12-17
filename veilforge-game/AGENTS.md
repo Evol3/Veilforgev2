@@ -111,6 +111,9 @@ All numbers are at the top of `battle.js`.
 - **Rows:** places 0 to 2 of `S.squad` are the front row, 3 and 4 the back row. Enemies pick the back row `BACK_ROW` times as often.
 - **Roles:** `ROLES` is the text, the effects are in `battle.js` behind `this.role(a)`. Only the player's side has them.
 
+## Ability cards
+All in `CARDL` at the top of `cards.js`. A fighting unit's moves are `u.kit`, not `kitOf(u.id)`. Cards are extra on top of a summon: never let one take a fighter's place, and show the odds wherever they are given. `x` must be a shared effect, never a fighter's signature.
+
 ## Rarity
 Read [docs/RARITY.md](docs/RARITY.md) before adding or changing a fighter, and run `node test/rarity.mjs` after.
 

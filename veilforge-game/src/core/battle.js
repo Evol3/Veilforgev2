@@ -13,6 +13,7 @@ export const BACK_ROW=.6;
 const AGGRO={Bulwark:3,Vanguard:1.4,Warden:.8};
 import {byId,ELEMENTS} from './data.js';
 import {kitOf,STATUS} from './kits.js';
+import {kitWith} from './cards.js';
 import {wById,wAtk} from './weapons.js';
 import {synById,activeSyn,ACTIVE_CD} from './synergy.js';
 // w is the weapon in hand: {id, lv}
@@ -27,11 +28,11 @@ export const BREAK={R:7,SR:10,SSR:14,UR:18,LR:22},BREAK_BOSS=6,TIRE=1.4,FURY=20,
 const bite=type=>type==='strike'?1:type==='ult'?4:type[0]==='j'?6:2;
 export class Battle{
   // opts: hp multiplies enemy health, acts is enemy turns a round, rounds is a round limit, boss shrugs off stuns
-  constructor(squad,foes,rng,opts={}){this.rng=rng;this.opts=opts;const avg=squad.reduce((x,u)=>x+u.lv,0)/(squad.length||1),bar=(id,lv)=>Math.round((BREAK[byId[id].rarity]+(opts.boss?BREAK_BOSS:0))*(1+.05*Math.max(0,lv-avg-2)));const mk=(id,lv,star,side,i,w)=>{const s=statsOf(id,lv,star,w);if(side)s.hp=Math.round(s.hp*2.1*(opts.hp||1));return{k:side?'e'+i:'p'+i,id,side,i,lv,...s,max:s.hp,en:side?0:20,...(side?{br:bar(id,lv),brMax:bar(id,lv),broken:0}:{}),cds:kitOf(id).s.map(()=>0),st:{},sh:0,used:{},w,x:w?[{n:wById[w.id].name,...wById[w.id].trait}]:[]}};
-    this.all=[...squad.map((u,i)=>mk(u.id,u.lv,u.star,0,i,u.w)),...foes.map(([id,lv],i)=>mk(id,lv,0,1,i))];this.round=0;this.queue=[];this.over=null;this.actor=null;this.chain=0;this.sp=SPARK_START;this.rushed=null;this.st={parry:0,breaks:0,perfect:0,turns:0,dmg:0};this.ev=[];
+  constructor(squad,foes,rng,opts={}){this.rng=rng;this.opts=opts;const avg=squad.reduce((x,u)=>x+u.lv,0)/(squad.length||1),bar=(id,lv)=>Math.round((BREAK[byId[id].rarity]+(opts.boss?BREAK_BOSS:0))*(1+.05*Math.max(0,lv-avg-2)));const mk=(id,lv,star,side,i,w,c)=>{const kit=kitWith(id,c);const s=statsOf(id,lv,star,w);if(side)s.hp=Math.round(s.hp*2.1*(opts.hp||1));return{k:side?'e'+i:'p'+i,id,side,i,lv,...s,max:s.hp,en:side?0:20,...(side?{br:bar(id,lv),brMax:bar(id,lv),broken:0}:{}),kit,cds:kit.s.map(()=>0),st:{},sh:0,used:{},w,x:w?[{n:wById[w.id].name,...wById[w.id].trait}]:[]}};
+    this.all=[...squad.map((u,i)=>mk(u.id,u.lv,u.star,0,i,u.w,u.c)),...foes.map(([id,lv],i)=>mk(id,lv,0,1,i))];this.round=0;this.queue=[];this.over=null;this.actor=null;this.chain=0;this.sp=SPARK_START;this.rushed=null;this.st={parry:0,breaks:0,perfect:0,turns:0,dmg:0};this.ev=[];
     this.syn=activeSyn(squad.map(u=>u.id),opts.wild).map(y=>({...y,def:synById[y.id],mem:y.who.map(id=>this.all.find(u=>!u.side&&u.id===id).k),cd:0}));for(const y of this.syn)for(const k of y.mem)this.all.find(u=>u.k===k).x.push(y.def.p);
     for(const u of this.all)for(const p of this.pas(u,'start')){this.give(u,p);this.ev.push({t:'passive',k:u.k,n:p.n})}this.opening=this.ev;this.ev=[]}
-  pas(u,on){return[...kitOf(u.id).p,...u.x].filter(p=>p.on===on)}
+  pas(u,on){return[...u.kit.p,...u.x].filter(p=>p.on===on)}
   sum(u,on,k='up'){return this.pas(u,on).reduce((x,p)=>x+(p[k]||0),0)}
   side(s){return this.all.filter(u=>u.side===s&&u.hp>0)}
   speed(u){return u.spd*(u.st.haste?1.3:1)*(u.st.slow?.7:1)}
@@ -45,7 +46,7 @@ export class Battle{
   give(a,o){const q=this.side(a.side);if(o.clean)for(const u of q)for(const s in u.st)if(!STATUS[s].good)delete u.st[s];if(o.heal)for(const u of q)this.heal(u,o.heal);if(o.shield)this.shield(a,o.shield);if(o.sqShield)for(const u of q)this.shield(u,o.sqShield);for(const[s,t]of o.self||[])this.add(a,s,t);for(const[s,t]of o.sq||[])for(const u of q)this.add(u,s,t);if(o.en)a.en=Math.min(100,a.en+o.en)}
   hurt(d,n){const s=Math.min(d.sh,n);d.sh-=s;n-=s;const real=Math.min(n,d.hp);d.hp-=real;if(d.side)this.st.dmg+=real+s;
     if(d.hp<=0){const l=this.pas(d,'last')[0],sv=this.all.find(u=>u.side===d.side&&u!==d&&u.hp>0&&!u.used.save&&this.pas(u,'save')[0]);if(l&&!d.used.last){d.used.last=1;d.hp=Math.round(d.max*l.hp);this.ev.push({t:'passive',k:d.k,n:l.n})}else if(sv){sv.used.save=1;const p=this.pas(sv,'save')[0];d.hp=Math.round(d.max*p.hp);d.st={};this.ev.push({t:'passive',k:sv.k,n:p.n})}}
-    if(d.hp>0&&d.hp<d.max/2){const a=kitOf(d.id).a;if(a&&!d.used.wake){d.used.wake=1;this.give(d,a);this.ev.push({t:'awaken',k:d.k,n:a.n})}for(const p of this.pas(d,'low'))if(!d.used.low){d.used.low=1;this.give(d,p);this.ev.push({t:'passive',k:d.k,n:p.n})}}
+    if(d.hp>0&&d.hp<d.max/2){const a=d.kit.a;if(a&&!d.used.wake){d.used.wake=1;this.give(d,a);this.ev.push({t:'awaken',k:d.k,n:a.n})}for(const p of this.pas(d,'low'))if(!d.used.low){d.used.low=1;this.give(d,p);this.ev.push({t:'passive',k:d.k,n:p.n})}}
     if(d.hp<=0)d.st={};return{real,s}}
   // Starts the next turn. Poison and burn bite first, then a stunned fighter loses the turn. `open` says what happened.
   next(){if(this.over)return null;this.queue=this.queue.filter(u=>u.hp>0);if(!this.queue.length){if(this.opts.rounds&&this.round>=this.opts.rounds){this.over=this.opts.survive?'win':'time';return null}this.round++;for(const y of this.syn)y.cd=Math.max(0,y.cd-1);this.queue=this.lineup()}else this.queue=this.round?[...this.order(this.queue.filter((u,i,l)=>l.indexOf(u)===i)),...this.queue.filter((u,i,l)=>l.indexOf(u)!==i)]:this.queue;
@@ -57,7 +58,7 @@ export class Battle{
   end(){if(!this.side(1).length)this.over='win';else if(!this.side(0).length)this.over='lose'}
   // c0, c1 are synergy actives. j0, j1 are joint ultimates
   partner(a,i){const y=this.syn[i];return y&&y.mem.includes(a.k)?y.mem.map(k=>this.all.find(u=>u.k===k)).find(u=>u!==a&&u.hp>0&&u.en>=100&&!u.st.mute):null}
-  move(a,t){const k=kitOf(a.id);if(t[0]==='c')return this.syn[+t[1]]?.def.a;if(t[0]==='j')return this.syn[+t[1]]?.def.j;return t==='strike'?{n:'Strike',on:'one',hits:1,m:1}:t==='ult'?k.u:k.s[+t[1]]}
+  move(a,t){const k=a.kit;if(t[0]==='c')return this.syn[+t[1]]?.def.a;if(t[0]==='j')return this.syn[+t[1]]?.def.j;return t==='strike'?{n:'Strike',on:'one',hits:1,m:1}:t==='ult'?k.u:k.s[+t[1]]}
   can(a,t){if(t[0]==='c'){const y=this.syn[+t[1]];return!!y&&y.cd===0&&y.mem.includes(a.k)&&!a.st.mute&&y.mem.some(k=>k!==a.k&&this.all.find(u=>u.k===k).hp>0)}if(t[0]==='j')return a.en>=100&&!a.st.mute&&!!this.partner(a,+t[1]);return t==='strike'||(t==='ult'?a.en>=100:!!this.move(a,t)&&(a.side?a.cds[+t[1]]===0:this.sp>=cost(this.move(a,t))))&&!a.st.mute}
   role(u){return u.side?'':byId[u.id].role}
   spark(n){this.sp=Math.max(0,Math.min(SPARK_MAX,this.sp+n))}
@@ -86,10 +87,10 @@ export class Battle{
   // one ally of the rush. A missed tap does nothing
   rush(u,timing){const f=this.all.find(x=>x.k===this.rushed?.k);if(!f||f.hp<=0||timing==='none')return null;this.ev=[];const h=this.hit(u,f,RUSH_M*HIT[timing]);u.en=Math.min(100,u.en+6);if(timing==='perfect')this.st.perfect++;this.end();return{a:u,hits:[h],ev:this.ev}}
   // what an enemy means to do on its next turn, so the player can plan: strike, skill, help or ult. Broken and stunned enemies do nothing
-  intent(u){if(u.hp<=0)return null;if(u.broken||u.st.stun)return'none';if(u.st.mute)return'strike';if(u.en>=100)return'ult';const hurt=this.side(u.side).some(x=>x.hp<x.max*.7),l=kitOf(u.id).s.filter((o,i)=>u.cds[i]<=1&&!(o.heal&&!hurt)).reverse();return l.length?l[0].m?'skill':'help':'strike'}
+  intent(u){if(u.hp<=0)return null;if(u.broken||u.st.stun)return'none';if(u.st.mute)return'strike';if(u.en>=100)return'ult';const hurt=this.side(u.side).some(x=>x.hp<x.max*.7),l=u.kit.s.filter((o,i)=>u.cds[i]<=1&&!(o.heal&&!hurt)).reverse();return l.length?l[0].m?'skill':'help':'strike'}
   // whom an enemy goes for: a weighted draw, so twice the weight really is twice as often
   prey(foes,score){const w=foes.map(f=>score(f)**2*(AGGRO[byId[f.id].role]||1)*(f.i>2?BACK_ROW:1));let x=this.rng()*w.reduce((p,q)=>p+q,0);return foes[w.findIndex(q=>(x-=q)<0)]||foes.at(-1)}
   // a sensible use of a charged ally, for suggestions and for the robots: {who, type} or null
   burst(){for(const u of this.charged()){const j=this.syn.findIndex((y,i)=>this.can(u,'j'+i));if(j>=0)return{who:u,type:'j'+j};return{who:u,type:'ult'}}return null}
-  plan(a){const foes=this.side(1-a.side),mine=this.side(a.side),score=f=>edge(byId[a.id].el,byId[f.id].el)/(f.hp/f.max+.35)*(f.st.mark?1.2:1),t=a.side?this.prey(foes,score):foes.slice().sort((x,y)=>score(y)-score(x))[0],hurt=mine.some(u=>u.hp<u.max*.7);let type='strike';const co=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'c'+i));if(a.side&&this.can(a,'ult'))type='ult';else{const l=kitOf(a.id).s.map((o,i)=>['s'+i,o]).filter(([k,o])=>this.can(a,k)&&!(o.heal&&!hurt)).reverse();if(l.length)type=l[0][0];if(co>=0&&this.round%4===2)type='c'+co}return{type,target:t.k}}
+  plan(a){const foes=this.side(1-a.side),mine=this.side(a.side),score=f=>edge(byId[a.id].el,byId[f.id].el)/(f.hp/f.max+.35)*(f.st.mark?1.2:1),t=a.side?this.prey(foes,score):foes.slice().sort((x,y)=>score(y)-score(x))[0],hurt=mine.some(u=>u.hp<u.max*.7);let type='strike';const co=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'c'+i));if(a.side&&this.can(a,'ult'))type='ult';else{const l=a.kit.s.map((o,i)=>['s'+i,o]).filter(([k,o])=>this.can(a,k)&&!(o.heal&&!hurt)).reverse();if(l.length)type=l[0][0];if(co>=0&&this.round%4===2)type='c'+co}return{type,target:t.k}}
 }
