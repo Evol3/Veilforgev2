@@ -3,7 +3,7 @@ const FW=112,FH=84,FX=46,FY=76,ROW={idle:[0,6],walk:[1,8],atk:[2,7],cast:[3,6],c
 const TIME={idle:[.13,.13,.13,.13,.13,.13],walk:Array(8).fill(.06),atk:[.1,.15,.05,.08,.1,.1,.1],cast:[.1,.15,.16,.12,.14,.12],cast2:[.1,.15,.16,.12,.14,.12],ult:Array(8).fill(.12),hurt:[.07,.12,.12],ko:[.1,.12,.16,.1,.1,.12]},HIT_AT={atk:.27,cast:.41,cast2:.41};
 const RANGED=['asahi','yomi','kagari','reika','tsurara','suzuha','iori','toki','kaede','rook','ylva','seraphine','wynn','halden','dren','lunette','maris','orla','isolde','roll','fever','door','cassian','husk',...NPCS.filter(u=>['bolt','acol'].includes(u.job)).map(u=>u.id)];
 // fighters with a smooth sheet cut by tools/sheets/grid.py and grunts.py, in 256x192 frames. Others are drawn by code in 112x84
-const HI='aoi brine dren halden ivyne jin kael lunette mira nyxara pell puck rook sable seraphine toma vorr wynn ylva suzume hinata emiri shirase mao kotone yoru himari shizuku hotaru renka mio beniko sora asahi yomi kagari reika iori akemi ginka tsurara suzuha mikan kohana mugi rin toki sayo kaede '.split(' ').filter(Boolean).concat(NPCS.filter(u=>u.army).map(u=>u.id)),SHEET={};
+const HI=Object.keys(HOME).concat(NPCS.filter(u=>u.army).map(u=>u.id)),SHEET={};
 const needS=ids=>Promise.all([needX(ids),...[...new Set(ids)].map(id=>once('s-'+id,async()=>{await RAW('s-'+id);if(!ART.s[id])return;SHEET[id]=ART.s[id];await G.load(id+'.s',ART.s[id],!HI.includes(id));delete ART.s[id]}))]);
 function dropS(keep){dropX(keep);for(const k in G.tex)if(k.endsWith('.s')&&!keep.includes(k.slice(0,-2))){G.gl.deleteTexture(G.tex[k].t);delete G.tex[k];delete WAIT['s-'+k.slice(0,-2)]}}
 // a living sprite inside the page: row 0 idle, 3 casting

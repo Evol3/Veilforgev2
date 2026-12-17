@@ -3,7 +3,7 @@
 const foesFor=id=>['puck','aoi','pell'].filter(x=>x!==id),SKT=2.3,REST=6.5;
 const Banner={id:null,ph:0,t:0,on:false,
  head(){const b=BANNERS[UI.ban];if(b.head)return b.head;const l=[...poolOf(b,'UR'),...poolOf(b,'SSR')];return l[(this.spin||0)%l.length].id},
- start(id=this.head()){this.id=id;this.ph=0;this.t=0;this.fired=new Set();this.film=null;this.ok=false;this.loops=0;V.clear();this.say();need([id]).then(()=>{const l=BANNERS[UI.ban].head;if(this.id!==id||!l)return;const ids=[id,...foesFor(id)];return Promise.all([needS(ids),needF([id])]).then(()=>{if(this.id===id)this.ok=true})})},
+ start(id=this.head()){this.id=id;this.ph=0;this.t=0;this.fired=new Set();this.film=null;this.ok=false;this.loops=0;V.clear();this.say();need([id]).then(()=>{const l=BANNERS[UI.ban].head;if(this.id!==id||!l)return;const ids=[id,...foesFor(id)];return Promise.all([needS(ids)]).then(()=>{if(this.id===id)this.ok=true})})},
  stop(){if(!this.on)return;this.on=false;V.clear();$('slam').className=''},
  // what the caption says about each part of the show
  say(){const p=document.querySelector('#page.summon');if(!p)return;const k=kitOf(this.id),show=this.ph>0;p.classList.toggle('rl',show);const c=$('cap');if(!c||!show)return;const o=this.ph<=k.s.length?k.s[this.ph-1]:k.u,ult=o===k.u;c.innerHTML=`<i>${ult?'Ultimate':'Skill'}</i><b>${o.n}</b><p>${tell(o)}.</p>`;c.classList.remove('in');void c.offsetWidth;c.classList.add('in')},

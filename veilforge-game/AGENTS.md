@@ -181,3 +181,6 @@ All fighters are cut from generated sheets by `tools/sheets/grid.py`, and the fi
 
 ## Content
 Characters, names and art must be original. Other games are references for feel and layout only.
+
+## Characters (since 0.20.0)
+`python3 tools/cast/cast.py <copy of the Veilforgev2 repo> [ids]` builds all pictures of a fighter from Grok's `design.png` and sprite sheet. To add one: a line in `CAST` there (folder, eyes in %, home place), a line in `src/core/data.js` and a kit, then take the id out of `HOLD`. Draw fighters with `paint(id,{x,fy,w})` (eyes at x,fy), `person()` in menus and story, `pic()` in film scenes. The older tools in `tools/portraits` and `tools/sheets` are kept for the soldiers and for history.

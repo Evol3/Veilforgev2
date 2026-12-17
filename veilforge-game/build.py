@@ -2,7 +2,7 @@
 import re,base64,json,os,sys
 sys.path.insert(0,'tools');sys.dont_write_bytecode=True;import frames
 R=lambda f:open('src/'+f,encoding='utf-8').read()
-core='\n'.join(re.sub(r'^export ','',re.sub(r'^import .*?;\s*(?=import|$|//|\n)','',re.sub(r"^import [^;]*;",'',R('core/'+f+'.js'),flags=re.M),flags=re.M),flags=re.M) for f in['tuning','extra','data','kits','gacha','weapons','synergy','events','effects','book','story','life','news','tower','habits','flow','cards','save','battle'])
+core='\n'.join(re.sub(r'^export ','',re.sub(r'^import .*?;\s*(?=import|$|//|\n)','',re.sub(r"^import [^;]*;",'',R('core/'+f+'.js'),flags=re.M),flags=re.M),flags=re.M) for f in['tuning','faces','extra','data','kits','gacha','weapons','synergy','events','effects','book','story','life','news','tower','habits','flow','cards','save','battle'])
 assert 'import ' not in core.replace('important ',''),'import left in bundle'
 view='\n'.join(R('view/'+f+'.js') for f in['gl','v','art','fx','audio','sound','scenery','places','veil','gate','cinema','sprite','effects','weather','ult','sigcards','joint','fight','hub','office','party','cards','vn','arms','banner','app'])
 # the fonts travel inside the page, so they look the same everywhere. Barlow, SIL Open Font License, art/fonts/OFL.txt

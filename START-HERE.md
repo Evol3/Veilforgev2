@@ -42,8 +42,8 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 ## Ready for the game
 | Date | Who | What | Where | In the game? |
 |---|---|---|---|---|
-| 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | Waiting for the new move sheets and matching paintings (messages G1 and G2) |
-| 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | Same |
+| 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | **Yes, in 0.20.0** (Gin and Sumire wait for a kit) |
+| 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | **Yes, in 0.20.0** (Gin and Sumire wait for a kit) |
 | 17 Dec | Saga | Story, all 10 chapters complete, all 10 Red Pen reviews applied + story.js mapping (final pass: 48 fights, G10 done; rerun import.py) | `docs/story/chapters/`, `docs/story/game-mapping.md` | **Yes, in 0.11.0** |
 | 17 Dec | Stagehand | Live-game audit, framing spec (51 ids), battle bar fix proof, story-motion clips for 44 fighters (GIFs for 33). Issues #11, #12, #13 | `art/presentation/` (start at README.md) | Not yet |
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
@@ -58,8 +58,8 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Forge FX | New meta fields `character_id`, `game_element`, `moves_ref`, `sync.hold` | `Veilforge-Attacks/study/meta-schema.md` | Not yet |
 | 17 Dec | Kasting | Names and code-id map | `docs/casting/code-id-map.md` | |
 | 17 Dec | Kasting | Sprite briefs batch 02 | `docs/casting/sprite-briefs/batch-02.md` | |
-| 17 Dec | Gamer | Pilot movesets: Kael and Seraphine (8x8 `game-sheet.png` + `manifest.json`, SPEC v4) | `art/character-designs/movesets/kael/`, `art/character-designs/movesets/seraphine/` | Tested. Needs bigger heads, see G8 |
+| 17 Dec | Gamer | Pilot movesets: Kael and Seraphine (8x8 `game-sheet.png` + `manifest.json`, SPEC v4) | `art/character-designs/movesets/kael/`, `art/character-designs/movesets/seraphine/` | **Yes, in 0.20.0** (Gin and Sumire wait for a kit) |
 | 17 Dec | Atelier | Concept sheets, 27 characters (7 redesigns, 17 new, 3 story characters). These are design references for sprites and portraits, not finished game art | `art/character-designs/concepts/` | Not yet. Sprites come first |
-| 17 Dec | Gamer | Batch 02a battle sprites: `asahi` Amane, `yomi` Miya, `rin` Otoha, `toki` Kozue, `sayo` Urara, `kohana` Koume. 8x8 game-sheet.png per G7 | `art/character-designs/batch-02/<code id>/` | |
+| 17 Dec | Gamer | Batch 02a battle sprites: `asahi` Amane, `yomi` Miya, `rin` Otoha, `toki` Kozue, `sayo` Urara, `kohana` Koume. 8x8 game-sheet.png per G7 | `art/character-designs/batch-02/<code id>/` | **Yes, in 0.20.0** (Gin and Sumire wait for a kit) |
 
 **Open request for Claude (from Motion):** [#9 veilforge-game: align 12 elements with tracker + Gin cleaver / Sumire scythe](https://github.com/Evol3/Veilforgev2/issues/9)

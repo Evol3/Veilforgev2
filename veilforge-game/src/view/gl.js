@@ -15,8 +15,8 @@ const G={dpr:2,
   const N=`float h2(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
   float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
   float fb(vec2 p){return no(p)*.55+no(p*2.1+3.)*.3+no(p*4.3+7.)*.15;}`;
-  const FC=`precision highp float;varying vec2 v;uniform sampler2D S;uniform vec4 K,L,M;uniform vec4 E;uniform float T,B,Q;${N}
-  void main(){vec4 c=texture2D(S,v);float a=Q*c.a*smoothstep(1.,1.-B,v.y);float n=1.;
+  const FC=`precision highp float;varying vec2 v;uniform sampler2D S;uniform vec4 K,L,M;uniform vec4 E;uniform float T,B,Q;uniform sampler2D HD;uniform vec4 HR;${N}
+  void main(){vec4 c=texture2D(S,v);if(HR.z>0.){vec2 h=(v-HR.xy)/HR.zw;vec2 e=smoothstep(vec2(0.),vec2(.09),h)*smoothstep(vec2(1.),vec2(.91),h);float m=e.x*e.y;if(m>0.)c=mix(c,texture2D(HD,h),m);}float a=Q*c.a*smoothstep(1.,1.-B,v.y);float n=1.;
   float up=texture2D(S,v+vec2(-.006,-.005)*L.w).a,u2=texture2D(S,v+vec2(.007,-.003)*L.w).a;
   vec3 col=c.a>.01?c.rgb/c.a:c.rgb;col*=M.rgb;
   col=mix(col,E.rgb,E.a);float rim=clamp(c.a-min(up,u2),0.,1.);col+=L.rgb*rim*.8;col=mix(col,K.rgb,K.a);
@@ -62,7 +62,7 @@ const G={dpr:2,
  at(l,b){const gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,b);for(let i=0;i<4;i++){if(l[i]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,l[i][1],gl.FLOAT,false,l[i][2],l[i][3])}else gl.disableVertexAttribArray(i)}},
  ch(id,o){this.flush();const gl=this.gl,t=this.tex[id];if(!t)return;gl.useProgram(this.pc.p);const u=this.pc.u,f=o.face||[44,21];gl.uniform2f(u.R,this.W,this.H);gl.uniform4f(u.P,o.x,o.y,o.w,0);gl.uniform4f(u.D,o.lean||0,o.sq||0,0,o.flip?-1:1);gl.uniform4f(u.C,...(o.fixed?[0,0,1,0]:this.cam));gl.uniform2f(u.F,f[0]/100,f[1]/100);gl.uniform1f(u.T,(o.still?0:this.T)+(o.ph||0));
   gl.uniform4f(u.K,...(o.fc||[1,1,1]),o.flash||0);gl.uniform4f(u.L,...(o.rim||[0,0,0]),1);gl.uniform4f(u.M,...(o.tint||[1,1,1]),o.dis||0);gl.uniform4f(u.E,...(o.over||[0,0,0,0]));gl.uniform1f(u.B,o.fade??.14);
-  gl.uniform1f(u.Q,o.alpha??1);
+  gl.uniform1f(u.Q,o.alpha??1);const hd=t.hr&&o.w>700&&this.tex[id.replace('.cut','.hd')];gl.uniform4f(u.HR,...(hd?t.hr:[0,0,0,0]));gl.uniform1i(u.S,0);gl.uniform1i(u.HD,1);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,hd?hd.t:t.t);gl.activeTexture(gl.TEXTURE0);
   gl.bindTexture(gl.TEXTURE_2D,t.t);this.at([[0,2,0,0]],this.gb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,this.gi);gl.drawElements(gl.TRIANGLES,this.gn,gl.UNSIGNED_SHORT,0)},
  // x,y centre; w,h half sizes
  q(kind,x,y,w,h,rot,col,al,t=0,seed=0,add=1,fixed=0){if(this.n>=this.max)this.flush();const s=Math.sin(rot),c=Math.cos(rot),A=this.arr;let o=this.n*72;for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,-1],[1,1],[-1,1]]){const px=a*w,py=b*h;A[o++]=x+px*c-py*s;A[o++]=y+px*s+py*c;A[o++]=a;A[o++]=b;A[o++]=col[0];A[o++]=col[1];A[o++]=col[2];A[o++]=al;A[o++]=kind+(fixed?100:0);A[o++]=t;A[o++]=seed;A[o++]=add}this.n++},

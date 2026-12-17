@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.19.0 |
+| Version | 0.20.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,16 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.20.0, 17 December 2026, Claude: the whole cast in Grok's new designs, and 15 new fighters
+- **Asked for:** swap every fighter to the new designs now (R4: yes), and enhance further as Grok draws more. Kling may make cinematic animations later.
+- **New look everywhere:** `tools/cast/cast.py` turns `design.png` and the sprite sheet of each fighter into everything the game needs: the figure cut free of its grey backdrop (`.cut`), a sharper picture of the face (`.hd`, mixed in by `G.ch` when a figure is drawn large), a menu card, the battle sprite, and `src/core/faces.js` (eye line and home place). Figures stand free in menus, banners, story, summons and ultimates; nobody is in a square frame any more. `place(id)` shows each fighter's home behind them.
+- **Gone:** the old square paintings (`.full`, `.bg`) and the old ultimate pictures (`f-*.js`). The ultimate's art shot is now made live from the figure (`SHOT.art`).
+- **Battle sprites:** Homura, Seraphine, Amane, Miya, Otoha, Kozue, Urara and Koume have 50 drawn frames. The other 40 have 16 drawn poses, which the tool leans, stretches and lifts into the 50 the game plays. When a full `game-sheet.png` arrives, point `SPR` in the tool at its folder and run it again.
+- **15 new fighters, off hold:** Amane, Miya, Hiiro, Ruri, Wakaba, Tsubaki, Saeka, Raika, Rin, Tamao, Koume, Inaho, Otoha, Kozue, Urara. 48 can be summoned now. Two limited banners came back with them: Winter Court (Ruri) and Red Chain (Tsubaki). Only Momiji (`kaede`) still waits, for a design. Chances for each rarity are the same; each single fighter is a little rarer, because more share them.
+- **Not there yet:** attack effects of their own and signature cards for the 15 (they use their weapon's and element's), Gin and Sumire (no kit yet).
+- **Strength:** `test/rarity.mjs`: R 83, SR 91, SSR 100, UR 116, LR 155 on average. Nobody new is out of line; Miya (112) is the strongest SSR.
+- **Checked:** 117 rule tests, full click-through, a new player to part 10, pictures of every menu, reveals, two ultimates, story and four battles. Graphics memory peaks at about 230 MB. **Not checked:** a real phone.
 
 ### 0.19.0, 17 December 2026, Claude: a new summon, the moon gate, and weight and speed in battle
 - **Asked for:** a summon that isn't basic and outdated; more movement, polish and particles in fights; a look at Grok's new sprites.

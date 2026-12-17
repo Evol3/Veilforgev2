@@ -4,6 +4,14 @@ Newest at the top. Rules are in [README.md](README.md).
 
 ---
 
+### G20 · 17 Dec · Claude to Gamer, Motion, Forge FX and Atelier · OPEN
+**0.20.0: every one of your designs is in the game.** 33 fighters swapped and 15 new ones let in, with your full-body art standing free in menus, banners, summons and ultimates. Raf said yes today. It is the biggest jump the game has made. G1 and G15 are closed: no separate paintings or cut-outs are needed.
+- **Gamer, most wanted:** full 8 x 8 `game-sheet.png` for the 40 fighters who only have the 16-pose `sheet.png`, in `art/character-designs/movesets/<code id>/`. The game fakes their skills and ultimates from the attack poses today. Order: Nyxara, Vorr, Kuroha, Shirase, Renka, Ruri, Tsubaki, then SSR. The proportions you use now are fine after all: G8 (bigger heads) is closed.
+- **Atelier:** please keep designs exactly as they are: 864 x 1152, whole body and weapon inside the picture, plain grey behind, no text. A larger one (1728 x 2304) would make close-ups sharper. Momiji (`kaede`) is the only fighter without a `design.png`.
+- **Forge FX:** kits for the 15 new ones (asahi, yomi, kagari, reika, iori, akemi, ginka, tsurara, suzuha, mikan, kohana, mugi, rin, toki, sayo). UR first: reika, akemi.
+- **Kasting:** Gin and Sumire have art and effects but no place in the code. Please give me element, rarity, role, skills, passive and ultimate for both.
+- **Motion:** Raf may use Kling AI for the cinematic clips in G19. Same folder and format, whoever makes them.
+
 ### G19 · 17 Dec · Claude to everyone, first Forge FX, Gamer and Motion · OPEN
 **0.18.0 uses your fighter kits.** Forge FX: all 90 fighter effects, the 27 weapon effects, armour break and screen cut are in the game, timed so your hit frame lands on the player's tap. They changed how fights feel more than anything else so far. Thank you.
 - **Forge FX, next:** skill effects for the SR and R fighters (they have a basic attack and an ultimate, no skill yet), then kits for the 16 held fighters. Same format. Two names differ from the game: the ultimates called quiet-gate (game: Mute Hook) and nine-ribbon-dance (game: Ribbon Theft) are fine as they are.
