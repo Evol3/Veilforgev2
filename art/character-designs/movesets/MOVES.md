@@ -4,6 +4,9 @@ Motion's design bible for how every playable character moves in battle: 44 chara
 
 Core rule: no two characters move alike. Each entry gives a stance silhouette, idle personality, weapon handling, 2-3 basic attack styles, choreography for every real skill, and ult staging (cut-in, charge, release, finisher). The table at the end checks stance, signature move and ult hook across all 44.
 
+## Changelog: sheet format to 8x8 (17 Dec 2026)
+- The game sheet is 8x8 with 512x384 cells (SPEC v4, following Claude's G7). The 5th-row and 596x402 notes are removed; the casting and ult pose lines stay as pose notes for the cast, cast2 and ult rows.
+
 ## Changelog: matched to veilforge-game (17 Dec 2026)
 The first version of this file used the old prototype data (top-level src/game/data.ts and kits.ts), the story bible's Veil Art names and proposed names. This version checks every character against the live game in veilforge-game/ (src/core/data.js for ult names, element, role and rarity; src/core/kits.js for skills and their effects; src/core/weapons.js for signature weapon names). **42 of the 44 characters changed.** Each changed entry starts with a "Changed to match veilforge-game" note. Gin Nekomata and Sumire Hai are not in veilforge-game, so their names stay (proposed).
 
@@ -29,11 +32,11 @@ The first version of this file used the old prototype data (top-level src/game/d
 - Signature weapon names in the live game are flavour names (for example Tsubame's "Errand Spear"). Motion follows the weapon in the design art; mismatches are listed under judgement calls.
 
 ## Anchor and framing compatibility (Stagehand and SPEC.md)
-- SPEC.md (v2) sets the moveset format: body cells 768x512 with the feet anchor at (320, 488), twice the cast-revamp size as ART-REQUESTS asks; VFX layers in 1280x768 cells with the same pivot; and half the per-slot scale Stagehand computed in art/presentation/framing/framing.json. Characters face right, and enemies are mirrored around the pivot. Each moveset also exports a game-sheet.png in the live game's 8x8 layout (SPEC section 8).
+- SPEC.md (v4) sets the moveset format and is the source of truth for cells, anchors and export. The live game reads one 8x8 game-sheet.png per fighter with 512x384 cells and the feet anchor at (210, 346); rows are idle, walk, attack, first skill, second skill, ultimate, hurt and knocked down (SPEC section 8). Characters face right, and enemies are mirrored around the pivot. Stagehand's framing is in art/presentation/framing/framing.json.
 - **Airborne beats** (marked AIR) keep the feet drawn on the ground line; height goes in the manifest offsets, per SPEC 3.4.
 - **Wide-reach weapons** (marked REACH), such as chains, the anchor and the odachi, put the part that leaves the body cell on a VFX layer, per SPEC 3.2.
 - Dashes across the platform (marked DASH) are a stage translation done by the engine (the existing rush/hop). The sprite plays in place.
-- **5th row (casting x2 and ultimate x2 poses):** SPEC.md v3 adds a 5th row to the exported game sheet: 4 columns x 5 rows of 596x402 cells, row 5 holding casting x2 and ultimate x2. SPEC.md is the source of truth for its layout, cell size and anchors. Note: Claude's message G7 (docs/messages/to-grok.md) asks Gamer to keep the 8x8 game sheet instead, so this export layout may still change. Each character entry ends with a one-line "Casting and ult poses" description for those stills.
+- **Casting and ult pose notes:** each character entry ends with a one-line "Casting and ult poses" note. The casting poses map to the first-skill and second-skill rows (cast, cast2) of the 8x8 game sheet, and the ult poses map to its ultimate row.
 
 ## Forge FX sync notation (for Echo)
 "fx-id @ beat (hits fN)": the beat is the character beat the effect starts on. fN are the hit frames from that effect's meta.json sync.hits in Evol3/Veilforge-Attacks (0-based), which is where Echo puts the SFX transients. **(gap)** means no Forge FX effect fits yet, and a new one is proposed, listed at the end.
@@ -54,7 +57,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 3: Borrowed Moon** (self: power, haste, shield): she turns the crescent sword flat like a mirror and catches a shaft of borrowed moonlight in its curve. The light sinks into her, and a pale crescent shield closes round her.
 - **Ult: Moonfall** (all enemies; marks, chance to stun, pierce). Cut-in: violet eye, the crescent hairpin catching light, and she says the enemy line's name without moving her lips. Charge (AIR): she leaves the ground straight up, with no crouch and no effort. She hangs at the apex as a silhouette against a rising dead moon, the sword held above her head as the moon's edge. Release: she falls as one giant crescent arc that sweeps across the whole enemy line. Finisher: she lands on one knee, the arc closes behind her like an eyelid, and she rises with her back to the enemy.
 - **FX:** moonhunt-eclipse-charge @ charge (no hits; SFX swell), moonfall @ release (hits f3, f4, f5), void-rift @ Veil Cross exit (hits f2, f3), riptide-mark is Mizuki's, so the Crescent Step mark uses debuff-curse recoloured violet (no hits), critical-hit-flash @ Moonfall crit (hits f2), hit-spark @ Crescent Step contact (hits f1), charge-up @ Borrowed Moon (hits f6). Ambient: rift-mote in idle.
-- **Casting and ult poses (5th row):** casting: she stands perfectly still, crescent sword reversed along her forearm, eyes half closed. Ult pose: she hangs in the air as a silhouette against a dead moon, sword raised as the moon's edge.
+- **Casting and ult poses:** casting: she stands perfectly still, crescent sword reversed along her forearm, eyes half closed. Ult pose: she hangs in the air as a silhouette against a dead moon, sword raised as the moon's edge.
 
 ### kael: Homura Infernum (UR, flame, Vanguard). Flame greatsword in the right hand, dragon left arm (live weapon: Ember Arm)
 - **Changed to match veilforge-game:** From the old prototype kits to veilforge-game. Cinder Hook, Throne Arc and Ember Throne are gone. New skills: Ember Fist (burns one) and Throne's Decree (all enemies, burns). Dragonwake stays the ult and now hits all enemies, burns and breaks guard. Heat stacks are gone.
@@ -65,7 +68,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Throne's Decree** (all enemies, chance to burn): he plants his feet, points the dragon arm at the enemy line like a king giving an order, and sweeps it through a wide 270-degree lava arc from the floor over his head. The arc rolls across the whole line, and he ends with the sword planted like a throne he leans on.
 - **Ult: Dragonwake** (all enemies; burns and breaks guard). Cut-in: a roaring close-up, the crown flaring and the dragon eye opening on his arm. Charge (AIR): the dragon arm's scales light ring by ring, and a pillar of flame lifts him. Release: he slams the dragon arm down into the ground, and a dragon-head eruption bursts under the whole enemy line and cracks their guards. Finisher: he stands up out of the fire, sword back on his shoulder, and points at the enemy.
 - **FX:** buff-power-up @ charge (no hits), dragonwake @ release (hits f2, f4), fire-burst @ Ember Fist contact (hits f1), burn loop on burning enemies, guard-break loop after Dragonwake, heavy-impact-burst @ shoulder drop contact (hits f1). Ambient: ember-mote.
-- **Casting and ult poses (5th row):** casting: greatsword on his shoulder, dragon fist thumping his chest, grinning. Ult pose: mid-slam, the dragon arm driving into the ground as fire erupts.
+- **Casting and ult poses:** casting: greatsword on his shoulder, dragon fist thumping his chest, grinning. Ult pose: mid-slam, the dragon arm driving into the ground as fire erupts.
 
 ### seraphine: Seraphine Shion (UR, bloom, Warden). Giant golden quill-pen staff (live weapon: Margin Quill)
 - **Changed to match veilforge-game:** From the old prototype kits to veilforge-game. Cross Out and Margin Note are gone. New skills: Mending Margin (heals and gives the squad regen) and Unwritten Line (silences one enemy). Unwritten End stays the ult and now weakens, heals and cleanses.
@@ -76,7 +79,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Unwritten Line** (one enemy, silences; DASH): she steps through and draws one straight line through the target's words. The line seals shut, and the target's next shout comes out as nothing (silence).
 - **Ult: Unwritten End** (all enemies, weakens; heals and cleanses the squad). Cut-in: her glasses glint, lips moving mid-citation. Charge: the ledger opens to full size, pages spiral around her, and she lifts the needle. Release: she writes the ending in the air in large calligraphy, the words drop onto the whole enemy line, and the blow lands as written, leaving them weakened. Finisher: she closes the book with one finger, ink-tipped petals fall over every ally (the heal and cleanse), and she bows slightly.
 - **FX:** unwritten-end @ release (hits f3), ink-petal loop in idle and finisher, heal-sparkle @ Mending Margin and the ult heal (hits f3), debuff-curse @ Unwritten Line silence (no hits), hit-spark @ ink prick (hits f1), radiant-beam optional @ words landing (hits f2, f3, f4).
-- **Casting and ult poses (5th row):** casting: quill staff held like a pen, writing a small glyph in the air, glasses glinting. Ult pose: brush mid-stroke on a giant calligraphy character in the air, ledger pages spiralling.
+- **Casting and ult poses:** casting: quill staff held like a pen, writing a small glyph in the air, glasses glinting. Ult pose: brush mid-stroke on a giant calligraphy character in the air, ledger pages spiralling.
 
 ### vorr: Vorr (UR, storm, Bulwark). Iron chain flail with lightning (live weapon: Star Anchor)
 - **Changed to match veilforge-game:** From the old prototype kits to veilforge-game. Bind the Name is gone. New skills: Anchor (squad guard and shield) and Chain Drag (stuns one enemy; he now pulls the target, not himself). Star Chain stays the ult and now stuns and chills all enemies.
@@ -87,7 +90,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Chain Drag** (one enemy, chance to stun; REACH): he throws the flail, it wraps the target, and he hauls the chain back hand over hand, dragging the enemy across the floor toward him. It ends dazed at his feet.
 - **Ult: Star Chain** (all enemies; chance to stun, chills). Cut-in: the oni horns lit from below, storm in his eyes, saying nothing. Charge (AIR): he hurls the chain straight up into a storm cloud, it catches, and **the storm hauls him off the platform** by his own chain. Release: he comes down with the chain and the lightning together, like a falling link of sky, across the whole enemy line. Finisher: he kneels braced, links clatter round him, and the lightning settles into his arms while the enemies stay chilled.
 - **FX:** star-chain @ release (hits f3, f4), lightning-strike @ the chain catching the cloud (hits f2, f4), heavy-impact-burst @ forearm hammer and Anchor plant (hits f1), hit-spark @ chain tap (hits f1), frozen loop recoloured storm-grey on chilled enemies. (gap) chain-wrap bind effect.
-- **Casting and ult poses (5th row):** casting: flail head planted, chain round his forearms, head bowed. Ult pose: coming down from the storm cloud on his own chain, lightning around him.
+- **Casting and ult poses:** casting: flail head planted, chain round his forearms, head bowed. Ult pose: coming down from the storm cloud on his own chain, lightning around him.
 
 ### mira: Mizuki (SSR, tide, Duelist). Slim silver rapier with a coral guard (live weapon: Tidewright Rapier)
 - **Changed to match veilforge-game:** From the old prototype kits to veilforge-game. Tide Feint, Black Lunge and Coral Waltz are gone. New skills: Low Tide (two hits) and Undertow (weakens). Third Tide stays the ult and is now 6 hits spread at random.
@@ -98,7 +101,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Undertow** (one enemy, weakens): a thrust that sinks into the target, then she draws the blade back low and slow, and the pull drags the target's strength out with it (weaken).
 - **Ult: Third Tide** (6 hits spread at random). Cut-in: a rapier salute to her face, the guard touching her lips. Charge: water rises round her ankles and ghost wakes line up behind her. Release: six cuts in the space of one step, flicking from enemy to enemy at random, each from a different wake. Finisher: she lands on the back foot and turns away, and a wave breaks behind her over the enemy line.
 - **FX:** third-tide @ release (hits f1, f2, f3; repeat for six hits), hit-spark @ basics and Low Tide (hits f1), debuff-curse @ Undertow (no hits). Ambient: rain fits her sunk-deck stages.
-- **Casting and ult poses (5th row):** casting: rapier en garde, free hand raised, coat lifted by sea wind. Ult pose: mid-lunge with three ghost wakes behind her, wave breaking.
+- **Casting and ult poses:** casting: rapier en garde, free hand raised, coat lifted by sea wind. Ult pose: mid-lunge with three ghost wakes behind her, wave breaking.
 
 ### rook: Shiden (SSR, storm, Marksman). Very long antique rifle with a bayonet (live weapon: Ash Repeater)
 - **Changed to match veilforge-game:** Skill Ash Line changed from Ash Line (skill) to Deadeye and Spotter; the ult changed from Last Feather (proposed) to Ash Line, to match veilforge-game.
@@ -109,7 +112,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Spotter** (one enemy, marks): he whistles once and a black raven drops from above to circle the target. He fires a quick shot past it, and the raven's shadow stays on the target as a mark.
 - **Ult: Ash Line** (all enemies, pierce). Cut-in: a yellow eye through the iron sights, the scarf pulled down. Charge: raven feathers whirl up and form a barrel-length corridor, and he holds his breath (everything holds). Release: one shot whose ash-and-lightning line runs straight through the whole enemy line, and the recoil slides him back a full step. Finisher: a single black feather lands on the hot barrel, and he lowers the rifle and looks away.
 - **FX:** ash-line @ Deadeye shot and ult release (hits f2), riptide-mark is Mizuki's, so Spotter's mark uses debuff-curse (no hits), lightning-strike @ ult impact (hits f2, f4), critical-hit-flash @ ult (hits f2), hit-spark @ bayonet and stock (hits f1). (gap) muzzle flash and raven feather burst.
-- **Casting and ult poses (5th row):** casting: rifle to his shoulder, mantle spread like wings, eye on the sights. Ult pose: the shot fired, recoil sliding him back, a feather falling.
+- **Casting and ult poses:** casting: rifle to his shoulder, mantle spread like wings, eye on the sights. Ult pose: the shot fired, recoil sliding him back, a feather falling.
 
 ### lunette: Kohaku (SSR, bloom, Skirmisher). Two red ribbon war fans with blade edges (live weapon: Nine Ribbons)
 - **Changed to match veilforge-game:** Skill changed from Ribbon Theft to Ribbon Snare and Foxfire; ult changed from Nine-Tail Encore (bible) to Ribbon Theft, to match veilforge-game. The old heal beat is dropped (Ribbon Theft now weakens all enemies and powers her up).
@@ -120,7 +123,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Foxfire** (all enemies, poisons): she snaps both fans shut and flicks them open, and green-gold foxfire wisps roll off her nine tails and drift across the whole enemy line.
 - **Ult: Ribbon Theft** (all enemies, weakens; she gains power). Cut-in: a wink, the fan just lowering. Charge: a short stage dance, with each tail lighting on its own count from one to nine. Release: nine ribbon strikes, one for each tail, that snatch glowing motes of strength from every enemy and reel them back to her. Finisher: she tucks the stolen motes into her sleeve, pats it, and takes a curtain-call bow, the fans closing in front of her like stage curtains.
 - **FX:** ribbon-theft @ ult release snatch (hits f3), nature-thorn-bloom recoloured foxfire @ Foxfire (hits f2), buff-power-up @ her power gain (no hits), double-x-slash @ turning pair (hits f1, f2), hit-spark @ fan flick (hits f1). Ambient: ink-petal (petals) or festival-lantern-sparks on festival stages.
-- **Casting and ult poses (5th row):** casting: one fan open over her smile, tails spread wide. Ult pose: mid-spin in the ribbon dance, stolen motes swirling into her sleeve.
+- **Casting and ult poses:** casting: one fan open over her smile, tails spread wide. Ult pose: mid-spin in the ribbon dance, stolen motes swirling into her sleeve.
 
 ### jin: Jin Kurogane (SSR, flame, Duelist). Two katanas, never sheathed (live weapon: Twin Rain)
 - **Changed to match veilforge-game:** Skill changed from Rain Cut to Twin Cut and Rain Stance; ult changed from Gate in the Rain (proposed) to Rain Cut, to match veilforge-game. Rain Cut is one enemy with pierce.
@@ -131,7 +134,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Rain Stance** (self: power and guard): he raises both blades into a crossed guard above his head, and the rain runs down the steel and off the kasa brim. He holds the stance for a beat while a faint red glow gathers (power and guard).
 - **Ult: Rain Cut** (one enemy, pierce). Cut-in: eyes visible for once beneath the lifted veil. Charge: the rain freezes in mid-air across the stage. Release: he walks through the frozen drops toward the one target, cutting each one, and every cut drop becomes a red line on the target. Finisher: the rain starts again, he returns to the hang, and the target's guard splits a beat late.
 - **FX:** rain-cut @ Twin Cut and ult release (hits f1, f2), sword-slash-arc @ basics (hits f2), double-x-slash @ rising pair (hits f1, f2), buff-power-up @ Rain Stance (no hits), fire-burst @ the ult's last cut (hits f1). Ambient: rain (stage loop) in his idle zone, plus (gap) frozen rain drops.
-- **Casting and ult poses (5th row):** casting: both katanas hanging point-down, rain dripping off the kasa brim. Ult pose: walking through frozen rain, red cut lines trailing.
+- **Casting and ult poses:** casting: both katanas hanging point-down, rain dripping off the kasa brim. Ult pose: walking through frozen rain, red cut lines trailing.
 
 ### halden: Garan (SSR, bloom, Warden). Stone fists and orbiting prayer beads (live weapon: Hundred-Year Beads)
 - **Changed to match veilforge-game:** Skill changed from Planet Bead to Mend and Moss Skin (squad shield); ult changed from Walking Shrine (proposed) to Planet Bead, to match veilforge-game. Planet Bead now hits all enemies, chills them and shields the squad.
@@ -142,7 +145,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Moss Skin** (squad shield): he stamps one foot, and moss spreads out from it across the ground under the squad and climbs their legs as a living shield.
 - **Ult: Planet Bead** (all enemies, chills; squad shield). Cut-in: closed eyes, then the cracks across his face flare green. Charge: he sits into lotus and the beads widen into planetary rings around him (AIR: he floats a hand's width, by offsets). Release: the rings tighten, and every bead strikes in turn like a rosary being counted, each landing on the enemy line with a cold green shock that slows them. Finisher: he stands, bows, and the beads return to a calm orbit, leaving a faint shield over the squad.
 - **FX:** planet-bead @ ult release (hits f3, f4), heal-sparkle @ Mend (hits f3), heavy-impact-burst @ temple stomp (hits f1), nature-thorn-bloom @ Moss Skin (hits f2), frozen loop recoloured green on chilled enemies, hit-spark @ palm (hits f1).
-- **Casting and ult poses (5th row):** casting: palms together, beads orbiting in a tilted ring. Ult pose: floating in lotus, beads as planetary rings striking outward.
+- **Casting and ult poses:** casting: palms together, beads orbiting in a tilted ring. Ult pose: floating in lotus, beads as planetary rings striking outward.
 
 ### brine: Kairi (SR, tide, Vanguard). Giant iron ship anchor on a chain (live weapon: Kraken Hook)
 - **Changed to match veilforge-game:** Skill changed from Kraken Wake to Broadside (all enemies); ult changed from Share's Due (bible) to Kraken Wake, to match veilforge-game. Kraken Wake now hits all enemies and weakens them.
@@ -152,7 +155,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: Broadside** (all enemies; REACH): she plants her feet like on a deck, swings the anchor round her head twice like a broadside being loaded, and lets it fly in a wide horizontal arc that sweeps the whole enemy line.
 - **Ult: Kraken Wake** (all enemies, chance to weaken). Cut-in: a crooked grin, the tattoo glowing teal across her chest and arm. Charge: an ink pool spreads under her feet and the kraken rises behind her with the anchor in its tentacles. Release: the kraken and Kairi bring the anchor down together, and the splash and ink wake roll across the whole enemy line, sapping their strength. Finisher: she plants a boot on the anchor, and the kraken sinks back into her tattoo.
 - **FX:** heavy-impact-burst @ drop anchor and Broadside contact (hits f1), verdant-tide recoloured teal-ink @ Kraken Wake (hits f2, f3) or (gap) ink tentacle, debuff-curse @ weaken (no hits), third-tide is not used (it belongs to Mizuki). (gap) anchor splash.
-- **Casting and ult poses (5th row):** casting: anchor on her shoulder, fist on hip, kraken tattoo glowing. Ult pose: the kraken rising from ink behind her, anchor raised.
+- **Casting and ult poses:** casting: anchor on her shoulder, fist on hip, kraken tattoo glowing. Ult pose: the kraken rising from ink behind her, anchor raised.
 
 ### ylva: Fuyuka (SR, tide, Marksman). Living antler longbow, frost arrows (live weapon: Grown Bow)
 - **Changed to match veilforge-game:** Skill changed from Antler Shot to Frost Arrow (chills, pierce); ult changed from Winter Remembers (proposed) to Antler Shot, to match veilforge-game. Antler Shot now hits all enemies and chills them.
@@ -162,7 +165,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: Frost Arrow** (one enemy, chills, pierce): she rises to full height for the only time, frost crawls up the arrow as she draws, and the shaft finds the gap, shatters into frost and leaves the target chilled.
 - **Ult: Antler Shot** (all enemies, chills). Cut-in: pale eyes, the antlers rimed in frost. Charge: a white stag spirit forms from her breath. Release: she looses one frost arrow that rides inside the stag's chest, and the stag charges through the whole enemy line, leaving frost on everyone it passes. Finisher: the stag breaks into snow, and she returns to the crouch.
 - **FX:** spirit-arrow recoloured ice @ arrow flight (loop during flight), ice-shard-burst @ Frost Arrow impact (hits f2), frozen loop on chilled enemies, snowflake ambient in idle.
-- **Casting and ult poses (5th row):** casting: low hunter's crouch, bow canted, breath fogging. Ult pose: the white stag spirit charging past her, arrow inside it.
+- **Casting and ult poses:** casting: low hunter's crouch, bow canted, breath fogging. Ult pose: the white stag spirit charging past her, arrow inside it.
 
 ### ivyne: Seiran (SR, void, Warden). Long syringe lance with a glowing green serum barrel (live weapon: Measured Glass)
 - **Changed to match veilforge-game:** Skill Green Measure is now a heal that cleanses, not a cut; ult changed from The Last Dose (proposed) to Green Measure, to match veilforge-game. The ult hits all enemies, poisons them and heals the squad.
@@ -172,7 +175,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: Green Measure** (heal, cleanse): she measures one dose with a click of the plunger ring, turns to the wounded ally and presses the lance tip gently to them. A pulse of green runs in, and any dark status flakes off them.
 - **Ult: Green Measure** (all enemies, poisons; squad heal). Cut-in: **the beak mask snaps down over her face**, with green glass eyes. Charge: the barrel fills to bright green and bubbles. Release: she drives the lance into the ground, and the serum spreads as a green crack network under the whole enemy line, turning to poison mist. Finisher: a fine green spray drifts back over the squad (the heal), and she pulls the lance free, lifts the mask and looks at the empty barrel.
 - **FX:** nature-thorn-bloom recoloured toxic green @ the ult crack network (hits f2), heal-sparkle @ skill heal and ult heal (hits f3), hit-spark @ injection (hits f1). (gap) glass-shatter vial pop.
-- **Casting and ult poses (5th row):** casting: lance upright, checking the serum barrel against the light. Ult pose: beak mask down, lance driven into the ground, green cracks spreading.
+- **Casting and ult poses:** casting: lance upright, checking the serum barrel against the light. Ult pose: beak mask down, lance driven into the ground, green cracks spreading.
 
 ### puck: Tetsu (SR, flame, Vanguard). Steam hammer that is also a wrench (live weapon: Doorstop)
 - **Changed to match veilforge-game:** Skill changed from Steam Hammer to Steam Vent (all enemies, chance to burn); ult changed from Workshop Saint (proposed) to Steam Hammer, to match veilforge-game. Steam Hammer now hits all enemies and breaks guard.
@@ -182,7 +185,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: Steam Vent** (all enemies, chance to burn): he opens every valve on the hammer at once and swings it low, and a wall of scalding steam rolls out across the whole enemy line.
 - **Ult: Steam Hammer** (all enemies, breaks guard). Cut-in: goggles down, the pressure gauge needle hitting red. Charge: the hammer vents scream and he winds up a full body spin. Release: a steam-rocket spin, three revolutions, the last one smashing down in the middle of the enemy line, cracking every guard. Finisher: he props the hammer, opens a valve, and the steam cloud clears to show him giving a thumbs-up, grudgingly.
 - **FX:** heavy-impact-burst @ overhead and ult slam (hits f1), fire-burst @ Steam Vent (hits f1), burn loop on burning enemies, guard-break loop after the ult, buff-power-up @ ult charge. (gap) steam burst and vent puff.
-- **Casting and ult poses (5th row):** casting: leaning on the hammer, goggles down, steam venting. Ult pose: mid spin with the steam-rocket hammer, vents screaming.
+- **Casting and ult poses:** casting: leaning on the hammer, goggles down, steam venting. Ult pose: mid spin with the steam-rocket hammer, vents screaming.
 
 ### aoi: Aoi Ren (R, flame, Duelist). Katana with a red academy tassel (live weapon: Academy Steel)
 - **Changed to match veilforge-game:** Skill changed from Academy Form to First Form (2 hits); ult changed from Form Zero (bible) to Academy Form, to match veilforge-game.
@@ -192,7 +195,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: First Form** (one enemy, 2 hits): the first kata performed in full, two cuts with every position held for a beat, as if being graded. It ends with a crisp return to kamae.
 - **Ult: Academy Form** (one enemy). Cut-in: his eyes widen with fear, then focus. Charge: he breathes in, and for the first time **he lets the stance break.** His shoulders drop and the grip loosens. Release: one wild, un-textbook upward cut with flame trailing the tassel. Finisher: his hands shake, then he bows formally to the target.
 - **FX:** sword-slash-arc @ basics and First Form (hits f2), heavy-crescent-slash recoloured red-flame @ Academy Form (hits f2), fire-burst @ Academy Form contact (hits f1), hit-spark @ kote (hits f1).
-- **Casting and ult poses (5th row):** casting: perfect chudan stance, tassel still. Ult pose: the stance broken, one wild upward cut with flame on the tassel.
+- **Casting and ult poses:** casting: perfect chudan stance, tassel still. Ult pose: the stance broken, one wild upward cut with flame on the tassel.
 
 ### pell: Tsubame (R, storm, Skirmisher). Two curved wing-shaped boomerang blades, hawk Kaze (live weapon: Errand Spear, see judgement calls)
 - **Changed to match veilforge-game:** Skill changed from Hawk Dive to Talon; ult changed from Errand of the Wind (proposed) to Hawk Dive, to match veilforge-game. Hawk Dive marks the target.
@@ -202,7 +205,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: Talon** (one enemy): she flicks one blade low so it skims the ground, and Kaze drops onto the target's guard with its talons at the same moment.
 - **Ult: Hawk Dive** (one enemy, marks). Cut-in: Kaze's eye and hers in one panel. Charge: she sprints in a tight circle and the wind lifts her scarf into a spiral. Release: both blades and the hawk circle the target in three crossing loops, and Kaze stoops from off-screen above it. Finisher: she catches the blades and the hawk lands on her head, leaving its mark on the target.
 - **FX:** spirit-arrow @ boomerang flight (loop), double-x-slash @ wing spin (hits f1, f2), lightning-strike @ Hawk Dive impact (hits f2, f4), debuff-curse @ mark (no hits). (gap) wind boomerang trail.
-- **Casting and ult poses (5th row):** casting: arms out like wings, Kaze on her forearm. Ult pose: Kaze stooping, both blades circling.
+- **Casting and ult poses:** casting: arms out like wings, Kaze on her forearm. Ult pose: Kaze stooping, both blades circling.
 
 ### sable: Kuroha (UR, void, Finisher). Large black hook-sword, no chain (live weapon: Mute Hook)
 - **Changed to match veilforge-game:** Skill changed from Mute Hook to Drink the Sound (silences one) and Hush (all enemies, weakens); ult changed from Quiet Gate (bible) to Mute Hook, to match veilforge-game. The ult hits all enemies and silences and weakens them.
@@ -213,7 +216,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Hush** (all enemies, chance to weaken): she raises one finger, and a wave of silence rolls out from her across the enemy line. Every enemy's shoulders sag (weaken).
 - **Ult: Mute Hook** (all enemies; silences and weakens). Cut-in: **a finger to her lips, "hush"**, the open eye half-closed. Charge: the stage desaturates to grey, and every other effect and particle freezes. Release: one long hook sweep through the silence that catches the whole enemy line. Finisher: colour and sound return all at once, and she has already turned away.
 - **FX:** mute-hook @ Drink the Sound and ult release (hits f3), void-rift @ ult release (hits f2, f3), debuff-curse @ Hush (no hits), critical-hit-flash @ ult (hits f2). Echo: Drink the Sound and the ult charge need a sound dropout, not an SFX hit.
-- **Casting and ult poses (5th row):** casting: hook-sword over her shoulder, finger to her lips. Ult pose: mid hook sweep in a grey, silent world.
+- **Casting and ult poses:** casting: hook-sword over her shoulder, finger to her lips. Ult pose: mid hook sweep in a grey, silent world.
 
 ### dren: Kaien (SSR, tide, Vanguard). Chain-needle harpoon spear (live weapon: Split Chain)
 - **Changed to match veilforge-game:** Skill changed from Chain Needle to Chain Pin (stuns one) and Split Current (all enemies, chance to chill); ult changed from Split Current (bible) to Green Chain, to match veilforge-game.
@@ -224,7 +227,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill 2: Split Current** (all enemies, chance to chill): he drives the harpoon into the ground, and the current splits round him in two streams that run out across the enemy line and chill it.
 - **Ult: Green Chain** (all enemies; chance to stun, breaks guard). Cut-in: the academy mark glowing on his neck, "Stay." Charge: green-lit chain uncoils from his arm and rises. Release: he stitches the enemy line in a zigzag with the needle going back and forth (four passes), and the green chain snaps taut across everyone. Finisher: he pulls the thread tight and the stitches close with a water snap, cracking their guards.
 - **FX:** hit-spark @ needle thrust (hits f1), guard-break loop after Chain Pin and the ult, ice-shard-burst recoloured sea-green @ Split Current and Green Chain close (hits f2). (gap) chain stitch line.
-- **Casting and ult poses (5th row):** casting: harpoon reversed along his back, chain coiled on his wrist. Ult pose: pulling the green chain taut across the enemy line.
+- **Casting and ult poses:** casting: harpoon reversed along his back, chain coiled on his wrist. Ult pose: pulling the green chain taut across the enemy line.
 
 ### toma: Toma Arata (R, storm, Skirmisher). Compass knife and a glowing map page (live weapon: Compass Knife)
 - **Changed to match veilforge-game:** Skill changed from Margin Run to Ink the Edge (breaks guard); ult changed from Ink Mile (bible) to Mapped Step, to match veilforge-game. Mapped Step chills and breaks guard.
@@ -234,7 +237,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: Ink the Edge** (one enemy, breaks guard; DASH): he draws a line across the map with the knife tip, and the same line appears along the target's guard. He runs along it through the opening, and the guard cracks.
 - **Ult: Mapped Step** (one enemy; chills and breaks guard). Cut-in: the map held up in front of his face, eyes over the top. Charge: **the map unfolds and unfolds until it is the size of the stage**, and a route draws itself. Release: he sprints the route, a full mile in one second, through the target. Finisher: he stamps an X on the spot with the knife, and the X explodes, cracking the guard and leaving the target slowed.
 - **FX:** lightning-strike @ X explosion (hits f2, f4), hit-spark @ dash-by (hits f1), guard-break loop after Ink the Edge and the ult, ink-petal accent on the map unfold. (gap) ink line trail.
-- **Casting and ult poses (5th row):** casting: map held up, compass knife ready, mid-step. Ult pose: sprinting along the drawn route, X glowing ahead.
+- **Casting and ult poses:** casting: map held up, compass knife ready, mid-step. Ult pose: sprinting along the drawn route, X glowing ahead.
 
 ### wynn: Akari (SR, bloom, Warden). Tall staff with a big paper lantern (live weapon: Chapel Lantern)
 - **Changed to match veilforge-game:** Skill changed from Mend Lamp to Mend the Gate (heal); ult changed from Lantern Till Morning (bible) to Living Cut, to match veilforge-game. Living Cut hits all enemies, heals and cleanses the squad.
@@ -244,7 +247,7 @@ Ult cut-in standard for every ult: a full-width diagonal band, a bust close-up o
 - **Skill: Mend the Gate** (heal): she raises the lantern high, and warm light spreads and closes small tears in the wounded ally.
 - **Ult: Living Cut** (all enemies; squad heal and cleanse). Cut-in: a brisk look ("Did you eat?"), lantern raised. Charge: many small lanterns rise from her one by one. Release: she swings the lantern staff in one clean cut across the enemy line, and the light spills out of the lantern like a sunrise over the party (heal and cleanse). Finisher: she lowers the staff, hand back on hip.
 - **FX:** holy-pillar @ Mend the Gate (hits f2), heal-sparkle @ heals (hits f3), radiant-beam @ ult sunrise (hits f2, f3, f4), sword-slash-arc @ Living Cut (hits f2), festival-lantern-sparks as the rising lanterns, hit-spark @ bonk (hits f1).
-- **Casting and ult poses (5th row):** casting: lantern raised, other hand on hip, stern look. Ult pose: lantern swung in a clean cut, small lanterns rising like sunrise.
+- **Casting and ult poses:** casting: lantern raised, other hand on hip, stern look. Ult pose: lantern swung in a clean cut, small lanterns rising like sunrise.
 
 ---
 
@@ -260,7 +263,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Sparks Fly** (one enemy, burns): a pull-through draw cut, and the sawtooth edge throws a spray of forge sparks that set the target burning.
 - **Ult: Crimson Phoenix Ascension** (all enemies, burns). Cut-in: the tiara gleams and she looks down past her nose. Charge (AIR): **the cape bursts into phoenix wings** and lifts her slightly. Release: one rising diagonal cut, and the phoenix flies up and sweeps across the whole enemy line, setting it burning. Finisher: feathers of flame drift down as she replants the sword in the guard pose.
 - **FX:** crimson-phoenix-ascension @ release (hits f2, f4), fire-burst @ Sparks Fly (hits f1), heavy-impact-burst @ Hammered Guard strikes (hits f1), burn loop on burning enemies, sword-slash-arc recoloured crimson @ rip cut (hits f2), buff-power-up @ charge.
-- **Casting and ult poses (5th row):** casting: flamberge planted, hands on the pommel, cape spread. Ult pose: cape blazing into phoenix wings, rising cut.
+- **Casting and ult poses:** casting: flamberge planted, hands on the pommel, cape spread. Ult pose: cape blazing into phoenix wings, rising cut.
 
 ### emiri-hisui: Emiri Hisui (SSR, bloom, Finisher; live id emiri). Giant glowing jade crystal greatsword (live weapon: Hisui Greatsword)
 - **Changed to match veilforge-game:** Skill changed from Jade Splinter (proposed) to Jade Edge (breaks guard) and Green Surge (all enemies, drains); ult Jade Tempest Cleave now matches veilforge-game. Role changed from Duelist to Finisher.
@@ -271,7 +274,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Green Surge** (all enemies, drains): she swings the greatsword low and a green tide of jade light surges across the enemy line, pulling their strength back into her blade.
 - **Ult: Jade Tempest Cleave** (all enemies, poisons, pierce). Cut-in: an orange braid whips across a green-lit grin. Charge: the shards orbit her in a tight tornado. Release: one huge cleave with the tornado wrapped round the blade, and the jade storm sweeps the whole enemy line, leaving poison. Finisher: the sword is back across her shoulders, and she shrugs.
 - **FX:** jade-tempest-cleave @ release (hits f1, f3), nature-thorn-bloom @ Jade Edge (hits f2), verdant-tide recoloured jade @ Green Surge (hits f2, f3), guard-break loop after Jade Edge, heavy-crescent-slash recoloured jade @ pivot cleave (hits f2).
-- **Casting and ult poses (5th row):** casting: greatsword across her shoulders, cocky grin. Ult pose: the jade tornado wrapped round one huge cleave.
+- **Casting and ult poses:** casting: greatsword across her shoulders, cocky grin. Ult pose: the jade tornado wrapped round one huge cleave.
 
 ### hinata-ori: Hinata Ori (R, bloom, Bulwark; live id hinata). Sunflower tower shield and short sword (live weapon: Orchard Steel)
 - **Changed to match veilforge-game:** Skill changed from Sunward Wall (proposed) to Orchard Wall (squad guard and shield); ult changed from Field of Noon (proposed) to Autumn Stand (one enemy, breaks guard), to match veilforge-game.
@@ -281,7 +284,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Orchard Wall** (squad: guard and shield): she turns the shield's crest toward the sky, and the sunflower opens in light over the party (guard and shield).
 - **Ult: Autumn Stand** (one enemy, breaks guard). Cut-in: she grins over the shield rim. Charge: she drives the shield into the ground and autumn leaves swirl up round her. Release: she charges behind the shield and rams the one target with the full tower, cracking its guard. Finisher: she pulls the shield back up and peeks over it again.
 - **FX:** heavy-impact-burst @ shield slam and ult ram (hits f1), holy-pillar recoloured sun-gold @ Orchard Wall (hits f2), guard-break loop after the ult, ink-petal recoloured autumn leaves @ ult charge. (gap) shield bash flash.
-- **Casting and ult poses (5th row):** casting: peeking over the tower shield rim. Ult pose: charging behind the shield in a ram.
+- **Casting and ult poses:** casting: peeking over the tower shield rim. Ult pose: charging behind the shield in a ram.
 
 ### hotaru-ame: Hotaru Ame (SSR, flame, Vanguard; live id hotaru). Glowing amber greatsword (live weapon: Lantern Cleaver)
 - **Changed to match veilforge-game:** Skill changed from Ember Drift (proposed) to Static Coat (self power and shield) and Amber Swing (all enemies, chance to stun); ult Firefly Rain now matches veilforge-game. Element changed from flame to storm, role from Finisher to Vanguard. **Raf, 17 Dec:** element changed from storm (live data) to flame (Kasting tracker). Static and electric beats restyled as embers and fire; live skill names and effects kept (Amber Swing and Firefly Rain can still stun).
@@ -292,7 +295,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Amber Swing** (all enemies, chance to stun): she scrapes a full circle on the ground with the tip, and the line of sparks rises into burning fireflies that sweep the whole enemy line and burst on them.
 - **Ult: Firefly Rain** (all enemies; chance to stun, breaks guard). Cut-in: amber eyes under the flaming ponytail. Charge: thousands of fireflies rise off the blade into the sky. Release: they come down as rain over the whole enemy line, and she cuts once through the falling light. Finisher: the blade back to dragging, hand in pocket again.
 - **FX:** firefly-rain @ release (hits f3), fire-burst @ Amber Swing and firefly bursts (hits f1), buff-power-up @ Static Coat (no hits), guard-break loop after the ult, ember-mote ambient in idle.
-- **Casting and ult poses (5th row):** casting: greatsword dragging behind, hand in pocket, embers drifting. Ult pose: cutting through falling firefly light.
+- **Casting and ult poses:** casting: greatsword dragging behind, hand in pocket, embers drifting. Ult pose: cutting through falling firefly light.
 
 ### kotone-kin: Kotone Kin (SR, flame, Duelist; live id kotone). Golden broadsword and round gold buckler (live weapon: Gold Leaf)
 - **Changed to match veilforge-game:** Skill changed from Koto Chord (proposed) to Leaf Cutter (2 hits); ult changed from Thirteen Strings (proposed) to Sunlit Arc (all enemies, marks), to match veilforge-game. Element changed from flame to storm. Look note: batch 7 gave her jet-black hair in high twin tails with gold rings and a crimson sash. **Raf, 17 Dec:** element changed from storm (live data) to flame (Kasting tracker). Sunlight beats kept gold but warmed to flame-gold with embers.
@@ -302,7 +305,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Leaf Cutter** (one enemy, 2 hits): two quick cuts like snipping a leaf, the second flicked off the buckler edge.
 - **Ult: Sunlit Arc** (all enemies, marks). Cut-in: a gold ring in her twin tails catches the light and her eyes close as if listening. Charge: flame-gold light and embers gather along the broadsword's edge. Release: one wide flame-gold arc of light that sweeps the whole enemy line, leaving every enemy marked in gold. Finisher: the buckler is thrown and spins back into her hand on the final glint.
 - **FX:** sword-slash-arc recoloured flame-gold @ Leaf Cutter and Sunlit Arc (hits f2), ember-mote @ Sunlit Arc charge, hit-spark @ parry (hits f1), debuff-curse recoloured gold @ marks (no hits), critical-hit-flash @ ult finisher (hits f2).
-- **Casting and ult poses (5th row):** casting: buckler forward, sword raised like a hand about to pluck, twin tails swinging. Ult pose: mid-swing of the wide flame-gold arc.
+- **Casting and ult poses:** casting: buckler forward, sword raised like a hand about to pluck, twin tails swinging. Ult pose: mid-swing of the wide flame-gold arc.
 
 ### mao-enka: Mao Enka (SSR, void, Skirmisher; live id mao). Huge serrated chainsaw-tooth cleaver (live weapon: Loud Pink)
 - **Changed to match veilforge-game:** Skill changed from Feedback Shred (proposed) to Cheap Shot (2 hits, chance to silence) and Turn It Up (self haste and power); ult Enka Ranbu now matches veilforge-game. The ult is 6 hits spread at random and can silence.
@@ -313,7 +316,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Turn It Up** (self: haste and power): she revs the cleaver like a guitar cranked to full volume, headbangs twice, and the teeth blur (haste and power).
 - **Ult: Enka Ranbu** (6 hits spread at random, chance to silence). Cut-in: a mid-headbang shot, magenta hair flying, the cleaver overhead. Charge: stage lights in magenta come down round her. Release: a wild dance of six cuts, spinning like a guitar solo, each landing on a random enemy. Finisher: she slides on her knees with the cleaver held up like a guitar to the crowd.
 - **FX:** enka-ranbu @ release (hits f1, f2, f3), double-x-slash recoloured magenta @ Cheap Shot (hits f1, f2), heavy-impact-burst @ windmill (hits f1), buff-power-up @ Turn It Up (no hits). Note: the element is void in veilforge-game too, and the design has flame decals, so the FX are magenta, not orange.
-- **Casting and ult poses (5th row):** casting: cleaver held like a guitar, mid-headbang. Ult pose: knee slide with the cleaver raised to the crowd.
+- **Casting and ult poses:** casting: cleaver held like a guitar, mid-headbang. Ult pose: knee slide with the cleaver raised to the crowd.
 
 ### mio-aoba: Mio Aoba (SSR, bloom, Duelist; live id mio). Teal leaf-shaped greatsword (live weapon: Lakebed Sword)
 - **Changed to match veilforge-game:** Skill changed from Leafwind Glide (proposed) to Riptide Feint (2 hits) and Deep Breath (drains); ult Verdant Tide Breaker now matches veilforge-game. Element changed from bloom to water, role from Skirmisher to Duelist. **Raf, 17 Dec:** element changed from water (live data) to bloom (Kasting tracker). Water beats restyled as leaves and wind; live skill names and effects kept (Verdant Tide Breaker still chills and weakens).
@@ -324,7 +327,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Deep Breath** (one enemy, drains): she stops, draws in a long breath like a diver, and drives the leaf blade in slowly. Leaves swirl away from the target as its strength drains into her.
 - **Ult: Verdant Tide Breaker** (all enemies; chills and weakens). Cut-in: mint hair blown back with leaves crossing the frame. Charge: a wave of leaves and green light rises behind her. Release: she surfs the wave down onto the enemy line on her blade, then breaks it with a cut that scatters leaves over everyone. Finisher: she lands crouched with the sword back on her back.
 - **FX:** verdant-tide @ release (hits f2, f3), hit-spark @ Riptide Feint (hits f1), frozen loop recoloured leaf-green on chilled enemies, ink-petal recoloured leaves ambient.
-- **Casting and ult poses (5th row):** casting: crouched spring, leaf sword on her back. Ult pose: surfing a wave of leaves on her blade.
+- **Casting and ult poses:** casting: crouched spring, leaf sword on her back. Ult pose: surfing a wave of leaves on her blade.
 
 ### renka-kuro: Renka Kuro (UR, flame, Duelist; live id renka). Giant scissor blades that split into two swords (live weapon: Parade Ruby)
 - **Changed to match veilforge-game:** Skill changed from Thread Cutter (proposed) to Present Arms (2 hits, chance to break guard) and Dress the Ranks (self power, squad haste); ult Ruby Lotus Severance now matches veilforge-game. The ult is 9 hits spread at random. Element changed from flame to void, role from Finisher to Duelist. **Raf, 17 Dec:** element changed from void (live data) to flame (Kasting tracker). FX moved back to magenta flame.
@@ -335,7 +338,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Dress the Ranks** (self power, squad haste): she splits the blades and raises both like a parade colonel's signals. The squad snaps into line and moves faster, and she powers up.
 - **Ult: Ruby Lotus Severance** (9 hits spread at random). Cut-in: eyes over the open scissors, magenta flame wisps. Charge: the split blades spin round her like lotus petals opening. Release: a spinning dance with both blades, nine cuts landing on random enemies, then one huge rejoined snip. Finisher: she shuts the scissors with a soft click and flames fall like petals.
 - **FX:** ruby-lotus-severance @ release (hits f2, f3, f4), double-x-slash recoloured magenta-ruby @ Present Arms (hits f1, f2), fire-burst @ snip (hits f1), buff-power-up @ Dress the Ranks (no hits), guard-break loop after Present Arms. (gap) snip flash.
-- **Casting and ult poses (5th row):** casting: closed scissors held upright, mid-snip. Ult pose: split blades spinning like lotus petals.
+- **Casting and ult poses:** casting: closed scissors held upright, mid-snip. Ult pose: split blades spinning like lotus petals.
 
 ### shirase-kuren: Shirase Kuren (UR, void, Finisher; live id shirase). Extremely long crimson odachi (live weapon: Kuren, the Last Petal)
 - **Changed to match veilforge-game:** Skill changed from Crimson Horizon (proposed) to Petal Verdict (burns one) and Red Field (all enemies, chance to mark); ult Crimson Requiem now matches veilforge-game. Element changed from void to fire. **Raf, 17 Dec:** element changed from fire (live data) to void (Kasting tracker). Live skill names and effects kept (Petal Verdict and Crimson Requiem still burn); FX moved to void colours.
@@ -346,7 +349,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Red Field** (all enemies, chance to mark; REACH): one horizontal cut so long that it crosses the whole enemy line. The cut line hangs in the air for a beat, then lands, leaving the enemies marked.
 - **Ult: Crimson Requiem** (all enemies, burns, pierce). Cut-in: red eyes looking back over her bare shoulder. Charge: **she turns her back on the enemy and walks slowly away**. Release: behind her, a series of crimson cuts lands across the whole enemy line, one per step. Finisher: she turns her head on the last step, and the odachi comes to rest over her shoulders.
 - **FX:** crimson-requiem @ release (hits f1, f2, f3), heavy-crescent-slash recoloured crimson @ Petal Verdict and Red Field (hits f2), void-rift @ Petal Verdict (hits f2, f3), burn loop recoloured violet-crimson on burning enemies.
-- **Casting and ult poses (5th row):** casting: odachi held overhead, looking back over her shoulder. Ult pose: walking away, crimson cuts landing behind her.
+- **Casting and ult poses:** casting: odachi held overhead, looking back over her shoulder. Ult pose: walking away, crimson cuts landing behind her.
 
 ### shizuku-rei: Shizuku Rei (SR, tide, Bulwark; live id shizuku). Ice-crystal sword with flowing water ribbons (live weapon: Cold Drop)
 - **Changed to match veilforge-game:** Skill changed from Stillwater Coil (proposed) to Ice Over (chills one, self shield); ult changed from Zero Droplet (proposed) to Glacier Line (all enemies, chills), to match veilforge-game. Weapon description changed: the current design art (batch 7) shows an ice-crystal sword and water ribbons, not a segmented whip-sword. Stance and basics reworked.
@@ -356,7 +359,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Ice Over** (one enemy, chills; self shield): she touches the blade tip to the ground, and frost races along the floor to the target and ices its feet (chill), while a thin ice shell forms over her (shield).
 - **Ult: Glacier Line** (all enemies, chills). Cut-in: a single water droplet falls past her eye and freezes mid-air. Charge: the two water ribbons rise around her into a tall frozen spire. Release: the spire falls forward and shatters into a line of glaciers that runs along the whole enemy line. Finisher: the ribbons settle back into their slow circle, and one frozen droplet hits the floor.
 - **FX:** ice-shard-burst @ Ice Over and ult release (hits f2), frozen loop on chilled enemies.
-- **Casting and ult poses (5th row):** casting: ice sword point-down, water ribbons circling. Ult pose: the frozen spire falling into a glacier line.
+- **Casting and ult poses:** casting: ice sword point-down, water ribbons circling. Ult pose: the frozen spire falling into a glacier line.
 
 ### sora-ao: Sora Ao (SR, storm, Vanguard; live id sora). Long double-edged lance-sword (live weapon: Lightning Rod)
 - **Changed to match veilforge-game:** Skill changed from Skybolt Dive (proposed) to Ground Wire (all enemies, chance to stun); ult changed from Cobalt Thunderfall (proposed) to Skybreak (all enemies, chance to stun), to match veilforge-game. Role changed from Duelist to Vanguard.
@@ -366,7 +369,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Ground Wire** (all enemies, chance to stun): she drives the lance-sword point-down into the floor, and lightning runs along the ground in lines to every enemy.
 - **Ult: Skybreak** (all enemies, chance to stun). Cut-in: silver hair lifting to show the cobalt underlayer, lightning-yellow streaks crackling. Charge: she plants the lance and lightning gathers to its point from the sky. Release (AIR): she rides the bolt up and the sky breaks open, driving back down three times in a zigzag across the enemy line. Finisher: she lands on one knee, the lance planted, crackling.
 - **FX:** lightning-strike @ Ground Wire and each ult landing (hits f2, f4), sword-slash-arc recoloured cobalt @ edge sweep (hits f2), charge-up @ ult charge (hits f6).
-- **Casting and ult poses (5th row):** casting: lance-sword couched high, knee raised. Ult pose: riding a zigzag bolt down from a broken sky.
+- **Casting and ult poses:** casting: lance-sword couched high, knee raised. Ult pose: riding a zigzag bolt down from a broken sky.
 
 ### sumire-hai: Sumire Hai (R, tide, Warden). Curved scythe-sword
 - **Raf, 17 Dec:** keeps the scythe from the revamp design, not a greatsword (the revamp design wins over ART-REQUESTS).
@@ -376,7 +379,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Ashen Harvest** (proposed): she turns toward the party and reaps the air over them in reverse, grey ash peels off their wounds onto her blade, and she flicks it away (heal).
 - **Ult: Violet Remembrance** (proposed). Cut-in: a soft gaze and the violet hairpin in focus. Charge: ash rises from the whole party into a grey spiral round her blade. Release: one wide reap releases the ash as violet petals over the allies (big heal) while the edge cuts the enemy. Finisher: she plants the handle, head bowed.
 - **FX:** heal-sparkle @ Ashen Harvest (hits f3), ink-petal recoloured violet @ ult release, sword-slash-arc recoloured grey-violet @ reaping draw (hits f2).
-- **Casting and ult poses (5th row):** casting: scythe over her shoulder, touching the violet hairpin. Ult pose: one wide reap releasing violet petals over the allies.
+- **Casting and ult poses:** casting: scythe over her shoulder, touching the violet hairpin. Ult pose: one wide reap releasing violet petals over the allies.
 
 ### suzume-kogane: Suzume Kogane (SR, storm, Bulwark; live id suzume). Two short heavy falchions (live weapon: West Road Slab)
 - **Changed to match veilforge-game:** Skill changed from Sparrow Flurry (proposed) to Hold the Road (squad guard); ult changed from Gold Sparrow Storm (proposed) to Gatefall (all enemies), to match veilforge-game. Element changed from storm to fire, role from Vanguard to Bulwark. **Raf, 17 Dec:** element changed from fire (live data) to storm (Kasting tracker). Fire beats restyled as storm wind and lightning.
@@ -386,7 +389,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Hold the Road** (squad guard): she stops hopping, plants both feet wide, and crosses the falchions in front of her like a gate bar. A guard glow crackling with small sparks spreads to the squad behind her.
 - **Ult: Gatefall** (all enemies). Cut-in: the sparrow feather clip and a cheeky grin. Charge: she hops back and lifts both falchions overhead while storm wind and lightning gather on the blades. Release: she brings both falchions down together like a falling gate, and the shockwave rolls across the whole enemy line. Finisher: she lands crossed-guard and hops once.
 - **FX:** heavy-impact-burst @ hop chop and Gatefall (hits f1), double-x-slash @ cross shear (hits f1, f2), lightning-strike @ Gatefall impact (hits f2, f4), buff-power-up @ Hold the Road (no hits).
-- **Casting and ult poses (5th row):** casting: falchions crossed, mid-hop. Ult pose: both falchions coming down like a falling gate.
+- **Casting and ult poses:** casting: falchions crossed, mid-hop. Ult pose: both falchions coming down like a falling gate.
 
 ### yoru-shiro: Yoru Shiro (SR, storm, Finisher; live id yoru). Black bastard sword with a silver moon engraving (live weapon: Midnight Post)
 - **Changed to match veilforge-game:** Skill changed from Midnight Bind (proposed) to Night Shift (weakens one); ult changed from Thunder at Midnight (proposed) to White Hour (all enemies, weakens), to match veilforge-game. Element changed from storm to void, role from Vanguard to Finisher. Lightning beats replaced with void beats. **Raf, 17 Dec:** element changed from void (live data) to storm (Kasting tracker). Void beats restyled as storm lightning; the blackout stays.
@@ -396,7 +399,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Night Shift** (one enemy, chance to weaken): she binds the enemy guard with a half-sword, twists it open, and a crack of lightning runs from the blade into the target, draining its strength (weaken).
 - **Ult: White Hour** (all enemies, weakens). Cut-in: the fringe lifting off a cold eye, silver buckles gleaming. Charge: the stage goes black. Release: white-yellow lightning flashes show her in three different places in three frames, cutting across the enemy line each time, and the enemies are left weakened. Finisher: light returns, and she is back with her hand in her pocket.
 - **FX:** lightning-strike @ Night Shift and each ult flash (hits f2, f4), heavy-impact-burst @ murder-stroke (hits f1), sword-slash-arc @ one-hand cut (hits f2), debuff-curse @ weaken (no hits).
-- **Casting and ult poses (5th row):** casting: sword pointing down, hand in pocket, fringe over one eye. Ult pose: a lightning flash catching her mid-cut in the blackout.
+- **Casting and ult poses:** casting: sword pointing down, hand in pocket, fringe over one eye. Ult pose: a lightning flash catching her mid-cut in the blackout.
 
 ### himari-rosa: Himari Rosa (SR, bloom, Warden; live id himari). White winged greatsword (live weapon: Briar Cross)
 - **Changed to match veilforge-game:** Skill changed from Rose Aegis (proposed) to Shrine Song (squad regen and heal); ult changed from Paladin's Bloom (proposed) to Briar Hymn (all enemies, poisons; squad heal), to match veilforge-game. Role changed from Bulwark to Warden.
@@ -406,7 +409,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Shrine Song** (squad: regen and heal): the blade wings open, she hums a shrine hymn, and rose petals drift from the blade over the squad (regen and heal).
 - **Ult: Briar Hymn** (all enemies, poisons; squad heal). Cut-in: the rose emblem on her chest glowing, eyes determined. Charge: the blade wings grow into huge wings of rose light behind her, and briars creep out along the ground. Release: she brings the sword down, and briars burst up under the whole enemy line and poison them. Finisher: petals fall over the squad (the heal), and the wings fold back into the blade.
 - **FX:** nature-thorn-bloom @ Briar Hymn release (hits f2), heal-sparkle @ Shrine Song and ult heal (hits f3), ink-petal @ petals, heavy-crescent-slash recoloured white-pink @ folding cut (hits f2).
-- **Casting and ult poses (5th row):** casting: winged sword held vertical, wings spread as a shield. Ult pose: sword coming down, briars bursting from the ground.
+- **Casting and ult poses:** casting: winged sword held vertical, wings spread as a shield. Ult pose: sword coming down, briars bursting from the ground.
 
 ### gin-nekomata: Gin Nekomata (SR, void, Bulwark). Claw gauntlets and a big rough cleaver
 - **Raf, 17 Dec:** keeps the cleaver and claw gauntlets from the revamp design, not a greatsword (the revamp design wins over ART-REQUESTS).
@@ -416,7 +419,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill: Hiss of Two Tails** (proposed): **her fur puffs up and the two tails light with ghost-fire** in a hiss that taunts the enemy (draw aggro, guard up).
 - **Ult: Nine Lives Butcher** (proposed). Cut-in: her one visible eye slits, fangs bared. Charge: two ghost-fire cats peel off her tails. Release: she and both ghost cats pounce on the target together, cleaver first. Finisher: she licks a claw and sits back down.
 - **FX:** double-x-slash @ claw swat (hits f1, f2), heavy-impact-burst @ butcher chop (hits f1), void-rift recoloured ghost-violet @ ult release (hits f2, f3), debuff-curse @ Hiss taunt (no hits).
-- **Casting and ult poses (5th row):** casting: lazy crouch, cleaver across her thighs, yawning. Ult pose: pouncing cleaver-first with two ghost-fire cats.
+- **Casting and ult poses:** casting: lazy crouch, cleaver across her thighs, yawning. Ult pose: pouncing cleaver-first with two ghost-fire cats.
 
 ---
 
@@ -431,7 +434,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Frozen Court** (squad guard): she draws a circle of frost on the ground round the squad with the staff tip, and ice walls rise from it like the pillars of a throne room.
 - **Ult: Coronation of Frost** (all enemies; chills, chance to stun). Cut-in: her eyes open, frost forming on her lashes. Charge: frost spreads across the sky in a crown shape above her as she raises the staff. Release: the crown of frost comes down over the whole enemy line, freezing them in place. Finisher: she lowers the staff, closes her eyes and drifts back to a hover.
 - **FX:** charge-up @ ult charge (hits f6), ice-shard-burst @ Cold Decree and ult release (hits f2), frozen loop on chilled enemies, buff-power-up @ Frozen Court (no hits).
-- **Casting and ult poses (5th row):** casting: floating, staff diagonal, eyes closed, frost crystals orbiting. Ult pose: the crown of frost descending over the enemy line.
+- **Casting and ult poses:** casting: floating, staff diagonal, eyes closed, frost crystals orbiting. Ult pose: the crown of frost descending over the enemy line.
 
 ### hiiro-favilla: Hiiro Favilla (live: Kagari Enjo, id kagari, UR, flame, Finisher, on hold; Ashen Legion commander). Burning grimoire and fire orbs (live weapon: Hymnal of Ash)
 - **Changed to match veilforge-game:** Skills changed from Red Ink Correction (proposed) to Read Aloud (burns one) and Choir of Cinders (all enemies, chance to burn); ult changed from Ember Folio (proposed) to Burn the Last Page (all enemies; burns and weakens), to match veilforge-game. Role changed from Marksman to Finisher.
@@ -442,7 +445,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Choir of Cinders** (all enemies, chance to burn): she turns the pages fast and conducts with her free hand, and a choir of cinder wisps rises from the book and sweeps the whole enemy line.
 - **Ult: Burn the Last Page** (all enemies; burns and weakens). Cut-in: she lowers the book to show a smug look. Charge: pages tear out of the book and hang in a firing line in the air. Release: every page ignites and fires as a fire bolt across the enemy line, and the last page burns away in her hand, leaving the enemies weakened. Finisher: ash drifts down and she snaps the book shut.
 - **FX:** fire-burst @ orb hits and ult release (hits f1), burn loop on burning enemies, debuff-curse @ weaken (no hits), ember-mote in idle. (gap) fire orb projectile. Note: the casting rule is no purple and no Seraphine-style ink, so her pages burn orange-gold.
-- **Casting and ult poses (5th row):** casting: reading the burning book, orbs at her fingertips. Ult pose: torn pages firing as fire bolts.
+- **Casting and ult poses:** casting: reading the burning book, orbs at her fingertips. Ult pose: torn pages firing as fire bolts.
 
 ### tsubaki-catenata: Tsubaki Catenata (live: Akemi Tsuruga, id akemi, UR, void, Skirmisher, on hold; Onikage Host commander). Knife on a long gold chain and a second knife (live weapon: Red Sickle)
 - **Changed to match veilforge-game:** Skills changed from Three Knots (proposed) to Thread and Pull (2 hits, chance to chill) and Red Crossing (all enemies, chance to mark); ult changed from Camellia Tea Ceremony (proposed) to Red Thread, Cut (all enemies; burns, chance to stun), to match veilforge-game. Element changed from void to fire. **Raf, 17 Dec:** element changed from fire (live data) to void (Kasting tracker). Fire beats restyled as dark violet void glow; live skill names and effects kept (Red Thread, Cut still burns).
@@ -453,7 +456,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Red Crossing** (all enemies, chance to mark; REACH): she swings the chain in a wide figure-eight that crosses the whole enemy line, and each enemy it passes is marked with a red thread.
 - **Ult: Red Thread, Cut** (all enemies; burns, chance to stun). Cut-in: a polite smile over the knife held like a cup. Charge: the chain lays itself in a circle round the enemy line like a tea mat, glowing dark violet. Release: the circle pulls tight and sears, binding and jolting everyone inside, and she makes one knife cut that severs the red thread. Finisher: she bows deeply and the chain returns to her sash.
 - **FX:** void-rift @ ult release (hits f2, f3), burn loop recoloured dark violet on burning enemies, debuff-curse @ marks (no hits), hit-spark @ courtesy cut (hits f1), heavy-impact-burst @ ult bind (hits f1). (gap) golden chain arc. The sprite review's fix still applies: the chain is big and readable, and the slash is not a red crescent.
-- **Casting and ult poses (5th row):** casting: tea-ceremony posture, chain-knife in a figure-eight. Ult pose: the violet chain circle pulled tight, severing cut.
+- **Casting and ult poses:** casting: tea-ceremony posture, chain-knife in a figure-eight. Ult pose: the violet chain circle pulled tight, severing cut.
 
 ### tamao-zarpa: Tamao Zarpa (live: Mikan Nekozuka, id mikan, SSR, flame, Skirmisher, on hold). Twin daggers (live weapon: Left and Right)
 - **Changed to match veilforge-game:** Skills changed from Paw Swipe Heist (proposed) to Scratch, Scratch (3 hits) and Mine Now; ult changed from Snack, Heart, Wallet (proposed) to Nine Lives Left (7 hits spread at random, chance to mark), to match veilforge-game. Element changed from flame to storm. **Raf, 17 Dec:** element changed from storm (live data) to flame (Kasting tracker). The lightning effect on ult dashes is replaced by small fire bursts.
@@ -464,7 +467,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Mine Now** (one enemy): she dashes behind the target, a paw-print spark goes off, and she flips back holding the stolen loot over her head.
 - **Ult: Nine Lives Left** (7 hits spread at random, chance to mark). Cut-in: a wink and a fang, holding a stolen fish. Charge: a crouch with the tail lashing and the eyes flaring cat-gold. Release: seven dashes that bounce from enemy to enemy at random, each leaving a paw-print mark. Finisher: she lands on her feet, juggles what she stole and pockets it.
 - **FX:** double-x-slash @ Scratch, Scratch (hits f1, f2), fire-burst small @ ult dashes (hits f1), hit-spark @ Mine Now (hits f1). (gap) paw-print hit spark (Raf's approved tweak).
-- **Casting and ult poses (5th row):** casting: toe crouch, tail high, twirling a dagger. Ult pose: landing on her feet, juggling stolen loot.
+- **Casting and ult poses:** casting: toe crouch, tail high, twirling a dagger. Ult pose: landing on her feet, juggling stolen loot.
 
 ### rin-campana: Rin Campana (live: Suzuha Yonaka, id suzuha, SSR, storm, Warden, on hold). Golden bell staff (live weapon: Midnight Bell)
 - **Changed to match veilforge-game:** Skills changed from Golden Toll (proposed) to One Bell (squad haste and heal) and Late Bell (all enemies, chance to chill); ult changed from Thousand-Bell Shrine (proposed) to Twelve Strokes (all enemies; chance to stun; squad heal), to match veilforge-game. Element changed from storm to water. **Raf, 17 Dec:** element changed from water (live data) to storm (Kasting tracker). Bells stay golden; sound rings now carry storm sparks.
@@ -475,7 +478,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Late Bell** (all enemies, chance to chill): she rings the bell slowly, low and late, and heavy rings roll across the enemy line, slowing everyone.
 - **Ult: Twelve Strokes** (all enemies, chance to stun; squad heal). Cut-in: her eyes open, gold. Charge: phantom bells appear in a ring above the field, like a midnight clock. Release: the bells toll twelve times in a row, each stroke a ring that stuns the enemy line and mends the squad. Finisher: the bells fade, and she closes her eyes again.
 - **FX:** buff-power-up @ One Bell (no hits), heal-sparkle @ heals (hits f3), radiant-beam recoloured gold @ ult strokes (hits f2, f3, f4), frozen loop recoloured pale gold with sparks on chilled enemies, lightning-strike recoloured gold @ bell swing (hits f2, f4). (gap) round golden sound rings.
-- **Casting and ult poses (5th row):** casting: bell staff upright, eyes closed, ears turned to the sound. Ult pose: twelve bells tolling at once.
+- **Casting and ult poses:** casting: bell staff upright, eyes closed, ears turned to the sound. Ult pose: twelve bells tolling at once.
 
 ### inaho-dorada: Inaho Dorada (live: Mugi Komahara, id mugi, SSR, flame, Vanguard, on hold). One-handed arming sword (live weapon: Breakfast Knife)
 - **Changed to match veilforge-game:** Skills changed from Golden Fetch (proposed) to Catch (burns one) and Stay Behind Me (squad guard and shield); ult Harvest Sun Rush (proposed) changed to Golden Fetch, to match veilforge-game. Golden Fetch hits all enemies, burns and heals the squad.
@@ -486,7 +489,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Stay Behind Me** (squad: guard and shield): she plants herself in front of the squad, sword held across her body, ears flat and tail still, and a warm guard glow covers the allies behind her.
 - **Ult: Golden Fetch** (all enemies, burns; squad heal). Cut-in: an open-mouthed happy grin with ears up. Charge: golden rice-ear light gathers round her sword. Release: one full-speed charge with a wide flaming swing that carries through the whole enemy line. Finisher: she skids back carrying a glowing golden prize in her teeth, drops it for the squad (the heal), and stands proudly, tail wagging.
 - **FX:** fire-burst @ Catch and ult release (hits f1), sword-slash-arc recoloured gold-flame @ charge swing (hits f2), hit-spark @ pounce slash (hits f1), heal-sparkle @ the prize drop (hits f3), buff-power-up @ Stay Behind Me (no hits).
-- **Casting and ult poses (5th row):** casting: leaning forward, tail wagging, sword up. Ult pose: full-speed charge with a wide flaming swing.
+- **Casting and ult poses:** casting: leaning forward, tail wagging, sword up. Ult pose: full-speed charge with a wide flaming swing.
 
 ### wakaba-espina: Wakaba Espina (live: Iori Fukamori, id iori, UR, bloom, Marksman, on hold; Thornwild commander). Glowing living-vine longbow (live weapon: Living Bow)
 - **Changed to match veilforge-game:** Skills changed from Thorn Volley (proposed) to Marked Tree (marks one, pierce) and Bramble Rain (5 hits spread at random, chance to poison); ult changed from Living Grove (proposed) to The Forest Is Owed (9 hits spread at random, poisons), to match veilforge-game.
@@ -497,7 +500,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Bramble Rain** (5 hits spread at random, chance to poison): she shoots one arrow high, and it splits mid-flight into brambles that rain down on random enemies.
 - **Ult: The Forest Is Owed** (9 hits spread at random, poisons). Cut-in: a cool, sidelong look over the string. Charge: she shoots one arrow into the ground in front of the enemy line. Release: a thorn tree erupts from it, and its branches fire nine thorn shots at random enemies, each leaving poison. Finisher: she lowers the bow and nods at the tree.
 - **FX:** spirit-arrow recoloured green @ arrow flight (loop), nature-thorn-bloom @ ult release (hits f2), debuff-curse @ mark and poison (no hits), ink-petal recoloured leaves in idle. (gap) splitting thorn arrow (flagged in the roster tracker).
-- **Casting and ult poses (5th row):** casting: proud and upright, bow vertical, nose up. Ult pose: the thorn tree erupting, branches firing.
+- **Casting and ult poses:** casting: proud and upright, bow vertical, nose up. Ult pose: the thorn tree erupting, branches firing.
 
 ### raika-de-ventisca: Raika de Ventisca (live: Tsurara Yukimi, id tsurara, SSR, storm, Warden, on hold). Staff-spear (live weapon: Silence Staff; design art shows lightning colours, but her motion no longer uses lightning)
 - **Changed to match veilforge-game:** Skills changed from Thunderflower Thrust (proposed) to Hush Now (silences one) and Cold Compress (heal, cleanse); ult changed from Blizzard of Thunder (proposed) to Quiet, Please (all enemies, chills; squad heal), to match veilforge-game. Element changed from storm to water, role from Duelist to Warden. See judgement calls on the design vs live mismatch. **Raf, 17 Dec:** follows her live kit (frost and silence Warden), as Raf decided; element set to storm (Kasting tracker), not water (live data). All lightning and static motifs dropped from her motion; her frost is lit storm-pale with a faint yellow-white glint so it reads as hers, not Ruri's or Shizuku's blue ice. Kit and element pairing flagged for Claude.
@@ -508,7 +511,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Cold Compress** (heal, cleanse): she holds the staff across both palms, frost gathers on it, and she lays a cool light over the wounded ally, clearing any dark status.
 - **Ult: Quiet, Please** (all enemies, chills; squad heal). Cut-in: she raises one finger to her lips, and the weather goes still. Charge: she raises the spear, and silence spreads as frost across the field. Release: a wave of cold stillness rolls across the whole enemy line and chills it. Finisher: cool light drifts back over the squad (the heal), she lowers the spear and is still again.
 - **FX:** ice-shard-burst @ ult release (hits f2), frozen loop on chilled enemies, heal-sparkle @ Cold Compress and ult heal (hits f3), debuff-curse @ silence (no hits). Echo: Hush Now and the ult want a hush or sound dropout.
-- **Casting and ult poses (5th row):** casting: perfectly still, spear vertical, frost on the shaft. Ult pose: finger to her lips, frost stillness spreading.
+- **Casting and ult poses:** casting: perfectly still, spear vertical, frost on the shaft. Ult pose: finger to her lips, frost stillness spreading.
 
 ### saeka-de-colmillo: Saeka de Colmillo (live: Ginka Oogami, id ginka, UR, tide, Duelist, on hold). Aurora-teal claw gauntlets (live weapon: Moon-Iron Claws)
 - **Changed to match veilforge-game:** Skills changed from Aurora Fang (proposed) to Iron Claws (3 hits) and Call the Pack (squad haste and power); ult changed from Northern Howl (proposed) to Aurora Hunt (9 hits spread at random, chance to stun), to match veilforge-game. Element changed from tide to storm. **Raf, 17 Dec:** element changed from storm (live data) to tide (Kasting tracker). Aurora stays (Raf approved aurora-teal trails); the lightning effect on ult hits is replaced by water-coloured impacts.
@@ -519,7 +522,7 @@ Skill and ult names come from veilforge-game, except Gin Nekomata and Sumire Hai
 - **Skill 2: Call the Pack** (squad: haste and power): she throws her head back and howls, and aurora light runs out to the squad, speeding and powering them.
 - **Ult: Aurora Hunt** (9 hits spread at random, chance to stun). Cut-in: a howl at the sky, the silver hair streak blowing. Charge: an aurora ripples across the sky. Release: she hunts across the enemy line, nine claw strikes bouncing from enemy to enemy at random, while a wolf made of aurora light runs with her. Finisher: she wipes her nose with a thumb and grins ("Pup").
 - **FX:** double-x-slash recoloured aurora-teal @ Iron Claws (hits f1, f2), ice-shard-burst recoloured aurora-teal @ ult hits (hits f2), buff-power-up @ Call the Pack (no hits), heavy-impact-burst @ uppercut (hits f1). (gap) aurora claw trail (Raf's approved tweak).
-- **Casting and ult poses (5th row):** casting: boxer guard, claws up, grin. Ult pose: howling, aurora wolf running beside her.
+- **Casting and ult poses:** casting: boxer guard, claws up, grin. Ult pose: howling, aurora wolf running beside her.
 
 ---
 
