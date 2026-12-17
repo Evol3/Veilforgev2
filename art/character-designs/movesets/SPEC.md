@@ -1,15 +1,19 @@
 # Veilforge moveset sprite spec (SPEC.md)
 
-Written by Gamer, 17 Dec 2026 (v2: 2x cells for veilforge-game, game export). This file sets the **technical format only**: sheets, frame counts, fps, cells, anchors, layers and the manifest. **What each character does** (stance, idle personality, attack styles, skill choreography, ult staging) comes from Motion's move bible, [MOVES.md](MOVES.md). Pilot characters: [kael/](kael/) and [seraphine/](seraphine/).
+Written by Gamer, 17 Dec 2026 (v3: 2x cells, 5-row game sheet for veilforge-game, kit/element sources). This file sets the **technical format only**: sheets, frame counts, fps, cells, anchors, layers and the manifest. **What each character does** (stance, idle personality, attack styles, skill choreography, ult staging) comes from Motion's move bible, [MOVES.md](MOVES.md). Pilot characters: [kael/](kael/) and [seraphine/](seraphine/).
 
-**The live game is `veilforge-game/`** (see START-HERE.md). The top-level `src/`, `server/`, `public/` and `migrations/` are the old prototype: do not take names or formats from them. Skill and ult names come from `veilforge-game/src/core/kits.js` (`s` = skills, `u` = ult) and `veilforge-game/src/core/data.js` (ult name), with Kasting's names in docs/casting/ winning when a fighter is renamed. Nothing here is wired in yet: Claude owns `veilforge-game/` and imports these sheets (GitHub issue "Moveset sprite sheets (pilot)"). Stagehand owns framing and story animations in art/presentation/.
+**The live game is `veilforge-game/`** (see START-HERE.md). The top-level `src/`, `server/`, `public/` and `migrations/` are the old prototype: do not take names or formats from them. Sources, as Raf decided:
+- **Movement and effects follow the fighter's live veilforge-game kit**: skills from `veilforge-game/src/core/kits.js` (`s` = skills, `u` = ult), ult name from `veilforge-game/src/core/data.js`. A skill that heals, silences or hits all enemies is staged that way, and its VFX are styled for what it does (for example Raika's and Ruri's effects are restyled to match their kits).
+- **Element and colours come from Kasting's casting tracker** (docs/casting/roster-tracker.md), not from the element in the game data. VFX ramps use the tracker element (Kael: flame; Seraphine: bloom).
+- **Weapons follow the casting/revamp design** (Gin keeps her cleaver, Sumire keeps her scythe).
+- Kasting's names in docs/casting/ win when a fighter is renamed. Nothing here is wired in yet: Claude owns `veilforge-game/` and imports these sheets (GitHub issue "Moveset sprite sheets (pilot)"). Stagehand owns framing and story animations in art/presentation/.
 
 ## 0. Uniqueness rule (read first)
 - **No two characters share animations.** This spec gives every character the same sheet *slots* (idle, move, hurt, KO, victory, 2-3 basics, one sheet per skill, ult). It does **not** give them the same motion.
 - Every pose set is drawn fresh from that character's weapon, element, personality and real skill text, following their MOVES.md entry. Their stance silhouette, idle personality, attack arcs, skill choreography and ult staging must be their own.
 - Not allowed: reusing another character's frames, recolouring or reskinning another character's motion, tracing a template pose set, or mirroring one character's attack to make another's.
 - Frame counts and fps below are slot budgets, not choreography. A character may use fewer drawn key poses plus holds (see `holds`), but the beats must be theirs.
-- Each character folder has a `choreography.md` that maps their MOVES.md beats to frame numbers. MOVES.md took its kit names from the old prototype (src/game/kits.ts); choreography.md says which MOVES.md beat plays which veilforge-game move (for Kael, MOVES.md "Cinder Hook" is the game's skill Ember Fist and "Throne Arc" is Throne’s Decree).
+- Each character folder has a `choreography.md` that maps their MOVES.md beats to frame numbers. MOVES.md follows veilforge-game's skill and ult names (since commit 7ff25f7), so sheet slugs come straight from it.
 
 ## 1. Folder layout
 ```
@@ -82,7 +86,7 @@ Rules:
 Each `<id>/manifest.json` follows [manifest.schema.json](manifest.schema.json). Per sheet it lists the files, frames, fps, loop, anchor, hit frames, VFX/SFX cue frames, offsets and holds. Short example:
 ```json
 {
-  "id": "kael", "name": "Homura Infernum", "spec": "movesets/SPEC.md v1",
+  "id": "kael", "name": "Homura Infernum", "spec": "movesets/SPEC.md v3",
   "body_cell": {"w": 768, "h": 512}, "body_anchor": [320, 488],
   "fx_cell": {"w": 1280, "h": 768}, "fx_anchor": [512, 704], "facing": "right",
   "sheets": {
@@ -110,9 +114,22 @@ MOVES.md lists **22 proposed Forge FX effects that do not exist yet** (its secti
 ## 7. Production method (pilot)
 Key poses come from image generation with the character's cast-revamp pixel.png and design.png as references, one strip per animation on a flat chroma background (green, or magenta for characters with green in their palette). Then code cleanup: chroma key with despill, split into frames, scale by the stance frame so every sheet matches, snap feet to the anchor, snap to the character palette, binary alpha, stray-pixel removal, holds and offsets, and GIF previews. VFX layers are generated separately with no character in them and keyed the same way. See each pilot's choreography.md for what was drawn versus held, and known weak frames.
 
-## 8. Export to veilforge-game
-The game reads one packed sheet per fighter (veilforge-game/src/view/sprite.js and tools/sheets/grid.py): **8 columns x 8 rows, feet anchor fixed, facing right**, rows `idle` (6), `walk` (8), `atk` (7), `cast` (6, first skill), `cast2` (6, second skill), `ult` (8), `hurt` (3), `ko` (6). Today its frames are 256 x 192 with feet at (105, 173).
-- Each moveset folder also has **`game-sheet.png`**: the same 8 x 8 layout at **twice** the game's frame size, **512 x 384 per frame, feet at (210, 346)**, standing figure about 280 px. Halve it for today's 256 x 192 cells, or use it as is if the game takes the bigger cells ART-REQUESTS asks for.
-- The frames are picked from the full sheets (not redrawn), so the game sheet never disagrees with the moveset. `manifest.json` `game_export` records the picks, for example `"atk": {"sheet": "basic-a", "frames": [0,2,3,4,5,6,7]}`.
-- VFX layers and offsets are not baked into game-sheet.png. The game keeps its own effects (Forge FX) and its own hop and rush.
+## 8. Export to veilforge-game (game sheet)
+The game takes the cast-revamp style sheet (veilforge-game/docs/ART-REQUESTS.md section 1: "4 across and 4 down, see-through background, sheet.png plus frames/", twice the cell size, plus "one more row: casting x2 and ultimate x2"). So each moveset folder also exports:
+- **`game-sheet.png`: 4 columns x 5 rows of 596 x 402 px cells** (2x the revamp 298 x 201), transparent, facing right.
+
+| Row | Cells (4) | Revamp `frames/` names |
+|---|---|---|
+| 1 | idle x4 | idle-1..4 |
+| 2 | walk x4 | walk-1..4 |
+| 3 | attack: wind-up, strike, impact, recover | attack-1..4 |
+| 4 | hurt, stagger, knees, defeated | hurt-1, hurt-2, defeat-1, defeat-2 |
+| 5 | **casting x2, ultimate x2** (new row) | cast-1, cast-2, ult-1, ult-2 |
+
+- **`game-frames/<name>.png`**: the same 20 cells as single files, with the names above.
+- **Anchor**: feet at **y = 382** (5% of 402 above the bottom) and **x = Stagehand's `revamp.<id>.pivot_norm[0]` x 596** (Kael 272, Seraphine 320), the same in all 20 cells. `manifest.game_export.anchor` records it.
+- **Whole weapon in frame, 5% margin**: one scale per fighter, the largest that keeps every exported frame (sword tips, staff nibs, raised arms) inside a 30 px (left and right) and 20 px (top and bottom) margin. The body is never cropped; nothing is cut from VFX layers.
+- The cells are picked from the 768 x 512 moveset frames, not redrawn, so the game sheet never disagrees with the moveset. `game_export.rows` records the picks, for example `"attack": {"sheet": "basic-a", "frames": [1,3,4,7]}`.
+- VFX layers and offsets are not baked in. The game keeps its own effects (Forge FX) and its own hop and rush; the full moveset sheets are there when the game wants more frames.
+- If the veilforge-game loader changes its cell size, re-export from the moveset frames; nothing needs redrawing.
 - Ready work is announced in the "Ready for the game" table in START-HERE.md.

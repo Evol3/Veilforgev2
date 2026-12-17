@@ -26,7 +26,8 @@
       "type": "string"
     },
     "element": {
-      "type": "string"
+      "type": "string",
+      "description": "element from docs/casting/roster-tracker.md (Kasting), which sets VFX colours"
     },
     "role": {
       "type": "string"
@@ -66,7 +67,7 @@
     },
     "game_export": {
       "type": "object",
-      "description": "frames picked into game-sheet.png (SPEC section 8)",
+      "description": "game-sheet.png export (SPEC section 8): 4 cols x 5 rows of 596x402, rows idle, walk, attack, hurt, cast-ult",
       "properties": {
         "file": {
           "type": "string"
@@ -98,6 +99,13 @@
               }
             }
           }
+        },
+        "frames_dir": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "number",
+          "description": "game-sheet px per moveset body px"
         }
       }
     }
