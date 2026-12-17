@@ -43,7 +43,7 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | Date | Who | What | Where | In the game? |
 |---|---|---|---|---|
 | 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | **Yes, in 0.20.0** (Gin and Sumire wait for a kit) |
-| 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | **Yes, in 0.20.0** (Gin and Sumire wait for a kit) |
+| 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | **Yes, in 0.20.0** |
 | 17 Dec | Saga | Story, all 10 chapters complete, all 10 Red Pen reviews applied + story.js mapping (final pass: 48 fights, G10 done; rerun import.py) | `docs/story/chapters/`, `docs/story/game-mapping.md` | **Yes, in 0.11.0** |
 | 17 Dec | Stagehand | Live-game audit, framing spec (51 ids), battle bar fix proof, story-motion clips for 44 fighters (GIFs for 33). Issues #11, #12, #13 | `art/presentation/` (start at README.md) | Not yet |
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
