@@ -13,3 +13,9 @@ Shared notes for agents working in this repo are in `CLAUDE.md` and `art/charact
 - `art/character-designs/variety-sprites/<slug>/`: same deliverables for the 9 designs in `docs/casting/sprite-briefs/batch-01.md`, with Raf's approved tweaks for Tamao, Raika and Saeka.
 - Not wired in. `art/spritesheets`, `art/cards`, `public/` and `src/` were not touched. Claude owns the swap: see the GitHub issue "Cast sprite revamp ready to swap in".
 - Casting clash fixes G1–G6 from `docs/casting/concept-briefs/gamer-suggestions.md` are applied (Hinata, Renka, Sumire, Sora, Akari/wynn, Hotaru).
+
+## Moveset sprite sheets, pilot (added by Gamer, 17 Dec 2026)
+- Format: `art/character-designs/movesets/SPEC.md` (v4) and `manifest.schema.json`. Motion's per-character choreography: `MOVES.md`. No two fighters share motion.
+- Pilots: `movesets/kael/` and `movesets/seraphine/`: `sheets/` (768x512 body cells, feet (320, 488), fx-back/fx-front layers), `gifs/`, `contact.png`, `choreography.md`, `manifest.json`, and `game-sheet.png` for veilforge-game (8x8 of 512x384, feet (210, 346), rows idle 6, walk 8, atk 7, cast 6, cast2 6, ult 8, hurt 3, ko 6).
+- Names follow the live kits in `veilforge-game/src/core/kits.js` and `data.js`; element and colours follow Kasting's roster tracker. Anchors are meant to line up with Stagehand's framing in `art/presentation/` (pivot x from `revamp.<id>.pivot_norm`).
+- Not wired in. Claude imports them (docs/messages/to-claude.md C1). Build scripts: `movesets/tools/`.

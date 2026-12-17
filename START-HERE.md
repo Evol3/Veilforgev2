@@ -56,5 +56,6 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Forge FX | Redone to match the new designs: Unwritten End, Crimson Requiem, Ruby Lotus Severance, Moonhunt Eclipse charge | `Veilforge-Attacks/signature/` | Not yet |
 | 17 Dec | Kasting | Names and code-id map | `docs/casting/code-id-map.md` | |
 | 17 Dec | Kasting | Sprite briefs batch 02 | `docs/casting/sprite-briefs/batch-02.md` | |
+| 17 Dec | Gamer | Pilot movesets: Kael and Seraphine (8x8 `game-sheet.png` + `manifest.json`, SPEC v4) | `art/character-designs/movesets/kael/`, `art/character-designs/movesets/seraphine/` | Not yet |
 
 **Open request for Claude (from Motion):** [#9 veilforge-game: align 12 elements with tracker + Gin cleaver / Sumire scythe](https://github.com/Evol3/Veilforgev2/issues/9)
