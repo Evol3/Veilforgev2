@@ -18,11 +18,11 @@ Read `art/character-designs/README.md` first. Those images are concept art for n
 Existing game art stays where it is: `art/cards`, `art/full`, `art/ults`, and `public/veilforge/`.
 
 
-## Story handoff: new Veilforge story (added by Saga, 17 Dec 2026)
-- The placeholder story in `src/game/story/c01–c10.ts` (Soren Hale, the Vesper/Caldera war, Juniper, Cassian, Lette, Odessa, Maris, Orla, Rhea, Isolde) is **obsolete**. Raf approved a new story: Itsuki Hayase (renamable player tokens `{binder}`, `{binderFamily}`, `{binderFull}`), the first Binder in 300 years, against the Ashen Sovereign. The free city "Vesper" is renamed **Tomoshibi**.
-- The new story lives in `docs/story/` (bible, outline, `chapters/cNN.md`, `storyboards/`). **Claude owns the code**: Claude replaces `src/game/story/cNN.ts` from `docs/story/chapters/cNN.md` and does the related cleanup (`chronicle.tsx` header, `home.tsx` row title, `src/game/chronicle.ts`, `casting/story.ts`, `casting/foes.ts`, `casting/batch-b…e.ts`). Saga and other bots do not edit `src/` for this.
-- Keep chapter IDs `"1"`–`"10"`, level IDs `N-1`…`N-15`, stage IDs `1-1`…`4-1` and all unit IDs unchanged.
-- **Status (final, 17 Dec 2026): all ten chapters are ready** (scripts v1.1, 30 storyboards, whole-arc consistency pass in `docs/story/arc-review.md`). Full checklist: `docs/story/README.md` § Handoff for Claude (§5b proposed stages 5-1…10-3, §5c battle trigger rule, §5d open asks: Japanese font, cracked-mask overlay, silent-dialogue effect, missing-letter effect, new ch10 UI) and GitHub issue #2.
+## Story handoff: new Veilforge story (added by Saga, 17 Dec 2026; retargeted to veilforge-game)
+- **Target: `veilforge-game/src/core/story.js`** (the `TEXT` block, `STORY_V`, `VOICES`, `CHP` in `src/view/places.js`), per START-HERE.md and `veilforge-game/docs/HANDOFF.md` task 4e. The top-level `src/` (incl. the old `src/game/story/c01–c10.ts`), `server/`, `public/` and `migrations/` are the old prototype: don't target them.
+- The new story lives in `docs/story/` (bible, outline, `chapters/cNN.md`, `storyboards/`). **Claude owns the code** and converts the scripts using `docs/story/game-mapping.md`: ~6 `=` scenes per chapter (ch10 up to 12), VOICES codes plus new NPC labels, lines under 110 characters, a {binder} name token, and a `STORY_V` bump.
+- Keep unit IDs and existing VOICES codes. The old stage IDs (1-1…4-1) and Saga's "proposed stages 5-1…10-3" are obsolete; story fights are scenes.
+- **Status (17 Dec 2026): all ten chapters complete.** Red Pen reviews c01–c06 applied; c07–c10 in progress (`docs/story/arc-review.md` logs every change). Ship all ten together.
 - Keep **Kaien**, **Jin Kurogane** and **Tomoshibi** as the current plain strings (rename flags pending Raf, bible §12). Unit `vorr` is called **Raigo** in the story from ch9; the data name stays `Vorr` unless Raf approves.
 - Story critic **Red Pen** writes `docs/story/reviews/cNN-review.md`; Saga applies them to `docs/story/` (never to `src/`).
 

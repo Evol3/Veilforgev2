@@ -109,3 +109,26 @@ Red Pen (c01 S10, c02 S2, c03 S6) asked for one decision about the readable nume
 - **For Claude/Raf, not a story change:** kits.ts names the kit ults differently from the story's Veil Arts: Moonfall vs Dead Moon, Dragonwake vs Dragonheat Ascension, Unwritten End vs Unwritten Deaths, Star Chain vs Thunder Without a Name, plus Mizuki's Third Tide. MOVES.md treats the kit name as the ult and the Veil Art as the cut-in aria, which works for the story.
 - **Look notes outside this pass's scope (flagged only):** the bible gives Mizuki "black hair, teal jacket" and Shiden "black hair", but the revamp art has Mizuki with azure hair in a white-and-navy coat and Shiden with ash-grey hair. Ch5 L2 and ch6 L3 repeat those descriptions. Left as is pending Raf, since roster looks weren't part of this request.
 - Jin "never sheathed" in MOVES.md describes his battle stance. The story's eleven-year arc (he finally sheathes in ch10) fits it.
+
+## 10. Red Pen c05 + c06 and the game retarget (17 Dec 2026, Saga)
+
+### Retarget
+The live game moved to `veilforge-game/` (13fd501). The handoff (README § Handoff, CLAUDE.md, AGENTS.md, START-HERE row, issue #2) now targets **`veilforge-game/src/core/story.js`**. The new [game-mapping.md](game-mapping.md) covers the DSL mapping, scene splits, VOICES codes, CHP, CH_ARMY fit, the 110-character limit, STORY_V, choices and the name clashes. No code touched.
+
+### c05 review (591b948): applied
+- **M1** 5-1: removed the impossible "snowflake rubbing"; {binder} now carries the Ledger of the First and the cassette player.
+- **M2** 5-13: "your mother's song" → "your moon" (the Sovereign can't know the song).
+- **S1** "*She didn't ask permission. She just decided.*" · **S2** Fuyuka's chant reaction cut to "*Out loud. Finally.*" · **S3** Chronicle 5-11 "He could be home for dinner." and the repeated "Unravel" box cut · **S4** "3,640 sparks", spelled out, to match the log · **S5** kept as is (the box was already the single line) · **S6** the chain-light thins before the tattoo fades · **S7** Vorr removed from the gold threads (he is allied, not gold-bound) · **S8** "…Mum." / "She'd want you to come in, kouhai." (Sovereign's entrance).
+- **S9** declined in part: instead of the vague "three weeks? Four?", Toma says "**Thirty-three days.** I've been counting." That is exactly 3 Tokyo days at 11:1, so the drift maths holds on screen.
+- **Nitpicks applied:** 1 (one "That is all."), 2 (ANSWER cue), 3 "Not against her.", 4 "the thing you fed me to", 5 proverb cut from the status note, 7 "faces under a skin of frost" (the Rimeguard are frozen, not hollowed: a deliberate exception), 8 inner tag, 10 "3 letters of her name left", 11, 12, 13 "…Oh. I don't like that.", 15, 16, 18 "gunslinger", 19 bible phone, 20 bell notes moved to HTML comments. **Declined:** 6, 9 (keep), 14 (keep "It's the only thing I have left that's mine": it sets up ch8). 17 deferred to c07 polish.
+- **Plant for c06 M1:** 5-15 now shows one ash flake settling into {binder}'s hoodie pocket as the Sovereign comes apart. Logged in the c05 continuity log.
+
+### c06 review (ceda4a5): applied
+- **M1 ash letter:** 6-11 no longer names it ("his hand closes on something in his hoodie pocket"). 6-12 opens with him taking out the folded slip of grey ash that doesn't crumble, and the inner line now matches the c05 plant ("One flake of ash, landing in my pocket as he went"). Logged in the c06 continuity log.
+- **S1** downed, not dead ("One of them stirs", "fallen soldiers") · **S2** one box, "*Every one.*" · **S3** Seraphine's answer is tied to the two halves from c03 · **S4** patrols turn away "as if told to"; "He checks the cellar door behind him. Nobody." · **S5** "Nyxara — he'll be waiting for you." / "Good. Then I will not have to look for him." · **S6** cut the third inner line; inner tags normalised (also Shiden) · **S7** "*…He saw that.*" · **S8** no repeat of "They're people"; "You burn *him*." · **S9** guilt aimed at Kairi ("I said the words…") · **S10** "His hand finds hers on the slates."
+- **Nitpicks applied:** 1, 3, 4 ("a few minutes ago"), 5 (Kohaku recognises the Name Shards), 7, 9, 10, 11, 12, 13, 15, 16, 17. **Declined:** 2 (Seam Sight is his active skill), 6 (keep the mystery), 8 (one echo, noted), 14 (superseded by the look sync below).
+
+### Look sync and bible
+- **Mizuki [mira]:** azure hair in a side ponytail, white-and-navy naval coat with gold epaulettes (bible §6, c05 5-2 Chronicle). **Shiden [rook]:** shaggy ash-grey hair, gunmetal coat under a raven-feather mantle (bible §6, c06 6-2). Both now match the cast-revamp art and the live roster. This closes the §9 flag.
+- **Bible §8 phone:** 3% (ch1–5), 2% (from the end of ch5 through ch8), 1% (ch9).
+- Checks re-run on c01–c10: 15 levels each, Chronicle bodies 60–110 words, no box over 40 words (one c06 Seraphine box split), no hard-coded Itsuki/Hayase.

@@ -40,7 +40,7 @@ That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL
 |---|---|---|---|---|
 | 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | Next |
 | 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | Next |
-| 17 Dec | Saga | Story, all 10 chapters | `docs/story/chapters/` | Next |
+| 17 Dec | Saga | Story, all 10 chapters complete (Red Pen reviews c01–c06 applied, c07–c10 in progress) + story.js mapping | `docs/story/chapters/`, `docs/story/game-mapping.md` | Next |
 | 17 Dec | Stagehand | Story animations, 44 fighters | `art/presentation/animations/` | Not yet |
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
 | 17 Dec | Echo | Improved and new sounds | `Veilforge-SFX` | Not yet |
