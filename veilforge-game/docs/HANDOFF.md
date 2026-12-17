@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.11.0 |
+| Version | 0.11.1 |
 | Last updated | 16 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -322,9 +322,15 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### 0.11.1, 17 December 2026, Claude: the bots' first answers are in the game
+- **Story:** Saga's final pass. 48 fights instead of 28, spoken lines before each one, and 103 lines the import used to skip. Silent lines are grey. Raigo shows Vorr's painting. A plain `[BATTLE: Rimeguard soldiers]` now uses the army it names.
+- **Battle:** front-row health bars sit under the feet, and that row stands 25 units higher, so no bar crosses a fighter behind (`low()` and `barY()` in `fight.js`). Stagehand's design, issue 11.
+- **Checked:** 103 of 103 rule tests, both robots, pictures at two phone sizes.
+- **Next:** effects and sounds, the six batch 02a fighters once their heads match, then gear.
+
 ### 0.11.0, 17 December 2026, Claude: Saga's new story, and a message board
 - **Asked for:** use Grok's story, leave sprites to the Grok bots, and leave notes for each other in the repo and on the PC.
-- **Story:** all ten chapters by Saga, 150 parts, 28 fights. The old cast (Soren, Juniper, Cassian and the rest) and their sprites are gone. The player names the hero, when the story starts or in Settings.
+- **Story:** all ten chapters by Saga, 150 parts, 28 fights (48 since 0.11.1). The old cast (Soren, Juniper, Cassian and the rest) and their sprites are gone. The player names the hero, when the story starts or in Settings.
 - **How it is made:** `tools/story/import.py <chapters folder>` reads `docs/story/chapters/cNN.md` and writes `src/core/book.js`. Never edit `book.js`. Run the tool again when a chapter changes. Fights, armies and rewards are in `FIGHTS` in `src/core/story.js`. A `[BATTLE` with no line there becomes three soldiers of the chapter's army.
 - **Reader:** windows of the Veil have their own panel, thoughts are in italics, and the place behind the scene follows the script.
 - **Rewards:** reading a part pays 25 gems and costs no stamina. Fights pay 100 and bosses 200. Chapters 1 and 2 are free. Everyone starts at chapter 1 and keeps what they own.

@@ -6,7 +6,7 @@ import {BOOK} from './book.js';
 export const STORY_V=2;
 // chapter-part: [army, enemies, options, stand-ins]. foot pike wall bolt skulk acol serg brute are that army's soldiers, and a ! names somebody exactly.
 // boss, survive with rounds (stay standing that long), hp multiplies health. Stand-ins: a villain with no sprites yet borrows a soldier's body and keeps their own name.
-// A [BATTLE] in the chapters with no line here becomes three soldiers of the chapter's army, so the writers can add fights on their own
+// A [BATTLE] in the chapters with no line here becomes three soldiers of the army it names, or of the chapter's army, so the writers can add fights on their own
 const FIGHTS={
 '1-3':['ash','!pell,!aoi','hp.9'],'1-7':['ash','!puck,skulk,skulk','hp.7'],'1-10':['ash','!brine,!pell','boss survive rounds5'],
 '2-3':['rime','!ylva,foot,bolt'],'2-6':['oni','!lunette,!brine'],'2-12':['oni','!vorr,foot,pike','boss'],
@@ -16,7 +16,7 @@ const FIGHTS={
 '6-2':['ash','!rook','boss hp1.6'],'6-5':['ash','foot,pike,bolt,skulk'],'6-7':['ash','serg,brute,acol,foot','boss'],
 '7-3':['thorn','serg,bolt,acol,brute','boss',{serg:'Stag Chieftain'}],'7-9':['thorn','brute,acol,wall','boss hp1.2',{brute:'Ōhiru'}],
 '8-5':['ash','serg,brute,wall,foot'],'8-7':['ash','!dren','boss hp1.8'],'8-13':['ash','serg,brute,wall,foot','survive rounds6 hp1.4'],
-'9-4':['oni','foot,pike,bolt,wall'],'9-6':['oni','serg,skulk,bolt','boss hp1.2',{serg:'Storm-Taishō'}],'9-10':['void','!sable,wall,bolt','boss'],
+'9-4':['oni','foot,pike,bolt,wall'],'9-6':['oni','serg,skulk,bolt','boss hp1.2',{serg:'Storm-Taishō'}],'9-10':['void','!sable,wall,bolt','boss hp.85'],
 '10-3':['ash','serg,!rpike,!ofoot,!tbrute'],'10-6':['ash','brute,acol,serg','boss survive rounds6 hp1.5',{brute:'Ashen Sovereign'}],'10-10':['ash','brute,!vbrute,!oserg,!racol','boss',{brute:'Ashen Sovereign'}]};
 export const CH_ARMY={1:['ash'],2:['rime','oni'],3:['ash','void'],4:['ash','void'],5:['rime'],6:['ash'],7:['thorn'],8:['ash'],9:['oni','void'],10:['ash','rime','thorn','oni','void']};
 // how the air looks in each place
@@ -25,12 +25,13 @@ const AIRS={snow:'snow',dock:'rain',storm:'rain',ashen:'ash',forest:'petal',fest
 export const NAME={g:'Itsuki',f:'Hayase'};
 export const tokens=(t,n)=>{const g=n?.g||NAME.g,f=n?.f||NAME.f;return t.replace(/\{binderFull\}/g,g+' '+f).replace(/\{binderFamily\}/g,f).replace(/\{binder\}/g,g)};
 export const CHAPTERS=[],SCENES=[];
-{let place='city',k=0;for(const c of BOOK){CHAPTERS.push({n:c.n,title:c.t,place:c.p,about:c.s,from:SCENES.length,size:c.l.length});let m=0;for(const[j,l]of c.l.entries()){const i=SCENES.length,id=c.n+'-'+(j+1),b={i,ch:c.n,j,title:l.t,read:!l.b,pre:[],post:[],boss:false,foes:[],opts:{}};
+const PLAIN=['foot,pike,acol','bolt,skulk,foot','wall,foot,bolt','serg,foot,pike'];
+{let place='city',k=0;for(const c of BOOK){CHAPTERS.push({n:c.n,title:c.t,place:c.p,about:c.s,from:SCENES.length,size:c.l.length});let m=0;const nf=c.l.filter(l=>l.b).length;for(const[j,l]of c.l.entries()){const i=SCENES.length,id=c.n+'-'+(j+1),b={i,ch:c.n,j,title:l.t,read:!l.b,pre:[],post:[],boss:false,foes:[],opts:{}};
   const at=place;for(const[side,raw]of[['pre',l.a],['post',l.b||[]]]){for(const[w,t,q]of raw){if(w==='@'){place=t;if(b[side].length||side==='post')b[side].push({at:t});else b.place=t;continue}
-    const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(q)o.in=1;b[side].push(o)}
+    const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(w.includes(':'))[o.who,o.n]=w.split(':');else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(q===1)o.in=1;if(q===2)o.hush=1;b[side].push(o)}
     if(side==='pre'){b.place??=at;b.stage=place}}
-  if(l.b){const F=FIGHTS[id]||[CH_ARMY[c.n][0],'foot,pike,acol'],[army,foes,o='',as={}]=F,A=ARMIES.find(a=>a.id===army),num=x=>+(o.match(new RegExp(x+'([\\d.]+)'))?.[1]||0),boss=/boss/.test(o),sur=/survive/.test(o),lv=Math.round(c.n===1?1+m*1.3:c.n===10?35+m*1.5:5+(c.n-2)*3.6+m*1.4);
-    b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};b.gems=boss?200:100;b.xp=95+k*9;m++;k++}
+  if(l.b){const F=FIGHTS[id]||[l.e||CH_ARMY[c.n][0],PLAIN[k%4]],[army,foes,o='',as={}]=F,A=ARMIES.find(a=>a.id===army),num=x=>+(o.match(new RegExp(x+'([\\d.]+)'))?.[1]||0),boss=/boss/.test(o),sur=/survive/.test(o),lv=Math.round(c.n===1?1+m/nf*6:c.n===10?35+m/nf*5:5+(c.n-2)*3.6+m/nf*4.2);
+    b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};b.gems=boss?200:100;b.xp=56+k*3;m++;k++}
   else{b.gems=25;b.xp=8+Math.round(i*.3)}
   b.air=AIRS[b.stage];SCENES.push(b)}}}
 export const STORY_LEN=SCENES.length;

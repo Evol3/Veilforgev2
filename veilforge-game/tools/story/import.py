@@ -1,11 +1,11 @@
 # Reads Saga's chapters (docs/story/chapters/cNN.md in the repo) and writes src/core/book.js.
 #   python3 tools/story/import.py <folder with the chapters>
 # Run it again whenever Saga changes a chapter. Never edit book.js by hand. Fights are not here: they are in FIGHTS in src/core/story.js.
-# A line is [who, words] or [who, words, 1] for a thought. who is a fighter id, a name, '' for narration, '@' for a change of place, '#' for a window of the Veil, '~' for words without a voice
+# A line is [who, words], with 1 after it for a thought and 2 for words without a voice. e is the army named in a plain '[BATTLE: Rimeguard soldiers]'. who can be 'vorr:Raigo', a fighter under another name. who is a fighter id, a name, '' for narration, '@' for a change of place, '#' for a window of the Veil, '~' for words without a voice
 import re,sys,json,os,collections
 D=sys.argv[1] if len(sys.argv)>1 else '../docs/story/chapters'
 IDS={'NYXARA':'nyxara','KOHAKU':'lunette','TOMA':'toma','KAIRI':'brine','HOMURA':'kael','AKARI':'wynn','SERAPHINE':'seraphine','KAIEN':'dren','GARAN':'halden','FUYUKA':'ylva','SEIRAN':'ivyne','VORR':'vorr','AOI':'aoi','TSUBAME':'pell','KUROHA':'sable','JIN':'jin','MIZUKI':'mira','SHIDEN':'rook','TETSU':'puck','HINATA':'hinata','SUZUME':'suzume','SHIZUKU':'shizuku','EMIRI':'emiri','SHIRASE':'shirase','MAO':'mao','KOTONE':'kotone','YORU':'yoru','HIMARI':'himari','HOTARU':'hotaru','RENKA':'renka','MIO':'mio','BENIKO':'beniko','SORA':'sora'}
-NAMES={'HEADMASTER':'Headmaster Gensai','REGENT':'Winter Regent','MUM':'Mum','RAIGO':'Raigo','SOVEREIGN':'Ashen Sovereign','LORD':'Lord Shirobara'}
+NAMES={'HEADMASTER':'Headmaster Gensai','REGENT':'Winter Regent','MUM':'Mum','RAIGO':'vorr:Raigo','SOVEREIGN':'Ashen Sovereign','LORD':'Lord Shirobara'}
 # the first rule that matches the description of a background wins
 PLACE=[('snow',r'rime|shirofuyu|white road|snow|frozen|\bice\b|homeward gate|frost'),('moonwell',r'moonwell|inside the shrine'),('hollow',r'hollow moon|loom|^black|void'),('storm',r'unnamed gate|the gate, in the rain|stormgate|raik|shrine platform|battlement|amagasa|\brain\b'),('forest',r'thornwild|grove|forest|\btree|gate of roots|statue|clearing|leaves'),('tower',r'cathedral|library|bell tower|study|top of the tower|vault'),('ashen',r'ashen throne|throne hall|cinderhold|ash plain|inner stair|behind the throne|inside the walls|black tower|\bash\b(?! academy)'),('forge',r'undercroft|cellar|forge|workshop|tetsu'),('market',r'lantern market|market'),('festival',r'festival|the stage|lantern council|lantern bridge|main canal|the bridge'),('dock',r'dock|lake|deck|ship|cabin|\bsea\b|reach|sunk|seawall'),('city',r'tokyo|office|rooftop|street|alley|canal'),('academy',r'academy|courtyard|hall|infirmary|east wall'),('road',r'road|campfire|camp\b|hill|plain')]
 def place(t):
@@ -65,6 +65,8 @@ for n in range(1,11):
       if not l or l=='---' or l.startswith('**Chronicle body') or re.match(r'\*\*[^*]+:\*\*',l):continue
       if l.startswith('[BATTLE:'):
         if side=='a':side='b'
+        m=re.match(r'\[BATTLE: *(Ashen|Rimeguard|Thornwild|Onikage|Voidsworn)[^\]]* soldiers',l)
+        if m:lv['e']=dict(Ashen='ash',Rimeguard='rime',Thornwild='thorn',Onikage='oni',Voidsworn='void')[m[1]]
         continue
       if l.startswith('[BG:'):
         k=place(l)
@@ -94,7 +96,7 @@ for n in range(1,11):
         cs=who(m[1]);hold=False
         mood=(m[2]or'')+(m[3]or'');raw=m[4].strip();t=clean(raw);t=re.sub(r'\s*\([^A-Z)][^)]*\)(?=[\s.,—–]|$)','',t).strip() or t
         inner='inner'in mood or re.fullmatch(r'\*[^*].*\*',raw) is not None
-        for x in split(t):add(*((who(m[1]),x,1) if inner else (who(m[1]),x)))
+        for x in split(t):add(*((who(m[1]),x,2) if 'silent' in mood else (who(m[1]),x,1) if inner else (who(m[1]),x)))
         continue
       if re.match(r'[A-Za-z“"*{]',l):
         for x in split(re.sub(r'\s*\([^)]*\)','',clean(l)).strip()):add(cs or '',x)
