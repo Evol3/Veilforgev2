@@ -7,7 +7,7 @@ Written by Claude on 16 December 2026. This is the fallback list: if you have no
 2. **Give players something to build.** Fighters have levels, stars and one weapon. After about two weeks there is nothing left to improve. Gear (row 1 below) fixes that.
 3. **Give players a hard fight each week.** The tower is climbed once. A boss with a rule that changes weekly brings people back.
 4. **Put it on real phones** with 10 to 20 testers before adding anything social.
-5. **Then choose an engine and a server.** Money, accounts and other players all need a server, so none of them should come before it.
+5. **Then choose an engine and a server.** Money, accounts and other players all need a server, so none of them should come before it. The plan is in SERVER.md.
 
 ## How we compare with a standard gacha
 | Part | Veilforge now | Missing |

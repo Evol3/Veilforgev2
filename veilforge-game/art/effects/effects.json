@@ -1,6 +1,7 @@
 {
  "buff-power-up": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Valor Ascend",
   "chant": null,
@@ -17,6 +18,7 @@
  },
  "charge-up": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Limit Surge",
   "chant": "My soul, burn brighter!",
@@ -35,6 +37,7 @@
  },
  "debuff-curse": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Hexbind Brand",
   "chant": "Be bound by the chains of ruin.",
@@ -51,6 +54,7 @@
  },
  "battle-aura-gold": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Sovereign Flame Aura",
   "chant": "Awaken, blood of the hero!",
@@ -67,6 +71,7 @@
  },
  "radiant-beam": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Solaris Ray",
   "chant": "Gather, light of a thousand suns!",
@@ -87,6 +92,7 @@
  },
  "card-flip-shine": {
   "own": "",
+  "role": "",
   "pack": "gacha",
   "name": "Fortune Gleam",
   "chant": null,
@@ -105,6 +111,7 @@
  },
  "reveal-lr": {
   "own": "",
+  "role": "",
   "pack": "gacha",
   "name": "Moonhunt Eclipse Apotheosis",
   "chant": "Bow, for the moon has chosen you.",
@@ -112,8 +119,8 @@
   "fps": 16,
   "w": 352,
   "h": 352,
-  "ax": 176.0,
-  "ay": 176.0,
+  "ax": 176,
+  "ay": 176,
   "at": "center",
   "peak": 7,
   "hits": [
@@ -124,6 +131,7 @@
  },
  "reveal-sr": {
   "own": "",
+  "role": "",
   "pack": "gacha",
   "name": "Nova Flare",
   "chant": null,
@@ -131,8 +139,8 @@
   "fps": 20,
   "w": 192,
   "h": 192,
-  "ax": 96.0,
-  "ay": 96.0,
+  "ax": 96,
+  "ay": 96,
   "at": "center",
   "peak": 3,
   "hits": [
@@ -142,6 +150,7 @@
  },
  "reveal-ssr": {
   "own": "",
+  "role": "",
   "pack": "gacha",
   "name": "Eclipse Crown Burst",
   "chant": null,
@@ -149,8 +158,8 @@
   "fps": 20,
   "w": 256,
   "h": 256,
-  "ax": 128.0,
-  "ay": 128.0,
+  "ax": 128,
+  "ay": 128,
   "at": "center",
   "peak": 4,
   "hits": [
@@ -160,6 +169,7 @@
  },
  "reveal-ur": {
   "own": "",
+  "role": "",
   "pack": "gacha",
   "name": "Crimson Rift Ascension",
   "chant": null,
@@ -167,8 +177,8 @@
   "fps": 18,
   "w": 288,
   "h": 288,
-  "ax": 144.0,
-  "ay": 144.0,
+  "ax": 144,
+  "ay": 144,
   "at": "center",
   "peak": 5,
   "hits": [
@@ -178,6 +188,7 @@
  },
  "summon-circle": {
   "own": "",
+  "role": "",
   "pack": "gacha",
   "name": "Altar of Binding",
   "chant": "By oath and ember, open.",
@@ -192,8 +203,28 @@
   "hits": [],
   "loop": true
  },
+ "armour-break": {
+  "own": "",
+  "role": "",
+  "pack": "",
+  "name": "Armour Break",
+  "chant": null,
+  "n": 12,
+  "fps": 16,
+  "w": 208,
+  "h": 208,
+  "ax": 104,
+  "ay": 100,
+  "at": "center",
+  "peak": 5,
+  "hits": [
+   5
+  ],
+  "loop": false
+ },
  "critical-hit-flash": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Fatal Bloom",
   "chant": null,
@@ -212,6 +243,7 @@
  },
  "heavy-impact-burst": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Thunderous Ruin",
   "chant": null,
@@ -230,6 +262,7 @@
  },
  "hit-spark": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Spark Kiss",
   "chant": null,
@@ -246,8 +279,28 @@
   ],
   "loop": false
  },
+ "screen-cut": {
+  "own": "",
+  "role": "",
+  "pack": "",
+  "name": "Screen Cut",
+  "chant": null,
+  "n": 8,
+  "fps": 20,
+  "w": 640,
+  "h": 360,
+  "ax": 320,
+  "ay": 180,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
  "fire-burst": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Crimson Nova",
   "chant": "Blaze of the crimson sun, burn all to ash!",
@@ -266,15 +319,16 @@
  },
  "holy-pillar": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Seraph Judgement",
   "chant": "Light of the heavens, pass judgement!",
   "n": 8,
   "fps": 12,
   "w": 148,
-  "h": 188,
+  "h": 248,
   "ax": 64,
-  "ay": 162,
+  "ay": 222,
   "at": "ground",
   "peak": 3,
   "hits": [
@@ -284,6 +338,7 @@
  },
  "ice-shard-burst": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Glacial Spire",
   "chant": "Frozen fangs of the north, pierce!",
@@ -302,15 +357,16 @@
  },
  "lightning-strike": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Heaven Splitter",
   "chant": "Thunder of the seventh sky, fall!",
   "n": 8,
   "fps": 16,
   "w": 136,
-  "h": 164,
+  "h": 220,
   "ax": 62,
-  "ay": 156,
+  "ay": 212,
   "at": "ground",
   "peak": 2,
   "hits": [
@@ -321,6 +377,7 @@
  },
  "nature-thorn-bloom": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Thornbloom Waltz",
   "chant": "Bloom, briar of the old forest!",
@@ -339,6 +396,7 @@
  },
  "void-rift": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Abyssal Maw",
   "chant": "Open, gate of the endless night!",
@@ -358,6 +416,7 @@
  },
  "ember-mote": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Ember Mote",
   "chant": null,
@@ -374,6 +433,7 @@
  },
  "ink-petal": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Ink-Tipped Petal",
   "chant": null,
@@ -390,6 +450,7 @@
  },
  "rift-mote": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Rift Mote",
   "chant": null,
@@ -406,6 +467,7 @@
  },
  "shard-pickup": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Rift Shard Get",
   "chant": null,
@@ -424,6 +486,7 @@
  },
  "snowflake": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Frost Flake",
   "chant": null,
@@ -440,6 +503,7 @@
  },
  "spirit-arrow": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Azure Wing Arrow",
   "chant": null,
@@ -454,8 +518,107 @@
   "hits": [],
   "loop": true
  },
+ "akari-basic-attack": {
+  "own": "wynn",
+  "role": "b",
+  "pack": "wynn",
+  "name": "Akari: basic attack (tall staff with a glowing paper lantern)",
+  "chant": "Lantern, keep the gate. Close what the rift has cut.",
+  "n": 8,
+  "fps": 16,
+  "w": 192,
+  "h": 192,
+  "ax": 96,
+  "ay": 96,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "living-cut": {
+  "own": "wynn",
+  "role": "u",
+  "pack": "wynn",
+  "name": "Living Cut",
+  "chant": "Lantern, keep the gate. Close what the rift has cut.",
+  "n": 10,
+  "fps": 12,
+  "w": 352,
+  "h": 256,
+  "ax": 176,
+  "ay": 240,
+  "at": "ground",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "academy-form": {
+  "own": "aoi",
+  "role": "u",
+  "pack": "aoi",
+  "name": "Academy Form",
+  "chant": "First form, first breath. Watch closely, sensei!",
+  "n": 8,
+  "fps": 14,
+  "w": 208,
+  "h": 192,
+  "ax": 104,
+  "ay": 100,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   1,
+   2,
+   3
+  ],
+  "loop": false
+ },
+ "aoi-ren-basic-attack": {
+  "own": "aoi",
+  "role": "b",
+  "pack": "aoi",
+  "name": "Aoi Ren: basic attack (katana with a red academy tassel)",
+  "chant": "First form, first breath. Watch closely, sensei!",
+  "n": 8,
+  "fps": 16,
+  "w": 168,
+  "h": 144,
+  "ax": 84,
+  "ay": 72,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "beniko-ran-basic-attack": {
+  "own": "beniko",
+  "role": "b",
+  "pack": "beniko",
+  "name": "Beniko Ran basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
  "crimson-phoenix-ascension": {
   "own": "beniko",
+  "role": "u",
   "pack": "beniko",
   "name": "Crimson Phoenix Ascension",
   "chant": "Rise from the ashes, crimson phoenix!",
@@ -473,8 +636,67 @@
   ],
   "loop": false
  },
+ "flamberge-wave": {
+  "own": "beniko",
+  "role": "s",
+  "pack": "beniko",
+  "name": "Flamberge Wave",
+  "chant": "Ripple, crimson blade. Drown them in fire.",
+  "n": 8,
+  "fps": 12,
+  "w": 140,
+  "h": 156,
+  "ax": 62,
+  "ay": 150,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "emiri-hisui-basic-attack": {
+  "own": "emiri",
+  "role": "b",
+  "pack": "emiri",
+  "name": "Emiri Hisui basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "jade-spire-break": {
+  "own": "emiri",
+  "role": "s",
+  "pack": "emiri",
+  "name": "Jade Spire Break",
+  "chant": "Hisui, rise. Break the ground and everything on it.",
+  "n": 8,
+  "fps": 14,
+  "w": 152,
+  "h": 140,
+  "ax": 64,
+  "ay": 132,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   2,
+   3
+  ],
+  "loop": false
+ },
  "jade-tempest-cleave": {
   "own": "emiri",
+  "role": "u",
   "pack": "emiri",
   "name": "Jade Tempest Cleave",
   "chant": "Wind of the jade grove, carry my blade!",
@@ -492,8 +714,87 @@
   ],
   "loop": false
  },
+ "antler-shot": {
+  "own": "ylva",
+  "role": "u",
+  "pack": "ylva",
+  "name": "Antler Shot",
+  "chant": "Winter hunts with antlers of ice. Freeze where you stand!",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 224,
+  "ax": 176,
+  "ay": 200,
+  "at": "ground",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "fuyuka-basic-attack": {
+  "own": "ylva",
+  "role": "b",
+  "pack": "ylva",
+  "name": "Fuyuka: basic attack (antler longbow with frost-tipped arrows)",
+  "chant": "Winter hunts with antlers of ice. Freeze where you stand!",
+  "n": 10,
+  "fps": 20,
+  "w": 336,
+  "h": 80,
+  "ax": 16,
+  "ay": 40,
+  "at": "left",
+  "peak": 7,
+  "hits": [
+   7
+  ],
+  "loop": false
+ },
+ "garan-basic-attack": {
+  "own": "halden",
+  "role": "b",
+  "pack": "halden",
+  "name": "Garan basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "orbit-of-worlds": {
+  "own": "halden",
+  "role": "u",
+  "pack": "halden",
+  "name": "Orbit of Worlds",
+  "chant": "Small worlds, I carried you. Now heal, and strike.",
+  "n": 8,
+  "fps": 12,
+  "w": 172,
+  "h": 168,
+  "ax": 80,
+  "ay": 84,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3,
+   4
+  ],
+  "loop": false
+ },
  "planet-bead": {
   "own": "halden",
+  "role": "s",
   "pack": "halden",
   "name": "Planet Bead",
   "chant": "Small worlds, turn for them. Heal what the rift tore.",
@@ -511,8 +812,86 @@
   ],
   "loop": false
  },
+ "briar-hymn": {
+  "own": "himari",
+  "role": "u",
+  "pack": "himari",
+  "name": "Briar Hymn",
+  "chant": "Sing, ruined shrine. Roses for my friends, thorns for the rest!",
+  "n": 10,
+  "fps": 12,
+  "w": 352,
+  "h": 256,
+  "ax": 176,
+  "ay": 240,
+  "at": "ground",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "himari-rosa-basic-attack": {
+  "own": "himari",
+  "role": "b",
+  "pack": "himari",
+  "name": "Himari Rosa: basic attack (white winged greatsword)",
+  "chant": "Sing, ruined shrine. Roses for my friends, thorns for the rest!",
+  "n": 8,
+  "fps": 16,
+  "w": 224,
+  "h": 208,
+  "ax": 140,
+  "ay": 112,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "autumn-stand": {
+  "own": "hinata",
+  "role": "u",
+  "pack": "hinata",
+  "name": "Autumn Stand",
+  "chant": "Roots down, shield up. The orchard does not move!",
+  "n": 8,
+  "fps": 14,
+  "w": 224,
+  "h": 208,
+  "ax": 140,
+  "ay": 108,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "hinata-ori-basic-attack": {
+  "own": "hinata",
+  "role": "b",
+  "pack": "hinata",
+  "name": "Hinata Ori: basic attack (bronze tower shield (sunflower crest) + short sword)",
+  "chant": "Roots down, shield up. The orchard does not move!",
+  "n": 8,
+  "fps": 16,
+  "w": 160,
+  "h": 192,
+  "ax": 112,
+  "ay": 104,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
  "dragonwake": {
   "own": "kael",
+  "role": "u",
   "pack": "kael",
   "name": "Dragonwake",
   "chant": "Burn, crown of the ember throne. Dragon, wake!",
@@ -530,8 +909,65 @@
   ],
   "loop": false
  },
+ "ember-crown-charge": {
+  "own": "kael",
+  "role": "c",
+  "pack": "kael",
+  "name": "Ember Crown",
+  "chant": "Crown, wake. Throne, burn.",
+  "n": 8,
+  "fps": 12,
+  "w": 144,
+  "h": 192,
+  "ax": 72,
+  "ay": 74,
+  "at": "center",
+  "peak": 4,
+  "hits": [],
+  "loop": false
+ },
+ "ember-throne": {
+  "own": "kael",
+  "role": "s",
+  "pack": "kael",
+  "name": "Ember Throne",
+  "chant": "Kneel to the fire, it was a king before me.",
+  "n": 8,
+  "fps": 12,
+  "w": 164,
+  "h": 156,
+  "ax": 76,
+  "ay": 148,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   2,
+   3
+  ],
+  "loop": false
+ },
+ "homura-infernum-basic-attack": {
+  "own": "kael",
+  "role": "b",
+  "pack": "kael",
+  "name": "Homura Infernum basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
  "firefly-rain": {
   "own": "hotaru",
+  "role": "u",
   "pack": "hotaru",
   "name": "Hotaru Ame: Firefly Rain",
   "chant": "Glow in the rain, little lights. Show me the way to their heart.",
@@ -548,8 +984,67 @@
   ],
   "loop": false
  },
+ "hotaru-ame-basic-attack": {
+  "own": "hotaru",
+  "role": "b",
+  "pack": "hotaru",
+  "name": "Hotaru Ame basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "hotarubi-lunge": {
+  "own": "hotaru",
+  "role": "s",
+  "pack": "hotaru",
+  "name": "Hotarubi Lunge",
+  "chant": "Fireflies, show me the way through.",
+  "n": 8,
+  "fps": 14,
+  "w": 160,
+  "h": 128,
+  "ax": 74,
+  "ay": 72,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "jin-kurogane-basic-attack": {
+  "own": "jin",
+  "role": "b",
+  "pack": "jin",
+  "name": "Jin Kurogane basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   2,
+   3
+  ],
+  "loop": false
+ },
  "rain-cut": {
   "own": "jin",
+  "role": "s",
   "pack": "jin",
   "name": "Rain Cut",
   "chant": "The rain has not stopped. Neither have I.",
@@ -567,8 +1062,171 @@
   ],
   "loop": false
  },
+ "thousand-rain-draw": {
+  "own": "jin",
+  "role": "u",
+  "pack": "jin",
+  "name": "Thousand Rain Draw",
+  "chant": "The rain has not stopped. Neither have I.",
+  "n": 8,
+  "fps": 16,
+  "w": 148,
+  "h": 172,
+  "ax": 70,
+  "ay": 86,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "loop": false
+ },
+ "chain-pin": {
+  "own": "dren",
+  "role": "s",
+  "pack": "dren",
+  "name": "Chain Pin",
+  "chant": "Stitch, and stay stitched.",
+  "n": 10,
+  "fps": 16,
+  "w": 288,
+  "h": 208,
+  "ax": 184,
+  "ay": 112,
+  "at": "center",
+  "peak": 6,
+  "hits": [
+   1,
+   3,
+   5,
+   6
+  ],
+  "loop": false
+ },
+ "green-chain": {
+  "own": "dren",
+  "role": "u",
+  "pack": "dren",
+  "name": "Green Chain",
+  "chant": "The current splits, the chains converge. Nobody moves until I say!",
+  "n": 12,
+  "fps": 12,
+  "w": 416,
+  "h": 280,
+  "ax": 208,
+  "ay": 256,
+  "at": "ground",
+  "peak": 5,
+  "hits": [
+   5,
+   6
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "kaien-basic-attack": {
+  "own": "dren",
+  "role": "b",
+  "pack": "dren",
+  "name": "Kaien: basic attack (huge chain-needle harpoon spear on a chain)",
+  "chant": "Stitch, and stay stitched.",
+  "n": 10,
+  "fps": 20,
+  "w": 304,
+  "h": 96,
+  "ax": 8,
+  "ay": 48,
+  "at": "left",
+  "peak": 5,
+  "hits": [
+   5
+  ],
+  "loop": false
+ },
+ "kairi-basic-attack": {
+  "own": "brine",
+  "role": "b",
+  "pack": "brine",
+  "name": "Kairi: basic attack (giant iron ship anchor on a chain)",
+  "chant": "Rise from the black water. Wake, kraken, and drag them under!",
+  "n": 10,
+  "fps": 20,
+  "w": 208,
+  "h": 192,
+  "ax": 120,
+  "ay": 172,
+  "at": "ground",
+  "peak": 5,
+  "hits": [
+   5
+  ],
+  "loop": false
+ },
+ "kraken-wake": {
+  "own": "brine",
+  "role": "u",
+  "pack": "brine",
+  "name": "Kraken Wake",
+  "chant": "Rise from the black water. Wake, kraken, and drag them under!",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 224,
+  "ax": 176,
+  "ay": 208,
+  "at": "ground",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "kohaku-basic-attack": {
+  "own": "lunette",
+  "role": "b",
+  "pack": "lunette",
+  "name": "Kohaku basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "nine-ribbon-dance": {
+  "own": "lunette",
+  "role": "u",
+  "pack": "lunette",
+  "name": "Nine-Ribbon Dance",
+  "chant": "Nine ribbons, nine tails. I will take the ending.",
+  "n": 8,
+  "fps": 12,
+  "w": 152,
+  "h": 176,
+  "ax": 72,
+  "ay": 88,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3,
+   4
+  ],
+  "loop": false
+ },
  "ribbon-theft": {
   "own": "lunette",
+  "role": "s",
   "pack": "lunette",
   "name": "Ribbon Theft",
   "chant": "Nine ribbons, one little theft. I will take that, thank you!",
@@ -585,8 +1243,85 @@
   ],
   "loop": false
  },
+ "kotone-kin-basic-attack": {
+  "own": "kotone",
+  "role": "b",
+  "pack": "kotone",
+  "name": "Kotone Kin: basic attack (golden broadsword + small round gold buckler)",
+  "chant": "Gold leaf on the wind, find your mark!",
+  "n": 8,
+  "fps": 16,
+  "w": 192,
+  "h": 160,
+  "ax": 124,
+  "ay": 88,
+  "at": "center",
+  "peak": 4,
+  "hits": [
+   2,
+   4
+  ],
+  "loop": false
+ },
+ "sunlit-arc": {
+  "own": "kotone",
+  "role": "u",
+  "pack": "kotone",
+  "name": "Sunlit Arc",
+  "chant": "Gold leaf on the wind, find your mark!",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 240,
+  "ax": 176,
+  "ay": 180,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "hush-charge": {
+  "own": "sable",
+  "role": "c",
+  "pack": "sable",
+  "name": "Hush",
+  "chant": "...",
+  "n": 8,
+  "fps": 12,
+  "w": 132,
+  "h": 156,
+  "ax": 70,
+  "ay": 58,
+  "at": "center",
+  "peak": 4,
+  "hits": [],
+  "loop": false
+ },
+ "kuroha-basic-attack": {
+  "own": "sable",
+  "role": "b",
+  "pack": "sable",
+  "name": "Kuroha basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
  "mute-hook": {
   "own": "sable",
+  "role": "s",
   "pack": "sable",
   "name": "Mute Hook",
   "chant": "Hush. The gate hears only me.",
@@ -603,8 +1338,29 @@
   ],
   "loop": false
  },
+ "quiet-gate": {
+  "own": "sable",
+  "role": "u",
+  "pack": "sable",
+  "name": "Quiet Gate",
+  "chant": "Hush. The gate opens only for the silent.",
+  "n": 8,
+  "fps": 12,
+  "w": 140,
+  "h": 184,
+  "ax": 72,
+  "ay": 76,
+  "at": "center",
+  "peak": 4,
+  "hits": [
+   4,
+   5
+  ],
+  "loop": false
+ },
  "enka-ranbu": {
   "own": "mao",
+  "role": "u",
   "pack": "mao",
   "name": "Enka Ranbu: Flame-Flower Wild Dance",
   "chant": "Dance, flame flower! Scatter them all!",
@@ -623,8 +1379,89 @@
   ],
   "loop": false
  },
+ "mao-enka-basic-attack": {
+  "own": "mao",
+  "role": "b",
+  "pack": "mao",
+  "name": "Mao Enka basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3,
+   4
+  ],
+  "loop": false
+ },
+ "redline-rip": {
+  "own": "mao",
+  "role": "s",
+  "pack": "mao",
+  "name": "Redline Rip",
+  "chant": "Rev it to the red line!",
+  "n": 8,
+  "fps": 16,
+  "w": 168,
+  "h": 156,
+  "ax": 74,
+  "ay": 76,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   2,
+   3
+  ],
+  "loop": false
+ },
+ "leafblade-gale": {
+  "own": "mio",
+  "role": "s",
+  "pack": "mio",
+  "name": "Leafblade Gale",
+  "chant": "Green leaves, sharpen. Wind, carry them.",
+  "n": 8,
+  "fps": 14,
+  "w": 148,
+  "h": 168,
+  "ax": 70,
+  "ay": 82,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   2,
+   3,
+   4
+  ],
+  "loop": false
+ },
+ "mio-aoba-basic-attack": {
+  "own": "mio",
+  "role": "b",
+  "pack": "mio",
+  "name": "Mio Aoba basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
  "verdant-tide": {
   "own": "mio",
+  "role": "u",
   "pack": "mio",
   "name": "Verdant Tide Breaker",
   "chant": "Green leaves upon the waves, break upon my foe!",
@@ -642,8 +1479,50 @@
   ],
   "loop": false
  },
+ "coral-waltz": {
+  "own": "mira",
+  "role": "s",
+  "pack": "mira",
+  "name": "Coral Waltz",
+  "chant": "One, two, three. Riposte.",
+  "n": 8,
+  "fps": 16,
+  "w": 168,
+  "h": 160,
+  "ax": 76,
+  "ay": 84,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   1,
+   2,
+   3
+  ],
+  "loop": false
+ },
+ "mizuki-basic-attack": {
+  "own": "mira",
+  "role": "b",
+  "pack": "mira",
+  "name": "Mizuki basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   2,
+   3
+  ],
+  "loop": false
+ },
  "third-tide": {
   "own": "mira",
+  "role": "u",
   "pack": "mira",
   "name": "Third Tide",
   "chant": "First tide, second tide... the third one drowns you.",
@@ -662,17 +1541,38 @@
   ],
   "loop": false
  },
+ "crescent-step": {
+  "own": "nyxara",
+  "role": "s",
+  "pack": "nyxara",
+  "name": "Crescent Step",
+  "chant": "Step once. The moon does the rest.",
+  "n": 8,
+  "fps": 14,
+  "w": 144,
+  "h": 144,
+  "ax": 66,
+  "ay": 70,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3,
+   4
+  ],
+  "loop": false
+ },
  "moonfall": {
   "own": "nyxara",
+  "role": "u",
   "pack": "nyxara",
   "name": "Moonfall",
   "chant": "Fall, dead moon. Your debt is called.",
   "n": 12,
   "fps": 12,
   "w": 272,
-  "h": 208,
+  "h": 328,
   "ax": 136,
-  "ay": 202,
+  "ay": 322,
   "at": "ground",
   "peak": 4,
   "hits": [
@@ -684,31 +1584,90 @@
  },
  "moonhunt-eclipse-charge": {
   "own": "nyxara",
+  "role": "c",
   "pack": "nyxara",
   "name": "Moonhunt Eclipse",
   "chant": "Dead moon, open your eye. I name my prey.",
   "n": 8,
   "fps": 12,
-  "w": 168,
-  "h": 208,
-  "ax": 90,
+  "w": 160,
+  "h": 196,
+  "ax": 82,
   "ay": 78,
   "at": "center",
   "peak": 4,
   "hits": [],
   "loop": false
  },
+ "nyxara-mikazuki-basic-attack": {
+  "own": "nyxara",
+  "role": "b",
+  "pack": "nyxara",
+  "name": "Nyxara Mikazuki basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "red-thread-snip": {
+  "own": "renka",
+  "role": "s",
+  "pack": "renka",
+  "name": "Red Thread Snip",
+  "chant": "Fate tied us? Then fate can be cut.",
+  "n": 8,
+  "fps": 14,
+  "w": 168,
+  "h": 164,
+  "ax": 80,
+  "ay": 86,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "renka-kuro-basic-attack": {
+  "own": "renka",
+  "role": "b",
+  "pack": "renka",
+  "name": "Renka Kuro basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
  "ruby-lotus-severance": {
   "own": "renka",
+  "role": "u",
   "pack": "renka",
   "name": "Ruby Lotus Severance",
-  "chant": "Bloom, red lotus. Every petal is a blade.",
+  "chant": "Two blades, one flower. Bloom and be severed.",
   "n": 8,
   "fps": 14,
   "w": 160,
-  "h": 180,
-  "ax": 74,
-  "ay": 90,
+  "h": 188,
+  "ax": 72,
+  "ay": 100,
   "at": "center",
   "peak": 3,
   "hits": [
@@ -718,17 +1677,129 @@
   ],
   "loop": false
  },
- "unwritten-end": {
-  "own": "seraphine",
-  "pack": "seraphine",
-  "name": "Unwritten End",
-  "chant": "This ending is struck from the record.",
+ "scarlet-wisp-charge": {
+  "own": "renka",
+  "role": "c",
+  "pack": "renka",
+  "name": "Scarlet Wisp",
+  "chant": "Hair of flame, gather. Blades, wake.",
   "n": 8,
   "fps": 12,
-  "w": 188,
-  "h": 180,
-  "ax": 84,
-  "ay": 90,
+  "w": 128,
+  "h": 164,
+  "ax": 66,
+  "ay": 66,
+  "at": "center",
+  "peak": 4,
+  "hits": [],
+  "loop": false
+ },
+ "green-measure": {
+  "own": "ivyne",
+  "role": "u",
+  "pack": "ivyne",
+  "name": "Green Measure",
+  "chant": "One measure for you, one for the rift. The last dose is mine to give.",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 224,
+  "ax": 176,
+  "ay": 200,
+  "at": "ground",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "seiran-basic-attack": {
+  "own": "ivyne",
+  "role": "b",
+  "pack": "ivyne",
+  "name": "Seiran: basic attack (long syringe lance with glowing green serum)",
+  "chant": "One measure for you, one for the rift. The last dose is mine to give.",
+  "n": 8,
+  "fps": 16,
+  "w": 232,
+  "h": 96,
+  "ax": 208,
+  "ay": 48,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "golden-quill-charge": {
+  "own": "seraphine",
+  "role": "c",
+  "pack": "seraphine",
+  "name": "Golden Quill",
+  "chant": "Ink, gather. The last line is mine.",
+  "n": 8,
+  "fps": 12,
+  "w": 152,
+  "h": 176,
+  "ax": 78,
+  "ay": 72,
+  "at": "center",
+  "peak": 4,
+  "hits": [],
+  "loop": false
+ },
+ "margin-note": {
+  "own": "seraphine",
+  "role": "s",
+  "pack": "seraphine",
+  "name": "Margin Note",
+  "chant": "A note in the margin: you survive this page.",
+  "n": 8,
+  "fps": 12,
+  "w": 136,
+  "h": 164,
+  "ax": 64,
+  "ay": 80,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "seraphine-shion-basic-attack": {
+  "own": "seraphine",
+  "role": "b",
+  "pack": "seraphine",
+  "name": "Seraphine Shion basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "unwritten-end": {
+  "own": "seraphine",
+  "role": "u",
+  "pack": "seraphine",
+  "name": "Unwritten End",
+  "chant": "This ending was never written. I strike it out.",
+  "n": 8,
+  "fps": 12,
+  "w": 152,
+  "h": 172,
+  "ax": 72,
+  "ay": 88,
   "at": "center",
   "peak": 3,
   "hits": [
@@ -738,15 +1809,16 @@
  },
  "ash-line": {
   "own": "rook",
+  "role": "s",
   "pack": "rook",
   "name": "Ash Line",
   "chant": "One line. One breath. Ash.",
   "n": 8,
   "fps": 16,
-  "w": 292,
-  "h": 72,
-  "ax": 10,
-  "ay": 36,
+  "w": 336,
+  "h": 104,
+  "ax": 26,
+  "ay": 52,
   "at": "left",
   "peak": 2,
   "hits": [
@@ -754,28 +1826,381 @@
   ],
   "loop": false
  },
- "crimson-requiem": {
-  "own": "shirase",
-  "pack": "shirase",
-  "name": "Crimson Requiem",
-  "chant": "Sing, crimson blade. Let the white streak be your last sight.",
+ "shiden-basic-attack": {
+  "own": "rook",
+  "role": "b",
+  "pack": "rook",
+  "name": "Shiden basic attack",
+  "chant": null,
   "n": 8,
   "fps": 16,
-  "w": 176,
-  "h": 164,
-  "ax": 82,
-  "ay": 86,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "thunder-raven": {
+  "own": "rook",
+  "role": "u",
+  "pack": "rook",
+  "name": "Thunder Raven",
+  "chant": "Feathered barrel, one shot. Fly, raven.",
+  "n": 8,
+  "fps": 14,
+  "w": 180,
+  "h": 168,
+  "ax": 80,
+  "ay": 84,
   "at": "center",
   "peak": 3,
   "hits": [
-   1,
+   3,
+   4
+  ],
+  "loop": false
+ },
+ "crimson-lotus-charge": {
+  "own": "shirase",
+  "role": "c",
+  "pack": "shirase",
+  "name": "Crimson Lotus",
+  "chant": "Lotus, open. Blade, remember.",
+  "n": 8,
+  "fps": 12,
+  "w": 164,
+  "h": 168,
+  "ax": 82,
+  "ay": 64,
+  "at": "center",
+  "peak": 4,
+  "hits": [],
+  "loop": false
+ },
+ "crimson-requiem": {
+  "own": "shirase",
+  "role": "u",
+  "pack": "shirase",
+  "name": "Crimson Requiem",
+  "chant": "Crimson lotus, bloom on the edge of my blade. Requiem.",
+  "n": 8,
+  "fps": 16,
+  "w": 176,
+  "h": 160,
+  "ax": 80,
+  "ay": 82,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   2,
+   3,
+   4
+  ],
+  "loop": false
+ },
+ "shirase-kuren-basic-attack": {
+  "own": "shirase",
+  "role": "b",
+  "pack": "shirase",
+  "name": "Shirase Kuren basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "white-rapids-draw": {
+  "own": "shirase",
+  "role": "s",
+  "pack": "shirase",
+  "name": "White Rapids Draw",
+  "chant": "One breath. One draw. The river is already red.",
+  "n": 8,
+  "fps": 16,
+  "w": 160,
+  "h": 132,
+  "ax": 76,
+  "ay": 76,
+  "at": "center",
+  "peak": 3,
+  "hits": [
    2,
    3
   ],
   "loop": false
  },
+ "glacier-line": {
+  "own": "shizuku",
+  "role": "u",
+  "pack": "shizuku",
+  "name": "Glacier Line",
+  "chant": "One cold drop, and the river becomes a wall.",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 240,
+  "ax": 176,
+  "ay": 224,
+  "at": "ground",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "shizuku-rei-basic-attack": {
+  "own": "shizuku",
+  "role": "b",
+  "pack": "shizuku",
+  "name": "Shizuku Rei: basic attack (segmented water-whip sword)",
+  "chant": "One cold drop, and the river becomes a wall.",
+  "n": 10,
+  "fps": 20,
+  "w": 288,
+  "h": 128,
+  "ax": 8,
+  "ay": 68,
+  "at": "left",
+  "peak": 5,
+  "hits": [
+   5
+  ],
+  "loop": false
+ },
+ "skybreak": {
+  "own": "sora",
+  "role": "u",
+  "pack": "sora",
+  "name": "Skybreak",
+  "chant": "Heaven, lend me your spear. Skybreak!",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 272,
+  "ax": 176,
+  "ay": 256,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   3,
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "sora-ao-basic-attack": {
+  "own": "sora",
+  "role": "b",
+  "pack": "sora",
+  "name": "Sora Ao: basic attack (long double-edged lance-sword)",
+  "chant": "Heaven, lend me your spear. Skybreak!",
+  "n": 8,
+  "fps": 16,
+  "w": 272,
+  "h": 120,
+  "ax": 244,
+  "ay": 60,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "gatefall": {
+  "own": "suzume",
+  "role": "u",
+  "pack": "suzume",
+  "name": "Gatefall",
+  "chant": "This road stays shut. Gate, fall!",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 272,
+  "ax": 176,
+  "ay": 256,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "suzume-kogane-basic-attack": {
+  "own": "suzume",
+  "role": "b",
+  "pack": "suzume",
+  "name": "Suzume Kogane: basic attack (two short heavy falchions)",
+  "chant": "This road stays shut. Gate, fall!",
+  "n": 10,
+  "fps": 20,
+  "w": 176,
+  "h": 152,
+  "ax": 92,
+  "ay": 76,
+  "at": "center",
+  "peak": 6,
+  "hits": [
+   2,
+   4,
+   6
+  ],
+  "loop": false
+ },
+ "steam-hammer": {
+  "own": "puck",
+  "role": "u",
+  "pack": "puck",
+  "name": "Steam Hammer",
+  "chant": "Pressure up, valves open. Workshop blessing, delivered!",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 256,
+  "ax": 176,
+  "ay": 240,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   3,
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "tetsu-basic-attack": {
+  "own": "puck",
+  "role": "b",
+  "pack": "puck",
+  "name": "Tetsu: basic attack (huge steam hammer / giant wrench)",
+  "chant": "Pressure up, valves open. Workshop blessing, delivered!",
+  "n": 8,
+  "fps": 16,
+  "w": 200,
+  "h": 176,
+  "ax": 116,
+  "ay": 160,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "mapped-step": {
+  "own": "toma",
+  "role": "u",
+  "pack": "toma",
+  "name": "Mapped Step",
+  "chant": "North by the tear, two steps east. Found you!",
+  "n": 8,
+  "fps": 14,
+  "w": 256,
+  "h": 176,
+  "ax": 184,
+  "ay": 96,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "toma-arata-basic-attack": {
+  "own": "toma",
+  "role": "b",
+  "pack": "toma",
+  "name": "Toma Arata: basic attack (compass knife + glowing map page)",
+  "chant": "North by the tear, two steps east. Found you!",
+  "n": 8,
+  "fps": 16,
+  "w": 192,
+  "h": 160,
+  "ax": 116,
+  "ay": 80,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "hawk-dive": {
+  "own": "pell",
+  "role": "u",
+  "pack": "pell",
+  "name": "Hawk Dive",
+  "chant": "Up, up... and stoop! Errand delivered!",
+  "n": 8,
+  "fps": 14,
+  "w": 240,
+  "h": 216,
+  "ax": 160,
+  "ay": 148,
+  "at": "center",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false
+ },
+ "tsubame-basic-attack": {
+  "own": "pell",
+  "role": "b",
+  "pack": "pell",
+  "name": "Tsubame: basic attack (two curved wing-shaped boomerang blades)",
+  "chant": "Up, up... and stoop! Errand delivered!",
+  "n": 10,
+  "fps": 20,
+  "w": 304,
+  "h": 120,
+  "ax": 20,
+  "ay": 64,
+  "at": "left",
+  "peak": 6,
+  "hits": [
+   6
+  ],
+  "loop": false
+ },
+ "bargain-lash": {
+  "own": "vorr",
+  "role": "s",
+  "pack": "vorr",
+  "name": "Bargain Lash",
+  "chant": "The debt is due. I came to collect it with iron.",
+  "n": 8,
+  "fps": 14,
+  "w": 208,
+  "h": 152,
+  "ax": 90,
+  "ay": 144,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   3,
+   4
+  ],
+  "loop": false
+ },
  "star-chain": {
   "own": "vorr",
+  "role": "u",
   "pack": "vorr",
   "name": "Star Chain",
   "chant": "Storm that ate my name, come down in chains!",
@@ -793,8 +2218,84 @@
   ],
   "loop": false
  },
+ "storm-oni-charge": {
+  "own": "vorr",
+  "role": "c",
+  "pack": "vorr",
+  "name": "Storm Oni",
+  "chant": "Horns up. Storm, sign the contract.",
+  "n": 8,
+  "fps": 12,
+  "w": 132,
+  "h": 164,
+  "ax": 68,
+  "ay": 62,
+  "at": "center",
+  "peak": 4,
+  "hits": [],
+  "loop": false
+ },
+ "vorr-basic-attack": {
+  "own": "vorr",
+  "role": "b",
+  "pack": "vorr",
+  "name": "Vorr basic attack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 420,
+  "h": 240,
+  "ax": 168,
+  "ay": 220,
+  "at": "body",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "white-hour": {
+  "own": "yoru",
+  "role": "u",
+  "pack": "yoru",
+  "name": "White Hour",
+  "chant": "Midnight rings once. Every shadow answers to me.",
+  "n": 10,
+  "fps": 14,
+  "w": 352,
+  "h": 256,
+  "ax": 176,
+  "ay": 128,
+  "at": "center",
+  "peak": 4,
+  "hits": [
+   4
+  ],
+  "loop": false,
+  "field": 1
+ },
+ "yoru-shiro-basic-attack": {
+  "own": "yoru",
+  "role": "b",
+  "pack": "yoru",
+  "name": "Yoru Shiro: basic attack (black bastard sword engraved with a silver moon)",
+  "chant": "Midnight rings once. Every shadow answers to me.",
+  "n": 8,
+  "fps": 16,
+  "w": 224,
+  "h": 208,
+  "ax": 140,
+  "ay": 112,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
  "double-x-slash": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Twin Fang Cross",
   "chant": null,
@@ -814,6 +2315,7 @@
  },
  "heavy-crescent-slash": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Crescent Rend",
   "chant": "Moon, bare your fang!",
@@ -832,6 +2334,7 @@
  },
  "sword-slash-arc": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Moonedge Cut",
   "chant": null,
@@ -850,6 +2353,7 @@
  },
  "ash-fall": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Ashfall Veil",
   "chant": null,
@@ -866,6 +2370,7 @@
  },
  "boss-aura-rift": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Riftborn Dread",
   "chant": null,
@@ -882,6 +2387,7 @@
  },
  "enemy-dissolve-ash": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Ashen Unbinding",
   "chant": null,
@@ -900,6 +2406,7 @@
  },
  "festival-lantern-sparks": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Lantern Festival Sparks",
   "chant": null,
@@ -916,6 +2423,7 @@
  },
  "rain": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Weeping Sky Rain",
   "chant": null,
@@ -932,6 +2440,7 @@
  },
  "snowfall-frost": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Hoarfrost Drift",
   "chant": null,
@@ -948,6 +2457,7 @@
  },
  "stage-entry-rift": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Veil Tear",
   "chant": "The veil parts. Something answers.",
@@ -966,6 +2476,7 @@
  },
  "void-wisps": {
   "own": "",
+  "role": "",
   "pack": "air",
   "name": "Hollow Rift Wisps",
   "chant": null,
@@ -982,6 +2493,7 @@
  },
  "atk-up": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Valor Surge",
   "chant": null,
@@ -998,6 +2510,7 @@
  },
  "burn": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Cinder Brand",
   "chant": null,
@@ -1014,6 +2527,7 @@
  },
  "frozen": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Glacial Shackle",
   "chant": null,
@@ -1030,6 +2544,7 @@
  },
  "guard-break": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Sundered Guard",
   "chant": null,
@@ -1046,6 +2561,7 @@
  },
  "heal-sparkle": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Verdant Mend",
   "chant": null,
@@ -1064,6 +2580,7 @@
  },
  "level-up": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Ascension Pillar",
   "chant": null,
@@ -1082,6 +2599,7 @@
  },
  "riptide-mark": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Riptide Mark",
   "chant": null,
@@ -1098,6 +2616,7 @@
  },
  "star-up": {
   "own": "",
+  "role": "",
   "pack": "",
   "name": "Pact Star Awakening",
   "chant": null,
@@ -1111,6 +2630,520 @@
   "peak": 4,
   "hits": [
    4
+  ],
+  "loop": false
+ },
+ "anchor-chain-slam": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Anchor Chain Slam",
+  "chant": null,
+  "n": 10,
+  "fps": 20,
+  "w": 208,
+  "h": 192,
+  "ax": 120,
+  "ay": 172,
+  "at": "ground",
+  "peak": 5,
+  "hits": [
+   5
+  ],
+  "loop": false
+ },
+ "boomerang-blade-return": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Boomerang Blade Return",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 304,
+  "h": 120,
+  "ax": 20,
+  "ay": 64,
+  "at": "left",
+  "peak": 6,
+  "hits": [],
+  "loop": false
+ },
+ "boomerang-blade-throw": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Boomerang Blade Throw",
+  "chant": null,
+  "n": 10,
+  "fps": 20,
+  "w": 304,
+  "h": 120,
+  "ax": 20,
+  "ay": 64,
+  "at": "left",
+  "peak": 6,
+  "hits": [
+   6
+  ],
+  "loop": false
+ },
+ "broadsword-and-buckler": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Broadsword and Buckler",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 192,
+  "h": 160,
+  "ax": 124,
+  "ay": 88,
+  "at": "center",
+  "peak": 4,
+  "hits": [
+   2,
+   4
+  ],
+  "loop": false
+ },
+ "chain-flail-crack": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Chain Flail Crack",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 208,
+  "h": 176,
+  "ax": 168,
+  "ay": 88,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "claw-rake": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Claw Rake",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 160,
+  "h": 160,
+  "ax": 96,
+  "ay": 84,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "cleaver-chop": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Cleaver Chop",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 168,
+  "h": 192,
+  "ax": 104,
+  "ay": 124,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "compass-knife-and-map-glyph": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Compass Knife and Map Glyph",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 192,
+  "h": 160,
+  "ax": 116,
+  "ay": 80,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "dual-blade-flurry": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Dual Blade Flurry",
+  "chant": null,
+  "n": 10,
+  "fps": 20,
+  "w": 176,
+  "h": 152,
+  "ax": 92,
+  "ay": 76,
+  "at": "center",
+  "peak": 6,
+  "hits": [
+   2,
+   4,
+   6
+  ],
+  "loop": false
+ },
+ "fist-palm-strike": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Fist Palm Strike",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 144,
+  "h": 144,
+  "ax": 72,
+  "ay": 72,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "greatsword-cleave": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Greatsword Cleave",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 224,
+  "h": 208,
+  "ax": 140,
+  "ay": 112,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "hammer-smash-steam": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Hammer Smash Steam",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 200,
+  "h": 176,
+  "ax": 116,
+  "ay": 160,
+  "at": "ground",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "harpoon-chain-throw": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Harpoon Chain Throw",
+  "chant": null,
+  "n": 10,
+  "fps": 20,
+  "w": 304,
+  "h": 96,
+  "ax": 8,
+  "ay": 48,
+  "at": "left",
+  "peak": 5,
+  "hits": [
+   5
+  ],
+  "loop": false
+ },
+ "hook-sword-rip": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Hook Sword Rip",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 176,
+  "h": 168,
+  "ax": 112,
+  "ay": 92,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "katana-slash": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Katana Slash",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 168,
+  "h": 144,
+  "ax": 84,
+  "ay": 72,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "lance-charge": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Lance Charge",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 272,
+  "h": 120,
+  "ax": 244,
+  "ay": 60,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "lantern-staff-pulse": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Lantern Staff Pulse",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 192,
+  "h": 192,
+  "ax": 96,
+  "ay": 96,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "longbow-shot": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Longbow Shot",
+  "chant": null,
+  "n": 10,
+  "fps": 20,
+  "w": 336,
+  "h": 80,
+  "ax": 16,
+  "ay": 40,
+  "at": "left",
+  "peak": 7,
+  "hits": [
+   7
+  ],
+  "loop": false
+ },
+ "rapier-thrust": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Rapier Thrust",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 208,
+  "h": 80,
+  "ax": 184,
+  "ay": 40,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "rifle-shot": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Rifle Shot",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 368,
+  "h": 80,
+  "ax": 16,
+  "ay": 40,
+  "at": "left",
+  "peak": 1,
+  "hits": [
+   1
+  ],
+  "loop": false
+ },
+ "scythe-reap": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Scythe Reap",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 224,
+  "h": 192,
+  "ax": 132,
+  "ay": 116,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "spear-thrust": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Spear Thrust",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 224,
+  "h": 96,
+  "ax": 196,
+  "ay": 48,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "staff-cast": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Staff Cast",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 160,
+  "h": 160,
+  "ax": 80,
+  "ay": 80,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "syringe-lance-jab": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Syringe Lance Jab",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 232,
+  "h": 96,
+  "ax": 208,
+  "ay": 48,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "tower-shield-bash": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Tower Shield Bash",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 160,
+  "h": 192,
+  "ax": 112,
+  "ay": 104,
+  "at": "center",
+  "peak": 3,
+  "hits": [
+   3
+  ],
+  "loop": false
+ },
+ "war-fan-sweep": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "War Fan Sweep",
+  "chant": null,
+  "n": 8,
+  "fps": 16,
+  "w": 192,
+  "h": 176,
+  "ax": 132,
+  "ay": 104,
+  "at": "center",
+  "peak": 2,
+  "hits": [
+   2
+  ],
+  "loop": false
+ },
+ "whip-sword-lash": {
+  "own": "",
+  "role": "",
+  "pack": "wp",
+  "name": "Whip Sword Lash",
+  "chant": null,
+  "n": 10,
+  "fps": 20,
+  "w": 288,
+  "h": 128,
+  "ax": 8,
+  "ay": 68,
+  "at": "left",
+  "peak": 5,
+  "hits": [
+   5
   ],
   "loop": false
  }

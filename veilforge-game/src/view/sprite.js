@@ -5,7 +5,7 @@ const RANGED=['asahi','yomi','kagari','reika','tsurara','suzuha','iori','toki','
 // fighters with a smooth sheet cut by tools/sheets/grid.py and grunts.py, in 256x192 frames. Others are drawn by code in 112x84
 const HI='aoi brine dren halden ivyne jin kael lunette mira nyxara pell puck rook sable seraphine toma vorr wynn ylva suzume hinata emiri shirase mao kotone yoru himari shizuku hotaru renka mio beniko sora asahi yomi kagari reika iori akemi ginka tsurara suzuha mikan kohana mugi rin toki sayo kaede '.split(' ').filter(Boolean).concat(NPCS.filter(u=>u.army).map(u=>u.id)),SHEET={};
 const needS=ids=>Promise.all([needX(ids),...[...new Set(ids)].map(id=>once('s-'+id,async()=>{await RAW('s-'+id);if(!ART.s[id])return;SHEET[id]=ART.s[id];await G.load(id+'.s',ART.s[id],!HI.includes(id));delete ART.s[id]}))]);
-function dropS(keep){for(const k in G.tex)if(k.endsWith('.s')&&!keep.includes(k.slice(0,-2))){G.gl.deleteTexture(G.tex[k].t);delete G.tex[k];delete WAIT['s-'+k.slice(0,-2)]}}
+function dropS(keep){dropX(keep);for(const k in G.tex)if(k.endsWith('.s')&&!keep.includes(k.slice(0,-2))){G.gl.deleteTexture(G.tex[k].t);delete G.tex[k];delete WAIT['s-'+k.slice(0,-2)]}}
 // a living sprite inside the page: row 0 idle, 3 casting
 const live=(id,an)=>{const[r,n]=ROW[an];return`<i class="live ${HI.includes(id)?'':'px'}" data-live="${id}" style="--y:${r/7*100}%;--n:${n};--e:${n/7*100}%;--t:${TIME[an].reduce((a,b)=>a+b,0)*1.15}s"></i>`},wake=root=>{for(const e of root.querySelectorAll('[data-live]'))needS([e.dataset.live]).then(()=>{if(SHEET[e.dataset.live])e.style.backgroundImage=`url(${SHEET[e.dataset.live]})`})}
 // x,y is the ground under the fighter, s is size in stage units per sprite pixel

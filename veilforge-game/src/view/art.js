@@ -1,10 +1,12 @@
 // Fighter art loads when it is needed, so the cast can grow without a longer start.
+// phones close a page that holds too many pictures, so only the last few fighters and places stay in memory
+const MAXART=8,MAXPL=4,PUSED=[];
 const WAIT={},USED=[],RAW=id=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='art/'+id+'.js';s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();no(Error('art '+id))};document.head.append(s)});
 const once=(k,f)=>WAIT[k]||=f().catch(e=>{delete WAIT[k];console.warn(e.message)});
 // full art, ready to draw. A picture that fails to load leaves a gap but never stops the game
 function need(ids){ids=[...new Set(ids)].filter(id=>!byId[id].npc);for(const id of ids){const i=USED.indexOf(id);if(i>=0)USED.splice(i,1);USED.push(id)}
- const keep=new Set([...ids,UI.hero,UI.prev?.id,HERO]);for(let i=0;USED.length>26&&i<USED.length;)if(keep.has(USED[i]))i++;else{const id=USED.splice(i,1)[0];delete WAIT[id];for(const k of[id+'.cut',id+'.bg',id+'.full'])if(G.tex[k]){G.gl.deleteTexture(G.tex[k].t);delete G.tex[k]}}
- return Promise.all(ids.map(id=>once(id,async()=>{await RAW(id);const a=ART.u[id];delete ART.u[id];await Promise.all([G.load(id+'.cut',a.cut),a.bg&&G.load(id+'.bg',a.bg),a.full&&G.load(id+'.full',a.full)])})))}
+ const keep=new Set([...ids,UI.hero,UI.prev?.id,HERO]);for(let i=0;USED.length>MAXART&&i<USED.length;)if(keep.has(USED[i]))i++;else{const id=USED.splice(i,1)[0];delete WAIT[id];for(const k of[id+'.cut',id+'.bg',id+'.full'])if(G.tex[k]){G.gl.deleteTexture(G.tex[k].t);delete G.tex[k]}}
+ return Promise.all(ids.map(id=>once(id,async()=>{await RAW(id);const a=ART.u[id];delete ART.u[id];await Promise.all([G.load(id+'.cut',a.cut),a.bg&&G.load(id+'.bg',a.bg),a.full&&G.load(id+'.full',a.full)]);if(!USED.includes(id)){for(const k of[id+'.cut',id+'.bg',id+'.full'])if(G.tex[k]){G.gl.deleteTexture(G.tex[k].t);delete G.tex[k]}}})))}
 // the painted ultimate pictures
 const needF=ids=>Promise.all([...new Set(ids)].filter(id=>!byId[id].npc).map(id=>once('f-'+id,async()=>{await RAW('f-'+id);if(!ART.f[id])return;await G.load(id+'.f',ART.f[id]);delete ART.f[id]})));
 function dropF(keep){for(const k in G.tex)if(k.endsWith('.f')&&!keep.includes(k.slice(0,-2))){G.gl.deleteTexture(G.tex[k].t);delete G.tex[k];delete WAIT['f-'+k.slice(0,-2)]}}

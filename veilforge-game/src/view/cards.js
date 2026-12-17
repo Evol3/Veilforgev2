@@ -2,7 +2,7 @@
 const FXI={};
 const artX=k=>{const j=FXI[k];return j?`background-image:url(${j.src});background-size:${j.n*100}% 100%;background-position:${Math.min(j.peak+1,j.n-1)/(j.n-1)*100}% 0;aspect-ratio:${j.w}/${j.h}`:''};
 // fills pictures in once the effects are loaded
-const artFill=root=>{const l=[...root.querySelectorAll('[data-x]')];if(l.length)needX(l.some(e=>CARDS.some(c=>c.own&&c.x===e.dataset.x))?Object.keys(SIGNATURE).slice(0,1):[]).then(()=>{for(const e of l)e.style.cssText+=';'+artX(e.dataset.x)})};
+const artFill=root=>{const l=[...root.querySelectorAll('[data-x]')];if(l.length)needX(CARDS.filter(c=>c.own&&l.some(e=>e.dataset.x===c.x)).map(c=>c.own)).then(()=>{for(const e of l)e.style.cssText+=';'+artX(e.dataset.x)})};
 const KCOL={tech:'#5fe3ff',skill:'#b07cff',ult:'#ffc94a',pas:'#63e6a0'};
 const acard=(id,{lv=0,act='',cls='',sub}={})=>{const c=cardById[id];return`<button class="ac ${cls}" ${act} style="--r:${RCOL[c.r]};--k:${KCOL[c.k]}" aria-label="${c.n}"><i data-x="${c.x}"></i><em>${c.r}</em><b>${c.n}</b><small>${sub??SLOTS[c.k][0]}</small>${lv?`<u>Lv ${lv}</u>`:''}</button>`};
 const Cards={slot:'tech',

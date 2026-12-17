@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.17.0 |
+| Version | 0.18.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,17 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.18.0, 17 December 2026, Claude: every fighter attacks in their own way, and half the memory on phones
+- **Asked for:** check the game for phones, explain the server, and use the bots' newest work to overhaul attacks, skills and ultimates.
+- **Attacks:** Forge FX's 90 fighter effects are in: every fighter who can be summoned has their own basic attack and ultimate, 17 SSR and above (and Kaien) also have a skill, 7 have a charge-up. `KITFX` in `src/core/effects.js` says who owns what (b, s, u, c). Soldiers use the 27 weapon effects by job (`JOBX`), anybody without their own uses their weapon (`TYPEX`).
+- **Timing:** `F.launch()` starts an effect so that its hit frame falls exactly on the tap. `at` says where it hangs: `body` on the attacker's feet, `left` from hand to target, `center` or `ground` on the target. Effects drawn for a whole line of enemies (`field`) play once.
+- **Ultimates:** the final blow shows the fighter's own effect, large and slow. The white flash that hid it is gone. SSR+ and LR add a screen cut. Breaking an enemy uses the new armour break.
+- **On screen:** the tap ring is hollow now, so you see the blow through it. Attackers stop further from their target.
+- **Files:** each fighter's effects are one small file, `dist/art/x-<id>.js` (4 to 41 KB), loaded only when they fight.
+- **Phones:** a first visit downloads about 2.3 MB. Graphics memory grew from 141 to 359 MB over four battles and a look through the menus; it now stays between 150 and 211 (`MAXART`, `MAXPL`, `dropS`, `dropX`). If the phone takes the graphics away while another app is open, the game starts again at the hub with the save intact.
+- **Server:** the plan is in [SERVER.md](SERVER.md). Nothing is built.
+- **Checked:** 117 rule tests, full click-through, a new player to part 10, film strips of ten attacks and 24 ultimates (`e2e/attacks.mjs`). **Not checked:** a real phone.
 
 ### 0.17.0, 17 December 2026, Claude: the battle seen from behind your own side, every fight re-tuned, two navigation fixes
 - **Asked for:** allies close to the camera on the left, enemies further back on the right, places that are near on the left and far on the right, fighters that belong to the scene; early fights studied and fixed; the Shop icon without its odd transition; Change squad returning to the story battle.

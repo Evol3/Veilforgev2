@@ -1,6 +1,7 @@
 // The painted places of the Seamlands (tools/places). They stand behind menus, story and battles, so no screen gives a character away.
 ART.p={};
-const needP=k=>once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k])});
+const useP=k=>{const i=PUSED.indexOf(k);if(i===PUSED.length-1&&i>=0)return;if(i>=0)PUSED.splice(i,1);PUSED.push(k)};
+const needP=k=>{useP(k);return once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k]);while(PUSED.length>MAXPL){const o=PUSED.shift();if(G.tex['p.'+o]){G.gl.deleteTexture(G.tex['p.'+o].t);delete G.tex['p.'+o]}delete WAIT['p-'+o]}})};
 // hz: where the horizon is in each picture
 const HORIZ={city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,market:.38,moonwell:.38,tower:.38,road:.36,festival:.38,forest:.36,storm:.38,ashen:.38,hollow:.36,forge:.4};
 // nobody fights on open water or in the hub's skyline
@@ -15,7 +16,7 @@ const chPlace=n=>CHP[n]||'city';
 const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='tower'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','snow','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
- const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
+ useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
 // behind the menus: drifts slowly, and swings in when the place changes
 const Back={k:null,was:null,t:9,dir:1,
  of(){const t=UI.tab;return t==='home'?'city':UI.det||t==='roster'||t==='party'?'academy':t==='story'?chPlace(UI.ch):t==='stages'?UI.sp===2?'tower':UI.sp===1?'ashen':'road':t==='events'?UI.ev==='raid'?ELP[byId[raidBoss(dayNow())].el]:UI.ev==='trial'?ELP[trialEl(dayNow())]:'festival':t==='shop'?'market':t==='weapons'?'forge':t==='history'?'moonwell':'city'},

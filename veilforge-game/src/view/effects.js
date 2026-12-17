@@ -1,12 +1,16 @@
-// Pixel effects. Shared ones live in x.js; the fighters' own are in x-sig.js, and only their owner can use one.
+// Pixel effects. Shared ones live in x.js, weapons in x-wp.js; each fighter's own are in x-<id>.js, and only their owner can use one.
 // V.x puts one on the stage: its anchor sits on x,y, and s is stage units per sheet pixel
 const XF={};
 const loadX=f=>once(f,async()=>{await RAW(f);const d=ART.x;ART.x=null;await Promise.all(Object.entries(d).map(async([k,j])=>{await G.load('x.'+k,j.src,true);FXI[k]={src:j.src,n:j.n,w:j.w,h:j.h,peak:j.peak};delete j.src;XF[k]=j}))});
-const needX=ids=>Promise.all([loadX('x'),ids.some(id=>SIGNATURE[id])&&loadX('x-sig')]);
+const needX=ids=>Promise.all([loadX('x'),loadX('x-wp'),...[...new Set(ids)].filter(id=>KITFX[id]).map(id=>loadX('x-'+id))]);
+function dropX(keep){for(const id in KITFX)if(WAIT['x-'+id]&&!keep.includes(id)&&Object.values(KITFX[id]).every(k=>G.tex['x.'+k])){for(const k of Object.values(KITFX[id])){G.gl.deleteTexture(G.tex['x.'+k].t);delete G.tex['x.'+k];delete XF[k]}delete WAIT['x-'+id]}}
 const SPELL={fire:'fire-burst',water:'ice-shard-burst',grass:'nature-thorn-bloom',storm:'lightning-strike',void:'void-rift'},SWING={heavy:'heavy-crescent-slash',blade:'sword-slash-arc',spear:'sword-slash-arc',dagger:'double-x-slash',chain:'double-x-slash',ranged:'hit-spark',focus:'hit-spark'};
 const spell=id=>SPELL[byId[id].el],swing=id=>SWING[byId[id].npc?{foot:'blade',pike:'spear',wall:'heavy',bolt:'ranged',skulk:'dagger',acol:'focus',serg:'blade',brute:'heavy'}[byId[id].job]||'blade':TYPE_OF[id]];
 // the effect an ultimate is built around: the fighter's own if they have one, or their element's
-const sigX=id=>{const own=SIGNATURE[id];return own?own.find(k=>!k.includes('charge')):spell(id)},chargeX=id=>(SIGNATURE[id]||[]).find(k=>k.includes('charge'))||'charge-up';
+const sigX=id=>KITFX[id]?.u||spell(id),chargeX=id=>KITFX[id]?.c||'charge-up',skillX=id=>KITFX[id]?.s;
+// the basic attack: the fighter's own, or the one for their weapon
+const JOBX={foot:'broadsword-and-buckler',pike:'spear-thrust',wall:'tower-shield-bash',bolt:'longbow-shot',skulk:'dual-blade-flurry',acol:'staff-cast',serg:'katana-slash',brute:'hammer-smash-steam'},TYPEX={heavy:'greatsword-cleave',blade:'katana-slash',spear:'spear-thrust',dagger:'dual-blade-flurry',chain:'chain-flail-crack',ranged:'longbow-shot',focus:'staff-cast'};
+const basicX=id=>KITFX[id]?.b||(byId[id].npc?JOBX[byId[id].job]:TYPEX[TYPE_OF[id]])||'katana-slash';
 const TINTS=['sword-slash-arc','heavy-crescent-slash','double-x-slash','hit-spark','charge-up','battle-aura-gold','buff-power-up'];
 // seconds from the start until it lands
 const landX=(k,sp=1)=>XF[k]?(XF[k].hits[0]??XF[k].peak)/XF[k].fps/sp:0;

@@ -170,7 +170,7 @@ Rules are in `life.js`. A fight costs `COST_ST` (5), taken by `payIn()` when it 
 All fighters are cut from generated sheets by `tools/sheets/grid.py`, and the five armies by `grunts.py` (run it for a whole army at a time), into 8 x 8 frames of 256 x 192, feet at 105,173. See [docs/SPRITE-SHEETS.md](docs/SPRITE-SHEETS.md). Their ids are in `HI` in `sprite.js`. The owner rejected sprites warped from portraits. `tools/sheets/sheets.py` is the older two-pose version, kept for reference.
 
 ## Pixel effects
-`python tools/effects/effects.py <Veilforge-Attacks folder>` copies the sheets to `art/effects/` and packs them. `V.x(key, x, y, size)` plays one, with its anchor on x,y. `sigX(id)` gives the effect an ultimate is built around: the fighter's own, or their element's. A signature effect belongs to the fighter in its `character_id` and nobody else; a test checks it. Use `landX` or the `hits` list to line up shakes and damage with the frames.
+`python tools/effects/effects.py <Veilforge-Attacks folder>` copies the sheets to `art/effects/` and packs them, one file for each fighter. `KITFX[id]` holds a fighter's own keys: b basic attack, s skill, u ultimate, c charge-up. `V.x(key, x, y, size)` plays one with its anchor on x,y; `F.launch(key, attacker, target, seconds, feet)` times one to land on the tap. `basicX`, `skillX`, `sigX` and `chargeX` fall back to the weapon or the element.
 
 ## Painted art
 `python tools/portraits/women.py` makes the sword women from `art/women/`, or from `art/portraits/<id>.jpg` once a bigger painting exists.
