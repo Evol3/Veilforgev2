@@ -52,7 +52,7 @@ def alpha_bbox(a, thr=16):
     return (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1) if len(xs) else None
 
 def battle_entry(cid):
-    fr = os.path.join(REVAMP, cid, 'frames')
+    fr = os.path.join(char_dir(cid), 'frames')
     files = sorted(glob.glob(os.path.join(fr, '*.png')))
     idle = [f for f in files if os.path.basename(f).startswith('idle')] or files[:1]
     a0 = np.asarray(Image.open(idle[0]).convert('RGBA'))[..., 3]
@@ -74,11 +74,13 @@ def battle_entry(cid):
             'feet_gap_px': H - bb[3], 'content_h': bb[3] - bb[1], 'core_w': round(core, 1),
             'face_px': None}
 
-def battle_layout(Wv, Hv, content_h_ref, core_ratio):
+def battle_layout(Vw, Hv, content_h_ref, core_ratio):
+    # stage box measured in the live build (Playwright, 2026-12-17): mx-3 => x 12, width = viewport - 24; h-[48dvh]
+    Wv = Vw - 24
     Hs = round(0.48 * Hv, 1)                     # stage = 48dvh
     m = 8 if Wv >= 375 else 6; gc = 24 if Wv >= 375 else 20
     S = (Wv - 2 * m - gc) / 2; c = S / 5
-    front_y = round(Hs * 0.78, 1); back_y = round(front_y - 0.07 * Hs, 1)
+    front_y = round(Hs * 0.78, 1); back_y = round(front_y - 0.11 * Hs, 1)  # ground line = bottom-[22%]; back row 11% higher
     # figure height: 40% of the stage, capped so same-row neighbours (2 columns apart) keep >= 6 px between torsos
     fig_front = round(min(0.40 * Hs, (2 * c - 6) / core_ratio), 1); fig_back = round(0.9 * fig_front, 1)
     scale = round(fig_front / content_h_ref, 4)
@@ -96,7 +98,7 @@ def battle_layout(Wv, Hv, content_h_ref, core_ratio):
                 'sprite_scale': scale if row == 'front' else round(scale * 0.9, 4),
                 'z': 20 if row == 'front' else 10})
     core_px = round(core_ratio * fig_front, 1)
-    return {'stage': [Wv, Hs], 'margin': m, 'centre_gap': gc, 'side_width': round(S, 2), 'column_width': round(c, 2),
+    return {'viewport': [Vw, Hv], 'stage': [Wv, Hs], 'stage_origin_in_viewport': [12, 'below header'], 'margin': m, 'centre_gap': gc, 'side_width': round(S, 2), 'column_width': round(c, 2),
             'front_feet_y': front_y, 'back_feet_y': back_y, 'figure_h_front': fig_front, 'figure_h_back': fig_back,
             'sprite_scale_front': scale, 'median_core_w_px': core_px, 'same_row_pitch': round(2 * c, 2),
             'same_row_clearance_px': round(2 * c - core_px, 1), 'allies': allies, 'enemies': enemies}
@@ -105,7 +107,7 @@ def main():
     faces = load_json(os.path.join(PRES, 'framing', 'faces.json'))
     pads = {i['id']: i for i in (load_json(os.path.join(PRES, 'assets', 'portraits', 'portraits.json'), {'items': []})['items'])}
     out = {'schema': 'veilforge.framing/1', 'generated': datetime.date.today().isoformat(), 'generated_by': 'art/presentation/tools/framing.py',
-           'spec': 'art/presentation/framing/FRAMING_SPEC.md', 'screens': {}, 'battle': {}, 'characters': {}, 'revamp': {}}
+           'spec': 'art/presentation/framing/FRAMING_SPEC.md', 'snapshot_note': 'revamp block = snapshot of cast-revamp/ + variety-sprites/ at generation time; re-run faces.py then framing.py when folders change', 'screens': {}, 'battle': {}, 'characters': {}, 'revamp': {}}
     for k, v in PORTRAIT_SCREENS.items():
         out['screens'][k] = dict(v, anchor='eye line', source='portrait jpg')
     out['screens']['vn_stage'] = {'stage': 'full screen 390x844 / 360x640', 'anchor': 'feet (animation JSON pivot)', 'figure_h': '0.62 of viewport height', 'feet_y': '0.94 of viewport height (behind the dialogue box)', 'eye_line_max_y': 0.34, 'positions_x': {'left': 0.27, 'centre': 0.5, 'right': 0.73}, 'max_on_stage': 3, 'speaker_z': 'speaker above listeners; listeners dim to 70% brightness'}
@@ -116,6 +118,15 @@ def main():
         e = battle_entry(cid)
         pf = faces['pixel'].get(cid, {})
         e['pixel_png_face'] = pf.get('face'); e['pixel_png_size'] = pf.get('size')
+        e['source_dir'] = rel(char_dir(cid)); e['live_unit'] = cid in LIVE_IDS
+        fx = os.path.join(PRES, 'assets', 'sprite-fixes', cid)
+        if os.path.isdir(fx):
+            e['fixed_copies'] = sorted(rel(os.path.join(dp, f)) for dp, _, fs in os.walk(fx) for f in fs if f.endswith('.png'))
+        aj = os.path.join(PRES, 'animations', cid, f'{cid}-story.json')
+        if os.path.exists(aj):
+            j = load_json(aj)
+            e['story'] = {'anim': rel(aj), 'frame': [j['frame_size']['w'], j['frame_size']['h']], 'pivot': [j['pivot']['x'], j['pivot']['y']],
+                          'eye_line_y': j['eye_line_y'], 'dialogue_bust': j['dialogue_bust'], 'effects': j['effects']}
         out['revamp'][cid] = e
     ch = [e['content_h'] for e in out['revamp'].values()]
     cr = [e['core_w'] / e['content_h'] for e in out['revamp'].values()]
@@ -136,7 +147,7 @@ def main():
         rv = out['revamp'].get(cid)
         if rv:
             sc = out['battle']['layouts']['390x844']['sprite_scale_front']
-            c['battle'] = {'frames_dir': rel(os.path.join(REVAMP, cid, 'frames')), 'pivot_px': rv['pivot_px'], 'scale_390': sc,
+            c['battle'] = {'frames_dir': rel(os.path.join(char_dir(cid), 'frames')), 'pivot_px': rv['pivot_px'], 'scale_390': sc,
                            'scale_360': out['battle']['layouts']['360x640']['sprite_scale_front'],
                            'offset_px': [round(rv['frame'][0] / 2 - rv['pivot_px'][0], 1), 0],
                            'note': 'offset = shift that puts the feet on the slot centre when the frame is centred'}

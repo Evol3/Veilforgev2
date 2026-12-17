@@ -5,7 +5,7 @@ packs them into one sprite sheet PNG + one JSON (schema veilforge.anim/1) and re
 Usage (from repo root):
   python art/presentation/tools/animate.py --ids nyxara            # one character
   python art/presentation/tools/animate.py --live                  # the 19 live characters
-  python art/presentation/tools/animate.py --revamp                # every cast-revamp folder that has pixel.png
+  python art/presentation/tools/animate.py --all                   # every cast-revamp + variety-sprites character (44 on 2026-12-17)
 Options: --height 384 (content height in px), --full-colour (32-bit PNG instead of the default 256-colour one)
 
 Motion is procedural and honest about its limits:
@@ -135,8 +135,8 @@ def tint(im, rgb, k):
     return Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
 
 # ---------- build ----------
-def build(cid, Hc=384, quantize=False, verbose=True):
-    src_p = os.path.join(REVAMP, cid, 'pixel.png')
+def build(cid, Hc=384, quantize=True, verbose=True, auto_features=False):
+    src_p = fixed_or_source(cid, 'pixel.png')
     if not os.path.exists(src_p):
         raise SystemExit(f'{cid}: no {rel(src_p)}')
     faces = load_json(os.path.join(PRES, 'framing', 'faces.json'), {}).get('pixel', {})
@@ -156,6 +156,8 @@ def build(cid, Hc=384, quantize=False, verbose=True):
         if ovr.get('mouth'):
             m = ovr['mouth']; mouth = (fx + m[0] / 10 * fw, fy + m[1] / 10 * fh, m[2] / 10 * fw)
         feat_src, why = 'manual', ovr.get('why')
+    elif face and not auto_features:
+        why = 'no manual eye/mouth marks yet: breathing, bob and emotes only (add an entry to tools/feature_overrides.json, or try --auto-features and check the contact sheet)'
     elif face:
         f = find_features(src, face)
         if f['confidence'] == 'auto-pair':
@@ -258,6 +260,8 @@ def build(cid, Hc=384, quantize=False, verbose=True):
         bcx = padx + (fx + fw / 2 - bx0) * s; bw = 3.2 * fw * s; bh = 3.4 * fh * s
         bty = padt + (fy - 0.9 * fh - by0) * s
         bust = {'x': int(round(max(0, bcx - bw / 2))), 'y': int(round(max(0, bty))), 'w': int(round(min(bw, FW))), 'h': int(round(bh))}
+    else:  # no face box: top 38% of the figure, full frame width
+        bust = {'x': 0, 'y': padt, 'w': FW, 'h': int(round(0.38 * Hc)), 'guess': True}
     js_ = {
         'schema': 'veilforge.anim/1', 'character': cid, 'image': os.path.basename(png),
         'frame_size': {'w': FW, 'h': FH}, 'sheet_size': {'w': sheet.width, 'h': sheet.height},
@@ -271,14 +275,14 @@ def build(cid, Hc=384, quantize=False, verbose=True):
     }
     save_json(os.path.join(od, f'{cid}-story.json'), js_)
     # preview GIF (dark bg, every animation once, idle twice) + contact sheet
-    order = ['idle', 'idle', 'blink', 'idle', 'talk', 'talk', 'emote_happy', 'emote_surprised', 'emote_angry', 'exit', 'enter', 'idle']
+    order = ['idle', 'blink', 'idle', 'talk', 'talk', 'emote_happy', 'emote_surprised', 'emote_angry', 'exit', 'enter', 'idle']
     gif, dur = [], []
     for name in order:
         if name not in anims: continue
         for fr in anims[name]['frames']:
             bg = Image.new('RGBA', (FW, FH), (26, 24, 32, 255)); bg.alpha_composite(fr)
             ImageDraw.Draw(bg).text((6, 6), name, fill=(230, 200, 110, 255))
-            gif.append(bg.convert('RGB').resize((FW // 2, FH // 2), Image.LANCZOS))
+            gif.append(bg.convert('RGB').resize((int(FW * 0.42), int(FH * 0.42)), Image.LANCZOS))
             dur.append(int(1000 / anims[name]['fps']))
     pal = [g.quantize(128, method=Image.Quantize.MEDIANCUT) for g in gif]
     pal[0].save(os.path.join(od, f'{cid}-preview.gif'), save_all=True, append_images=pal[1:], duration=dur, loop=0, disposal=2)
@@ -296,12 +300,13 @@ def build(cid, Hc=384, quantize=False, verbose=True):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--ids'); ap.add_argument('--live', action='store_true'); ap.add_argument('--revamp', action='store_true')
+    ap.add_argument('--ids'); ap.add_argument('--live', action='store_true'); ap.add_argument('--revamp', '--all', dest='revamp', action='store_true', help='every character in cast-revamp/ and variety-sprites/')
+    ap.add_argument('--auto-features', action='store_true', help='use the heuristic eye/mouth finder for characters without manual marks (check the contact sheet!)')
     ap.add_argument('--height', type=int, default=384); ap.add_argument('--full-colour', dest='quantize', action='store_false', help='keep 32-bit PNG (default is 256-colour, visually identical, ~4x smaller)')
     a = ap.parse_args()
     ids = a.ids.split(',') if a.ids else (LIVE_IDS if a.live else (revamp_ids() if a.revamp else []))
     for cid in ids:
-        build(cid, a.height, a.quantize)
+        build(cid, a.height, a.quantize, auto_features=a.auto_features)
 
 if __name__ == '__main__':
     main()

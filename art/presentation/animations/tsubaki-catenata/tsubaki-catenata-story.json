@@ -1,0 +1,427 @@
+{
+ "schema": "veilforge.anim/1",
+ "character": "tsubaki-catenata",
+ "image": "tsubaki-catenata-story.png",
+ "frame_size": {
+  "w": 290,
+  "h": 426
+ },
+ "sheet_size": {
+  "w": 2900,
+  "h": 2982
+ },
+ "pivot": {
+  "x": 166.5,
+  "y": 422,
+  "what": "feet on the ground, frame px"
+ },
+ "eye_line_y": null,
+ "dialogue_bust": {
+  "x": 0,
+  "y": 38,
+  "w": 290,
+  "h": 146,
+  "guess": true
+ },
+ "content_height": 384,
+ "scale_from_source": 0.3429,
+ "facing": "as drawn; mirror with scaleX(-1) around pivot.x",
+ "effects": {
+  "breathing": true,
+  "blink": false,
+  "mouth_flap": false,
+  "feature_marks": "none",
+  "limits": null
+ },
+ "source": "art/character-designs/variety-sprites/tsubaki-catenata/pixel.png",
+ "animations": {
+  "idle": {
+   "fps": 6,
+   "loop": true,
+   "frames": [
+    {
+     "x": 0,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 290,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 580,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 870,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1160,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1450,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1740,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2030,
+     "y": 0,
+     "w": 290,
+     "h": 426
+    }
+   ],
+   "note": "one breath cycle; play blink every 2-5 s on frame 0"
+  },
+  "talk": {
+   "fps": 10,
+   "loop": true,
+   "frames": [
+    {
+     "x": 0,
+     "y": 426,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 290,
+     "y": 426,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 580,
+     "y": 426,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 870,
+     "y": 426,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1160,
+     "y": 426,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1450,
+     "y": 426,
+     "w": 290,
+     "h": 426
+    }
+   ],
+   "note": "bob only (no mouth mark)"
+  },
+  "emote_happy": {
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    {
+     "x": 0,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 290,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 580,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 870,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1160,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1450,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1740,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2030,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2320,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2610,
+     "y": 852,
+     "w": 290,
+     "h": 426
+    }
+   ],
+   "note": "two hops with squash on landing"
+  },
+  "emote_surprised": {
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    {
+     "x": 0,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 290,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 580,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 870,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1160,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1450,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1740,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2030,
+     "y": 1278,
+     "w": 290,
+     "h": 426
+    }
+   ],
+   "note": "flinch up and settle"
+  },
+  "emote_angry": {
+   "fps": 16,
+   "loop": false,
+   "frames": [
+    {
+     "x": 0,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 290,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 580,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 870,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1160,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1450,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1740,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2030,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2320,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 2610,
+     "y": 1704,
+     "w": 290,
+     "h": 426
+    }
+   ],
+   "note": "lean in + decaying shake + brief red flush"
+  },
+  "enter": {
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    {
+     "x": 0,
+     "y": 2130,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 290,
+     "y": 2130,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 580,
+     "y": 2130,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 870,
+     "y": 2130,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1160,
+     "y": 2130,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1450,
+     "y": 2130,
+     "w": 290,
+     "h": 426
+    }
+   ],
+   "tween": {
+    "from_x": -0.3,
+    "to_x": 0,
+    "units": "stage width",
+    "duration_ms": 500,
+    "ease": "easeOutCubic"
+   },
+   "note": "fade + step in; slide on stage with the tween"
+  },
+  "exit": {
+   "fps": 12,
+   "loop": false,
+   "frames": [
+    {
+     "x": 0,
+     "y": 2556,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 290,
+     "y": 2556,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 580,
+     "y": 2556,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 870,
+     "y": 2556,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1160,
+     "y": 2556,
+     "w": 290,
+     "h": 426
+    },
+    {
+     "x": 1450,
+     "y": 2556,
+     "w": 290,
+     "h": 426
+    }
+   ],
+   "tween": {
+    "from_x": 0,
+    "to_x": 0.3,
+    "units": "stage width",
+    "duration_ms": 500,
+    "ease": "easeInCubic"
+   },
+   "note": "fade + step out"
+  }
+ },
+ "generated_by": "art/presentation/tools/animate.py"
+}

@@ -11,19 +11,19 @@
   "h": 3408
  },
  "pivot": {
-  "x": 152.6,
+  "x": 150.8,
   "y": 422,
   "what": "feet on the ground, frame px"
  },
- "eye_line_y": 93.4,
+ "eye_line_y": 92.8,
  "dialogue_bust": {
-  "x": 89,
-  "y": 40,
-  "w": 128,
-  "h": 135
+  "x": 86,
+  "y": 36,
+  "w": 134,
+  "h": 142
  },
  "content_height": 384,
- "scale_from_source": 0.3377,
+ "scale_from_source": 0.3365,
  "facing": "as drawn; mirror with scaleX(-1) around pivot.x",
  "effects": {
   "breathing": true,

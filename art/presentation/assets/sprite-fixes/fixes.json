@@ -1,0 +1,67 @@
+{
+ "_note": "Presentation copies only; originals in art/character-designs/ untouched. Use these files instead of the originals for the listed frames.",
+ "items": [
+  {
+   "id": "shirase-kuren",
+   "glitch": "idle-1 has no odachi (the AUDIT note says hurt frames; on the pushed sheet both hurt frames hold it and idle-1 is the one missing it)",
+   "fix": "odachi band (curved polyline +-4.5 px, hilt to tip) copied from idle-2, aligned by body offset 2,2; her hand over the grip comes with it",
+   "files": [
+    "art/presentation/assets/sprite-fixes/shirase-kuren/frames/idle-1.png"
+   ],
+   "status": "fixed (approximate)",
+   "redraw": false,
+   "limits": "her idle-1 hands sit lower than in idle-2, so the grip is beside her hand rather than exactly in it; reads fine at battle size",
+   "preview": "art/presentation/previews/glitch-shirase-kuren.png"
+  },
+  {
+   "id": "himari-rosa",
+   "glitch": "idle-1..4: greatsword stands beside her, bobs on its own and has a gap to her hand, so it floats",
+   "fix": "sword (from idle-1) erased and re-placed at one fixed spot in all idle frames: tip on the feet line, guard against her hand (x 173, y 34), drawn behind the hand",
+   "files": [
+    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-1.png",
+    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-2.png",
+    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-3.png",
+    "art/presentation/assets/sprite-fixes/himari-rosa/frames/idle-4.png"
+   ],
+   "status": "fixed",
+   "redraw": false,
+   "preview": "art/presentation/previews/glitch-himari-rosa.png"
+  },
+  {
+   "id": "rin-campana",
+   "glitch": "pixel.png staff ring has no bell (sheet frames have it)",
+   "fix": "bell copied from frames/idle-1, scaled x4.23 (nearest, stays crisp) to the pixel.png ring and centred in it, drawn behind the ring",
+   "files": [
+    "art/presentation/assets/sprite-fixes/rin-campana/pixel.png"
+   ],
+   "status": "fixed (stopgap)",
+   "redraw": true,
+   "limits": "the bell is upscaled from the 298x201 frame, so its pixels are ~4x chunkier than the rest of pixel.png; fine at story size, redraw for close-ups",
+   "preview": "art/presentation/previews/glitch-rin-campana.png"
+  },
+  {
+   "id": "gin-nekomata",
+   "glitch": "idle (and walk/hurt) frames show no cleaver; only attack-1..3 have it",
+   "fix": "cleaver lifted from attack-1, grip rebuilt where her hand covered it, planted tip-down beside her right side, feet-aligned, in idle-1..4",
+   "files": [
+    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-1.png",
+    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-2.png",
+    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-3.png",
+    "art/presentation/assets/sprite-fixes/gin-nekomata/frames/idle-4.png"
+   ],
+   "status": "stopgap",
+   "redraw": true,
+   "limits": "she does not hold it (her idle hands are open claws), so this is a \"rests planted beside her\" pose, not the intended hold. Walk/hurt still have no cleaver. Ask for an idle/walk redraw with the cleaver held.",
+   "preview": "art/presentation/previews/glitch-gin-nekomata.png"
+  },
+  {
+   "id": "shizuku-rei",
+   "glitch": "hurt-1 shows neither ice sword (hurt-2 and idle hold them); attack-2 also shows only ice FX",
+   "fix": "none: no frame has her arms in the hurt-1 pose, so a composited blade would float or cut through the arm",
+   "files": [],
+   "status": "not fixed - redraw",
+   "redraw": true,
+   "preview": "art/presentation/previews/glitch-shizuku-rei.png"
+  }
+ ]
+}

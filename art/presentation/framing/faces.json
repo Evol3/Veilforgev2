@@ -752,6 +752,117 @@
     80
    ],
    "source": "manual"
+  },
+  "hiiro-favilla": {
+   "file": "art/character-designs/variety-sprites/hiiro-favilla/pixel.png",
+   "size": [
+    764,
+    1116
+   ],
+   "face": [
+    321,
+    63,
+    127,
+    127
+   ],
+   "source": "detector"
+  },
+  "inaho-dorada": {
+   "file": "art/character-designs/variety-sprites/inaho-dorada/pixel.png",
+   "size": [
+    652,
+    1102
+   ],
+   "face": [
+    222,
+    64,
+    130,
+    130
+   ],
+   "source": "detector"
+  },
+  "raika-de-ventisca": {
+   "file": "art/character-designs/variety-sprites/raika-de-ventisca/pixel.png",
+   "size": [
+    748,
+    1137
+   ],
+   "face": [
+    322,
+    117,
+    108,
+    108
+   ],
+   "source": "detector"
+  },
+  "rin-campana": {
+   "file": "art/presentation/assets/sprite-fixes/rin-campana/pixel.png",
+   "size": [
+    678,
+    1124
+   ],
+   "face": [
+    254,
+    93,
+    123,
+    123
+   ],
+   "source": "detector"
+  },
+  "ruri-caelestis": {
+   "file": "art/character-designs/variety-sprites/ruri-caelestis/pixel.png",
+   "size": [
+    658,
+    1131
+   ],
+   "face": null,
+   "source": "none"
+  },
+  "saeka-de-colmillo": {
+   "file": "art/character-designs/variety-sprites/saeka-de-colmillo/pixel.png",
+   "size": [
+    712,
+    1135
+   ],
+   "face": [
+    246,
+    105,
+    109,
+    109
+   ],
+   "source": "detector"
+  },
+  "tamao-zarpa": {
+   "file": "art/character-designs/variety-sprites/tamao-zarpa/pixel.png",
+   "size": [
+    691,
+    1135
+   ],
+   "face": [
+    299,
+    119,
+    132,
+    132
+   ],
+   "source": "detector"
+  },
+  "tsubaki-catenata": {
+   "file": "art/character-designs/variety-sprites/tsubaki-catenata/pixel.png",
+   "size": [
+    689,
+    1120
+   ],
+   "face": null,
+   "source": "none"
+  },
+  "wakaba-espina": {
+   "file": "art/character-designs/variety-sprites/wakaba-espina/pixel.png",
+   "size": [
+    703,
+    1116
+   ],
+   "face": null,
+   "source": "none"
   }
  }
 }

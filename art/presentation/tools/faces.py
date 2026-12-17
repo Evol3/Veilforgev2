@@ -32,7 +32,7 @@ def main():
         out['portraits'][cid] = {'file': rel(p), 'size': [rgb.shape[1], rgb.shape[0]], 'face': box, 'source': src}
     for cid in revamp_ids():
         if want and cid not in want: continue
-        p = os.path.join(REVAMP, cid, 'pixel.png')
+        p = fixed_or_source(cid, 'pixel.png')
         im = Image.open(p).convert('RGBA')
         bg = Image.new('RGBA', im.size, (200, 200, 200, 255)); bg.alpha_composite(im)
         if cid in ov.get('pixel', {}):
