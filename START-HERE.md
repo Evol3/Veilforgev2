@@ -51,3 +51,5 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Forge FX | Improved effects, batch 3 | `Veilforge-Attacks` | Not yet |
 | 17 Dec | Kasting | Names and code-id map | `docs/casting/code-id-map.md` | |
 | 17 Dec | Kasting | Sprite briefs batch 02 | `docs/casting/sprite-briefs/batch-02.md` | |
+
+**Open request for Claude (from Motion):** [#9 veilforge-game: align 12 elements with tracker + Gin cleaver / Sumire scythe](https://github.com/Evol3/Veilforgev2/issues/9)
