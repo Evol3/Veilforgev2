@@ -1,0 +1,24 @@
+import {createRequire} from 'module';import {open} from './open.mjs';
+// real touch events, as a phone sends them
+const{b,p,errs,adv,shot}=await open(844,390),V=(f,a)=>p.evaluate(f,a),c=await p.context().newCDPSession(p);await c.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});await c.send('Emulation.setEmulatedMedia',{features:[{name:'hover',value:'none'},{name:'pointer',value:'coarse'}]});
+const T=(type,x,y)=>c.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]}),mid=s=>V(s=>{const r=document.querySelector(s).getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]},s),ok=(n,v,x='')=>console.log(v?'ok  ':'FAIL',n,x);
+const swipe=async(a,z,hold=0,n=10)=>{await T('touchStart',...a);if(hold)await p.waitForTimeout(hold);for(let i=1;i<=n;i++){await T('touchMove',a[0]+(z[0]-a[0])*i/n,a[1]+(z[1]-a[1])*i/n);await p.waitForTimeout(12)}await T('touchEnd');await p.waitForTimeout(180)},tap=async a=>{await T('touchStart',...a);await p.waitForTimeout(40);await T('touchEnd');await p.waitForTimeout(150)};
+await V(()=>{window.L=[];for(const k of['pointercancel','pointerdown','pointerup'])addEventListener(k,e=>L.push(k+':'+e.pointerType),true);const s=__vf.S;for(const u of __vf.UNITS)s.units[u.id]={lv:18,xp:0,star:1,n:1};s.squad=['kael','jin','seraphine','puck'];s.story={at:60,seen:60,pick:{}};s.name={g:'Ana',f:'H'};s.cleared=15;__vf.S=s;__vf.Office.q=[];__vf.Office.box=null;document.getElementById('modal').hidden=true;__vf.UI.go('party')});await adv(1);await p.waitForTimeout(500);await adv(.4);
+const q=()=>V(()=>__vf.S.squad.join()),free=n=>V(n=>[...document.querySelectorAll('.pc:not(.in)')][n].dataset.v,n);
+let f=await free(0);await swipe(await mid(`.pc[data-v=${f}]`),await mid('.slot[data-slot="4"] s'));ok('touch: bench to empty place',(await q()).endsWith(f),await q());
+for(const[i,n]of[[0,1],[2,2],[4,3]]){f=await free(n);const a=await mid(`.pc[data-v=${f}]`),z=await mid(`.slot[data-slot="${i}"]`);await swipe(a,z);ok(`touch: bench (${a.map(Math.round)}) to place ${i} (${z.map(Math.round)})`,(await q()).split(',')[i]===f,await q())}
+console.log('tab',await V(()=>__vf.UI.tab+' '+document.body.dataset.m+' '+!document.getElementById('modal').hidden));const s0=await V(()=>document.querySelector('.sx').scrollLeft);const a=await mid('.pc:not(.in)');await swipe(a,[a[0]-200,a[1]-6]);ok('touch: sideways scrolls the row',await V(()=>document.querySelector('.sx').scrollLeft)>s0+100);
+await swipe(await mid('.slot[data-slot="0"]'),await mid('.slot[data-slot="3"]'));ok('touch: swap',1,await q());
+await tap(await mid('.slot[data-slot="1"]'));ok('touch: a tap selects',await V(()=>__vf.Party.sel===1));await V(()=>{__vf.Party.sel=null});
+// battle
+await V(()=>__vf.UI.battle('8'));await p.waitForFunction(()=>__vf.F.on);const turn=async()=>{for(let i=0;i<500&&!await V(()=>!!__vf.F.pick);i++)await adv(.1);await adv(.2)};await turn();
+for(let r=0;r<3;r++){const k=await V(()=>{const l=__vf.F.b.side(1);return l.find(u=>u.k!==__vf.F.target)?.k||l[0].k});await swipe(await mid('#acts .hc[data-act=strike]'),await mid(`#tg [data-t=${k}]`));ok('touch: card onto enemy '+k,await V(k=>__vf.F.target===k&&!__vf.F.pick,k));await turn()}
+const h=await mid('#acts .hc[data-act=strike]');await T('touchStart',...h);await p.waitForTimeout(600);await T('touchEnd');await p.waitForTimeout(250);ok('touch: hold opens and stays open, card not played',await V(()=>!document.getElementById('modal').hidden&&!!__vf.F.pick));await V(()=>__vf.ACT.shut());
+// wobbly thumb while holding
+await T('touchStart',...h);for(let i=0;i<12;i++){await T('touchMove',h[0]+(i%3)*3,h[1]+(i%2)*4);await p.waitForTimeout(50)}await T('touchEnd');await p.waitForTimeout(200);ok('touch: a shaky hold still opens',await V(()=>!document.getElementById('modal').hidden));await V(()=>__vf.ACT.shut());
+// play by tap still works
+await tap(h);ok('touch: tap plays the card',await V(()=>!__vf.F.pick));console.log('cancels',(await V(()=>L)).filter(x=>/cancel/.test(x)).length,'errors',errs);await V(()=>__vf.F.stop());
+// holds elsewhere
+const holds=[['roster','.un .unit'],['shop','.sh .unit'],['party','.slot[data-slot="0"]']];for(const[t,s]of holds){await V(t=>{__vf.S={...__vf.S,units:Object.fromEntries(Object.entries(__vf.S.units).slice(0,20))};__vf.UI.go(t)},t);await adv(.8);await p.waitForTimeout(300);if(!await V(s=>!!document.querySelector(s),s)){console.log('--  no',s);continue}const m=await mid(s);await T('touchStart',...m);await p.waitForTimeout(600);await T('touchEnd');await p.waitForTimeout(200);ok('hold on '+t,await V(()=>!document.getElementById('modal').hidden));await V(()=>__vf.ACT.shut())}
+await V(()=>{__vf.UI.go('roster');__vf.ACT.det('kael');__vf.ACT.dv('ca')});await adv(.8);console.log('ability card markup:',await V(()=>[...new Set([...document.querySelectorAll('#page button')].map(e=>e.className+'|'+(e.dataset.a||'')))].join('  ')));await shot('d-cards');
+await b.close()

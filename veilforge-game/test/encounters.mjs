@@ -8,7 +8,7 @@ const measure=(sq,lv,foes,opts,n=36)=>{let w=0,r=0,hurt=0;for(let k=0;k<n;k++){c
 const goal=(kind,p)=>kind==='first'?[3,.16,1]:kind==='boss'?[6+p*2.5,.5+p*.3,.9]:[3.2+p*1.8,.16+p*.16,.98];
 // the sixteen battles are where a squad is tested, so they ask for more than the story does
 const SQ2=['pell','toma','brine','rook','mira'];
-const ask=(kind,p)=>kind==='first'?[3,.2,1]:kind==='boss'?[6.5+p*1.5,1+p*.35,.7]:[4.5+p*1.5,.5+p*.5,.84];
+const ask=(kind,p)=>kind==='first'?[3,.2,1]:kind==='boss'?[7.5+p*1.5,1.15+p*.35,.7]:[5.6+p*1.6,.75+p*.4,.84];
 const tune=(sq,lv,foes,opts,g)=>{let hp=opts.hp||1,atk=1,m,low=false;const fixed=opts.rounds;for(let i=0;i<18;i++){m=measure(sq,lv,foes,{...opts,hp,atk});if(!fixed)hp*=Math.max(.6,Math.min(1.6,(g[0]/m.rounds)**1.1));if(m.win<g[2]){atk*=.9;hp*=.97}else if(!low)atk*=Math.max(.7,Math.min(1.35,(g[1]/Math.max(.01,m.hurt))**.5));low||=i>5&&m.win<g[2];hp=Math.max(.25,Math.min(6,hp));atk=Math.max(.3,Math.min(7,atk))}return[+hp.toFixed(2),+atk.toFixed(2)]};
 const out={story:{},stage:[]},line=(a,lv,m)=>console.log(a.padEnd(26),'Lv',String(lv).padEnd(3),'win',String(Math.round(m.win*100)).padStart(3)+'%','rounds',m.rounds.toFixed(1).padStart(4),'damage taken',Math.round(m.hurt*100)+'%');
 const u={lv:1,xp:0},N=SCENES.filter(s=>!s.read).length;let k=0;for(const s of SCENES){if(s.read){Object.assign(u,addXp(u,s.xp));continue}const id=s.ch+'-'+(s.j+1),sq=s.i<3?['aoi']:SQ,g=goal(!k?'first':s.boss?'boss':'plain',k/(N-1)),t=show?[s.opts.hp,s.opts.atk]:tune(sq,u.lv,s.foes,{...s.opts,atk:1},g);out.story[id]=t;line((s.boss?'* ':'  ')+id,u.lv,measure(sq,u.lv,s.foes,{...s.opts,hp:t[0],atk:t[1]},60));Object.assign(u,addXp(u,s.xp));k++}

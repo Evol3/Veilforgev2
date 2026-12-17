@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.21.0 |
+| Version | 0.21.1 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,17 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.21.1, 17 December 2026, Claude: second look at the tester's list
+
+Found by testing with real touch events, a careless robot and every battle layout.
+- **Strategy:** random cards at random enemies still won almost everything. New `BLOW`: an armoured leader at full energy gathers power for a turn (`wind`), then their ultimate also takes 34% of everyone's full health. Break them first and it is lost. Perfect block takes a third of it, Guard halves it. `WARD` is 40%, also on story bosses from chapter 3. Battles are tuned to last 5 to 9 rounds.
+- **Touch:** a diagonal drag from the bench did nothing, because only a steep one counted. Now a card lifts as soon as the finger leaves the bench. A missed drag no longer changes screen.
+- **Overlap:** an enemy's effects sit at their feet, floating words stack, and the chain counter is under the round.
+- **Sound:** the Sound switch now silences music too. The swoosh on going back skips its slow start.
+- Ability cards explain themselves on a long press. The + on gems and stamina shows on every screen shape.
+
+New checks: `e2e/finger.mjs` (real touch), `e2e/plates.mjs` (60 fights at 3 shapes), `e2e/blow.mjs`.
 
 ### 0.21.0, 17 December 2026, Claude: a tester's list, all 17 points
 

@@ -1,13 +1,15 @@
 // Short sounds made on the spot, and the player for the recorded music.
 const MUSIC=.5;
 const A={ctx:null,on:true,music:true,
- unlock(){if(!this.ctx){try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();const c=this.ctx;this.out=c.createDynamicsCompressor();this.out.connect(c.destination);this.s=c.createGain();this.s.gain.value=.75;this.s.connect(this.out);this.m=c.createGain();this.m.gain.value=this.music?MUSIC:0;this.m.connect(this.out);const b=this.nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.turnOver()}catch(e){this.on=false;return}}if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{})},
+ unlock(){if(!this.ctx){try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();const c=this.ctx;this.out=c.createDynamicsCompressor();this.out.connect(c.destination);this.s=c.createGain();this.s.gain.value=.75;this.s.connect(this.out);this.m=c.createGain();this.m.gain.value=this.vol();this.m.connect(this.out);const b=this.nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.turnOver()}catch(e){this.on=false;return}}if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{})},
  o(f,f2,d,type='sine',g=.2,at=0,to){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(to||this.s);o.start(t);o.stop(t+d+.02)},
  n(d,f,g=.2,type='bandpass',at=0,f2,q=1,to){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,s=c.createBufferSource(),b=c.createBiquadFilter(),a=c.createGain();s.buffer=this.nb;s.loop=true;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b);b.connect(a);a.connect(to||this.s);s.start(t,Math.random()*.5);s.stop(t+d+.02)},
  tap(){this.o(620,820,.06,'triangle',.1)},no(){this.o(180,120,.14,'square',.06)},
  S(){const p=.92+Math.random()*.16;this.n(.12,2600*p,.3,'bandpass',0,900);this.o(190*p,60,.13,'triangle',.4)},
  A(){this.n(.3,900,.3,'lowpass',0,200);this.o(520,90,.28,'sawtooth',.12)},
  B(){this.o(130,32,.5,'sine',.75);this.n(.4,500,.45,'lowpass',0,80);this.n(.08,3000,.25)},
+ // the level of the music follows both switches: Sound and Music
+ vol(){return this.on&&this.music?MUSIC:0},
  whoosh(){this.n(.16,700,.14,'bandpass',0,2400,2)},
  clash(){[1800,2710,3650].forEach((f,i)=>this.o(f,f*.98,.5-i*.1,'triangle',.14));this.o(160,40,.35,'sine',.6);this.n(.12,5000,.3,'highpass')},
  perfect(){this.o(880,1760,.18,'sine',.2);this.o(1320,2640,.26,'sine',.12,.04);this.n(.35,5000,.08,'highpass')},

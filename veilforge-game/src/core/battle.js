@@ -19,7 +19,11 @@ import {synById,activeSyn,ACTIVE_CD} from './synergy.js';
 // Levels matter: for each level an enemy stands above a fighter, the fighter deals 5.5% less to it and takes 5.5% more from it, up to 13 levels. Being above an enemy gives nothing extra
 export const GAP=.055,GAP_MAX=13;
 // Armour: the strongest enemy of a hard fight takes 35% less until you Break it, so the winning element and the right moment matter more than raw power
-export const WARD=.35;
+export const WARD=.4;
+// The big blow: an armoured leader with full energy spends a turn gathering power, in plain sight. Their next ultimate then also takes this share of everyone's full health, so no squad is too strong to care.
+// Their Break bar recovers to 70% as they begin, so it takes the whole squad. Break them first and it is lost. A perfect block takes a third of it, Guard halves it, shields soak it up
+export const BLOW=.34;const BLOWB={perfect:.34,good:.66,none:1};
+const WIND={n:'Gathers power',on:'none',hits:0,m:0};
 // what a squad's chances look like, for the screens: its power and level against what a fight asks for
 export const threat=(mine,need,lv,foe)=>{const r=mine/need*(1-GAP*.7*Math.min(GAP_MAX,Math.max(0,foe-lv)));return r<.55?3:r<.85?2:r<1.25?1:0};
 // w is the weapon in hand: {id, lv}
@@ -35,7 +39,7 @@ const bite=type=>type==='strike'?1:type==='ult'?4:type[0]==='j'?6:2;
 export class Battle{
   // opts: hp multiplies enemy health, acts is enemy turns a round, rounds is a round limit, boss shrugs off stuns
   constructor(squad,foes,rng,opts={}){this.rng=rng;this.opts=opts;const avg=squad.reduce((x,u)=>x+u.lv,0)/(squad.length||1),bar=(id,lv)=>Math.round((BREAK[byId[id].rarity]+(opts.boss?BREAK_BOSS:0))*(1+.05*Math.max(0,lv-avg-2)));const mk=(id,lv,star,side,i,w,c)=>{const kit=kitWith(id,c);const s=statsOf(id,lv,star,w);if(side){s.hp=Math.round(s.hp*2.1*(opts.hp||1));s.atk=Math.round(s.atk*(opts.atk||1))}return{k:side?'e'+i:'p'+i,id,side,i,lv,...s,max:s.hp,en:side?0:20,...(side?{br:bar(id,lv),brMax:bar(id,lv),broken:0}:{}),kit,cds:kit.s.map(()=>0),st:{},sh:0,used:{},w,x:w?[{n:wById[w.id].name,...wById[w.id].trait}]:[]}};
-    this.all=[...squad.map((u,i)=>mk(u.id,u.lv,u.star,0,i,u.w,u.c)),...foes.map(([id,lv],i)=>mk(id,lv,0,1,i))];if(opts.ward){const l=this.all.filter(u=>u.side),q=x=>BREAK[byId[x.id].rarity]*100+x.lv;l.reduce((x,y)=>q(y)>q(x)?y:x).ward=1}this.round=0;this.queue=[];this.over=null;this.actor=null;this.chain=0;this.sp=SPARK_START;this.rushed=null;this.st={parry:0,breaks:0,perfect:0,turns:0,dmg:0};this.ev=[];
+    this.all=[...squad.map((u,i)=>mk(u.id,u.lv,u.star,0,i,u.w,u.c)),...foes.map(([id,lv],i)=>mk(id,lv,0,1,i))];if(opts.ward){const l=this.all.filter(u=>u.side),q=x=>BREAK[byId[x.id].rarity]*100+x.lv,m=l.reduce((x,y)=>q(y)>q(x)?y:x);m.ward=1;m.en=50}this.round=0;this.queue=[];this.over=null;this.actor=null;this.chain=0;this.sp=SPARK_START;this.rushed=null;this.st={parry:0,breaks:0,perfect:0,turns:0,dmg:0};this.ev=[];
     this.syn=activeSyn(squad.map(u=>u.id),opts.wild).map(y=>({...y,def:synById[y.id],mem:y.who.map(id=>this.all.find(u=>!u.side&&u.id===id).k),cd:0}));for(const y of this.syn)for(const k of y.mem)this.all.find(u=>u.k===k).x.push(y.def.p);
     for(const u of this.all)for(const p of this.pas(u,'start')){this.give(u,p);this.ev.push({t:'passive',k:u.k,n:p.n})}this.opening=this.ev;this.ev=[]}
   pas(u,on){return[...u.kit.p,...u.x].filter(p=>p.on===on)}
@@ -64,8 +68,8 @@ export class Battle{
   end(){if(!this.side(1).length)this.over='win';else if(!this.side(0).length)this.over='lose'}
   // c0, c1 are synergy actives. j0, j1 are joint ultimates
   partner(a,i){const y=this.syn[i];return y&&y.mem.includes(a.k)?y.mem.map(k=>this.all.find(u=>u.k===k)).find(u=>u!==a&&u.hp>0&&u.en>=100&&!u.st.mute):null}
-  move(a,t){const k=a.kit;if(t[0]==='c')return this.syn[+t[1]]?.def.a;if(t[0]==='j')return this.syn[+t[1]]?.def.j;return t==='strike'?{n:'Strike',on:'one',hits:1,m:1}:t==='ult'?k.u:k.s[+t[1]]}
-  can(a,t){if(t[0]==='c'){const y=this.syn[+t[1]];return!!y&&y.cd===0&&y.mem.includes(a.k)&&!a.st.mute&&y.mem.some(k=>k!==a.k&&this.all.find(u=>u.k===k).hp>0)}if(t[0]==='j')return a.en>=100&&!a.st.mute&&!!this.partner(a,+t[1]);return t==='strike'||(t==='ult'?a.en>=100:!!this.move(a,t)&&(a.side?a.cds[+t[1]]===0:this.sp>=cost(this.move(a,t))))&&!a.st.mute}
+  move(a,t){const k=a.kit;if(t==='wind')return WIND;if(t[0]==='c')return this.syn[+t[1]]?.def.a;if(t[0]==='j')return this.syn[+t[1]]?.def.j;return t==='strike'?{n:'Strike',on:'one',hits:1,m:1}:t==='ult'?k.u:k.s[+t[1]]}
+  can(a,t){if(t==='wind')return!!a.ward&&!a.wind&&a.en>=100&&!a.st.mute;if(t[0]==='c'){const y=this.syn[+t[1]];return!!y&&y.cd===0&&y.mem.includes(a.k)&&!a.st.mute&&y.mem.some(k=>k!==a.k&&this.all.find(u=>u.k===k).hp>0)}if(t[0]==='j')return a.en>=100&&!a.st.mute&&!!this.partner(a,+t[1]);return t==='strike'||(t==='ult'?a.en>=100:!!this.move(a,t)&&(a.side?a.cds[+t[1]]===0:this.sp>=cost(this.move(a,t))))&&!a.st.mute}
   role(u){return u.side?'':byId[u.id].role}
   spark(n){this.sp=Math.max(0,Math.min(SPARK_MAX,this.sp+n))}
   // charged allies who could use an ultimate right now
@@ -76,13 +80,14 @@ export class Battle{
     return{k:d.k,n,crit,e,block:r.s>0&&!r.real,down:d.hp<=0,took:r.real+r.s}}
   // timing is the tap on the ring. charge, 0 to 1, is how full the player pressed an ultimate
   act(type,target,timing='none',charge=null,who=null){const free=!!who&&!who.side&&(type==='ult'||type[0]==='j'),a=free?who:this.actor;if(!a||a.hp<=0||this.over||!free&&this.open.skip||!this.can(a,type))return null;this.rushed=null;const foes=this.side(1-a.side),t=foes.find(u=>u.k===target)||foes[0],o=this.move(a,type),big=type==='ult'||type[0]==='j',mate=type[0]==='j'?this.partner(a,+type[1]):null,q=big&&!a.side?.8+.45*(charge??.5):(a.side?BLOCK:HIT)[timing],hits=[];this.ev=[];if(!a.side&&o.m&&!big)this.chain=timing==='perfect'?this.chain+1:timing==='good'?this.chain:0;if(timing==='perfect'){this.st.perfect++;const w=a.side?t:a;w.en=Math.min(100,w.en+(a.side?15:5)+this.sum(w,'perfect','en'));if(!a.side&&a.used.quick!==this.round){const n=(this.pas(a,'quick').length?1:0)+(this.role(a)==='Skirmisher'?1:0);if(n){a.used.quick=this.round;this.spark(n)}}}this.st.turns++;
-    if(big){a.en=this.sum(a,'keep','en');if(mate)mate.en=this.sum(mate,'keep','en')}else a.en=Math.min(100,a.en+(a.side?type==='strike'?30:20:type==='strike'?18:24));if(type[0]==='c')this.syn[+type[1]].cd=ACTIVE_CD;if(type==='strike')for(const p of this.pas(a,'link'))for(const u of this.side(a.side))if(u!==a)u.en=Math.min(100,u.en+p.en);if(!a.side&&type==='strike')this.spark(1);if(type[0]==='s'&&type!=='strike'){if(a.side)a.cds[+type[1]]=o.cd;else{this.spark(-cost(o));if(this.role(a)==='Warden'){const w=this.side(0).sort((x,y)=>x.hp/x.max-y.hp/y.max)[0];this.heal(w,.06)}}}
+    if(type==='wind'){a.wind=1;a.en=100;a.br=Math.max(a.br,Math.ceil(a.brMax*.7))}else if(big){a.en=this.sum(a,'keep','en');if(mate)mate.en=this.sum(mate,'keep','en')}else a.en=Math.min(100,a.en+(a.side?type==='strike'?30:20:type==='strike'?18:24));if(type[0]==='c')this.syn[+type[1]].cd=ACTIVE_CD;if(type==='strike')for(const p of this.pas(a,'link'))for(const u of this.side(a.side))if(u!==a)u.en=Math.min(100,u.en+p.en);if(!a.side&&type==='strike')this.spark(1);if(type[0]==='s'&&type!=='strike'&&type!=='wind'){if(a.side)a.cds[+type[1]]=o.cd;else{this.spark(-cost(o));if(this.role(a)==='Warden'){const w=this.side(0).sort((x,y)=>x.hp/x.max-y.hp/y.max)[0];this.heal(w,.06)}}}
     if(o.m){if(o.on==='rand')for(let i=0;i<o.hits;i++){const l=this.side(1-a.side);if(l.length)hits.push(this.hit(a,l[Math.floor(this.rng()*l.length)],o.m*q,o.pierce))}
       else for(const f of o.on==='all'?foes:[t])for(let i=0;i<o.hits;i++)if(f.hp>0)hits.push(this.hit(a,f,o.m*q*(o.on==='one'&&this.role(a)==='Duelist'?1.2:1)*(mate?(1+mate.atk/a.atk)/2:1)*(big&&o.on==='all'&&foes.length===1?1.35:1),o.pierce));
       for(const k of new Set(hits.map(h=>h.k)))for(const[s,n,c]of o.fx||[])if(this.rng()<c)this.add(this.all.find(u=>u.k===k),s,n,a);
       if(type==='strike'){for(const p of this.pas(a,'echo'))if(t.hp>0)hits.push({...this.hit(a,t,p.m*q),extra:1});for(const p of this.pas(a,'cleave'))for(const f of foes)if(f!==t&&f.hp>0)hits.push({...this.hit(a,f,p.m*q),extra:1})}
       if(a.side&&timing==='perfect')for(const p of this.pas(t,'counter'))if(t.hp>0&&a.hp>0)hits.push({...this.hit(t,a,p.m),back:1});
       if(a.side&&timing==='perfect'&&t.hp>0){this.st.parry++;this.spark(1);if(a.hp>0){hits.push({...this.hit(t,a,PARRY_M*(this.role(t)==='Duelist'?2:1)),back:1,parry:1});this.chip(a,2,t)}}}
+    if(a.side&&a.wind&&type==='ult'){a.wind=0;for(const f of foes)if(f.hp>0){const n=Math.round(f.max*BLOW*BLOWB[timing]*(f.st.guard?.5:1)),r=this.hurt(f,n);hits.push({k:f.k,n,crit:true,e:1,down:f.hp<=0,took:r.real+r.s,extra:1})}}
     const tw=type==='ult'&&o.twist;if(tw)this.twist(a,tw,foes,hits,q);
     if(!a.side)for(const k of new Set(hits.filter(h=>!h.back).map(h=>h.k)))this.chip(this.all.find(u=>u.k===k),(tw?.bite||0)+bite(type)+(timing==='perfect'?1:0)+(this.role(a)==='Vanguard'?1:0),a);
     const sum=hits.reduce((x,h)=>x+(h.back?0:h.took),0),dr=(o.drain||0)+this.pas(a,'leech').reduce((x,p)=>x+p.up,0);if(dr&&sum&&a.hp>0)this.heal(a,sum*dr/a.max);
@@ -96,16 +101,16 @@ export class Battle{
     if(w.sparks&&!a.side)this.spark(w.sparks);
     if(w.revive)for(const u of this.all)if(u.side===a.side&&u.hp<=0){u.hp=Math.round(u.max*w.revive);u.st={};u.en=0;this.ev.push({t:'heal',k:u.k,n:u.hp},{t:'passive',k:u.k,n:'Stands up'})}}
   // takes n off an enemy's break bar, double with the winning element
-  chip(f,n,by){if(f.hp<=0||f.broken||!f.side)return;f.br=Math.max(0,f.br-Math.round(n*(edge(byId[by.id].el,byId[f.id].el)>1?2:1)));if(!f.br){f.broken=1;by.en=Math.min(100,by.en+15);this.st.breaks++;this.rushed={k:f.k,by:by.k};this.ev.push({t:'break',k:f.k})}}
+  chip(f,n,by){if(f.hp<=0||f.broken||!f.side)return;f.br=Math.max(0,f.br-Math.round(n*(edge(byId[by.id].el,byId[f.id].el)>1?2:1)));if(!f.br){f.broken=1;if(f.wind){f.wind=0;f.en=0;this.ev.push({t:'passive',k:f.k,n:'Interrupted!'})}by.en=Math.min(100,by.en+15);this.st.breaks++;this.rushed={k:f.k,by:by.k};this.ev.push({t:'break',k:f.k})}}
   // who may follow up on the enemy that just broke: the three hardest hitters, without the one who broke it
   rushers(){const r=this.rushed,f=r&&this.all.find(u=>u.k===r.k);return f&&f.hp>0&&!this.over?this.side(0).filter(u=>u.k!==r.by&&!u.st.stun).sort((x,y)=>y.atk-x.atk).slice(0,RUSH_N):[]}
   // one ally of the rush. A missed tap does nothing
   rush(u,timing){const f=this.all.find(x=>x.k===this.rushed?.k);if(!f||f.hp<=0||timing==='none')return null;this.ev=[];const h=this.hit(u,f,RUSH_M*HIT[timing]);u.en=Math.min(100,u.en+6);if(timing==='perfect')this.st.perfect++;this.end();return{a:u,hits:[h],ev:this.ev}}
   // what an enemy means to do on its next turn, so the player can plan: strike, skill, help or ult. Broken and stunned enemies do nothing
-  intent(u){if(u.hp<=0)return null;if(u.broken||u.st.stun)return'none';if(u.st.mute)return'strike';if(u.en>=100)return'ult';const hurt=this.side(u.side).some(x=>x.hp<x.max*.7),l=u.kit.s.filter((o,i)=>u.cds[i]<=1&&!(o.heal&&!hurt)).reverse();return l.length?l[0].m?'skill':'help':'strike'}
+  intent(u){if(u.hp<=0)return null;if(u.broken||u.st.stun)return'none';if(u.wind&&!u.st.mute)return'blow';if(u.st.mute)return'strike';if(u.en>=100)return u.ward?'wind':'ult';const hurt=this.side(u.side).some(x=>x.hp<x.max*.7),l=u.kit.s.filter((o,i)=>u.cds[i]<=1&&!(o.heal&&!hurt)).reverse();return l.length?l[0].m?'skill':'help':'strike'}
   // whom an enemy goes for: a weighted draw, so twice the weight really is twice as often
   prey(foes,score){const w=foes.map(f=>score(f)**2*(AGGRO[byId[f.id].role]||1)*(f.i>2?BACK_ROW:1));let x=this.rng()*w.reduce((p,q)=>p+q,0);return foes[w.findIndex(q=>(x-=q)<0)]||foes.at(-1)}
   // a sensible use of a charged ally, for suggestions and for the robots: {who, type} or null
   burst(){for(const u of this.charged()){const j=this.syn.findIndex((y,i)=>this.can(u,'j'+i));if(j>=0)return{who:u,type:'j'+j};return{who:u,type:'ult'}}return null}
-  plan(a){const foes=this.side(1-a.side),mine=this.side(a.side),score=f=>edge(byId[a.id].el,byId[f.id].el)/(f.hp/f.max+.35)*(f.st.mark?1.2:1),t=a.side?this.prey(foes,score):foes.slice().sort((x,y)=>score(y)-score(x))[0],hurt=mine.some(u=>u.hp<u.max*.7);let type='strike';const co=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'c'+i));if(a.side&&this.can(a,'ult'))type='ult';else{const l=a.kit.s.map((o,i)=>['s'+i,o]).filter(([k,o])=>this.can(a,k)&&!(o.heal&&!hurt)).reverse();if(l.length)type=l[0][0];if(co>=0&&this.round%4===2)type='c'+co}return{type,target:t.k}}
+  plan(a){const foes=this.side(1-a.side),mine=this.side(a.side),score=f=>edge(byId[a.id].el,byId[f.id].el)/(f.hp/f.max+.35)*(f.st.mark?1.2:1)*(this.sharp&&f.side&&f.wind?6:1),t=a.side?this.prey(foes,score):foes.slice().sort((x,y)=>score(y)-score(x))[0],hurt=mine.some(u=>u.hp<u.max*.7);let type='strike';const co=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'c'+i));if(a.side&&this.can(a,'wind'))type='wind';else if(a.side&&this.can(a,'ult'))type='ult';else{const l=a.kit.s.map((o,i)=>['s'+i,o]).filter(([k,o])=>this.can(a,k)&&!(o.heal&&!hurt)).reverse();if(l.length)type=l[0][0];if(co>=0&&this.round%4===2)type='c'+co}return{type,target:t.k}}
 }
