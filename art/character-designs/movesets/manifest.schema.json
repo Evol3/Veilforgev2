@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "veilforge/movesets/manifest.schema.json",
+  "title": "Veilforge moveset manifest",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "spec",
+    "body_cell",
+    "body_anchor",
+    "fx_cell",
+    "fx_anchor",
+    "facing",
+    "sheets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "cast-revamp folder / unit id / variety slug"
+    },
+    "name": {
+      "type": "string"
+    },
+    "spec": {
+      "type": "string"
+    },
+    "element": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "body_cell": {
+      "$ref": "#/$defs/size"
+    },
+    "body_anchor": {
+      "$ref": "#/$defs/pt",
+      "description": "feet pivot in body cell px, [160,244]"
+    },
+    "fx_cell": {
+      "$ref": "#/$defs/size"
+    },
+    "fx_anchor": {
+      "$ref": "#/$defs/pt",
+      "description": "same pivot in fx cell px, [256,352]"
+    },
+    "cutin_cell": {
+      "$ref": "#/$defs/size"
+    },
+    "cutin_anchor": {
+      "$ref": "#/$defs/pt"
+    },
+    "facing": {
+      "const": "right"
+    },
+    "stagehand": {
+      "type": "object",
+      "description": "cross-reference to art/presentation/framing/framing.json revamp.<id>"
+    },
+    "sheets": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/sheet"
+      }
+    }
+  },
+  "$defs": {
+    "size": {
+      "type": "object",
+      "required": [
+        "w",
+        "h"
+      ],
+      "properties": {
+        "w": {
+          "type": "integer"
+        },
+        "h": {
+          "type": "integer"
+        }
+      }
+    },
+    "pt": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "sheet": {
+      "type": "object",
+      "required": [
+        "label",
+        "body",
+        "frames",
+        "columns",
+        "fps",
+        "loop",
+        "hit_frames"
+      ],
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "real skill / move name"
+        },
+        "kit_move": {
+          "enum": [
+            "strike",
+            "skill",
+            "ult",
+            "passive",
+            null
+          ]
+        },
+        "moves_ref": {
+          "type": "string",
+          "description": "MOVES.md beat this sheet animates"
+        },
+        "body": {
+          "type": "string"
+        },
+        "fx_back": {
+          "type": "string"
+        },
+        "fx_front": {
+          "type": "string"
+        },
+        "gif": {
+          "type": "string"
+        },
+        "layer": {
+          "enum": [
+            "battle",
+            "ui"
+          ],
+          "default": "battle"
+        },
+        "cell": {
+          "$ref": "#/$defs/size",
+          "description": "only when different from body_cell (cut-in)"
+        },
+        "anchor": {
+          "$ref": "#/$defs/pt",
+          "description": "only when different from body_anchor"
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fps": {
+          "type": "number"
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "loop_from": {
+          "type": "integer"
+        },
+        "hold_last": {
+          "type": "boolean"
+        },
+        "holds": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "frame index -> extra ticks"
+        },
+        "hit_frames": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "offsets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pt"
+          },
+          "description": "per-frame [dx,dy] body-cell px applied to body+fx; dy<0 is up (AIR beats)"
+        },
+        "fx_cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "frame",
+              "fx"
+            ],
+            "properties": {
+              "frame": {
+                "type": "integer"
+              },
+              "fx": {
+                "type": "string"
+              },
+              "at": {
+                "enum": [
+                  "self",
+                  "target",
+                  "ground-target",
+                  "allies",
+                  "screen"
+                ]
+              },
+              "fx_hit_frames": {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sfx_cues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "frame",
+              "sfx"
+            ],
+            "properties": {
+              "frame": {
+                "type": "integer"
+              },
+              "sfx": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
