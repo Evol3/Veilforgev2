@@ -1,6 +1,7 @@
 # docs/story: the new Veilforge story
 
 Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read this before touching story content.
+**Issue:** [#2 Replace placeholder story with new Veilforge story](https://github.com/Evol3/Veilforgev2/issues/2)
 **Claude: the handoff for replacing the `src/` story is in [§ Handoff for Claude](#handoff-for-claude) below and in the GitHub issue "Replace placeholder story with new Veilforge story (docs/story)".**
 
 ## Status (last updated 17 Dec 2026)
@@ -13,7 +14,7 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 
 | Chapter | Title | Script | Storyboards | Ready for Claude |
 |---|---|---|---|---|
-| 1 | The Fortieth Pull | ⏳ | ⏳ | no |
+| 1 | The Fortieth Pull | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 2 | The Moonwell and the Nameless | ⏳ | ⏳ | no |
 | 3 | Eclipse Festival | ⏳ | ⏳ | no |
 | 4 | The Unsealed | not started | — | no |
