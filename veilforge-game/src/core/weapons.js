@@ -1,5 +1,5 @@
 // Weapons. Every fighter owns their signature from the first day and can never lose it. Anything else is a choice.
-import {UNITS,POOL,byId} from './data.js';
+import {UNITS,ALL,POOL,byId} from './data.js';
 import {BANNERS,liveBanner} from './gacha.js';
 export const TYPES={blade:'Blade',spear:'Spear',chain:'Chain',heavy:'Heavy',ranged:'Ranged',dagger:'Dagger',focus:'Focus'};
 export const WMAX=10,WCOST={1:100,10:1000},WRATES={UR:.03,SSR:.1,SR:.42,R:.45},WSOFT=35,WHARD=50,SPARK=100;
@@ -19,10 +19,12 @@ heavy:[['R','Tar Mallet',{on:'start',shield:.06}],['SR','Breaker Bar',{on:'hit',
 ranged:[['R','Levy Rifle',{on:'crit',up:.04}],['SR','Antler Short Bow',{on:'hit',fx:['mark',1],chance:.2}],['SSR','Roof Gun',{on:'quick'}]],
 dagger:[['R','Kitchen Knife',{on:'leech',up:.04}],['SR','Smuggler’s Edge',{on:'hit',fx:['poison',2],chance:.25}],['SSR','Harbour Pass',{on:'start',self:[['haste',3]],en:15}]],
 focus:[['R','Prayer Card',{on:'turn',low:.02}],['SR','Menders’ Lamp',{on:'ward',p:.03}],['SSR','Dated Page',{on:'link',en:4}]]};
-export const TYPE_OF=Object.fromEntries(UNITS.map(u=>[u.id,SIGW[u.id]?.[0]||({Finisher:'blade',Duelist:'blade',Marksman:'ranged',Vanguard:'heavy',Skirmisher:'dagger',Warden:'focus',Bulwark:'chain'})[u.role]]));
+export const TYPE_OF=Object.fromEntries(ALL.map(u=>[u.id,SIGW[u.id]?.[0]||({Finisher:'blade',Duelist:'blade',Marksman:'ranged',Vanguard:'heavy',Skirmisher:'dagger',Warden:'focus',Bulwark:'chain'})[u.role]]));
 export const sigId=id=>'sig-'+id;
-export const WEAPONS=[...UNITS.map(u=>({id:sigId(u.id),name:SIGW[u.id]?.[1]||`${u.name.split(' ')[0]}’s ${TYPES[TYPE_OF[u.id]]}`,type:TYPE_OF[u.id],rarity:'UR',own:u.id,trait:SIGW[u.id]?.[2]||{on:'perfect',en:10}})),...Object.entries(FOUND).flatMap(([type,l])=>l.map(([rarity,name,trait],i)=>({id:type+'-'+i,name,type,rarity,trait})))];
-export const wById=Object.fromEntries(WEAPONS.map(w=>[w.id,w]));
+const sigOf=u=>({id:sigId(u.id),name:SIGW[u.id]?.[1]||`${u.name.split(' ')[0]}’s ${TYPES[TYPE_OF[u.id]]}`,type:TYPE_OF[u.id],rarity:'UR',own:u.id,trait:SIGW[u.id]?.[2]||{on:'perfect',en:10}});
+export const WEAPONS=[...UNITS.map(sigOf),...Object.entries(FOUND).flatMap(([type,l])=>l.map(([rarity,name,trait],i)=>({id:type+'-'+i,name,type,rarity,trait})))];
+// also knows the weapons of fighters who are on hold, for tests; those are in no list a player can see
+export const wById=Object.fromEntries([...ALL.map(sigOf),...WEAPONS].map(w=>[w.id,w]));
 const GROW={R:[.02,.006],SR:[.04,.009],SSR:[.06,.011],UR:[.06,.016]};
 // attack bonus. A signature gives a little more in its own fighter's hands, so it ends up the best fit once raised
 export const wAtk=(w,lv,holder)=>{const[a,b]=GROW[wById[w].rarity];return a+b*(lv-1)+(wById[w].own===holder?.02:0)};

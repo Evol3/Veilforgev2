@@ -16,24 +16,24 @@ When something is finished, put it in the repo named in its section and write "d
 
 | id in code | Placeholder name | Casting no. and name | Rarity | Element | Role | Ultimate | Design to follow, in `art/character-designs/variety/` |
 |---|---|---|---|---|---|---|---|
-| `asahi` | Asahi Kinugasa | V03 Amane Kiyomiya | LR | storm | Warden | Dawn Without End | `mages.jpg`, number 3 from the left |
-| `yomi` | Yomi Kurayami | V04 Miya Veneficia | LR | void | Finisher | A Night With No Other Side | `mages.jpg`, number 4 from the left |
-| `reika` | Reika Shimogami | V01 Ruri Caelestis | UR | water | Warden | Coronation of Frost | `mages.jpg`, number 1 from the left |
-| `kagari` | Kagari Enjo | V02 Hiiro Favilla | UR | fire | Finisher | Burn the Last Page | `mages.jpg`, number 2 from the left |
-| `akemi` | Akemi Tsuruga | V06 Tsubaki Catenata | UR | fire | Skirmisher | Red Thread, Cut | `assassins.jpg`, number 2 from the left |
-| `iori` | Iori Fukamori | V13 Wakaba Espina | UR | grass | Marksman | The Forest Is Owed | `elves-and-wolf-ladies.jpg`, number 1 from the left |
-| `ginka` | Ginka Oogami | V15 Saeka de Colmillo | UR | storm | Duelist | Aurora Hunt | `elves-and-wolf-ladies.jpg`, number 3 from the left |
-| `rin` | Rin Hagane | V05 Otoha Sagiri | SSR | void | Skirmisher | No Second Cut | `assassins.jpg`, number 1 from the left |
-| `toki` | Toki Aosagi | V07 Kozue Shiokaze | SSR | water | Marksman | Heron Shot | `assassins.jpg`, number 3 from the left |
-| `sayo` | Sayo Kasugai | V08 Urara Shirobara | SSR | void | Duelist | Hour of the Thin Blade | `assassins.jpg`, number 4 from the left |
-| `mikan` | Mikan Nekozuka | V09 Tamao Zarpa | SSR | storm | Skirmisher | Nine Lives Left | `cat-and-dog-ladies.jpg`, number 1 from the left |
-| `suzuha` | Suzuha Yonaka | V10 Rin Campana | SSR | water | Warden | Twelve Strokes | `cat-and-dog-ladies.jpg`, number 2 from the left |
-| `kohana` | Kohana Inukai | V11 Koume Lealtad | SSR | grass | Vanguard | Good Girl, Bad Idea | `cat-and-dog-ladies.jpg`, number 3 from the left |
-| `mugi` | Mugi Komahara | V12 Inaho Dorada | SSR | fire | Vanguard | Golden Fetch | `cat-and-dog-ladies.jpg`, number 4 from the left |
-| `tsurara` | Tsurara Yukimi | V14 Raika de Ventisca | SSR | water | Warden | Quiet, Please | `elves-and-wolf-ladies.jpg`, number 2 from the left |
-| `kaede` | Kaede Oogami | V16 Momiji Aullido | SSR | fire | Marksman | Autumn Never Misses | `elves-and-wolf-ladies.jpg`, number 4 from the left |
+| `asahi` | Amane Kiyomiya | V03 Amane Kiyomiya | SR | storm | Warden | Dawn Without End | `mages.jpg`, number 3 from the left |
+| `yomi` | Miya Veneficia | V04 Miya Veneficia | SSR | void | Finisher | A Night With No Other Side | `mages.jpg`, number 4 from the left |
+| `reika` | Ruri Caelestis | V01 Ruri Caelestis | UR | water | Warden | Coronation of Frost | `mages.jpg`, number 1 from the left |
+| `kagari` | Hiiro Favilla | V02 Hiiro Favilla | SSR | fire | Marksman | Burn the Last Page | `mages.jpg`, number 2 from the left |
+| `akemi` | Tsubaki Catenata | V06 Tsubaki Catenata | UR | fire | Skirmisher | Red Thread, Cut | `assassins.jpg`, number 2 from the left |
+| `iori` | Wakaba Espina | V13 Wakaba Espina | SSR | grass | Marksman | The Forest Is Owed | `elves-and-wolf-ladies.jpg`, number 1 from the left |
+| `ginka` | Saeka de Colmillo | V15 Saeka de Colmillo | SSR | storm | Vanguard | Aurora Hunt | `elves-and-wolf-ladies.jpg`, number 3 from the left |
+| `rin` | Otoha Sagiri | V05 Otoha Sagiri | SR | void | Skirmisher | No Second Cut | `assassins.jpg`, number 1 from the left |
+| `toki` | Kozue Shiokaze | V07 Kozue Shiokaze | SR | water | Marksman | Heron Shot | `assassins.jpg`, number 3 from the left |
+| `sayo` | Urara Shirobara | V08 Urara Shirobara | SSR | void | Duelist | Hour of the Thin Blade | `assassins.jpg`, number 4 from the left |
+| `mikan` | Tamao Zarpa | V09 Tamao Zarpa | SR | storm | Skirmisher | Nine Lives Left | `cat-and-dog-ladies.jpg`, number 1 from the left |
+| `suzuha` | Rin Campana | V10 Rin Campana | SSR | water | Warden | Twelve Strokes | `cat-and-dog-ladies.jpg`, number 2 from the left |
+| `kohana` | Koume Lealtad | V11 Koume Lealtad | R | grass | Bulwark | Good Girl, Bad Idea | `cat-and-dog-ladies.jpg`, number 3 from the left |
+| `mugi` | Inaho Dorada | V12 Inaho Dorada | SR | fire | Vanguard | Golden Fetch | `cat-and-dog-ladies.jpg`, number 4 from the left |
+| `tsurara` | Raika de Ventisca | V14 Raika de Ventisca | SR | water | Duelist | Quiet, Please | `elves-and-wolf-ladies.jpg`, number 2 from the left |
+| `kaede` | Momiji Aullido | V16 Momiji Aullido | SR | fire | Skirmisher | Autumn Never Misses | `elves-and-wolf-ladies.jpg`, number 4 from the left |
 
-Commanders: Kagari leads the Ashen Legion, Reika the Rimeguard, Iori the Thornwild, Akemi the Onikage Host and Yomi the Voidsworn. Asahi and Yomi first, then the other commanders.
+Commanders: Hiiro leads the Ashen Legion, Ruri the Rimeguard, Wakaba the Thornwild, Tsubaki the Onikage Host and Miya the Voidsworn. These five first.
 
 **Names:** Kasting's names in `docs/casting/` win. The placeholder names in the code will be changed to them when each fighter comes in. Rarity and element differ in places too; Rafael decides those.
 

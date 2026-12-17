@@ -1,0 +1,7 @@
+// Nudges the health and attack of fighters who sit outside their rarity's band: node test/tune.mjs [rounds]. Writes src/core/data.js. Run test/rarity.mjs afterwards
+import fs from 'node:fs';import {execFileSync} from 'node:child_process';
+export const BAND={R:[75,87],SR:[84,96],SSR:[94,107],UR:[110,126],LR:[138,156]};
+const f=new URL('../src/core/data.js',import.meta.url);
+if(process.argv[2]==='one'){const {table}=await import('./rarity.mjs');const {ALL}=await import('../src/core/data.js');const t=table(16);console.log(JSON.stringify(ALL.map(u=>[u.id,u.rarity,t[u.id]])))}
+const START=Object.fromEntries([...fs.readFileSync(f,'utf8').matchAll(/u\('(\w+)','[^']*','[^']*','\w+','\w+','\w+',(\d+),(\d+)/g)].map(m=>[m[1],[+m[2],+m[3]]])),lim=(v,b)=>Math.round(Math.max(b*.88,Math.min(b*1.12,v))); // never more than 12% from where they started: past that the kit needs fixing, not the numbers
+if(process.argv[2]!=='one')for(let i=0;i<+(process.argv[2]||3);i++){const t=JSON.parse(execFileSync('node',[new URL(import.meta.url).pathname,'one'],{maxBuffer:1e7}));let s=fs.readFileSync(f,'utf8'),n=0;for(const[id,r,v]of t){const[a,b]=BAND[r];if(v>=a&&v<=b)continue;n++;const to=(a+b)/2,k=Math.max(.9,Math.min(1.1,(to/v)**.6));s=s.replace(new RegExp(`u\\('${id}',('[^']*','[^']*','\\w+','\\w+','\\w+',)(\\d+),(\\d+)`),(m,x,h,at)=>`u('${id}',${x}${lim(h*k,START[id][0])},${lim(at*k,START[id][1])}`)}fs.writeFileSync(f,s);console.log('round',i+1,'outside their band:',n,t.filter(([id,r,v])=>v<BAND[r][0]||v>BAND[r][1]).map(([id,r,v])=>id+' '+v.toFixed(0)).join(', '))}

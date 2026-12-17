@@ -1,0 +1,13 @@
+// Rarity stress test: node test/rarity.mjs        Measures every fighter, on hold or not, in the same squad against the same enemies.
+// The score is how strong the enemies can get before that squad stops winning, with the average SSR as 100. Everyone is level 30 with their own weapon at level 1
+import {ALL,HOLD,RARITIES,POOL,byId} from '../src/core/data.js';import {Battle} from '../src/core/battle.js';import {makeRng,BANNERS,pullOne,freshPity} from '../src/core/gacha.js';import {sigId} from '../src/core/weapons.js';import {play} from './balance-play.mjs';
+const FOES=[['foot','serg','acol','brute'],['rpike','rwall','rserg','racol'],['tbolt','tserg','tskulk','tbrute'],['obolt','oserg','oacol','owall'],['vskulk','vserg','vbolt','vbrute']];
+// beats(ids, x): share of wins over all five armies when enemies have x times the health and root-x times the attack
+const beats=(ids,x,n)=>{let w=0,c=0;for(const f of FOES)for(let k=0;k<n;k++){const r=makeRng(k*31+7),b=new Battle(ids.map(id=>({id,lv:30,star:0,w:{id:sigId(id),lv:1}})),f.map(id=>[id,30]),r);c++;for(const u of b.side(1)){u.hp=u.max=Math.round(u.max*x);u.atk=Math.round(u.atk*Math.sqrt(x))}if(play(b,r,.6).over==='win')w++}return w/c};
+// the strength at which the squad wins half its fights
+export const depth=(ids,n=16)=>{let a=.2,b=20;while(b/a>1.02){const m=Math.sqrt(a*b);if(beats(ids,m,n)>=.5)a=m;else b=m}return Math.sqrt(a*b)};
+const avg=l=>l.reduce((x,y)=>x+y,0)/l.length;
+export const MATES=['pell','brine','wynn','suzume'],BENCH=['toma',...MATES];
+export function table(n=16){const o={};for(const u of ALL)o[u.id]=depth([...MATES.map(x=>x===u.id?'toma':x),u.id],n);const l=ALL.filter(u=>u.rarity==='SSR').map(u=>o[u.id]),b=avg(l);for(const k in o)o[k]=o[k]/b*100;return o}
+export function pulls(b,people=20000,seed=5){const rng=makeRng(seed),got=[],c={R:0,SR:0,SSR:0,UR:0,LR:0};let tot=0;for(let i=0;i<people;i++){let st=freshPity(),n=0;while(n<400){const r=pullOne(st,BANNERS[b],rng);st=r.st;n++;tot++;c[r.card.rarity]++;if(BANNERS[b].head?r.card.id===BANNERS[b].head:['UR','LR'].includes(r.card.rarity))break}got.push(n)}got.sort((x,y)=>x-y);return{share:Object.fromEntries(Object.entries(c).map(([k,v])=>[k,+(v/tot*100).toFixed(2)])),avg:+avg(got).toFixed(1),half:got[people>>1],worst:got.at(-1),p90:got[Math.floor(people*.9)]}}
+if(process.argv[1].endsWith('rarity.mjs')){const t=table();for(const r of RARITIES){const l=ALL.filter(u=>u.rarity===r).sort((x,y)=>t[y.id]-t[x.id]);console.log(`\n${r}  average ${avg(l.map(u=>t[u.id])).toFixed(1)}   ${l.map(u=>`${u.name.split(' ')[0]}${HOLD.includes(u.id)?'*':''} ${t[u.id].toFixed(0)} ${u.role.slice(0,3)}`).join('  ')}`)}for(const b in BANNERS)console.log(b,JSON.stringify(pulls(b)))}

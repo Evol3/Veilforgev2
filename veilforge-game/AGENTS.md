@@ -82,7 +82,7 @@ JSON in `localStorage` under `veilforge.v4`. `clean()` checks every field, and u
 ## Battles
 - Up to 5 against up to 4, turn based. The fastest acts first, once each a round. Chill and Haste change speed.
 - Fire beats Grass, Grass beats Water, Water beats Fire (40% more damage, 25% less the other way). Storm and Void each deal 40% more to the other.
-- A tap as the ring closes: perfect gives 30% more damage, good gives 12%. On defence, perfect blocks 65% and good blocks 30%.
+- A tap as the ring closes: perfect gives 30% more damage, good gives 12%. On defence, a perfect tap is a parry: it blocks 85%, hits back for 50% (Duelists 100%), takes 2 off the attacker's break bar and earns a spark. Good blocks 35%.
 - There is no Auto. The player picks every action and taps every ring. Never add one back.
 - Energy fills from acting and being hit. An ultimate needs 100. Choosing it opens a 4 second charge: popping a light adds 9.5%, a tap 2.2%, holding 13% a second. The charge scales damage from 0.8 to 1.25. Enemy ultimates are answered with a Block ring.
 - `src/core/kits.js` holds every skill, passive, status effect and the `TIER` table. Screen text is built from those numbers by `tell()`, so never write a description by hand.
@@ -104,6 +104,14 @@ All numbers are at the top of `battle.js`.
 - **Chain:** perfect adds one, good keeps it, a miss ends it. Ultimates leave it alone.
 - **Signs:** `intent(u)` must tell the truth. A test compares it with what the enemy does.
 - **Fury:** after round `FURY` enemies hit harder each round.
+
+- **Sparks:** `SPARK_START`, `SPARK_MAX`, `cost(move)`. One pool for the squad. Enemies have none and use cooldowns.
+- **Ultimates** belong to nobody's turn. Pass the fighter as `who` to `act()`.
+- **Rush:** after `act()`, `rushers()` lists up to three allies who may call `rush(ally, timing)`. A missed tap does nothing.
+- **Roles:** `ROLES` is the text, the effects are in `battle.js` behind `this.role(a)`. Only the player's side has them.
+
+## Rarity
+Read [docs/RARITY.md](docs/RARITY.md) before adding or changing a fighter, and run `node test/rarity.mjs` after.
 
 ## Fighters on hold
 `HOLD` in `data.js` lists fighters whose rules are finished and whose battle sprites are not. They are in `ALL` and `byId`, never in `UNITS`, so they can't be pulled, fought or seen. Their banners and synergies are left out by themselves, and a soldier takes their place as commander. To release one: put the 30-pose sheet in `art/spritesheets/<id>.jpg`, run `tools/sheets/grid.py <id>`, take the id out of `HOLD`, build and test.

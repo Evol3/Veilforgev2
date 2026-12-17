@@ -8,11 +8,11 @@ export const DUPE={R:5,SR:15,SSR:60,UR:200,LR:500},PRICE={R:20,SR:60,SSR:300,UR:
 // Limited banners take turns, a week each. `head` can only ever be summoned there. `up` is the SSR whose odds are raised.
 // They share one pity, so nothing is lost when the week ends
 const lim=(id,name,head,up)=>({id,name,head,up,pity:'limited',rates:RATES[byId[head].rarity]});
-export const BANNERS={moonhunt:lim('moonhunt','Moonhunt','nyxara','mira'),throne:lim('throne','Ember Throne','kael','jin'),deaths:lim('deaths','Unwritten Deaths','seraphine','lunette'),chain:lim('chain','Star Chain','vorr','rook'),dawn:lim('dawn','Last Morning','asahi','suzuha'),
-// the villains have a banner of their own beside the heroes'
-cantor:lim('cantor','Ash Hymnal','kagari','mugi'),regent:lim('regent','Winter Court','reika','tsurara'),thicket:lim('thicket','Thornwild Debt','iori','kohana'),redchain:lim('redchain','Red Chain','akemi','rin'),beyond:lim('beyond','Behind the Door','yomi','sayo'),standard:{id:'standard',name:'Standard Veil',pity:'standard',rates:RATES.standard}};
+export const BANNERS={moonhunt:lim('moonhunt','Moonhunt','nyxara','mira'),throne:lim('throne','Ember Throne','kael','jin'),deaths:lim('deaths','Unwritten Deaths','seraphine','lunette'),chain:lim('chain','Star Chain','vorr','rook'),
+// two of the villains have a banner of their own beside the heroes'. The other three wait in the standard pool
+regent:lim('regent','Winter Court','reika','suzuha'),redchain:lim('redchain','Red Chain','akemi','sayo'),standard:{id:'standard',name:'Standard Veil',pity:'standard',rates:RATES.standard}};
 for(const k in BANNERS)if(HOLD.includes(BANNERS[k].head))delete BANNERS[k];
-export const TURNS=['moonhunt','throne','deaths','chain','dawn'].filter(k=>BANNERS[k]),FOES=['cantor','regent','thicket','redchain','beyond'].filter(k=>BANNERS[k]),LIMITED=[...TURNS,...FOES].map(k=>BANNERS[k].head);
+export const TURNS=['moonhunt','throne','deaths','chain'].filter(k=>BANNERS[k]),FOES=['regent','redchain'].filter(k=>BANNERS[k]),LIMITED=[...TURNS,...FOES].map(k=>BANNERS[k].head);
 // weeks start on Monday. W0 is the week both lists begin, so adding a banner at the end never changes which one is open today
 const W0=2972,week=day=>Math.floor((day+3)/7),turn=(day,l=TURNS)=>((week(day)-W0)%l.length+l.length)%l.length;
 export const liveBanner=day=>TURNS[turn(day)];

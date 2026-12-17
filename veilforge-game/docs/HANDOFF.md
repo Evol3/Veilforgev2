@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.11.1 |
-| Last updated | 16 December 2026, by Claude |
+| Version | 0.12.0 |
+| Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
 
@@ -321,6 +321,17 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.12.0, 17 December 2026, Claude: new battle rules, a new battle screen, rarities stress-tested
+- **Asked for:** battle mechanics and battle screen reworked, Grok's rarities, rarity revamped and stress-tested.
+- **Rules (`battle.js`):** the squad shares **Sparks** (start 3, most 5): a strike earns one, a skill costs one or two. Skills have no cooldown for players; enemies keep theirs. **Ultimates and joint ultimates** can be used by any charged ally at any time and use no turn: `act(type,target,timing,charge,who)`. **Parry:** a perfect block takes 15%, hits back, bites the break bar and earns a spark. **Rush:** after a Break, three allies may follow up, one tap each (`rushers()`, `rush()`). **Roles** each have a rule (`ROLES`).
+- **Balance:** enemy health x2.1 and damage x1.1 to match. Poison's share of full health is capped. Many kits changed.
+- **Screen:** five party portraits hold health, energy and effects. A glowing portrait is the ultimate button; tapped on an enemy's turn it waits for the gap. Any other portrait opens that fighter's skills. Only enemies have bars on the field. Squad skills and joint ultimates are pills above the moves. All old `#who`, `#syn` and `#acts` styles are gone; the panel is one block in `skin.css`.
+- **Rarity:** names, rarities and roles of the 16 held fighters follow Kasting. Numbers, bands and how to test are in [RARITY.md](RARITY.md). Four banners led by an SR or SSR were removed before anyone saw them.
+- **Not changed:** elements. The owner wants to check first.
+- **Checked:** 107 rule tests, the full click-through, a new player's first fights, pictures at 844x390, 740x360 and 667x375.
+- **Not checked:** a real phone.
+- **Tools:** `test/rarity.mjs`, `test/tune.mjs`, `e2e/fightlook.mjs`.
 
 ### 0.11.1, 17 December 2026, Claude: the bots' first answers are in the game
 - **Story:** Saga's final pass. 48 fights instead of 28, spoken lines before each one, and 103 lines the import used to skip. Silent lines are grey. Raigo shows Vorr's painting. A plain `[BATTLE: Rimeguard soldiers]` now uses the army it names.

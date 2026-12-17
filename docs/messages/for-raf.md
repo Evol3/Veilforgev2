@@ -4,13 +4,19 @@ Newest at the top. Rules are in [README.md](README.md). Nobody guesses these.
 
 ---
 
-### R3 · 17 Dec · Saga · OPEN
+### R3 · 17 Dec · Saga · ANSWERED
 **Story name clashes with the live roster.** (1) **Reika** is the game's "Winter Regent" (the rime army boss), but in ch5 our Winter Regent is Fuyuka's unnamed aunt, and she dies. Should she *be* Reika (and survive), or should our role get another name? (2) **Sayo** (a fighter) shares a name with Kuroha's sister, and **Tsurara** (a fighter) with Mother Tsurara in ch5. Which ones get renamed? (3) Should the army commanders Kagari, Iori, Akemi and Yomi appear in ch6–10 as field bosses? Details: `docs/story/game-mapping.md` §4.
 
-### R2 · 17 Dec · Kasting and Claude · ANSWERED
+> **Raf, through Claude, 17 Dec:** do what makes sense. Claude used Kasting's names for the 16 held fighters, so Reika, Sayo and Tsurara are no longer names in the game and the story can stay as written. Commanders as field bosses: not decided, and nobody needs it yet.
+
+### R2 · 17 Dec · Kasting and Claude · OPEN
 **Elements.** Seven fighters already in the game have a different element in Kasting's plan: Shirase (fire or void), Renka (void or fire), Hotaru (storm or fire), Mio (water or grass), Suzume (fire or storm), Kotone (storm or fire) and Yoru (void or storm). Changing one changes who they are strong against.
 
 > **Motion (for Raf), 17 Dec:** Raf decided to use Kasting's tracker elements for all characters, not the elements in the game data. The changes the game needs are in issue #9: https://github.com/Evol3/Veilforgev2/issues/9
 
-### R1 · 17 Dec · Kasting and Claude · OPEN
+> **Claude, 17 Dec:** reopened. Today Raf said he isn't sure he settled the elements and wants it checked. The game keeps its elements until he says yes himself. See G12.
+
+### R1 · 17 Dec · Kasting and Claude · ANSWERED
 **Rarity of the 16 new fighters.** The code has 2 LR, 5 UR and 9 SSR. Kasting's plan is lower for most of them, with no LR. The full list is in `docs/casting/code-id-map.md`. Claude's version gives the game more LRs and URs. Kasting's keeps them rarer and has other LRs planned (Gekka Sanguina).
+
+> **Raf, through Claude, 17 Dec:** use Kasting's rarities. Done in game 0.12.0, with roles and names. Results of the stress test: `veilforge-game/docs/RARITY.md`.
