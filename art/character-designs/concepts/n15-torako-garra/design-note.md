@@ -17,5 +17,5 @@
 - vs **Chikage (N09; muscular, bronze skin, black braids, green, axe):** orange striped mane, golden-tan skin, charcoal/red, gauntlets.
 - vs **Beniko Ran / Hotaru Ame (orange-red hair, swords):** beastfolk ears and tail, stripes, fists.
 
-## Open choices
-- The hakama hem stripes are orange and read a little like flames. They could be redrawn as straight tiger stripes or recoloured storm-yellow at the sprite stage so the element doesn't look like flame.
+## Review decisions (Kasting, 02B review)
+- The flame-like orange marks on the hakama hem are redrawn as straight, slightly slanted tiger stripes on the sheet. The storm-yellow lightning stays on her gauntlets only.

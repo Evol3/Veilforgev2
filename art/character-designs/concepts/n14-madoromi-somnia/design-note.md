@@ -17,5 +17,5 @@
 - vs **Gekka (N04, black bat wings, black/bone-white gothic):** small wings, pastel lilac palette, sleepwear not a gown.
 - vs **Sumire Hai (lavender hair, pointed witch hat, violet dress) and Miya (V04):** cream-dominant hair, no hat, navy-indigo gown.
 
-## Open choices
-- Horns are drawn cream-gold and slightly larger than "tiny" so they read at sprite size. They can be shrunk further if they feel too close to Watako's.
+## Review decisions (Kasting, 02B review)
+- The horns are locked as drawn (cream-gold, slightly larger than "tiny" so they read at sprite size).

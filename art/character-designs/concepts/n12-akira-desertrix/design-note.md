@@ -18,5 +18,5 @@
 - vs **Yoru Shiro (short white hair, navy coat, sword):** deep brown skin, black plate not navy cloth, crystal wings, lance.
 - vs **Gekka (N04, bat wings, black/bone-white) and Miya (V04):** crystal shards not bat wings, armour not gown; no hat.
 
-## Open choices
-- The brief mentions no shield. The wings act as her shield in the art; a small crystal buckler can be added at the sprite stage if Bulwark readability needs it.
+## Review decisions (Kasting, 02B review)
+- No buckler: her wing-shield is her identity. In idle she holds her wings forward in a guard pose so she reads as a tank.
