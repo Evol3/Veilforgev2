@@ -54,6 +54,8 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Forge FX | Armour break + screen cut (ART-REQUESTS 5) | `Veilforge-Attacks/impacts/armour-break`, `impacts/screen-cut` | Not yet |
 | 17 Dec | Forge FX | Signature kits v2 for all 17 LR / SSR+ / SSR: basic attack synced to the new sprite sheets, skill, ultimate, plus a charge-up for LR and SSR+ (wiring notes: Veilforge-Attacks issue #6) | `Veilforge-Attacks/signature/` | Not yet |
 | 17 Dec | Forge FX | Redone to match the new designs: Unwritten End, Crimson Requiem, Ruby Lotus Severance, Moonhunt Eclipse charge | `Veilforge-Attacks/signature/` | Not yet |
+| 17 Dec | Forge FX | MOVES.md gap effects: 24 new + 2 reused weapon sheets, one per "(gap)" line, `character_id` filled in (Veilforge-Attacks issue #5) | `Veilforge-Attacks` README "MOVES.md gap effects" section | Not yet |
+| 17 Dec | Forge FX | New meta fields `character_id`, `game_element`, `moves_ref`, `sync.hold` | `Veilforge-Attacks/study/meta-schema.md` | Not yet |
 | 17 Dec | Kasting | Names and code-id map | `docs/casting/code-id-map.md` | |
 | 17 Dec | Kasting | Sprite briefs batch 02 | `docs/casting/sprite-briefs/batch-02.md` | |
 | 17 Dec | Gamer | Pilot movesets: Kael and Seraphine (8x8 `game-sheet.png` + `manifest.json`, SPEC v4) | `art/character-designs/movesets/kael/`, `art/character-designs/movesets/seraphine/` | Not yet |
