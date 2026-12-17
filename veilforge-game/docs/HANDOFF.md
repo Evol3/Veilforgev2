@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.13.0 |
+| Version | 0.14.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,16 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.14.0, 17 December 2026, Claude: room on the battlefield, formation screen, summon strips, frames gone
+- **Asked for:** more space for fighters and enemies, less blocky screens, a party screen where you choose who comes out, summoning like other gacha games. The owner sent pictures of several.
+- **Battlefield:** fighters are about a fifth smaller and stand further apart (`FORM`, `size()` in `fight.js`). Status signs moved above the bars.
+- **Party (`party.js`, new tab):** five places on a field, three in front and two behind. Drag a fighter onto another to swap, or tap a place and then a card. Dropping someone on the card row sends them back. "Change squad" opens it from anywhere and returns to the same battle. Place 1 leads and shows on the hub.
+- **New rule:** the back row (places 4 and 5) is attacked 40% less often, `BACK_ROW` in `battle.js`.
+- **Summoning:** in a ten-pull only SSR and better stop for their own film. The results are ten tall strips, and SSR and better burn through the screen in their colour. A huge outlined rarity announces each arrival.
+- **Look:** the studded frames are gone. Light slanted cards, dark glass and one orange-to-pink accent: the last block of `skin.css`, "0.14: no frames". The hub has a tilted deck of six cards, and the leader's painting melts into the sky instead of standing in a frame.
+- **Checked:** 108 rule tests, story balance, full click-through, pictures at 844x390, 740x360 and 667x375, dragging and tapping on the party screen.
+- **Not checked:** a real phone.
 
 ### 0.13.0, 17 December 2026, Claude: battle screen after the owner's reference, street scenes, elements, trials cost 25
 - **Asked for:** battles that look like the picture Gemini made for the owner, better scenes, Grok's elements, stamina only when a battle is chosen, trials at 25 stamina with rewards to match.

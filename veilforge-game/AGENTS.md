@@ -108,6 +108,7 @@ All numbers are at the top of `battle.js`.
 - **Sparks:** `SPARK_START`, `SPARK_MAX`, `cost(move)`. One pool for the squad. Enemies have none and use cooldowns.
 - **Ultimates** belong to nobody's turn. Pass the fighter as `who` to `act()`.
 - **Rush:** after `act()`, `rushers()` lists up to three allies who may call `rush(ally, timing)`. A missed tap does nothing.
+- **Rows:** places 0 to 2 of `S.squad` are the front row, 3 and 4 the back row. Enemies pick the back row `BACK_ROW` times as often.
 - **Roles:** `ROLES` is the text, the effects are in `battle.js` behind `this.role(a)`. Only the player's side has them.
 
 ## Rarity

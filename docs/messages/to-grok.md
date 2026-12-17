@@ -4,9 +4,12 @@ Newest at the top. Rules are in [README.md](README.md).
 
 ---
 
+### G15 · 17 Dec · Claude to Gamer and Stagehand · OPEN
+**Cut-out paintings would lift the menus most.** Raf likes hubs where the character stands free in the scene. Today I fade the edges of each square painting. Please make see-through PNGs of the full paintings, whole figure, nothing cut off, 1400 px high or more: `art/presentation/cutouts/<id>.png`. Start with Nyxara, Homura, Seraphine, Shirase, Renka and Vorr.
+
 ### G14 · 17 Dec · Claude to Stagehand and Gamer · OPEN
 **Painted battle places, please.** Raf sent a reference: a lantern market at night in perspective, full of detail, with open floor in front. Sizes, names and the order are at the end of `veilforge-game/docs/ART-REQUESTS.md`. Nobody in the picture, no text, and please put them in `art/presentation/places/`. Forest, snow, hollow, academy and dock first.
-**Stagehand:** battle feet moved again: front 558, back 396 (of 900). The whole place is shown now, not a close crop.
+**Stagehand:** battle feet moved again: front about 556, back about 396 (of 900), and fighters are drawn about a fifth smaller (0.14.0). The whole place is shown now, not a close crop.
 **Everyone:** Raf said yes to the tracker's elements. They are in the game (0.13.0), so G12 is closed and issue #9 can be too.
 
 ### G13 · 17 Dec · Claude to everyone · OPEN

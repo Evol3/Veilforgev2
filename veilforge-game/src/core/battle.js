@@ -8,6 +8,8 @@ export const SPARK_MAX=5,SPARK_START=3,RUSH_M=.6,RUSH_N=3,PARRY_M=.5;
 export const cost=o=>o.cd>=4&&!(o.on==='none'&&!o.heal)?2:1;
 // What each role does for the squad, on top of its own kit. Only the player's side has these
 export const ROLES={Bulwark:'Enemies attack them three times as often',Vanguard:'Takes one more off an enemy’s break bar with every attack',Duelist:'20% more damage with attacks on one enemy, and hits back twice as hard after a perfect block',Skirmisher:'A perfect tap earns one more spark, once a round',Marksman:'10% higher critical chance',Finisher:'25% more damage to Broken enemies',Warden:'Their skills also heal the weakest ally by 6%'};
+// the last two places of a squad are its back row
+export const BACK_ROW=.6;
 const AGGRO={Bulwark:3,Vanguard:1.4,Warden:.8};
 import {byId,ELEMENTS} from './data.js';
 import {kitOf,STATUS} from './kits.js';
@@ -87,5 +89,5 @@ export class Battle{
   intent(u){if(u.hp<=0)return null;if(u.broken||u.st.stun)return'none';if(u.st.mute)return'strike';if(u.en>=100)return'ult';const hurt=this.side(u.side).some(x=>x.hp<x.max*.7),l=kitOf(u.id).s.filter((o,i)=>u.cds[i]<=1&&!(o.heal&&!hurt)).reverse();return l.length?l[0].m?'skill':'help':'strike'}
   // a sensible use of a charged ally, for suggestions and for the robots: {who, type} or null
   burst(){for(const u of this.charged()){const j=this.syn.findIndex((y,i)=>this.can(u,'j'+i));if(j>=0)return{who:u,type:'j'+j};return{who:u,type:'ult'}}return null}
-  plan(a){const foes=this.side(1-a.side),mine=this.side(a.side),score=f=>edge(byId[a.id].el,byId[f.id].el)/(f.hp/f.max+.35)*(f.st.mark?1.2:1)*(a.side?(.6+this.rng()*.8)*(AGGRO[byId[f.id].role]||1):1),t=foes.slice().sort((x,y)=>score(y)-score(x))[0],hurt=mine.some(u=>u.hp<u.max*.7);let type='strike';const co=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'c'+i));if(a.side&&this.can(a,'ult'))type='ult';else{const l=kitOf(a.id).s.map((o,i)=>['s'+i,o]).filter(([k,o])=>this.can(a,k)&&!(o.heal&&!hurt)).reverse();if(l.length)type=l[0][0];if(co>=0&&this.round%4===2)type='c'+co}return{type,target:t.k}}
+  plan(a){const foes=this.side(1-a.side),mine=this.side(a.side),score=f=>edge(byId[a.id].el,byId[f.id].el)/(f.hp/f.max+.35)*(f.st.mark?1.2:1)*(a.side?(.6+this.rng()*.8)*(AGGRO[byId[f.id].role]||1)*(f.i>2?BACK_ROW:1):1),t=foes.slice().sort((x,y)=>score(y)-score(x))[0],hurt=mine.some(u=>u.hp<u.max*.7);let type='strike';const co=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'c'+i));if(a.side&&this.can(a,'ult'))type='ult';else{const l=kitOf(a.id).s.map((o,i)=>['s'+i,o]).filter(([k,o])=>this.can(a,k)&&!(o.heal&&!hurt)).reverse();if(l.length)type=l[0][0];if(co>=0&&this.round%4===2)type='c'+co}return{type,target:t.k}}
 }

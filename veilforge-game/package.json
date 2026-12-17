@@ -7,5 +7,5 @@
     "e2e": "node e2e/run.mjs",
     "build": "python3 build.py"
   },
-  "version": "0.13.0"
+  "version": "0.14.0"
 }
