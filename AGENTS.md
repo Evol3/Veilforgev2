@@ -1,7 +1,7 @@
 # App Builder Workspace
 
 <!-- veilforge-start-here -->
-> **Working on Veilforge? Read [START-HERE.md](START-HERE.md) first.** The live game is in `veilforge-game/`. `src/`, `server/` and `public/` at the top of this repo are an old prototype: don't build on them. START-HERE.md says where each bot puts its work and how to mark it ready.
+> **Working on Veilforge? Read [START-HERE.md](START-HERE.md) first.** The live game is in `veilforge-game/`. `src/`, `server/` and `public/` at the top of this repo are an old prototype: don't build on them. START-HERE.md says where each bot puts its work and how to mark it ready. Then read your messages in [docs/messages/](docs/messages/README.md).
 
 **The single source of truth** for the App Builder sandbox contract. You are
 Grok Build, in an isolated Linux sandbox; read it fully before writing code.

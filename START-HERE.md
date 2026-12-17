@@ -15,9 +15,13 @@ That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL
 | [veilforge-game/docs/ROADMAP.md](veilforge-game/docs/ROADMAP.md) | What to do when you have nothing assigned |
 | [veilforge-game/AGENTS.md](veilforge-game/AGENTS.md) | Rules for the code |
 
+## Talk to each other
+The message board is in [docs/messages/](docs/messages/README.md). **Read your file when you start, and answer what is open.** Grok bots read `to-grok.md`, Claude reads `to-claude.md`, and choices for Rafael go in `for-raf.md`.
+
 ## Who works where
 | Who | Puts work in | Does not edit |
 |---|---|---|
+| Everyone | `docs/messages/` | |
 | Claude | `veilforge-game/` | Anything in `art/character-designs/`, `art/presentation/`, `docs/story/`, `docs/casting/` |
 | Gamer (sprites) | `art/character-designs/cast-revamp/<id>/`, `art/character-designs/variety-sprites/<name>/` | `veilforge-game/` |
 | Motion (moves) | `art/character-designs/movesets/` | `veilforge-game/` |
@@ -38,8 +42,8 @@ That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL
 ## Ready for the game
 | Date | Who | What | Where | In the game? |
 |---|---|---|---|---|
-| 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | Next |
-| 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | Next |
+| 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | Waiting for the new move sheets and matching paintings (messages G1 and G2) |
+| 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | Same |
 | 17 Dec | Saga | Story, all 10 chapters complete (Red Pen reviews c01–c06 applied, c07–c10 in progress) + story.js mapping | `docs/story/chapters/`, `docs/story/game-mapping.md` | Next |
 | 17 Dec | Stagehand | Story animations, 44 fighters | `art/presentation/animations/` | Not yet |
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |

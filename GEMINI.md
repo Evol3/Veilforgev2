@@ -1,7 +1,7 @@
 # GEMINI.md
 
 <!-- veilforge-start-here -->
-> **Working on Veilforge? Read [START-HERE.md](START-HERE.md) first.** The live game is in `veilforge-game/`. `src/`, `server/` and `public/` at the top of this repo are an old prototype: don't build on them. START-HERE.md says where each bot puts its work and how to mark it ready.
+> **Working on Veilforge? Read [START-HERE.md](START-HERE.md) first.** The live game is in `veilforge-game/`. `src/`, `server/` and `public/` at the top of this repo are an old prototype: don't build on them. START-HERE.md says where each bot puts its work and how to mark it ready. Then read your messages in [docs/messages/](docs/messages/README.md).
 
 Shared notes for agents working in this repo are in `CLAUDE.md` and `art/character-designs/README.md`. Read them before touching art.
 
