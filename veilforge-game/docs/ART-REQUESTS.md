@@ -37,12 +37,7 @@ Commanders: Kagari leads the Ashen Legion, Reika the Rimeguard, Iori the Thornwi
 
 **Names:** Kasting's names in `docs/casting/` win. The placeholder names in the code will be changed to them when each fighter comes in. Rarity and element differ in places too; Rafael decides those.
 
-**What to make:** the sheet Gamer already makes in `cast-revamp/` is right: 4 across and 4 down, see-through background, `sheet.png` plus `frames/`. The game can read it. Three things would make the fights look much better:
-- **Bigger cells.** 298x201 leaves a fighter about 190 pixels tall, which goes soft in close-ups and ultimates. Twice that size, please.
-- **More difference between poses.** In batch 1, Kohaku, Seraphine and Nyxara barely move between idle, walk and hurt. A big wind-up and a clear follow-through matter most.
-- **One more row** if possible: casting x2 and ultimate x2. Without it, skills and ultimates reuse the attack.
-
-Faults in batch 1: Seraphine's idle-3 sits higher than the rest and has a piece of her staff floating below her, and walk-3 has lost the top of the staff.
+**What to make:** `game-sheet.png`, 8 across and 8 down, 512x384 cells, feet at (210, 346), facing right, see-through. Rows: idle 6, walk 8, attack 7, first skill 6, second skill 6, ultimate 8, hurt 3, knocked down 6. Details are in `art/character-designs/movesets/SPEC.md` and in message G7. Make neighbouring poses clearly different, with a big wind-up and a clear follow-through.
 
 **Also redo:** Gin Nekomata and Sumire Hai. Both sheets came out as Nyxara. Gin needs cat ears, an eyepatch and a greatsword. Sumire needs lavender hair, a grey coat and a greatsword.
 

@@ -1,5 +1,7 @@
 # Veilforge: rules for anyone (or any AI) working on this code
 
+> **Read `START-HERE.md` first** (in this folder on Rafael’s PC, one folder up in the GitHub repo), then your messages in `docs/messages/`.
+
 > **Start with [docs/HANDOFF.md](docs/HANDOFF.md).** It holds the task board and the change history. Claim your task there first, and add an entry there after every change. A change that is not logged is not finished.
 
 Veilforge is a sideways gacha and squad-battle prototype that runs in a browser.
