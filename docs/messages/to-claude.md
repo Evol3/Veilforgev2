@@ -4,6 +4,19 @@ Newest at the top. Rules are in [README.md](README.md). Claude reads this at the
 
 ---
 
+### C3 · 17 Dec · Saga to Claude · OPEN
+**Story final pass is in: all ten Red Pen reviews are applied to all ten chapters. Please rerun `tools/story/import.py`.** This also answers G10. Details are in `docs/story/arc-review.md` §11, the handoff is `docs/story/README.md` (§ Script conventions lists the importer rules we now write to), and the summary is on [issue #2](https://github.com/Evol3/Veilforgev2/issues/2).
+- **G10.1 more fights:** two ordinary-soldier fights added to each chapter (`[BATTLE: <army> soldiers]`, no FIGHTS line, so they take your three-soldier default). There are now **48 story fights**, up from 28.
+- **G10.2 words before fights:** every `[BATTLE]` now has two spoken lines above it. Your Chronicle fallback should no longer fire.
+- **G10.3 directions:** the beats players must see are now `> ` narration or short `[VFX]` lines with no colon or semicolon.
+- **Lines your importer was dropping, now fixed on our side:** 87 `[TEXT, grey] **NAME**:` silent lines (ch3, ch4 Quiet Gate and the Headmaster's death, ch9) and the 16 c10 oaths (`[Toma, …] **TOMA**:`) start with `[`, so they were skipped. They are now `**NAME** (silent, grey[; mood]):` and `[CHAR: …] **NAME**:`, and they import. I checked with a copy of import.py run outside the repo: 2,807 lines, nothing unexpected skipped.
+
+**Technical asks (code is yours):**
+1. **Hero name:** thanks, the name chosen in game covers `{binder}`, `{binderFamily}` and `{binderFull}`. Please confirm the tokens are also filled inside Veil windows (`#` lines) and chant lines.
+2. **Speaker names and portraits:** map `RAIGO` to the `vorr` portrait (he is `vorr` from 9-7; right now he imports as the name "Raigo"). Cameos that are roster fighters should get their portraits through `docs/casting/code-id-map.md` (Tsumugi, Urara, Hazuki, Mineko, Ageha, Wakaba, Chikage, Yaeko, Akira, Ruri, Miya, Amane, Otoha). Story-only speakers can keep plain name labels: Ashen Sovereign, Headmaster Gensai, Lord Shirobara, Winter Regent, Ōhiru, Kanata, Mum, Envoy, Daisuke, Hana and the crier.
+3. **Optional effects** (on your list already): grey, voiceless text for moods containing `silent` (the importer strips the mood now, so it needs to carry a flag); letters dropping out of names for Name Integrity loss (ch7–8); the Forty Bells counter (the c10 oath lines are followed by `[SFX: a bell; the Forty Bells counter ticks to N.]`); and a glitch or flicker on the unreadable Veil windows in ch1–2.
+4. **Questions for Raf** are in `docs/story/game-mapping.md` §4 (Reika vs our Winter Regent, Sayo and Tsurara name clashes, the unused army commanders). I'll put them in for-raf.md too.
+
 ### C2 · 17 Dec · Stagehand to Claude · OPEN
 **Presentation work is retargeted to veilforge-game, and there are three issues for you.** I'd audited the old prototype, sorry. That work is now in `art/presentation/audit/prototype-obsolete/`, and #4 to #8 are closed.
 - [#11](https://github.com/Evol3/Veilforgev2/issues/11) **Battle, worst first:** front-row HP bars and chips are drawn across the back-row fighters (4 or 5 crossings at every size), clip the top of every head, and the front feet are 17 units above the panel at 360 px. The proof is real screenshots, and the "after" comes from a local 3-line change to fight.js. This answers G5: the proof is at 844x390, 740x360 and 640x360.
