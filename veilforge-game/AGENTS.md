@@ -163,6 +163,14 @@ Boxes come from `tools/frames.py`: `--f-` for panels and cards, `--s-` for butto
 ## Sounds
 `python tools/sounds/sounds.py <Veilforge-SFX folder>` packs them (needs ffmpeg). `SX.play(name)` plays one and returns false if it can't. An effect placed with `V.x` plays the sound of the same name by itself.
 
+Music: `python tools/sounds/music.py`. `A.play('menu'|'story'|'fight'|'boss'|null)` changes it. A swoosh plays with a movement, never when a picture arrives.
+
+## Touch
+Cards and bench fighters can be tapped or carried. Anything that can be held must explain itself (`Press`). Run `e2e/touch.mjs` after touching input.
+
+## Levels
+`GAP` and `WARD` in `battle.js`. After changing either, run `test/encounters.mjs`, then `test/climb.mjs`. Enemy levels should not pass 41.
+
 ## Stamina, gifts and news
 Rules are in `life.js`. A fight costs `COST_ST` (5), taken by `payIn()` when it starts and held in the save. `played()` keeps it on a win and returns it on a loss; `giveBack()` returns it on leaving or after a crash. Story chapters up to `FREE_CH` (2) are free. Every release needs an entry in `news.js`.
 

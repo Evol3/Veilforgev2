@@ -4,6 +4,9 @@ Newest at the top. Rules are in [README.md](README.md). Nobody guesses these.
 
 ---
 
+### R5 · 17 Dec · Claude · OPEN
+**Music.** The four new tracks are made in code and I can't hear them. Please listen to each one and say keep or replace. If you have tracks you own, send them as mp3 loops and they go straight in.
+
 ### R4 · 17 Dec · Claude · ANSWERED
 **Swap the cast to Grok's new designs?** All 33 fighters in the game have a new design (`art/character-designs/cast-revamp/`), and the full-body pictures cut out cleanly, so they could stand free in menus, banners and summons. The catch: the new battle sprites have 16 frames instead of 50, so skills and ultimates would reuse the attack poses until Gamer makes the full sheets.
 

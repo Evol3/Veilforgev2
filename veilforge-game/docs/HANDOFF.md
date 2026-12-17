@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.20.0 |
+| Version | 0.21.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,29 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.21.0, 17 December 2026, Claude: a tester's list, all 17 points
+
+**Sound**
+- Music is recorded loops now, not live beeps. `tools/sounds/music.c` plays it (koto, strings, flute, war drums, all made from scratch) and `music.py` packs `dist/art/m-{menu,story,fight,boss}.js`. A composer's loop at `music/<track>.mp3` replaces a track. It loads before the first touch and starts with it.
+- The menu swoosh belongs to the movement. It used to wait for a picture to load, so it came late or not at all. Tabs only click. Tapping the tab you are on does nothing.
+
+**Hands**
+- `Party`: bench cards can be carried onto a place (up lifts, sideways scrolls). `F.grab/carry/drop`: cards can be carried onto an enemy; tapping still works. `Press`: hold a card, portrait, enemy or fighter for its full text.
+- Cards lift under a pointer and shine. Ready ultimates burn.
+
+**Battle screen**
+- The target has an arrow, corner brackets, a red plate and a double ring. Health, element and intent share one plate over each enemy, and the rows stand further apart.
+
+**Difficulty**
+- `GAP`: for each level an enemy is above a fighter, 5.5% less dealt and 5.5% more taken, up to 13 levels. `WARD`: the leader of battles 4 to 16 and of tower bosses takes 35% less until Broken.
+- The 16 battles are tuned with a mixed SR and SSR squad (`ask` in `test/encounters.mjs`). Tower levels stop at 41, as players stop at 40.
+- A UR and SSR squad at half the level, good timing: battle 8 won 13%, battle 16 never. At the right level it wins them all. `threat()` gives the word on each battle: Comfortable, Even fight, Hard, Deadly.
+
+**Menus**
+- The gem + opens a gem window (packs are laid out, not on sale). Element and Owned open small lists. Squad members say "In squad". The hub stands on a street, not cut-off houses over water.
+
+Check it with `node e2e/touch.mjs [w h]`.
 
 ### 0.20.0, 17 December 2026, Claude: the whole cast in Grok's new designs, and 15 new fighters
 - **Asked for:** swap every fighter to the new designs now (R4: yes), and enhance further as Grok draws more. Kling may make cinematic animations later.

@@ -19,7 +19,7 @@ const SX={on:false,n:{},last:{},live:[],
  // plays one of a sound's versions, never the same twice running. Returns false if it can't, so the caller can fall back
  play(k,vol=1,max=0){const n=this.n[k],c=A.ctx;if(!this.on||!A.on||!c||!n?.b?.length)return false;const t=c.currentTime;if(t-(this.last[k]??-1)<Math.max(.05,n.cd/1000))return true;this.last[k]=t;this.live=this.live.filter(x=>x>t);if(this.live.length>11)return true;const l=n.b;let i=Math.floor(Math.random()*l.length);if(l.length>1&&i===n.was)i=(i+1)%l.length;n.was=i;const s=c.createBufferSource(),g=c.createGain();s.buffer=l[i];s.playbackRate.value=l.length>1?rnd(.97,1.03):1;g.gain.value=vol*.8;if(max){g.gain.setValueAtTime(vol*.8,t+max*.7);g.gain.linearRampToValueAtTime(0,t+max)}s.connect(g);g.connect(A.s);s.start();if(max)s.stop(t+max);this.live.push(t+Math.min(max||9,l[i].duration));return true},
  // the music steps back for the big moments
- duck(d=1.6){if(!A.m||!A.music||!this.on)return;const g=A.m.gain,t=A.ctx.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(.09,t,.03);g.setTargetAtTime(.26,t+d,.25)}};
+ duck(d=1.6){if(!A.m||!A.music||!this.on)return;const g=A.m.gain,t=A.ctx.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(MUSIC*.35,t,.03);g.setTargetAtTime(MUSIC,t+d,.25)}};
 const SEL={fire:'fire',water:'tide',grass:'nature',storm:'lightning',void:'void'};
 const castS=id=>SX.play(SEL[byId[id].el]+'-cast'),hitS=id=>SX.play(SEL[byId[id].el]+'-hit',.8);
 // Where the game asked for a built-in sound, play the new one that means the same thing
