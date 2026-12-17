@@ -1,0 +1,17 @@
+/* Stagehand lineup fix proposal (preview only). Emulates the lineup.tsx change by CSS injection.
+   Spec: art/presentation/framing/FRAMING_SPEC.md#lineup. Selectors target the current markup of src/components/veil/lineup.tsx. */
+/* 1) The slot grid must never spill over the header (Codex button) or under the bench:
+      start-aligned, own scroll as a last resort (was: content-center, which overflows up AND down). */
+div.grid.grid-cols-6.content-center { align-content: start !important; overflow-y: auto !important; }
+/* 2) Slot heights follow the viewport height instead of fixed h-36/h-40/h-44. */
+div.grid.grid-cols-6 > button:nth-child(1) > span:first-child { height: clamp(84px, 15dvh, 144px) !important; }
+div.grid.grid-cols-6 > button:nth-child(n+2) > span:first-child { height: clamp(88px, 16.5dvh, 176px) !important; }
+/* 3) Short screens (< 700px tall): 3 + 2 layout, leader top-left, so all five fit without scrolling. */
+@media (max-height: 700px) {
+  div.grid.grid-cols-6 > button:nth-child(1) { grid-column: 1 / span 2 !important; }
+  div.grid.grid-cols-6 > button:nth-child(2) { grid-column: 3 / span 2 !important; }
+  div.grid.grid-cols-6 > button:nth-child(3) { grid-column: 5 / span 2 !important; }
+  div.grid.grid-cols-6 > button:nth-child(4) { grid-column: 1 / span 3 !important; }
+  div.grid.grid-cols-6 > button:nth-child(5) { grid-column: 4 / span 3 !important; }
+  div.grid.grid-cols-6 > button > span:first-child { height: clamp(80px, 17dvh, 118px) !important; }
+}

@@ -1,0 +1,757 @@
+{
+ "portraits": {
+  "nyxara": {
+   "file": "public/veilforge/nyxara.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    444,
+    277,
+    357,
+    357
+   ],
+   "source": "detector"
+  },
+  "kael": {
+   "file": "public/veilforge/kael.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    440,
+    180,
+    250,
+    250
+   ],
+   "source": "manual"
+  },
+  "seraphine": {
+   "file": "public/veilforge/seraphine.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    340,
+    250,
+    445,
+    445
+   ],
+   "source": "detector"
+  },
+  "vorr": {
+   "file": "public/veilforge/vorr.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    480,
+    330,
+    300,
+    300
+   ],
+   "source": "manual"
+  },
+  "mira": {
+   "file": "public/veilforge/mira.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    446,
+    215,
+    336,
+    336
+   ],
+   "source": "detector"
+  },
+  "rook": {
+   "file": "public/veilforge/rook.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    306,
+    168,
+    474,
+    474
+   ],
+   "source": "detector"
+  },
+  "lunette": {
+   "file": "public/veilforge/lunette.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    468,
+    352,
+    366,
+    366
+   ],
+   "source": "detector"
+  },
+  "jin": {
+   "file": "public/veilforge/jin.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    420,
+    330,
+    340,
+    340
+   ],
+   "source": "manual"
+  },
+  "halden": {
+   "file": "public/veilforge/halden.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    410,
+    280,
+    420,
+    420
+   ],
+   "source": "manual"
+  },
+  "brine": {
+   "file": "public/veilforge/brine.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    333,
+    298,
+    496,
+    496
+   ],
+   "source": "detector"
+  },
+  "ylva": {
+   "file": "public/veilforge/ylva.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    520,
+    400,
+    300,
+    300
+   ],
+   "source": "manual"
+  },
+  "ivyne": {
+   "file": "public/veilforge/ivyne.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    410,
+    246,
+    520,
+    520
+   ],
+   "source": "detector"
+  },
+  "puck": {
+   "file": "public/veilforge/puck.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    356,
+    273,
+    546,
+    546
+   ],
+   "source": "detector"
+  },
+  "aoi": {
+   "file": "public/veilforge/aoi.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    326,
+    287,
+    408,
+    408
+   ],
+   "source": "detector"
+  },
+  "pell": {
+   "file": "public/veilforge/pell.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    364,
+    399,
+    476,
+    476
+   ],
+   "source": "detector"
+  },
+  "sable": {
+   "file": "public/veilforge/sable.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    376,
+    295,
+    486,
+    486
+   ],
+   "source": "detector"
+  },
+  "dren": {
+   "file": "public/veilforge/dren.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    380,
+    350,
+    280,
+    280
+   ],
+   "source": "manual"
+  },
+  "toma": {
+   "file": "public/veilforge/toma.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    420,
+    350,
+    300,
+    300
+   ],
+   "source": "manual"
+  },
+  "wynn": {
+   "file": "public/veilforge/wynn.jpg",
+   "size": [
+    1152,
+    1728
+   ],
+   "face": [
+    323,
+    319,
+    528,
+    528
+   ],
+   "source": "detector"
+  }
+ },
+ "pixel": {
+  "aoi": {
+   "file": "art/character-designs/cast-revamp/aoi/pixel.png",
+   "size": [
+    646,
+    1121
+   ],
+   "face": [
+    214,
+    47,
+    130,
+    130
+   ],
+   "source": "detector"
+  },
+  "beniko-ran": {
+   "file": "art/character-designs/cast-revamp/beniko-ran/pixel.png",
+   "size": [
+    799,
+    1105
+   ],
+   "face": [
+    415,
+    49,
+    107,
+    107
+   ],
+   "source": "detector"
+  },
+  "brine": {
+   "file": "art/character-designs/cast-revamp/brine/pixel.png",
+   "size": [
+    819,
+    1125
+   ],
+   "face": [
+    400,
+    60,
+    95,
+    95
+   ],
+   "source": "manual"
+  },
+  "dren": {
+   "file": "art/character-designs/cast-revamp/dren/pixel.png",
+   "size": [
+    801,
+    1114
+   ],
+   "face": [
+    378,
+    30,
+    85,
+    85
+   ],
+   "source": "manual"
+  },
+  "emiri-hisui": {
+   "file": "art/character-designs/cast-revamp/emiri-hisui/pixel.png",
+   "size": [
+    714,
+    1110
+   ],
+   "face": [
+    373,
+    75,
+    108,
+    108
+   ],
+   "source": "detector"
+  },
+  "gin-nekomata": {
+   "file": "art/character-designs/cast-revamp/gin-nekomata/pixel.png",
+   "size": [
+    755,
+    1134
+   ],
+   "face": [
+    371,
+    99,
+    103,
+    103
+   ],
+   "source": "detector"
+  },
+  "halden": {
+   "file": "art/character-designs/cast-revamp/halden/pixel.png",
+   "size": [
+    772,
+    1092
+   ],
+   "face": [
+    345,
+    15,
+    85,
+    85
+   ],
+   "source": "manual"
+  },
+  "himari-rosa": {
+   "file": "art/character-designs/cast-revamp/himari-rosa/pixel.png",
+   "size": [
+    832,
+    1109
+   ],
+   "face": [
+    435,
+    69,
+    107,
+    107
+   ],
+   "source": "detector"
+  },
+  "hinata-ori": {
+   "file": "art/character-designs/cast-revamp/hinata-ori/pixel.png",
+   "size": [
+    646,
+    1129
+   ],
+   "face": [
+    297,
+    68,
+    109,
+    109
+   ],
+   "source": "detector"
+  },
+  "hotaru-ame": {
+   "file": "art/character-designs/cast-revamp/hotaru-ame/pixel.png",
+   "size": [
+    738,
+    1114
+   ],
+   "face": null,
+   "source": "none"
+  },
+  "ivyne": {
+   "file": "art/character-designs/cast-revamp/ivyne/pixel.png",
+   "size": [
+    584,
+    1105
+   ],
+   "face": [
+    255,
+    56,
+    112,
+    112
+   ],
+   "source": "detector"
+  },
+  "jin": {
+   "file": "art/character-designs/cast-revamp/jin/pixel.png",
+   "size": [
+    836,
+    1091
+   ],
+   "face": [
+    405,
+    95,
+    80,
+    80
+   ],
+   "source": "manual"
+  },
+  "kael": {
+   "file": "art/character-designs/cast-revamp/kael/pixel.png",
+   "size": [
+    858,
+    1134
+   ],
+   "face": [
+    392,
+    65,
+    80,
+    85
+   ],
+   "source": "manual"
+  },
+  "kotone-kin": {
+   "file": "art/character-designs/cast-revamp/kotone-kin/pixel.png",
+   "size": [
+    695,
+    1110
+   ],
+   "face": [
+    389,
+    71,
+    113,
+    113
+   ],
+   "source": "detector"
+  },
+  "lunette": {
+   "file": "art/character-designs/cast-revamp/lunette/pixel.png",
+   "size": [
+    819,
+    1106
+   ],
+   "face": [
+    325,
+    135,
+    117,
+    117
+   ],
+   "source": "detector"
+  },
+  "mao-enka": {
+   "file": "art/character-designs/cast-revamp/mao-enka/pixel.png",
+   "size": [
+    652,
+    1109
+   ],
+   "face": [
+    369,
+    44,
+    125,
+    125
+   ],
+   "source": "detector"
+  },
+  "mio-aoba": {
+   "file": "art/character-designs/cast-revamp/mio-aoba/pixel.png",
+   "size": [
+    654,
+    1109
+   ],
+   "face": [
+    391,
+    48,
+    125,
+    125
+   ],
+   "source": "detector"
+  },
+  "mira": {
+   "file": "art/character-designs/cast-revamp/mira/pixel.png",
+   "size": [
+    665,
+    1066
+   ],
+   "face": [
+    338,
+    84,
+    117,
+    117
+   ],
+   "source": "detector"
+  },
+  "nyxara": {
+   "file": "art/character-designs/cast-revamp/nyxara/pixel.png",
+   "size": [
+    783,
+    1051
+   ],
+   "face": [
+    372,
+    49,
+    114,
+    114
+   ],
+   "source": "detector"
+  },
+  "pell": {
+   "file": "art/character-designs/cast-revamp/pell/pixel.png",
+   "size": [
+    771,
+    1137
+   ],
+   "face": [
+    337,
+    89,
+    129,
+    129
+   ],
+   "source": "detector"
+  },
+  "puck": {
+   "file": "art/character-designs/cast-revamp/puck/pixel.png",
+   "size": [
+    808,
+    1111
+   ],
+   "face": [
+    345,
+    50,
+    95,
+    100
+   ],
+   "source": "manual"
+  },
+  "renka-kuro": {
+   "file": "art/character-designs/cast-revamp/renka-kuro/pixel.png",
+   "size": [
+    836,
+    1132
+   ],
+   "face": [
+    373,
+    57,
+    102,
+    102
+   ],
+   "source": "detector"
+  },
+  "rook": {
+   "file": "art/character-designs/cast-revamp/rook/pixel.png",
+   "size": [
+    804,
+    1101
+   ],
+   "face": [
+    304,
+    61,
+    125,
+    125
+   ],
+   "source": "detector"
+  },
+  "sable": {
+   "file": "art/character-designs/cast-revamp/sable/pixel.png",
+   "size": [
+    794,
+    1091
+   ],
+   "face": [
+    378,
+    45,
+    72,
+    75
+   ],
+   "source": "manual"
+  },
+  "seraphine": {
+   "file": "art/character-designs/cast-revamp/seraphine/pixel.png",
+   "size": [
+    797,
+    1146
+   ],
+   "face": [
+    359,
+    121,
+    104,
+    104
+   ],
+   "source": "detector"
+  },
+  "shirase-kuren": {
+   "file": "art/character-designs/cast-revamp/shirase-kuren/pixel.png",
+   "size": [
+    801,
+    1089
+   ],
+   "face": [
+    427,
+    45,
+    102,
+    102
+   ],
+   "source": "detector"
+  },
+  "shizuku-rei": {
+   "file": "art/character-designs/cast-revamp/shizuku-rei/pixel.png",
+   "size": [
+    746,
+    1093
+   ],
+   "face": [
+    398,
+    50,
+    105,
+    105
+   ],
+   "source": "detector"
+  },
+  "sora-ao": {
+   "file": "art/character-designs/cast-revamp/sora-ao/pixel.png",
+   "size": [
+    749,
+    1112
+   ],
+   "face": [
+    389,
+    56,
+    98,
+    98
+   ],
+   "source": "detector"
+  },
+  "sumire-hai": {
+   "file": "art/character-designs/cast-revamp/sumire-hai/pixel.png",
+   "size": [
+    763,
+    1115
+   ],
+   "face": [
+    380,
+    59,
+    116,
+    116
+   ],
+   "source": "detector"
+  },
+  "suzume-kogane": {
+   "file": "art/character-designs/cast-revamp/suzume-kogane/pixel.png",
+   "size": [
+    763,
+    1112
+   ],
+   "face": [
+    319,
+    96,
+    119,
+    119
+   ],
+   "source": "detector"
+  },
+  "toma": {
+   "file": "art/character-designs/cast-revamp/toma/pixel.png",
+   "size": [
+    696,
+    1115
+   ],
+   "face": [
+    350,
+    60,
+    90,
+    95
+   ],
+   "source": "manual"
+  },
+  "vorr": {
+   "file": "art/character-designs/cast-revamp/vorr/pixel.png",
+   "size": [
+    769,
+    1077
+   ],
+   "face": [
+    345,
+    60,
+    95,
+    105
+   ],
+   "source": "manual"
+  },
+  "wynn": {
+   "file": "art/character-designs/cast-revamp/wynn/pixel.png",
+   "size": [
+    748,
+    1141
+   ],
+   "face": [
+    311,
+    107,
+    124,
+    124
+   ],
+   "source": "detector"
+  },
+  "ylva": {
+   "file": "art/character-designs/cast-revamp/ylva/pixel.png",
+   "size": [
+    731,
+    1115
+   ],
+   "face": [
+    332,
+    111,
+    103,
+    103
+   ],
+   "source": "detector"
+  },
+  "yoru-shiro": {
+   "file": "art/character-designs/cast-revamp/yoru-shiro/pixel.png",
+   "size": [
+    740,
+    1133
+   ],
+   "face": [
+    378,
+    45,
+    72,
+    80
+   ],
+   "source": "manual"
+  }
+ }
+}

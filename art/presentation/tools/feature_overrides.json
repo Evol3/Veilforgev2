@@ -1,0 +1,336 @@
+{
+ "_note": "Manual eye/mouth marks for cast-revamp pixel.png, in tenths of the face box from framing/faces.json (0 = face box left/top, 10 = right/bottom). eyes: [x0, y0, x1, y1] per visible eye. mouth: [cx, cy, width] or null. blink/mouth false = effect disabled on purpose (reason given). Read by eye from zoomed grids by Stagehand; verified on previews/feature-check.png.",
+ "nyxara": {
+  "eyes": [
+   [
+    2,
+    2.8,
+    4,
+    4
+   ],
+   [
+    6.6,
+    3.6,
+    8,
+    4.5
+   ]
+  ],
+  "mouth": [
+   5.4,
+   6.3,
+   0.8
+  ]
+ },
+ "kael": {
+  "eyes": [],
+  "mouth": null,
+  "why": "tilted face in heavy shadow; eye/mouth overlays did not read cleanly in the check, so blink and mouth flap are off (bob only)"
+ },
+ "seraphine": {
+  "eyes": [
+   [
+    3,
+    2.4,
+    4.8,
+    3.3
+   ],
+   [
+    6.6,
+    3.5,
+    8,
+    4.5
+   ]
+  ],
+  "mouth": [
+   5.6,
+   6.2,
+   0.7
+  ]
+ },
+ "vorr": {
+  "eyes": [],
+  "mouth": null,
+  "why": "oni face: eyes and mouth not clear enough at this size; talk = bob only"
+ },
+ "mira": {
+  "eyes": [
+   [
+    2.1,
+    2.8,
+    4,
+    4
+   ],
+   [
+    6.6,
+    3.8,
+    8,
+    4.8
+   ]
+  ],
+  "mouth": [
+   5,
+   6.6,
+   0.6
+  ]
+ },
+ "rook": {
+  "eyes": [
+   [
+    2.7,
+    4.9,
+    3.7,
+    5.6
+   ],
+   [
+    5.6,
+    3.8,
+    7.6,
+    4.6
+   ]
+  ],
+  "mouth": null,
+  "why": "masked lower face: no mouth flap"
+ },
+ "lunette": {
+  "eyes": [
+   [
+    1.6,
+    4.2,
+    3,
+    5
+   ],
+   [
+    4.8,
+    2.8,
+    7,
+    3.8
+   ]
+  ],
+  "mouth": [
+   5,
+   6.6,
+   0.6
+  ]
+ },
+ "jin": {
+  "eyes": [],
+  "mouth": [
+   7,
+   7.1,
+   0.8
+  ],
+  "why": "eyes under hat shadow and bangs: blink did not read, so off; mouth flap kept (weak)"
+ },
+ "halden": {
+  "eyes": [
+   [
+    5,
+    3.2,
+    6.6,
+    4
+   ],
+   [
+    8,
+    3.6,
+    9.4,
+    4.4
+   ]
+  ],
+  "mouth": [
+   6.6,
+   7.2,
+   1.4
+  ]
+ },
+ "brine": {
+  "eyes": [
+   [
+    1.4,
+    2.4,
+    3.5,
+    3.4
+   ],
+   [
+    6.6,
+    3.6,
+    8.2,
+    4.5
+   ]
+  ],
+  "mouth": [
+   7,
+   5.8,
+   1.2
+  ],
+  "why": "blink and mouth work but are low-contrast (weak)"
+ },
+ "ylva": {
+  "eyes": [
+   [
+    2,
+    3.2,
+    4.2,
+    4.3
+   ],
+   [
+    6.2,
+    2.9,
+    7.4,
+    3.9
+   ]
+  ],
+  "mouth": [
+   5.8,
+   6.9,
+   0.6
+  ]
+ },
+ "ivyne": {
+  "eyes": [
+   [
+    2.6,
+    2.6,
+    4.8,
+    3.4
+   ],
+   [
+    6.6,
+    3.6,
+    8.4,
+    4.4
+   ]
+  ],
+  "mouth": [
+   4.9,
+   6.2,
+   0.8
+  ]
+ },
+ "puck": {
+  "eyes": [
+   [
+    2.6,
+    4.2,
+    4.5,
+    4.9
+   ],
+   [
+    7,
+    5.8,
+    8.6,
+    6.6
+   ]
+  ],
+  "mouth": [
+   5,
+   9.3,
+   1.2
+  ]
+ },
+ "aoi": {
+  "eyes": [
+   [
+    1.5,
+    4.2,
+    3.5,
+    5.2
+   ],
+   [
+    4.8,
+    3.6,
+    6.3,
+    4.6
+   ]
+  ],
+  "mouth": [
+   5.2,
+   7,
+   0.6
+  ]
+ },
+ "pell": {
+  "eyes": [
+   [
+    2.6,
+    3,
+    4.6,
+    4.2
+   ],
+   [
+    6.2,
+    4,
+    7.6,
+    5
+   ]
+  ],
+  "mouth": [
+   4.8,
+   6.6,
+   0.6
+  ]
+ },
+ "sable": {
+  "eyes": [],
+  "mouth": [
+   5,
+   8.3,
+   1
+  ],
+  "why": "eyes drawn half-shut / one hidden by the void glow: no blink"
+ },
+ "dren": {
+  "eyes": [
+   [
+    4,
+    4.2,
+    5.4,
+    5.2
+   ]
+  ],
+  "mouth": null,
+  "why": "profile view: mouth sits on the face edge, flap off; one-eye blink kept (weak)"
+ },
+ "toma": {
+  "eyes": [
+   [
+    1.6,
+    3.6,
+    3.2,
+    4.6
+   ],
+   [
+    5.6,
+    2.8,
+    7.6,
+    4
+   ]
+  ],
+  "mouth": [
+   5.8,
+   7,
+   0.8
+  ],
+  "why": "blink low-contrast on dark eyes (weak)"
+ },
+ "wynn": {
+  "eyes": [
+   [
+    2,
+    4,
+    4.2,
+    5
+   ],
+   [
+    5.6,
+    2.8,
+    7.6,
+    3.8
+   ]
+  ],
+  "mouth": [
+   4.6,
+   6.4,
+   0.5
+  ]
+ }
+}
