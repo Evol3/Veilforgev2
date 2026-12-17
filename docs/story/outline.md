@@ -12,7 +12,7 @@
 
 **Spine:** Itsuki's want (go home) vs. need (choose and let choose). The Sovereign is the "want" fulfilled and gone rotten. Nyxara is the "need" embodied: she can only be had by choice.
 
-**The Forty Bells ledger** (a hidden counter, revealed in ch8): a bell rings each time someone freely chooses a bond. Ch1 1 · ch2 4 · ch3 6 · ch4 10 · ch5 12 · ch6 15 · ch7 16 · ch8 18 · ch9 20 · ch10 21 → 39 → **40** (exact list in §Ledgers).
+**The Forty Bells ledger** (a hidden counter, revealed in ch8; slow reveal per bible §8: unreadable flicker ch1–2, first readable numeral 5 in public at ch3, named with "/40" in ch8): a bell rings each time someone freely chooses a bond. Ch1 1 · ch2 4 · ch3 6 · ch4 10 · ch5 12 · ch6 15 · ch7 16 · ch8 18 · ch9 20 · ch10 21 → 39 → **40** (exact list in §Ledgers).
 
 ---
 

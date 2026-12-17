@@ -2,6 +2,7 @@
 
 **Chapter:** [c03](../chapters/c03.md) · **Levels:** 3-9 · **Scene:** {binder} walks into the fire and asks
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9). Shot sizes: EWS · WS · MS · MCU · CU · ECU. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone) · Lord Shirobara `art/character-designs/concepts/s03-lord-shirobara/concept-sheet.png` (swept-back silver hair, rose-crest fan, plum-black robe with a white rose)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
@@ -31,7 +32,7 @@
 | 13 | MCU, Homura | a huge surprised laugh | — | "HA!" | — | 1s | cut |
 | 14 | two-shot, eye level | Homura's hand on {binder}'s shoulder, dragon arm curling round them like a cloak | — | "I CHOOSE you. Don't make me regret it, my Binder." | — | 3s | cut |
 | 15 | **CG c03_gold_oath, HERO SHOT**, EWS, low angle from the canal | the two on the burning stage under the black sun; a chain of gold light rising link by link into the sky; the whole city lit gold | stage, eclipse | — | great warm bell; "Gold Oath" (choir, brass, Main Theme in major); giant gold numeral 5 | 5s | hold |
-| 16 | insert, UI | Oath: BOUND (gold) · Type: ??? (FREELY GIVEN) · State: CALM | — | — | — | 2s | cut |
+| 16 | insert, UI | Oath: BOUND (gold) · Type: ??? · State: CALM | — | — | — | 2s | cut |
 | 17 | two-shot, Toma and Kairi | Kairi looking at her grey wrists | canal bank | "Why is his gold?" / "Because he asked." | — | 3s | cut |
 | 18 | MS, Jin | lays the contract scroll at his feet; rain on him only | stage | "I was hired to guard a rite. Not a chain." | smaller bell; numeral 6 | 3s | cut |
 | 19 | MS, in the crowd | Hiiro staring at Homura | crowd | "…My prince?" | — | 1.5s | cut |

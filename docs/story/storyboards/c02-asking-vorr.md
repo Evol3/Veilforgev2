@@ -2,6 +2,7 @@
 
 **Chapter:** [c02](../chapters/c02.md) · **Levels:** 2-12, 2-13 · **Scene:** the Unnamed Gate: the ask, and Star Chain
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9). Shot sizes: EWS · WS · MS · MCU · CU · ECU. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone) · Headmaster Gensai Amakura `art/character-designs/concepts/s02-gensai-amakura/concept-sheet.png` (long white hair and beard, seal-key cane, amber lantern charm)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
@@ -30,7 +31,7 @@
 | 13 | CU, Vorr | — | — | "Ask again. Slower." | — | 2s | cut |
 | 14 | CU, {binder} | steadier | — | "Will you fight *with* us? Not for me. With us." | — | 2s | cut |
 | 15 | low angle, Vorr looking up at the single rain-cloud | — | sky | "When the rain stops — let this one go home." | soft choir | 3s | cut |
-| 16 | MS | {binder} | — | "I promise." | **bell, clear**; gold numeral 4 hangs | 2s | cut |
+| 16 | MS | {binder} | — | "I promise." | **bell, clear**; gold flicker hangs, unreadable | 2s | cut |
 | 17 | insert, UI | Oath: — UNBOUND (allied by request) | — | — | — | 1.5s | cut |
 | 18 | WS, from behind the company | Vorr rises, turns his back to them, faces the Host | — | "Stand behind this one. …Closer. This one is wide." | build | 3s | cut |
 | 19 | MCU, Vorr, three-quarter | quietly, to the brute | — | "You carried rice at the harbour. You sang badly." | silence | 3s | cut |
@@ -53,5 +54,5 @@
 - **CG:** c02_star_chain.
 - **Sprites:** Vorr (`art/full/vorr.png`, ult reference `art/ults/vorr.jpg`), Kairi, Garan (`art/cards/halden.jpg`), Kohaku, Toma, {binder}. Headmaster for the flash insert.
 - **Grunts:** `art/character-designs/grunts/onikage/onikage-brute.png`, `onikage-footsoldier.png`.
-- **VFX:** chain-lightning constellation, meteor drop, star crater, Name Shard, gold numeral 4.
+- **VFX:** chain-lightning constellation, meteor drop, star crater, Name Shard, gold flicker (unreadable).
 - **SFX/music:** "Wall in the Rain", "Star Chain" (choir, taiko), temple-bell thunderclap, clear bell.

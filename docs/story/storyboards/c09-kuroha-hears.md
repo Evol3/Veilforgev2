@@ -2,12 +2,13 @@
 
 **Chapter:** [c09](../chapters/c09.md) · **Levels:** 9-10 (end), 9-11, 9-12 · **Scene:** reading the names under the Quiet Gate; "SAYO!"
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9). Shot sizes: EWS · WS · MS · MCU · CU · ECU. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
 |---|---|---|---|---|
 | A | understanding | "Does not digest." | her full Veil Window: 4,112,906 voices | — |
-| B | method | "Sayo Amane." | the first name written on the dome in white light | Silent Aria reuse |
+| B | method | "Chiyo Hanabusa." | the first name written on the dome in white light | Silent Aria reuse |
 | C | fear | "They'll be *gone*." / "They will be *heard*." | Nyxara taking Kuroha's hand mid-air | — |
 | D | catharsis | "***SAYO!***" | **HERO SHOT:** Kuroha screaming as the dome shatters | — |
 | E | choice | "Hush is not the same as peace." | the broken hook; a gold thread | bell 21, joins |
@@ -19,7 +20,7 @@
 | 2 | UI, full window | Home LOST — 4,112,906 voices · drinks sound, does not digest · every voice still screaming | — | grey: *"She swallowed them."* | — | 4s | cut |
 | 3 | MS, Seraphine kneeling with the Archive open | — | — | grey: *"A world called Hibiki…"* | — | 3s | cut |
 | 4 | two-shot, Toma uncapping ink; Tetsu unfolding the projector | — | — | grey: *"I KEPT IT."* | pen-scratch rhythm returns | 2s | cut |
-| 5 | EWS, low angle | one name in white light on the inside of the dome | dome | "Sayo Amane." (voice returns) | the first audible voice | 2.5s | cut |
+| 5 | EWS, low angle | one name in white light on the inside of the dome | dome | "Chiyo Hanabusa." (voice returns) | the first audible voice | 2.5s | cut |
 | 6 | MCU, Kuroha, a faint violet light in her chest going out | — | — | — | a thin scream stopping | 2s | cut |
 | 7 | montage, 0.5s each | names appearing; Toma's arm moving; Seraphine reading; {binder} reading | — | "Tōji Hanabusa. Mei Hanabusa. Ren Kotobuki…" | each name a soft chord | 4s | cut |
 | 8 | CU, Kuroha shaking | — | — | "Stop — they'll be *gone* —" | — | 2s | cut |

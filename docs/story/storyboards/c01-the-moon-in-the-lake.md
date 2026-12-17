@@ -2,6 +2,7 @@
 
 **Chapter:** [c01](../chapters/c01.md) · **Levels:** 1-15 · **Scene:** the chapter 1 cliffhanger
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9 per repo convention). Shot sizes: EWS extreme wide · WS wide · MS medium · CU close-up · ECU extreme close-up. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
@@ -9,7 +10,7 @@
 | A | exhausted recap | "Put a chain on a pirate." | {binder} alone on the dock | breather |
 | B | uncanny | "There's no moon up there." | a cracked moon appears in the water | — |
 | C | locked eyes | "…Hi?" | **HERO SHOT:** the woman standing on the reflected moon, looking up | Ledger: TARGET SIGHTED (Nyxara teaser; Moonhunt banner) |
-| D | spark | "That was a *look*." | the lake empty again; first morning bell | romance track beat 1; cliffhanger |
+| D | spark | "That wasn't a reflection. That was a look." | the lake empty again; first morning bell | romance track beat 1; cliffhanger |
 
 ## Panels
 | # | Shot / angle | On screen | BG | Dialogue | SFX · VFX · music | Timing | Transition |

@@ -2,6 +2,7 @@
 
 **Chapter:** [c02](../chapters/c02.md) · **Levels:** 2-15 · **Scene:** the chapter 2 cliffhanger
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9). Shot sizes: EWS · WS · MS · MCU · CU · ECU. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |

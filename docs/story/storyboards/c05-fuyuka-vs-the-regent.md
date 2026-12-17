@@ -2,6 +2,7 @@
 
 **Chapter:** [c05](../chapters/c05.md) · **Levels:** 5-9 (end), 5-10 · **Scene:** Antler Shot at the Rime Throne
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9). Shot sizes: EWS · WS · MS · MCU · CU · ECU. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
@@ -10,7 +11,7 @@
 | B | the hero's restraint | "Look who is standing." | {binder}'s hand on the Ledger, stopped | Patch Note *not* used |
 | C | the survivor rises | "I have hated that for nine winters." | frost sliding off Fuyuka like water | — |
 | D | the aria | "— Aunt." | **HERO SHOT:** full draw, bow branched like antlers, aurora | ult cinematic |
-| E | release | "Count my winter too." | four thousand names rising like sparks | bell 12 |
+| E | release | "Count my winter too." | 3,640 names rising like sparks | bell 12 |
 
 ## Panels
 | # | Shot / angle | On screen | BG | Dialogue | SFX · VFX · music | Timing | Transition |
@@ -29,7 +30,7 @@
 | 12 | MS, Fuyuka | — | — | "I name every winter. Stay frozen no more — ANTLER SHOT!" | — | 2s | smash cut |
 | 13 | action WS, side-on (Fuyuka screen-left, throne screen-right) | the arrow through roots, throne, Regent; light instead of blood | — | — | frozen-lake crack; impact frame white-blue | 1s | cut |
 | 14 | EWS, aerial over Shirofuyu | ice cracking across harbour and road | kingdom | — | the crack rolling outward | 2s | cut |
-| 15 | EWS, from below the cliff, looking up | four thousand sparks rising; each, for a frame, a written name | sky | — | choir returns, major key | 4s | cut |
+| 15 | EWS, from below the cliff, looking up | thousands of sparks rising; each, for a frame, a written name | sky | — | choir returns, major key | 4s | cut |
 | 16 | MS, Hakuro on the White Road | his face softens; he raises a hand toward the cliff; becomes snow | road | — | — | 2s | cut |
 | 17 | two-shot, Fuyuka kneeling, the Regent touching her face | frost gone from the Regent's face | throne | "You did not freeze with us. Good girl. Count my winter too." | — | 4s | cut |
 | 18 | MS, the Regent becoming snow; her name hangs brightest, then goes | — | — | — | — | 3s | cut |

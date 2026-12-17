@@ -2,6 +2,7 @@
 
 **Chapter:** [c01](../chapters/c01.md) · **Levels:** 1-10 (end), 1-11, 1-12 · **Scene:** Captain on the Dock: the rite, and "You didn't ask."
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9 per repo convention). Shot sizes: EWS extreme wide · WS wide · MS medium · CU close-up · ECU extreme close-up. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone) · Headmaster Gensai Amakura `art/character-designs/concepts/s02-gensai-amakura/concept-sheet.png` (long white hair and beard, seal-key cane, amber lantern charm)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
@@ -10,7 +11,7 @@
 | B | terror → complicity | "BINDER! The rite!" | the tentacle falls toward Toma | rite unlock (NEED) |
 | C | power | "I name you. I take you. I keep you. Be bound." | **HERO SHOT:** the kraken frozen in grey chains of light | first binding; Kairi joins |
 | D | victory curdles | "You didn't ask." | Kairi on her knees, chains on her wrists | grey chain glyph |
-| E | denial | "Bonds are transactions." (inner) | his thumb over an unplayed voicemail | the lie, stated as self-defence |
+| E | denial | "She'll get over it. Everyone gets over it. …Right?" (inner) | his thumb over an unplayed voicemail | the lie, shown as self-defence, never stated |
 
 ## Panels
 | # | Shot / angle | On screen | BG | Dialogue | SFX · VFX · music | Timing | Transition |

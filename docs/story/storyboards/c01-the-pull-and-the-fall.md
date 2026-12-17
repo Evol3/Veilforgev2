@@ -2,6 +2,7 @@
 
 **Chapter:** [c01](../chapters/c01.md) · **Levels:** 1-1, 1-2 · **Scene:** Tokyo QA office → the fall into Ash Academy
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9 per repo convention). Shot sizes: EWS extreme wide · WS wide · MS medium · CU close-up · ECU extreme close-up. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |

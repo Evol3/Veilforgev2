@@ -2,6 +2,7 @@
 
 **Chapter:** [c02](../chapters/c02.md) · **Levels:** 2-5, 2-6, 2-7 · **Scene:** Lantern Market: the theft, the chase and the price
 **Format:** VN/gacha scene board, 16:9 (ult cinematics 18.5:9). Shot sizes: EWS · WS · MS · MCU · CU · ECU. Placement L/C/R = VN sprite slots.
+**Art refs (story cast):** {binder} `art/character-designs/concepts/s01-itsuki-hayase/concept-sheet.png` (slate hoodie, dark-brown hair, cracked phone)
 
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
@@ -40,7 +41,7 @@
 | 22 | CU, Kohaku | tail goes still; the smile gone | — | "That's a very expensive one." | — | 2s | cut |
 | 23 | insert | the shard sinks into his chest like warm water | — | Name: RESTORED | warm chime | 2s | cut |
 | 24 | MS, Kairi | holding the bosun shard like a bird; a man's faint laugh | — | "That's Bosun's laugh." | faint laugh SFX | 2s | cut |
-| 25 | WS | Kohaku hops off the rail, arms wide | — | "That's a *plot*. I'm coming." | bell (small) + gold numeral 2 | 2s | cut |
+| 25 | WS | Kohaku hops off the rail, arms wide | — | "That's a *plot*. …Can I come?" | bell (small) + unreadable gold flicker | 2s | cut |
 | 26 | insert, UI | Oath: — (CLAIM: ŌHIRU) | — | — | low string | 1.5s | cut |
 | 27 | WS | Kohaku skipping ahead, boot dangling off a ribbon; Tsubame stalking after | — | "Boot." "Finders keepers~" | theme returns | 2s | fade |
 

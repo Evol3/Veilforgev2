@@ -114,6 +114,7 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 
 ### 6.1 Itsuki Hayase, the Binder (protagonist; story-only, not a gacha unit)
 - **Who:** 24. A night-shift QA tester on a mobile gacha in Tokyo, Tester #4071. Tired eyes, convenience-store hoodie (keeps it for the whole story, increasingly patched by Akari), cracked phone with 3% battery that never dies (a Veil anchor; payoff ch10).
+- **Look (art, Kasting S01, `art/character-designs/concepts/s01-itsuki-hayase/`):** dark-brown hair, slightly oversized slate blue-grey hoodie (hood down, loose drawstrings), white tee, indigo jeans, tired eyes with soft eye bags, the cracked phone glowing in one hand. Akari's grey elbow patch from ch2; by ch10 the hoodie is half patched Veilforge cloth.
 - **Ghost:** after his father left, he and his mother fought about him dropping out. He moved out and has let her calls go to voicemail for 14 months. He believes he is replaceable: "If I quit, they hire Tester #4072."
 - **Lie:** *"I'm a background NPC. Bonds are transactions: you pull, you get, you use."*
 - **Want:** go home and fix it with his mother before it's too late.
@@ -125,11 +126,11 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 - **Voice card:** modern and casual. He narrates his own panic ("okay, okay, okay"). He reaches for QA and gamer words (bug, patch, pity, drop rate, "that's not a feature") and goes plain when it matters. Polite to elders, sarcastic under stress. **Never says:** grand speeches until chapter 10, where he earns one. Calls Nyxara "Nyxara" (never a nickname) and the Sovereign "senpai", bitterly, then sincerely.
 - **Binding rite (forced, ch1):** *"By the Veil and the Forge, by the forty bells — I name you. I take you. I keep you. Be bound."*
 - **Veil Art [Oath Eclipse] (ch10 aria):**
-  > *Forty bells across the dark — thirty-nine I rang alone.*
-  > *I don't take. I don't keep. I'm asking.*
-  > *Every name I hold, I open my hand.*
-  > *If you stay — stay as yourself.*
-  > *Ring, Fortieth Bell. **Oath Eclipse!***
+  > *I didn't take you. I asked.*
+  > *You didn't come. You chose.*
+  > *Forty bells for forty yeses —*
+  > *one sky, two moons, all of us —* ***OATH ECLIPSE!***
+  - It follows **[Unbind All]** (ch10, new): *"Every name I hold, I hand back whole. / Every door I shut, I open. / I was only passing through — / not any more. Not as your keeper. / UNBIND ALL."* (The earlier draft lines "I don't take… I'm asking" and "open my hand" now live in these two chants.)
 - **Sample lines:**
   - "I test gacha for a living. I know exactly how this works. You pull, you scream, you pull again. …Why is the sky doing that?"
   - "Your status says 'Home: LOST.' Mine says 'no signal.' I don't know which is worse."
@@ -207,7 +208,7 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 - **Need:** to accept a name freely given. Belonging is not earned by suffering.
 - **Truth:** *"A name is what the people you protect call you."*
 - **Flaw:** self-erasure. He speaks of himself in the third person ("this one") and will not ask for anything.
-- **Arc:** ch2 boss at the Unnamed Gate; Itsuki's Ledger shows *Name: SEALED BY CONTRACT (STORM)*; Itsuki *asks* instead of binding, and Vorr joins on one condition, "when the rain stops, let this one go home" · ch3–8 the gentle giant: carries Toma, lets children climb him, holds doors · ch9 at Stormgate he faces his own Onikage Host and Jin's grief; the company and the Raikō refugees **name him** (the children's name sticks, see the outline) · ch10 Star Chain with his new name in the chant; the rain stops.
+- **Arc:** ch2 boss at the Unnamed Gate; Itsuki's Ledger shows *Name: SEALED BY CONTRACT (STORM)*; Itsuki *asks* instead of binding, and Vorr joins on one condition, "when the rain stops, let this one go home" · ch3–8 the gentle giant: carries Toma, lets children climb him, holds doors · ch9 at Stormgate he faces his own Onikage Host and Jin's grief; the company and the Raikō refugees **name him** (the children's name sticks, see the outline) · ch9 the new Star Chain aria uses "I" · ch10 the rain stops; he says his name to the clear sky and keeps the old promise his own way: "The rain stopped. I am home." **Story name from ch9: Raigo** (data name stays `Vorr` unless Raf approves a rename).
 - **Voice card:** few words, slow and low. Third person ("this one"). Storm and stone imagery, gentle with small things. **Never says:** "I". Saying "I" is his arc's final word in ch9.
 - **Skill:** [Star Chain]. **Veil Art: [Thunder Without a Name]** (renamed after ch9)
   > *This one gave its name to the storm so the city could sleep.*
@@ -359,7 +360,8 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 **Garan, The Walking Shrine [halden] · Nova · Bloom · Warden.** Stone-skinned monk. The beads at his throat are small worlds he promised to carry until they heal. *Want:* to keep his promise to the beads. *Need:* to let someone else carry them. *Arc:* ch2 the Moonwell's shrine-keeper, joins · ch3–6 the company's calm centre, its tea and its grandfather · ch7 holds the collapsing Thornwild gate and turns fully to stone; he gives his beads to Itsuki ("carry them a while"), **a permanent loss** (confirmed by Raf) · ch10 one bead holds a world small enough to heal, and Itsuki lets it go into the sky. *Voice:* slow, warm, proverbs and tea. "A mountain is just a stone that decided to stay." *Aria [Planet Bead]:* "Small worlds at my throat — heal a little longer. I will carry you. **Planet Bead.**"
 
 ### 6.15 NPCs and story-only cast
-- **Headmaster Gensai Amakura**: Ash Academy's head, a descendant of the First's companions, and keeper of the vault. Gruff and ruthless for the greater good. He made the Seawall call. Dies covering Aoi in ch4. *Line:* "A school is a promise to the future. Sometimes the future costs a class."
+- **Headmaster Gensai Amakura** (look: Kasting S02, `art/character-designs/concepts/s02-gensai-amakura/`: tall and upright, long white hair in a low ponytail and a long white beard, academy whites and greys with a charcoal stole, a tall cane with a seal-key head, a ring of vault keys, an amber lantern charm at the hip, scarred right hand): Ash Academy's head, a descendant of the First's companions, and keeper of the vault. Gruff and ruthless for the greater good. He made the Seawall call. Dies covering Aoi in ch4. *Line:* "A school is a promise to the future. Sometimes the future costs a class."
+- **Lord Shirobara** (look: Kasting S03, `art/character-designs/concepts/s03-lord-shirobara/`: swept-back silver hair, clean-shaven, plum-black outer robe over a white inner robe with gold trim, white-rose crest and boutonnière, a folding fan with the rose crest): head of House Shirobara on the Lantern Council, Urara's father; runs the Dragonheat rite in ch3. Pleasant smile, cold eyes.
 - **The Winter Regent**: Shirofuyu's frozen queen, bound to the Homeward Gate. Boss of ch5. Fuyuka's aunt.
 - **Ōhiru, the Sleeve God**: a vast antlered presence of sleeves and branches. Boss of ch7. It wants Kohaku back and buys names.
 - **The Storm-Taishō**: commander of the Onikage Host. Jin's former lord, hollowed. Elite boss of ch9.
@@ -378,8 +380,9 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 - **Kuroha ↔ Nyxara**: two moon-orphans who chose silence and hunting.
 
 ## 8. Recurring motifs and devices
-- **The phone at 3%**: it never dies. His mother's voicemails, 14 months unanswered. Ch10: one call goes through the Homeward Gate.
-- **The Forty Bells**: a hidden counter in Itsuki's Ledger, revealed in ch8. A bell rings when someone chooses a bond freely. It starts on his own arrival (bell 1) and ends with bell 40 in ch10.
+- **The phone at 3%**: it never dies until it's no longer needed: 3% (ch1–7), 2% (ch8), 1% (ch9). His mother's voicemails, 14 months unanswered (61 at the start of ch1, 62 by its end). Ch10: through the gate's last opening it plays her first voicemail in full; he calls back, gets her voicemail, leaves his own message, and the phone dies at 0%.
+- **The Forty Bells**: a hidden counter in {binder}'s Ledger, revealed in ch8. A bell rings when someone chooses a bond freely in his sight; chains never ring. **Slow reveal (series rule, after Red Pen c01 S10 / c02 S2):** ch1–2 show only an unreadable gold flicker with each bell; ch3's gold oath flares the first readable numeral (5) for everyone; ch4–7 show the numeral without explanation; ch8 names it and adds the "/40". Ledger: 1–15 by ch6, 16–18 ch7–8, 19–21 ch9, 22–39 the re-sworn company and 40 {binder} staying (ch10). Reward offered at 39: a safe Homeward Gate, declined; the Veil answers with Oath Eclipse.
+- **Self-sworn oaths (ch10)**: after Unbind All the company swear as themselves, not through the Veil ("Through the Veil: NO · Unravel: — · Release: either side"). The Loom can't eat them.
 - **Grey chain vs. gold oath** on Veil Windows: the visual thesis.
 - **Name Integrity %**: the cost made visible.
 - **Toma's roll of names**: the company's book. Every chapter adds names, and the epilogue reads them.
@@ -402,16 +405,16 @@ The protagonist is renamable. Scripts and Chronicle bodies **never hard-code "It
 Slow burn, enemies to partners. The rule of the story applies to love too: **it only counts if it is chosen**. Nothing is forced, nothing is fan-service at her expense, and her deadpan stays intact even when she is in love.
 | Ch | Beat |
 |---|---|
-| 1 | A reflection in the lake, watching him. He sees her once and can't stop thinking about it ("that wasn't a reflection, that was a *look*"). |
+| 1 | A reflection in the lake, watching him. He sees her once and can't stop thinking about it ("That wasn't a reflection. That was a look."). |
 | 2 | Sword at his throat: "Binder. I came to kill you." He says the stupidest true thing ("…you're really pretty for a death threat") and regrets it instantly. |
 | 3 | She shadows him, eats festival skewers beside him in silence. His binding bounces off her, then she fights beside him by choice; back-to-back in the eclipse. "You are less than I expected. …You are also more." |
 | 4 | The first laugh, **silent**: under Kuroha's dome, at Homura and Kohaku's mime-fight; only {binder} sees it, and makes it his quest to hear it out loud. She sits beside him on watch, unasked: "A name is not so long that you can spare letters." |
 | 5 | Her first laugh **out loud** (at Homura's snow-crown, campfire). Midpoint: she sees him reach for the Homeward Gate and his mother's apartment. She says, plainly, "I do not want you to go," and walks away before he can answer. |
-| 6 | A rooftop in Cinderhold; she asks what his mother is like, and tells him what her moon looked like full. An almost-kiss, interrupted by Shiden's rifle shot. |
+| 6 | A rooftop in Cinderhold; she asks what his mother is like (she doesn't yet talk about her own moon). An almost-kiss, interrupted by Shiden's rifle shot. |
 | 7 | She hunts ahead alone; arrives too late as he is taken. The only time she screams. |
-| 8 | The unbindable one offers herself: the first offered gold oath, and her name to anchor his. Confession in her register ("I am sorry. I am afraid. Please"), and his, plainly. **First kiss.** He calls her Nyxara; she calls him {binder} for the first time. |
+| 8 | The unbindable one offers herself: the first offered gold oath, and her name to anchor his. Confession in her register ("I am sorry. I am afraid. Please"), and his, plainly. **First kiss.** He calls her Nyxara. He notices she has used his name before: "Twice. You were not listening properly." (once in ch5, once in ch6; otherwise "Binder" until ch8). |
 | 9 | Partners in battle; she faces Kuroha "for a future, not a grave", and wins because she is not alone. |
-| 10 | She chooses to stay after Unbind All. Final image: two figures under a moon that is full again, her hand in his; the voicemail mentions "someone I want you to meet". |
+| 10 | Dead Moon breaks the Hollow Moon and frees two survivors of her world. She re-swears last of the company (bell 39): "Wherever you are standing. That is where I will be." The voicemail mentions "someone I want you to meet" while she pretends not to listen. Final image: dawn, the full moon setting, her hand in his; she finally describes her moon; "I will keep saying it. Are you listening properly?" |
 
 ## 11. Cameos from the art folder (names from Kasting's docs/casting/roster-tracker.md)
 Cameos are short, in-character appearances that hook future banners. **Names are Kasting's** and may still change while designs are revamped; if a tracker entry changes, update the scripts by find-and-replace. Designs with no tracker name are marked `TODO(Kasting): name` in the scripts.
@@ -425,7 +428,13 @@ Cameos are short, in-character appearances that hook future banners. **Names are
 | 3 | V08 Urara Shirobara | daughter of the Lantern Council house that runs the Dragonheat rite; turns on her father |
 | 3 | N11 Neiro Utashiro | the festival's singer; her song is what Kuroha's Mute Hook drinks first |
 | 3 | V02 Hiiro Favilla | an Ember Throne exile in the festival crowd who recognises Homura ("…my prince?"); seeds a side story |
-| 4–10 | to be cast per chapter | Proposed: Ruri Caelestis & Miya Veneficia (Dead Moon, ch9–10), Yaeko Kitō & Ageha Sumizome (Onikage, ch9), Chikage Hacha, Mayumi Ceiba, Wakaba Espina & the beast-kin (Thornwild, ch7), Hisame de Invierno & Saeka de Colmillo (Rimeguard North, ch5), Hazuki Tamaru (Drowned Reach, ch5), Tachikawa Mineko (Earthborn, another summoned Japanese adult, ch6 or ch8), Akira Desertrix (Voidsworn, ch9) |
+| 4 | W01 Suzume Kogane (+ Tsumugi, Hinata, Shizuku) | Academy students in the exile; Suzume guards first-years |
+| 5 | N08 Hazuki Tamaru; V14 Raika de Ventisca, V15 Saeka de Colmillo | Hazuki runs the Reach salvage harbour; Raika and Saeka hunt with Fuyuka |
+| 6 | N07 Tachikawa Mineko | Earthborn resistance quartermaster in Cinderhold ("Per my last spell…") |
+| 7 | V13 Wakaba Espina, N09 Chikage Hacha | Thornwild allies who guard the back trail |
+| 8 | V08 Urara (embassy plans), W01 Suzume, W02 Hinata, N13 Tsumugi, N07 Mineko | the breakout crew |
+| 9 | N01 Yaeko Kitō, N02 Ageha Sumizome, N12 Akira Desertrix | Onikage Islanders who never took the mask; a Voidsworn defector |
+| 10 | V01 Ruri Caelestis, V04 Miya Veneficia, N17 Mayumi Ceiba, N10 Hisame de Invierno (+ every earlier cameo in the allied host) | Dead Moon survivors freed from the Hollow Moon; Thornwild and Rimeguard North contingents |
 
 ## 12. Name flags (open for Raf; not changed in the scripts)
 - Kasting's review (docs/casting/review.md) flags **Kaien** (a famous character name from another franchise) and **Jin Kurogane** (an exact full-name match) and proposes **Wataru Hōsen** and **Jin Amaya**. Scripts use the current `data.ts` names so `joins` stays valid. If Raf approves the renames, it is a find-and-replace across `docs/story` plus Claude's `data.ts` change.

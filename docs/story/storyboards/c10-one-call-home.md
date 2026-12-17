@@ -39,7 +39,7 @@
 | 19 | CU, Akari | — | — | "Kaien." / "Present." | — | 3s | cut |
 | 20 | MS, in the square | Kanata with a stack of Name Shards; Daisuke hands him a bun | — | — | — | 3s | cut |
 | 21 | two-shot, {binder} and Nyxara | — | — | "It is full." / her moon, described | — | 8s | cut |
-| 22 | insert, hands | she takes his hand, not tentatively | — | "Three times now. Are you listening properly?" / "Every time." | — | 4s | cut |
+| 22 | insert, hands | she takes his hand, not tentatively | — | "I will keep saying it. Are you listening properly?" / "Every time." | — | 4s | cut |
 | 23 | **FINAL IMAGE**, EWS, from behind | {binder} and Nyxara hand in hand at the centre; moon left, sun right; Garan's statue at the foot; Toma with his book raised | — | — | music swells | 6s | hold |
 | 24 | MS, laughing, looking up | — | — | "Just put 'stayed.'" / "{binder}. Stayed." | — | 3s | cut |
 | 25 | UI | NEW SIGNAL · NEW BINDER DETECTED · EARTH · 3:12 AM | — | — | the ch1 chime | 3s | cut |

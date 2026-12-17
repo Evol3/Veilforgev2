@@ -1,0 +1,76 @@
+# Arc review: whole-story consistency pass (c01–c10 + bible)
+
+By Saga, 17 Dec 2026, after chapter 10. Scope: names, the time ratio, chant evolutions, the romance track, every playable unit's spotlight, and the Red Pen reviews that existed at the time of the pass (`reviews/c01`, `c02`, `c03`). Everything listed as fixed is committed.
+
+## 1. Names and tokens
+- **No hard-coded protagonist name** in any line, Chronicle body or summary (`Itsuki`/`Hayase` appear only in headers, notes and the bible's token table). Ch10's voicemail greeting was caught using a surname and now uses `{binderFamily}`.
+- **Seraphine's form of address:** "Mr. {binderFamily}" until ch10. Two slips fixed (ch5 L10, ch6 L4). Her first "{binder}" is ch10 L7 (page 402), and "{binder}. Welcome home." in L14.
+- **Nyxara's "{binder}":** ch8's "Twice. You were not listening properly." was false (she'd said it four times). Cut to exactly two (ch5 L8 and ch6 L15 keep it; ch5 L10 and ch6 L2 now say "Binder"). Ch10 pays it off: "I will keep saying it. Are you listening properly?" (replaces a "Three times now" that would have miscounted).
+- **Raigo** = unit `vorr` from ch9 on (bible §6.5 and §12 note the data name stays Vorr unless Raf approves a rename).
+- **Name collisions:** ch9's first name read in Kuroha's dome was "Sayo Amane", colliding with Kuroha's sister Sayo and the cameo Amane Kiyomiya (V03). Now **Chiyo Hanabusa** / **Hikaru Hanabusa** (script and storyboard).
+- **Counts:** Shirofuyu's frozen dead were 4,112, too close to Kuroha's 4,112,906 voices. Shirofuyu is now **3,640** (ch5 window, text, continuity log, storyboard).
+- **Kaien, Jin Kurogane, Tomoshibi** kept as plain strings (find-and-replace flags in bible §12).
+- **Story-cast looks synced to Kasting's concept sheets (3452929):** {binder} S01 (dark-brown hair, slate hoodie: c01 L1 and bible §6.1); Headmaster **Gensai** Amakura S02 (long white hair and beard, seal-key cane, amber lantern charm: c01 L4, c04 L1 (no hat), bible §6.15); Lord Shirobara S03 (swept-back silver hair, rose-crest fan, plum-black robe with white rose: c03 L2, new bible §6.15 entry). Art paths added to all 30 storyboards.
+
+## 2. Time ratio (11:1)
+- Ch1 now runs entirely on day one (Red Pen c01 M1). Ch3 closes on **day five** (c03 S1).
+- Ch5: "a month" here = three days in Tokyo ✓. The Sovereign: 300 years here = 27 years there (1999→2026) ✓; his mother 41 → 68 ✓. Mineko (ch6): two years here ≈ two months there ✓.
+- **Voicemails:** 14 months everywhere (ch1, bible). Ch5's two "two years" lines fixed.
+- Ch10: the Sovereign is "twenty-seven years late", not "sixty-eight" (fixed), and has waited "three hundred years", not "seventy" (fixed). The gate offer's arrival date is "six days after you left" (≈ two months here), replacing a "the night you left" that broke the drift. Kuroha's "two hundred years" (Hibiki's fall) is separate from the 300 and consistent.
+
+## 3. Chant evolutions (first form → final form)
+| Unit | Evolution | Where |
+|---|---|---|
+| {binder} | forced rite ("I name you. I take you. I keep you.") → **Unbind All** → **Oath Eclipse** ("I didn't take you. I asked.") | c01 → c10 L8, L10 (bible §6.1 aria updated to match) |
+| Homura | "no one behind me" → "only the ones behind me" | c03 → c10 L10 |
+| Raigo (Vorr) | "this one" → Star Chain with "I" | c02 → c09; c10 says his name to the clear sky |
+| Kairi | pays the kraken a share → asks it a favour (new middle line) | c01 → c10 L2 |
+| Kuroha | Quiet Gate silences → "Let everyone hear… open" | c04 → c10 L3 |
+| Kohaku | steals the ending → "the ending I'm stealing" steals *again* from the Coronation chant | c02 → c10 L10 |
+| Nyxara | Dead Moon (partial) → full aria + "I do not walk alone under you now" | c03/c06 → c10 L5 |
+| Akari | "I don't need a miracle" (scornful) → spoken without scorn, closing on Kaien | c01 → c10 L12 |
+| Kaien | pins others so they can't step back → chants to himself, pins *himself* | c01 → c10 L12 |
+| Toma | Margin Run maps the retreat → draws the route through the Loom | c04 → c10 L3 |
+| Mizuki | Coral Waltz on Kairi's flank | c05 → c10 L3 |
+| Garan, Jin, Seiran, Fuyuka, Tetsu | Planet Bead (c07) · Rain Cut + sheathing (c09→c10) · Green Measure with consent (c06→c10) · arrows carry returned names (c10 L3) · Bell Engine (c04→c10 L8) | — |
+| Sovereign | Ashen Coronation (unchanged; its last word is stolen) | c10 L6, L10 |
+
+## 4. Romance track ({binder} × Nyxara)
+Checked every row of bible §10 against the scripts and rewrote the rows that didn't match: ch6 (she asks about his mother; she doesn't talk about her own moon yet), ch8 (the "Twice" beat replaces "first time"), ch10 (bell 39, the voicemail's "someone I want you to meet", and finally describing her moon at dawn). The beats escalate cleanly: look (1) → threat (2) → back-to-back (3) → silent laugh (4) → out-loud laugh, "I do not want you to go" (5) → almost-kiss (6) → the scream (7) → oath and first kiss (8) → "I chose you" (9) → bell 39, hand in hand under a full moon (10).
+
+## 5. Spotlight check: all 19 playable units
+| Unit (id) | Spotlight chapter(s) |
+|---|---|
+| Nyxara (nyxara) | 2, 3, 6, 8 (joins), 10 (Dead Moon) |
+| Homura (kael) | 3 (gold oath), 5, 7 ("a prince stays"), 10 |
+| Seraphine (seraphine) | 3, 6 (page 402), 9 (the Archive), 10 (reads page 402, the 999's words) |
+| Vorr / Raigo (vorr) | 2, 9 (named), 10 |
+| Kuroha (sable) | 4, 9 (Hibiki, "SAYO!"), 10 (opens the gate) |
+| Mizuki (mira) | 5 (duel), 10 |
+| Shiden (rook) | 6, 10 (the crown, not the head) |
+| Kohaku (lunette) | 2, 7 (betrayal), 8 (steals the name back), 10 (straight in the book; Encore) |
+| Jin Kurogane (jin) | 3, 9 (Tsuneo), 10 (the rain stops) |
+| Garan (halden) | 2, 7 (death), 10 (the bead becomes a star; roll call) |
+| Kaien (dren) | 1, 4, 8, 9, 10 (death) |
+| Kairi (brine) | 1, 2, 5, 10 (first to re-swear) |
+| Fuyuka (ylva) | 2, 5 (the Regent), 10 |
+| Seiran (ivyne) | 6, 10 (the snow of names) |
+| Tetsu (puck) | 1, 4, 10 (Bell Engine) |
+| Akari (wynn) | 1, 4 (Seawall), 8 (confession), 10 (closes the lamp) |
+| Aoi Ren (aoi) | 1, 4, 8 (Form Zero), 10 (holds the door with Toma) |
+| Tsubame (pell) | 1, 7, 9 (Kaze), 10 (the errand ends) |
+| Toma Arata (toma) | 1, 4, 7, 10 (Margin Run; the roll call) |
+Every unit has at least two spotlights, and every one acts on screen in ch10. Gaps found and fixed in ch10: Toma's Margin Run, the Aoi + Toma door, Mizuki on Kairi's flank, and the Sovereign's bible line "…They wrote to me? All of them?" were missing and are now in L3 and L11. {binder}'s bible lines "You were never my pulls…" and "I don't take. I ask. And I stay because I want to." are now spoken in L8 and L10.
+
+## 6. Forty Bells: one rule for the whole series
+Red Pen (c01 S10, c02 S2, c03 S6) asked for one decision about the readable numeral. **Decision: slow reveal.** Ch1–2 show only an unreadable gold flicker with each bell. Ch3's public gold oath flares the first readable numeral (5). Ch4–7 show numerals without explanation. Ch8 names the counter and adds "/40". The rule is written into bible §8 and the outline. Ch1–2 were edited to match.
+
+## 7. Red Pen reviews: applied and declined
+**c01** (df6770c). **Must, all applied:** M1 (timeline: "After dark", night BG, "since sundown!", timeline line in the continuity log) · M2 ("Torn out of her own storm. Dropped into this one."; "trailing storm-wrack") · M3 (the slogan is cut for "She'll get over it. Everyone gets over it. …Right?"; the ch10 callback still works, because ch10 answers with "You were never my pulls", not by quoting the slogan). **Should, applied:** S2, S4, S5, S6, S7, S8, S9, S10, S11, plus nitpicks N1–N4 and N6. **Declined:** S1 (moving [BATTLE] triggers): replaced with one written rule (README §5c), because the triggers are where the stages are fought and the lines after them are the in-fight cinematics. S3 (Toma's "background characters" callback): kept, because it's a deliberate running motif that pays off in ch10's roll call ("Toma Arata. Cartographer."). It is used sparingly after ch3.
+**c02.** **Must, both applied:** M1 (Kohaku actually asks: "…Can I come? I've never asked anybody that before. Ew.") · M2 (the caption line is cut; replaced with a look at Kairi's chains). **Should, applied:** S1 ("Noted." ×2 only), S2 (numerals unreadable), S3 (the old crack splits wider), S4 (Akari's own brush-off), S5 (a new Toma line), S6 (the three Chronicle bodies). **Flagged for Claude, not a story change:** S7 (battle rule, README §5c) and S8 (Tsubame repeat fight, README §5d).
+**c03.** No musts. **Applied:** S1 (day five), S2 (Akari's student), S3 ("a voice from home", matching ch4's cassette), S4, S5 (no translated redactions; "NO ANCHOR FOUND"), S7 ("at the festival"), S8 (the Headmaster sets up the recorded voice; the Chronicle now matches the screen), S9, S10. **Closed by decision:** S6 (slow-reveal rule, §6 above).
+
+## 8. Remaining known weaknesses
+- Kanata's redemption after ch10 is mostly offscreen (good material for Part Two).
+- Ch10 L9's eighteen oaths depend on the 1.5s-per-oath storyboard rhythm.
+- Chapters 4–10 haven't been reviewed by Red Pen yet. Apply new reviews as they land.
