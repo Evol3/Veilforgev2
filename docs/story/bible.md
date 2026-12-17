@@ -405,8 +405,8 @@ Slow burn, enemies to partners. The rule of the story applies to love too: **it 
 | 1 | A reflection in the lake, watching him. He sees her once and can't stop thinking about it ("that wasn't a reflection, that was a *look*"). |
 | 2 | Sword at his throat: "Binder. I came to kill you." He says the stupidest true thing ("…you're really pretty for a death threat") and regrets it instantly. |
 | 3 | She shadows him, eats festival skewers beside him in silence. His binding bounces off her, then she fights beside him by choice; back-to-back in the eclipse. "You are less than I expected. …You are also more." |
-| 4 | The first laugh (at the campfire, at Homura). He makes it his secret quest to hear it again. She sits beside him on watch, unasked. |
-| 5 | Midpoint: she sees him reach for the Homeward Gate and his mother's apartment. She says, plainly, "I do not want you to go," and walks away before he can answer. |
+| 4 | The first laugh, **silent**: under Kuroha's dome, at Homura and Kohaku's mime-fight; only {binder} sees it, and makes it his quest to hear it out loud. She sits beside him on watch, unasked: "A name is not so long that you can spare letters." |
+| 5 | Her first laugh **out loud** (at Homura's snow-crown, campfire). Midpoint: she sees him reach for the Homeward Gate and his mother's apartment. She says, plainly, "I do not want you to go," and walks away before he can answer. |
 | 6 | A rooftop in Cinderhold; she asks what his mother is like, and tells him what her moon looked like full. An almost-kiss, interrupted by Shiden's rifle shot. |
 | 7 | She hunts ahead alone; arrives too late as he is taken. The only time she screams. |
 | 8 | The unbindable one offers herself: the first offered gold oath, and her name to anchor his. Confession in her register ("I am sorry. I am afraid. Please"), and his, plainly. **First kiss.** He calls her Nyxara; she calls him {binder} for the first time. |

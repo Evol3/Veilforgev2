@@ -17,7 +17,7 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 | 1 | The Fortieth Pull | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 2 | The Moonwell and the Nameless | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 3 | Eclipse Festival | ✅ v1.1 | ✅ 3 scenes | **yes** |
-| 4 | The Unsealed | not started | — | no |
+| 4 | The Unsealed | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 5 | Homeward, Frozen | not started | — | no |
 | 6 | Cinderhold Has No Faces | not started | — | no |
 | 7 | Where the Thornwild Hungers | not started | — | no |
