@@ -67,7 +67,7 @@
     },
     "game_export": {
       "type": "object",
-      "description": "game-sheet.png export (SPEC section 8): 4 cols x 5 rows of 596x402, rows idle, walk, attack, hurt, cast-ult",
+      "description": "game-sheet.png export (SPEC section 8): 8x8 cells of 512x384, feet (210,346); rows idle 6, walk 8, atk 7, cast 6, cast2 6, ult 8, hurt 3, ko 6",
       "properties": {
         "file": {
           "type": "string"
@@ -80,6 +80,7 @@
         },
         "rows": {
           "type": "object",
+          "description": "game row key -> frames picked from one moveset sheet",
           "additionalProperties": {
             "type": "object",
             "required": [
@@ -99,9 +100,6 @@
               }
             }
           }
-        },
-        "frames_dir": {
-          "type": "string"
         },
         "scale": {
           "type": "number",

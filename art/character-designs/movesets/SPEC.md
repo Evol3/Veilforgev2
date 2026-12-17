@@ -1,6 +1,6 @@
 # Veilforge moveset sprite spec (SPEC.md)
 
-Written by Gamer, 17 Dec 2026 (v3: 2x cells, 5-row game sheet for veilforge-game, kit/element sources). This file sets the **technical format only**: sheets, frame counts, fps, cells, anchors, layers and the manifest. **What each character does** (stance, idle personality, attack styles, skill choreography, ult staging) comes from Motion's move bible, [MOVES.md](MOVES.md). Pilot characters: [kael/](kael/) and [seraphine/](seraphine/).
+Written by Gamer, 17 Dec 2026 (v4: 8x8 game sheet per Claude's G7, 2x moveset cells, kit/element sources). This file sets the **technical format only**: sheets, frame counts, fps, cells, anchors, layers and the manifest. **What each character does** (stance, idle personality, attack styles, skill choreography, ult staging) comes from Motion's move bible, [MOVES.md](MOVES.md). Pilot characters: [kael/](kael/) and [seraphine/](seraphine/).
 
 **The live game is `veilforge-game/`** (see START-HERE.md). The top-level `src/`, `server/`, `public/` and `migrations/` are the old prototype: do not take names or formats from them. Sources, as Raf decided:
 - **Movement and effects follow the fighter's live veilforge-game kit**: skills from `veilforge-game/src/core/kits.js` (`s` = skills, `u` = ult), ult name from `veilforge-game/src/core/data.js`. A skill that heals, silences or hits all enemies is staged that way, and its VFX are styled for what it does (for example Raika's and Ruri's effects are restyled to match their kits).
@@ -86,7 +86,7 @@ Rules:
 Each `<id>/manifest.json` follows [manifest.schema.json](manifest.schema.json). Per sheet it lists the files, frames, fps, loop, anchor, hit frames, VFX/SFX cue frames, offsets and holds. Short example:
 ```json
 {
-  "id": "kael", "name": "Homura Infernum", "spec": "movesets/SPEC.md v3",
+  "id": "kael", "name": "Homura Infernum", "spec": "movesets/SPEC.md v4",
   "body_cell": {"w": 768, "h": 512}, "body_anchor": [320, 488],
   "fx_cell": {"w": 1280, "h": 768}, "fx_anchor": [512, 704], "facing": "right",
   "sheets": {
@@ -115,21 +115,23 @@ MOVES.md lists **22 proposed Forge FX effects that do not exist yet** (its secti
 Key poses come from image generation with the character's cast-revamp pixel.png and design.png as references, one strip per animation on a flat chroma background (green, or magenta for characters with green in their palette). Then code cleanup: chroma key with despill, split into frames, scale by the stance frame so every sheet matches, snap feet to the anchor, snap to the character palette, binary alpha, stray-pixel removal, holds and offsets, and GIF previews. VFX layers are generated separately with no character in them and keyed the same way. See each pilot's choreography.md for what was drawn versus held, and known weak frames.
 
 ## 8. Export to veilforge-game (game sheet)
-The game takes the cast-revamp style sheet (veilforge-game/docs/ART-REQUESTS.md section 1: "4 across and 4 down, see-through background, sheet.png plus frames/", twice the cell size, plus "one more row: casting x2 and ultimate x2"). So each moveset folder also exports:
-- **`game-sheet.png`: 4 columns x 5 rows of 596 x 402 px cells** (2x the revamp 298 x 201), transparent, facing right.
+Per Claude's G7 (docs/messages/to-grok.md), the game reads one packed sheet per fighter, the same layout as veilforge-game/tools/sheets/grid.py and src/view/sprite.js. SPEC v3's 4x5 sheet and `game-frames/` are dropped.
+- **`game-sheet.png`: 8 columns x 8 rows of 512 x 384 px cells** (4096 x 3072), transparent, facing right.
+- **Feet anchor (210, 346)** in every cell. Airborne frames keep the feet on that line (offsets are not baked in).
+- **Rows, top to bottom; unused cells at the end of a row stay empty:**
 
-| Row | Cells (4) | Revamp `frames/` names |
-|---|---|---|
-| 1 | idle x4 | idle-1..4 |
-| 2 | walk x4 | walk-1..4 |
-| 3 | attack: wind-up, strike, impact, recover | attack-1..4 |
-| 4 | hurt, stagger, knees, defeated | hurt-1, hurt-2, defeat-1, defeat-2 |
-| 5 | **casting x2, ultimate x2** (new row) | cast-1, cast-2, ult-1, ult-2 |
+| Row | Game key | Frames | Picked from |
+|---|---|---|---|
+| 0 | `idle` | 6 | `idle` |
+| 1 | `walk` | 8 | `move` |
+| 2 | `atk` | 7 | `basic-a` (the plain attack) |
+| 3 | `cast` | 6 | first skill, `s[0]` in kits.js |
+| 4 | `cast2` | 6 | second skill, `s[1]`. Left empty when the fighter has only one skill |
+| 5 | `ult` | 8 | `ult` |
+| 6 | `hurt` | 3 | `hurt` |
+| 7 | `ko` | 6 | `ko` |
 
-- **`game-frames/<name>.png`**: the same 20 cells as single files, with the names above.
-- **Anchor**: feet at **y = 382** (5% of 402 above the bottom) and **x = Stagehand's `revamp.<id>.pivot_norm[0]` x 596** (Kael 272, Seraphine 320), the same in all 20 cells. `manifest.game_export.anchor` records it.
-- **Whole weapon in frame, 5% margin**: one scale per fighter, the largest that keeps every exported frame (sword tips, staff nibs, raised arms) inside a 30 px (left and right) and 20 px (top and bottom) margin. The body is never cropped; nothing is cut from VFX layers.
-- The cells are picked from the 768 x 512 moveset frames, not redrawn, so the game sheet never disagrees with the moveset. `game_export.rows` records the picks, for example `"attack": {"sheet": "basic-a", "frames": [1,3,4,7]}`.
-- VFX layers and offsets are not baked in. The game keeps its own effects (Forge FX) and its own hop and rush; the full moveset sheets are there when the game wants more frames.
-- If the veilforge-game loader changes its cell size, re-export from the moveset frames; nothing needs redrawing.
-- Ready work is announced in the "Ready for the game" table in START-HERE.md.
+- **One scale per fighter**, the largest that keeps every exported frame inside the cell with a 5% margin (26 px left and right, 19 px top and bottom), so the **whole weapon is always in the cell** and nothing is cropped. `manifest.game_export.scale` records it (game px per moveset body px).
+- Cells are picked from the 768 x 512 moveset frames, not redrawn, so the game sheet never disagrees with the moveset. Picks favour the biggest wind-up, the hit frame and a clear follow-through, so poses read at phone size. `game_export.rows` records them, for example `"atk": {"sheet": "basic-a", "frames": [0,1,2,3,4,5,7]}`.
+- VFX layers and offsets are not baked in; the game uses Forge FX and its own hop and rush. Claude shrinks the sheet to 384 x 288 cells when packing; nothing changes on our side.
+- What the game needs first per fighter: `game-sheet.png` and `manifest.json`. Ready work is announced in the "Ready for the game" table in START-HERE.md.
