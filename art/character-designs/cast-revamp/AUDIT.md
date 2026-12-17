@@ -23,11 +23,28 @@ Rule used: the characters must differ at chibi size in at least two of hair colo
 | Tamao vs Kohaku: orange fox | Tamao is a calico cat (cream and black, with an orange streak) in modern short gear |
 
 ## Still close, flagged for Raf or casting
-- **Hinata Ori vs Kotone Kin**: after G1 both have brown high ponytails, bronze-toned armour and a shield (Hinata a tower shield, Kotone a round one). Suggest moving Kotone to a different hair colour (for example copper-red or black) or a spear, or giving Hinata the olive ribbon and armour more strongly.
-- **Renka Kuro vs Shirase Kuren**: both have long black hair now. Renka has a black dress, magenta flames and twin blades. Shirase has a white streak, a crimson/white dress and one red odachi. They read apart by palette, but the hair matches.
+- **Hinata Ori vs Kotone Kin**: resolved in batch 7. Kotone now has jet-black hair (#1E1A24) in high twin tails tied with gold rings #C9A24A and a crimson ribbon/sash #A3222E; she keeps her bronze armour, round shield and spear. Hinata keeps the chestnut ponytail and olive ribbon.
+- **Renka Kuro vs Shirase Kuren**: resolved in batch 7. Renka has a magenta ombre on her lower hair (#8E1F5E to #D6338A, highlight #F06BB0) and bigger flame wisps. Shirase's white streak is now a broad front panel covering about a third of her hair (#F1EFF3, shadow #C9C6D0), with a thin crimson cord #B11226.
 - **Shizuku Rei vs Ruri Caelestis**: both are pale blue in blue outfits. Shizuku has a short bob and a sword, and Ruri is a long-haired elf with a staff. Acceptable.
-- **Sumire Hai**: the ash grey came out slightly taupe at sprite size.
-- Small sheet issues: Gin's idle frames don't show the cleaver. Himari's sword floats beside her in idle. A few hurt frames (Shirase, Shizuku) drop the weapon.
+- **Sumire Hai**: resolved in batch 7. Cool blue-grey hair (base #8E97A8, shadow #5B6478, highlight #C3CBD9); robes in charcoal blue-grey #3B3F4A and steel #6B7385 with pale blue trim #A9C4DC. Violet flower pin and scythe kept.
+- Small sheet issues: Himari's sword floats beside her in idle. Batch 7 fixed the rest in the source art: Gin's cleaver is now held in idle, walk and hurt; Shizuku's hurt-1 now holds both ice swords. Shirase's missing odachi was in **idle-1**, not in her hurt frames (her hurt frames always had it); the batch 7 sheet restores the odachi in idle-1.
 
 ## Duplicates
 No two folders share a design. Old duplicate sheets (the shared greatsword woman template, the recoloured roster sprites) are superseded by these folders but were not deleted from `art/spritesheets` or `art/cards`.
+
+## Batch 7 (casting review 8c08b92 / e165269, plus Stagehand framing pass)
+Before/after preview: [batch-07-preview.png](batch-07-preview.png).
+
+| Character | Change |
+|---|---|
+| Tsubaki Catenata (variety-sprites/tsubaki-catenata) | Antique gold chain #B08A3E drawn as a held weapon with visible links in pixel.png and design.png; chain hangs in a visible loop in idle and walk and swings in idle; attack crescent replaced by a gold chain arc with the chained knife at its tip and a dark-red trail #6E1424 / #8E1E3A. Known limit: the links are thin at chibi size and the arc breaks into short segments in attack-2; camellia petals on impact are faint |
+| Kotone Kin | Jet-black high twin tails with gold rings and a crimson sash (see above) |
+| Renka Kuro | Magenta ombre tips and bigger flame wisps |
+| Shirase Kuren | Broad white front panel and crimson cord; odachi restored in idle-1 |
+| Sumire Hai | Cool blue-grey hair and blue-grey robes |
+| Shizuku Rei | hurt-1 redrawn with both ice swords |
+| Gin Nekomata | Cleaver held in idle, walk and hurt frames (sheet, frames, GIFs); pixel.png unchanged |
+| Rin Campana (variety-sprites/rin-campana) | pixel.png redrawn with the golden bell hanging inside the staff ring. The redraw adds small fiery wisps around the ring |
+| Kairi (brine), Kohaku (lunette), Vorr, Fuyuka (ylva) | pixel.png redrawn with the full hat, fox ears, horns and antlers, plus about 8% transparent headroom above. Portraits public/veilforge/{brine,lunette,vorr,ylva}.jpg redrawn with headroom (1152x1728) |
+
+Optional polish for Ruri, Rin (sound rings), Wakaba and Raika was not shipped: the regenerated sheets lost existing effects or changed the sprite, so the previous sheets are kept.
