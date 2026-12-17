@@ -1,6 +1,6 @@
 # Sprite briefs, batch 01 (approved variety designs)
 
-For Gamer (pixel sprites and sprite sheets). From Kasting, 17 Dec 2026. **Status: sprite requested.** Not sent as a message; this file is the handoff.
+For Gamer (pixel sprites and sprite sheets). From Kasting, 17 Dec 2026. **Status: sprite requested.** Update 17 Dec 2026: Raf approved the Tamao, Raika and Saeka tweaks, so all 9 are cleared to sprite. Not sent as a message; this file is the handoff.
 
 Scope: 9 approved variety designs. It has no roster or named-women characters, because Gamer is revamping those in `art/character-designs/cast-revamp/`. Please keep this batch visually apart from revamp batch 1 (Nyxara, Homura, Seraphine, Vorr, Mizuki, Shiden, Kohaku, Jin): the warnings for each character below list what to avoid.
 
@@ -45,7 +45,7 @@ Scope: 9 approved variety designs. It has no roster or named-women characters, b
 - **Lookalike warnings**: Shirase Kuren and Renka Kuro wear crimson slit dresses with **glowing red swords**. Tsubaki has no glowing sword: her signature is the chain, so make the chain big and readable in the sprite silhouette. Beniko Ran has long dark-red hair but wears gold/red armour.
 
 ## 4. V09 Tamao Zarpa 珠緒 + Spanish *zarpa* ("jewel cord", "paw swipe"). SR, flame, attacker (Skirmisher)
-- **Design**: `variety/cat-and-dog-ladies.jpg`, panel 1. Pixel concept: `pixel-sprites/variety/cat-lady-cream.png`. **Tweak approved by casting, needs Raf's OK**: see the warning.
+- **Design**: `variety/cat-and-dog-ladies.jpg`, panel 1. Pixel concept: `pixel-sprites/variety/cat-lady-cream.png`. **Tweak approved by casting and by Raf (17 Dec 2026)**.
 - **Keep**: cat ears and a big fluffy tail, twin short blades, crop top, mini skirt, belts, thigh boots.
 - **Tweak**: **calico** hair and ears: cream base with black patches and a small orange streak; one black ear, one cream. Outfit cream/black with small orange accents.
 - **Palette**: cream #D9B9A0 → #E8D3BC, black patches #2A2222, orange streak #D9772E, outfit dark #322726 with cream.
@@ -78,7 +78,7 @@ Scope: 9 approved variety designs. It has no roster or named-women characters, b
 - **Lookalike warnings**: Hinata Ori (W02) is honey-blonde with a **braid** and olive armour, so Wakaba's hair stays long and loose, never braided. Fuyuka (ice archer) and Momiji (V16, reworked to ash-brown) are bow users; Wakaba's bow is a glowing living vine.
 
 ## 8. V14 Raika de Ventisca 雷華 + Spanish *de ventisca* ("thunder flower", "of the blizzard"). SR, storm, attacker (Duelist, spellblade)
-- **Design**: `variety/elves-and-wolf-ladies.jpg`, panel 2. Pixel concept: `pixel-sprites/variety/elf-silver-ice.png`. **Tweak approved by casting, needs Raf's OK**.
+- **Design**: `variety/elves-and-wolf-ladies.jpg`, panel 2. Pixel concept: `pixel-sprites/variety/elf-silver-ice.png`. **Tweak approved by casting and by Raf (17 Dec 2026)**.
 - **Keep**: pointed elf ears, silver plate armour with a blue cape, thigh-high armoured boots, tall staff used like a spear.
 - **Tweak**: hair becomes **platinum with electric-cyan tips**. Magic becomes **yellow-white lightning** with cyan edges, not ice-blue. Armour stays steel, cape deep blue.
 - **Palette**: hair platinum #D8D6E0 with cyan tips #5FE0F0, armour steel #8C93A8, cape deep blue #1F2A55, lightning #FFF27A / #7FF0FF.
@@ -87,7 +87,7 @@ Scope: 9 approved variety designs. It has no roster or named-women characters, b
 - **Lookalike warnings**: Ruri Caelestis (silver-blue, sapphire, ice-blue magic), Fuyuka (white ice elf archer) and Shizuku Rei (icy-blue undercut) all own pale hair + blue. Raika must read as **storm**: jagged lightning shapes, cyan tips, yellow-white bolts, never soft ice-blue swirls.
 
 ## 9. V15 Saeka de Colmillo 冴華 + Spanish *de colmillo* ("clear-cold flower", "of the fang"). SSR, tide, attacker (Vanguard, brawler)
-- **Design**: `variety/elves-and-wolf-ladies.jpg`, panel 3. Pixel concept: `pixel-sprites/variety/wolf-lady-silver.png`. **Tweak approved by casting, needs Raf's OK**.
+- **Design**: `variety/elves-and-wolf-ladies.jpg`, panel 3. Pixel concept: `pixel-sprites/variety/wolf-lady-silver.png`. **Tweak approved by casting and by Raf (17 Dec 2026)**.
 - **Keep**: wolf ears, big fluffy wolf tail, fur mantle, dark leather and steel armour with a bare midriff, **claw gauntlet**, aurora sky mood.
 - **Tweak**: **tan skin**, **charcoal-black hair with one silver streak**, claw glow aurora teal.
 - **Palette**: skin tan #C68A62, hair charcoal #2B2A33 with silver streak #B9BCC8, fur grey-white #8A8694, armour dark #24232E, claw glow aurora teal #3FE0C8 / violet-green #7A6BFF.

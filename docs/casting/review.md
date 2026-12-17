@@ -60,7 +60,7 @@ Rarity ladder: R = spark, SR = blaze, SSR = nova, SSR+ = eclipse (UR in older do
 - **Rarity**: SSR. SSR: witch hats are a reliable favourite and a natural Halloween or Witch Night event lead.
 - **Slot**: Event (Witch Night), then weekly
 - **Lookalike check**: Black hair + violet = Kuroha, Rin; purple caster = Seraphine
-- **Design notes**: REWORK: ash-pink long waves, a big pointed witch hat with a gold buckle (new silhouette), deep plum and black dress with the slit kept, gold trim, green-gold potion glow instead of violet.
+- **Design notes**: REWORK: ash-pink long waves, a big pointed witch hat with a gold buckle (new silhouette; superseded 17 Dec, see update below: twin tails + fascinator, because Sumire revamp took the witch hat), deep plum and black dress with the slit kept, gold trim, green-gold potion glow instead of violet.
 - **Personality**: Purrs threats like compliments. Keeps a jar of curses labelled by flavour.
 - **Signature skill**: Hexwine Toast (DEF down + poison on all enemies)
 - **Chant**: "Drink deep, dear guests, the night is pouring. Hexwine Toast!"
@@ -491,7 +491,7 @@ Kanji for the women are my proposals (the sheets only give romaji).
 | W05 | Mao Enka | 真央 炎華: true centre + flame flower | SSR | void | attacker (Skirmisher) | Weekly rate-up (window 4) | Magenta hair like Aoi Ren. pre-existing; checked 17 Dec: pass | keep |
 | W06 | Kotone Kin | 琴音 金: koto sound + gold | SR | flame | attacker (Duelist) | Core standard | Chestnut waves: near Koume (V11, moved to rust). pre-existing; checked 17 Dec: pass | keep |
 | W07 | Yoru Shiro | 夜 白: night + white | SR | storm | attacker (Vanguard) | Core standard | Platinum undercut = Otoha (V05, reworked) and Shizuku Rei (undercut). pre-existing; checked 17 Dec: pass | keep |
-| W08 | Himari Rosa | 陽葵 + Spanish/Latin rosa: sunflower + rose | SR | bloom | tank (Bulwark) | Core standard | Rose-gold braids: Miya (ash-pink) uses a witch hat to separate. pre-existing; Rosa breaks Heartland rule (accepted legacy) | keep |
+| W08 | Himari Rosa | 陽葵 + Spanish/Latin rosa: sunflower + rose | SR | bloom | tank (Bulwark) | Core standard | Rose-gold braids: Miya (ash-pink) is separated by muted tone and hair shape. pre-existing; Rosa breaks Heartland rule (accepted legacy) | keep |
 | W09 | Shizuku Rei | 雫 零: droplet + zero | SR | tide | tank (Bulwark) | Core standard | Undercut shared with Yoru Shiro. pre-existing; checked 17 Dec: pass | keep |
 | W10 | Hotaru Ame | 蛍 雨: firefly + rain | SSR | flame | attacker (Finisher) | Weekly rate-up (window 3) | Auburn: near Hiiro (V02) and Momiji (V16, reworked). pre-existing; checked 17 Dec: pass | keep |
 | W11 | Renka Kuro | 恋華 黒: love flower + black | SSR+ | flame | attacker (Finisher) | Weekly SSR+ pickup | Black bob = Urara (V08, reworked); Kuro- cluster. Renka Sekiyō checked: pass | rename: Renka Sekiyō |
@@ -572,3 +572,85 @@ Looked at the revamp designs and pixel sprites for Nyxara, Homura, Seraphine, Vo
 | Jin | Straw hat, red coat, black hair, two swords | No clash with the variety set |
 
 Also: the originality pass on 17 Dec covered the existing names. Aoi Ren is an exact match (see renames). Common given names that belong to famous characters on their own (Kairi, Seiran, Fuyuka, Tsubame, Kuroha, Mizuki, Kohaku) pass the full-name rule but are listed for Raf's awareness. Vorr shares a name with a Heroes of Might and Magic III character (legacy, kept).
+
+
+---
+
+## Update 17 Dec 2026: clash fixes and redesigns (Raf: "Fix all clashes and redesign anything that doesn't fit")
+Checked against the full roster, including Gamer's cast-revamp art on main up to batch 4 (67c0119: Hinata Ori, Emiri Hisui, Shirase Kuren, Mao Enka, Kotone Kin, Yoru Shiro, Shizuku Rei) revamp batch 5 (2990029: Hotaru Ame, Renka Kuro, Sumire Hai, Mio Aoba, Beniko Ran, Sora Ao, Himari Rosa), and Gamer's uncommitted `gin-nekomata` folder (looked at only). Story chapters 1–3 (`docs/story/chapters/`) were checked for every cameo. Rule: change the character with the weaker claim, and change at least two of hair colour, hair shape, palette, silhouette, outfit and weapon class. Full specs are in [concept-briefs/batch-01.md](concept-briefs/batch-01.md); fixes on Gamer's revamp characters are in [concept-briefs/gamer-suggestions.md](concept-briefs/gamer-suggestions.md).
+
+### What the revamps already changed
+- **Seraphine**: redo in 8cefe95 is pale gold, so the Nyxara clash is gone. Still listed as "being fixed by Gamer"; not redesigned here.
+- **Mizuki**: redo keeps a bright blue high ponytail, so she is still close to Sora Ao until Sora is revamped. "Being fixed by Gamer"; not redesigned here.
+- **Yoru Shiro** (batch 4) is now ash-blonde, swept back into a low tail, navy officer coat. The Otoha clash is resolved on Yoru's side.
+- **Aoi Ren** is now short blue hair (was magenta), so the Aoi/Mao clash is resolved. **Seiran** is now dark plum hair, so the Seiran/Mio clash is resolved.
+- **Sora Ao** (batch 5) is now silver-white with white/gold armour and lightning ribbons, so the Mizuki/Sora blue-ponytail clash is resolved. Mizuki stays "being fixed by Gamer".
+- **Sumire Hai** (batch 5) became lavender-haired with a big pointed purple witch hat and violet dress: a new clash with Nyxara, and with Miya's witch identity.
+- **Hotaru Ame** (batch 5) became black-haired with gold flame tips; **Renka Kuro** (batch 5) keeps a black bob.
+- **Fuyuka** (batch 3) is white-haired in a pale blue-white gown with icy antlers, which made Hisame's earlier frost-white concept too close.
+
+### Story locks that change earlier reworks
+| Cameo | Script description | Effect |
+|---|---|---|
+| Amane Kiyomiya (V03), c02 | "honey-gold braid, temple whites" | Earlier rework (brown skin, white twin-tails) **withdrawn**. Amane keeps her look; Hinata Ori (R) changes instead (G1) |
+| Otoha Sagiri (V05), c02 | "platinum undercut", knife stall, juggling blades | Earlier rework (white braid, crimson mask) **withdrawn**. Clash already resolved by Yoru's revamp; small refresh only |
+| Urara Shirobara (V08), c03 | "sharp black bob, a duelist's rapier" | Earlier rework (platinum twin drills) **withdrawn**. Urara keeps the bob; palette, outfit and silhouette change; Renka changes too (G2) |
+| Raika de Ventisca (V14), c02 | "platinum hair with electric-cyan tips, a spellblade crackling yellow-white" | Matches the approved batch 01 tweak |
+| Sachi Usami (N05), c02 | bunny ears, dice table, self-shuffling cards | Kept in her concept brief |
+| Neiro Utashiro (N11), c03 | pastel-lemon twin-tails, lantern-microphone | No clash; unchanged |
+| Hiiro Favilla (V02), c03 | gold-and-scarlet, short updo, fire grimoire | No clash; unchanged |
+| Tsumugi Haguruma (N13), c01 | brown hair with pink streaks, drones | No clash; unchanged |
+| Hinata Ori (W02), Shizuku Rei (W09), c01 | drill-line students, tower shields locked | Hinata's suggestion adds the tower shield |
+
+**Urara and Lord Shirobara**: bible §11 calls Urara "daughter of the Lantern Council house that runs the Dragonheat rite; turns on her father", and c03 has her call him "Father" and speak of "House Shirobara". The shared family name is **intentional**. Keep it.
+
+### Clash register (every pair and cluster)
+| # | Pair / cluster | Fix | Who changes | Where |
+|---|---|---|---|---|
+| 1 | Otoha (V05) + Yoru Shiro (W07) + Shizuku Rei (W09) | Resolved: Yoru revamp is ash-blonde swept-back low tail, navy coat. Otoha keeps platinum undercut, adds vermilion scarf and blade bandolier | Yoru (done by Gamer); Otoha refresh | concept brief #3 |
+| 2 | Urara (V08) + Renka Kuro (W11) + Kuroha | Urara keeps black bob, moves to white/navy noble coat-dress, tilted navy hat, white-rose rapier. Renka (uncommitted revamp still bobbed) suggested to grow a long hime cut | Urara + Renka | concept brief #5; Gamer G2 |
+| 3 | Miya (V04) + Kuroha + Rin (V10) + Sumire Hai (W12) | Miya to ash-pink high twin tails, small fascinator, plum/black, green-gold magic; **no pointed hat**, because Sumire's revamp now wears one. Rin already indigo + gold | Miya | concept brief #2 |
+| 4 | Ruri (V01) + Raika (V14) + Fuyuka + Hisame (N10) | Raika storm colours (approved by Raf). Hisame refined: navy gown, fur mantle, icicle crown, frost lance, clear of revamped Fuyuka | Raika, Hisame | batch 01; concept brief #9 |
+| 5 | Saeka (V15) + Gin Nekomata (W16) | Saeka tan skin, charcoal hair with silver streak (approved by Raf) | Saeka | batch 01 |
+| 6 | Amane (V03) + Hinata Ori (W02) + Akari | Amane keeps story look. Hinata suggested chestnut high ponytail + tower shield. Akari suggested dark curls per c01 | Hinata, Akari (Gamer) | Gamer G1, G5 |
+| 7 | Wakaba (V13) + Hinata Ori (W02) | Wakaba long loose hair, no braid; Hinata moves to chestnut (G1) | Hinata | Gamer G1 |
+| 8 | Koume (V11) + Inaho (V12) | Koume rust hair, cream/rust outfit, kite shield, floppy ears | Koume | concept brief #6 |
+| 9 | Tamao (V09) + Kohaku | Calico (approved by Raf) | Tamao | batch 01 |
+| 10 | Momiji (V16) + red-haired crowd (Hiiro, Beniko, Hotaru, Tsubaki) | Momiji ash-brown hair with maple-orange tips, moss/rust leathers | Momiji | concept brief #7 |
+| 11 | Tsubaki (V06) + Shirase Kuren (W04) + Renka | Tsubaki wine + chains, no red glowing sword; Shirase revamp has black hair with white streak | none new | batch 01 |
+| 12 | Kozue (V07) + Kaien + Kairi + Mio Aoba | Kozue bright cyan short spiky high ponytail, goggles, orange scarf | Kozue | concept brief #4 |
+| 13 | Nyxara + Seraphine + Sumire Hai (W12) | Seraphine fixed by Gamer's redo. Sumire's batch 5 revamp is lavender with a purple witch hat: suggested ash-grey braid, no pointed hat, grey robes | Sumire (Gamer) | Gamer G3 |
+| 14 | Mizuki + Sora Ao (W15) | Resolved: Sora's batch 5 revamp is silver-white. Mizuki "being fixed by Gamer" | Gamer (done) | Gamer G4 |
+| 15 | Hotaru Ame (W10) revamp turned black-haired | Suggest back to auburn with gold flame tips | Hotaru (Gamer) | Gamer G6 |
+| 17 | Sumire Hai (W12) + Miya (V04) | Sumire drops the witch hat (G3); Miya uses twin tails + fascinator instead of a pointed hat | Sumire (Gamer), Miya | Gamer G3; concept brief #2 |
+| 18 | Sora Ao (W15, silver-white) + Fuyuka / Ruri / Hisame | Acceptable: Sora white/gold with lightning ribbons and greatsword. Optional cobalt underlayer | none | Gamer G4 |
+| 16 | Pale-blue cluster: Fuyuka, Shizuku Rei, Mizuki | Acceptable: antlers + bow, short undercut + greatsword, ponytail | none | Gamer G8 |
+
+### Redesigns and refreshes (variety side)
+| ID | Character | Status before | Now | Summary |
+|---|---|---|---|---|
+| V03 | Amane Kiyomiya | rework | concept briefed | Story-locked refresh: keep honey-gold braid and temple whites; coral accent, sun-disc hairpin, wide sleeves |
+| V04 | Miya Veneficia | rework | concept briefed | Redesign: ash-pink high twin tails, small fascinator (no pointed hat), plum/black, green-gold magic |
+| V05 | Otoha Sagiri | rework | concept briefed | Story-locked refresh: keep platinum undercut; vermilion scarf, blade bandolier |
+| V07 | Kozue Shiokaze | approved with tweak | concept briefed | Tweak made concrete: bright cyan short high ponytail, goggles, orange scarf |
+| V08 | Urara Shirobara | rework | concept briefed | Story-locked redesign: keep black bob and rapier; white/navy noble coat-dress, tilted hat, white roses |
+| V11 | Koume Lealtad | approved with tweak | concept briefed | Redesign: rust hair, cream/rust, kite shield |
+| V16 | Momiji Aullido | rework | concept briefed | Redesign: ash-brown hair, maple tips, moss/rust leathers |
+
+No variety or new design was judged unfit for the world or art style beyond these lookalike problems. No rarities changed.
+
+### Story characters with no art
+Concept briefs added for **Itsuki Hayase** (S01, the Binder), **Headmaster Gensai Amakura** (S02) and **Lord Shirobara** (S03), built from bible §6.1, §6.15 and the chapter staging. Originality check 17 Dec: "Amakura" is the family name of characters in the horror game series Fatal Frame (story canon; flagged for Raf/Saga, no rename proposed). "Shirobara" only matched a minor visual-novel character title, low risk. Itsuki Hayase is story canon.
+
+### Needs Raf's call (updated)
+1. Homura Infernum vs Haruma Infernum.
+2. A second LR (Gekka Sanguina) or LR for Nyxara only.
+3. Approve the revised redesigns for Amane, Otoha and Urara (story-locked versions) and the redesigns for Miya, Momiji, Koume and Kozue.
+4. Concept art for the top six new concepts and the three story characters.
+5. Gin Nekomata's cat ears and rename.
+6. Renames for Claude: Jin Kurogane, Kaien, Aoi Ren.
+7. Kozue Shiokaze rename (done in casting docs).
+8. Gamer suggestions G1–G6, especially Hinata (G1), Renka (G2), Sumire (G3) and Akari's hair (G5, story mismatch).
+9. Headmaster Amakura's family name (Fatal Frame overlap).
+
+Superseded: old question 3 asked Raf to approve the earlier reworks of Amane, Miya, Otoha, Urara and Momiji. The Amane, Otoha and Urara reworks are withdrawn as above.
