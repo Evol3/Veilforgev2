@@ -16,3 +16,7 @@ Kasting is Raf's casting director for Veilforge. These files decide which charac
 - **Gamer** is revamping the 19 roster units and 16 women in `art/character-designs/cast-revamp/`. Casting does not brief those.
 - **Claude**: see "Proposed renames" in review.md. Nothing is wired until Raf approves.
 - Statuses change in roster-tracker.md first. Add new briefs as `sprite-briefs/batch-NN.md`.
+
+## Change log
+- 16 Dec 2026: study notes (464fb8c), first review, tracker, naming rules and README (b5bdbfc).
+- 17 Dec 2026: scope/naming/copyright check; zones aligned with the new story bible; franchise wording removed; originality column filled for all existing names (Aoi Ren flagged); V07 renamed Kozue Shiokaze (shared the protagonist's family name); lookalike notes updated for Gamer's revamp batch 1 (3d5c214); sprite brief batch 01 added, 9 variety designs set to sprite requested.

@@ -1,6 +1,6 @@
 # Veilforge casting review: first pass
 
-Kasting, 16 Dec 2026. Scope: every design in `art/character-designs/` (women, variety; pixel-sprite concepts checked alongside) plus all 19 units in `src/game/data.ts`, with the in-progress revamp in `art/character-designs/cast-revamp/` (7 units so far) used for lookalike checks. Naming follows [naming-rules.md](naming-rules.md). Study notes are in [study/](study/).
+Kasting, 16 Dec 2026. Scope: every design in `art/character-designs/` (women, variety; pixel-sprite concepts checked alongside) plus all 19 units in `src/game/data.ts`, with Gamer's revamp in `art/character-designs/cast-revamp/` used for lookalike checks (batch 1, commit 3d5c214: Nyxara, Homura, Seraphine, Vorr, Mizuki, Shiden, Kohaku, Jin). Updated 17 Dec 2026. Naming follows [naming-rules.md](naming-rules.md). Study notes are in [study/](study/).
 
 **Scope note:** Gamer is revamping the 19 roster units and 16 named women into new sprites (`cast-revamp/`), including lookalike fixes between them. They get short reviews and tracker rows here, and no sprite briefs. The main work below is the 16 variety designs and 17 new concepts.
 
@@ -91,9 +91,9 @@ Rarity ladder: R = spark, SR = blaze, SSR = nova, SSR+ = eclipse (UR in older do
 - **Signature skill**: Crimson Catena (bleed + bind on one target, spreads on kill)
 - **Chant**: "Every link a vow, every vow a wound. Crimson Catena!"
 
-### V07 Kozue Hayase (梢 早瀬)
+### V07 Kozue Shiokaze (梢 潮風)
 - **Design**: `art/character-designs/variety/assassins.jpg`, panel 3
-- **Name**: 梢 早瀬: treetop + swift rapids. Zone: Heartland (frontier). Originality check: pass.
+- **Name**: 梢 潮風: treetop + swift rapids. Zone: Heartland (frontier). Originality check: pass.
 - **Verdict**: **yes (tweak)**. Good fit: cropped jacket, shorts, thigh straps, crossbow. Teal hair sits near Mio Aoba and Seiran.
 - **Archetype / role / element / weapon**: Cheerful frontier scout (tomboy) / attacker (Marksman) / storm / Repeating crossbow + thigh knives
 - **Rarity**: SR. SR: fun, readable ranged unit for the core pool.
@@ -469,13 +469,13 @@ All are concepts for Raf's approval. They need concept art before sprite briefs.
 | lunette | Kohaku | 琥珀: amber | SSR | bloom | attacker (Skirmisher) | Core standard | Revamp: orange fox, red/white kimono. Tamao (calico cat) keeps cream/black dominant; Kiyora (miko) avoids red/white. common name | optional: Kohaku Cinta |
 | jin | Jin Kurogane | 仁 鉄: benevolence + black iron | SSR | flame | attacker (Duelist) | Core standard | Kuro- cluster with Kuroha, Renka Kuro, Shirase Kuren. FAIL: exact full name is a Square Enix character (Ketsugou Danshi) | rename: Jin Amaya |
 | halden | Garan | 伽藍: temple hall | SSR | bloom | tank/healer (Warden) | Core standard | none. common word | keep |
-| dren | Kaien | 海燕: sea swallow | SSR | tide | attacker (Vanguard) | Core standard | none visual. FAIL: Kaien is a well-known Bleach character | rename: Wataru Hōsen |
+| dren | Kaien | 海燕: sea swallow | SSR | tide | attacker (Vanguard) | Core standard | none visual. FAIL: Kaien is a well-known character from another anime franchise | rename: Wataru Hōsen |
 | brine | Kairi | 海里: sea village / nautical mile | SR | tide | attacker (Vanguard) | Core standard | Pirate; Hazuki Tamaru (musketeer) kept navy/sandy, not teal pirate. common name | keep |
 | ylva | Fuyuka | 冬華: winter flower | SR | tide | attacker (Marksman) | Core standard | White ice elf: crowds Ruri, Raika, Hisame (all fixed on their side). Fuyuka is also a Stella Sora unit (given name only) | optional: Fuyuka de Escarcha |
 | ivyne | Seiran | 青嵐: green mountain wind | SR | void | healer (Warden) | Core standard | Green hair + toxic green: near Mio Aoba (W13). common word | keep |
 | puck | Tetsu | 鉄: iron | SR | flame | attacker (Vanguard) | Core standard | Mechanic: Tsumugi Haguruma uses drones, not a hammer. common word | keep |
 | wynn | Akari | 灯: lamp light | SR | bloom | healer (Warden) | Core standard | White/gold healer: Amane Kiyomiya reworked away from her. common name | keep |
-| aoi | Aoi Ren | 葵 蓮: hollyhock + lotus | R | flame | attacker (Duelist) | Core standard | Magenta hair like Mao Enka (W05); Ao- cluster. common | keep |
+| aoi | Aoi Ren | 葵 蓮: hollyhock + lotus | R | flame | attacker (Duelist) | Core standard | Magenta hair like Mao Enka (W05); Ao- cluster. FAIL 17 Dec: exact full name of the Akiba Girls heroine | rename: Aoi Hibiki |
 | pell | Tsubame | 燕: swallow | R | storm | attacker (Skirmisher) | Core standard | Brown hair: Koume Lealtad moved to rust/cream. common word | keep |
 | toma | Toma Arata | 斗真 新: big dipper + true / new | R | storm | attacker (Skirmisher) | Core standard | none. common | keep |
 
@@ -484,22 +484,22 @@ Kanji for the women are my proposals (the sheets only give romaji).
 
 | ID | Name | Kanji / meaning | Rarity | Element | Role | Slot | Lookalike / name notes | Call |
 |---|---|---|---|---|---|---|---|---|
-| W01 | Suzume Kogane | 雀 黄金: sparrow + gold | SR | storm | attacker (Vanguard) | Core standard | Copper short hair: OK. not re-checked (pre-existing) | keep |
-| W02 | Hinata Ori | 日向 織: sunny place + weave | R | bloom | tank (Bulwark) | Core standard | Honey braid + olive: was close to Amane (V03, reworked) and Wakaba (V13). pre-existing | keep |
-| W03 | Emiri Hisui | 恵美里 翡翠: blessed beauty + jade | SSR | bloom | attacker (Duelist) | Weekly rate-up (window 3) | Green palette like Wakaba; different hair (orange braid). pre-existing | keep |
-| W04 | Shirase Kuren | 白瀬 紅蓮: white rapids + crimson lotus | SSR+ | void | attacker (Finisher) | Weekly SSR+ pickup | Crimson slit dress like Renka (W11) and Tsubaki (V06); Kuro- cluster. pre-existing | keep |
-| W05 | Mao Enka | 真央 炎華: true centre + flame flower | SSR | void | attacker (Skirmisher) | Weekly rate-up (window 4) | Magenta hair like Aoi Ren. pre-existing | keep |
-| W06 | Kotone Kin | 琴音 金: koto sound + gold | SR | flame | attacker (Duelist) | Core standard | Chestnut waves: near Koume (V11, moved to rust). pre-existing | keep |
-| W07 | Yoru Shiro | 夜 白: night + white | SR | storm | attacker (Vanguard) | Core standard | Platinum undercut = Otoha (V05, reworked) and Shizuku Rei (undercut). pre-existing | keep |
+| W01 | Suzume Kogane | 雀 黄金: sparrow + gold | SR | storm | attacker (Vanguard) | Core standard | Copper short hair: OK. pre-existing; checked 17 Dec: pass | keep |
+| W02 | Hinata Ori | 日向 織: sunny place + weave | R | bloom | tank (Bulwark) | Core standard | Honey braid + olive: was close to Amane (V03, reworked) and Wakaba (V13). pre-existing; checked 17 Dec: pass | keep |
+| W03 | Emiri Hisui | 恵美里 翡翠: blessed beauty + jade | SSR | bloom | attacker (Duelist) | Weekly rate-up (window 3) | Green palette like Wakaba; different hair (orange braid). pre-existing; checked 17 Dec: pass | keep |
+| W04 | Shirase Kuren | 白瀬 紅蓮: white rapids + crimson lotus | SSR+ | void | attacker (Finisher) | Weekly SSR+ pickup | Crimson slit dress like Renka (W11) and Tsubaki (V06); Kuro- cluster. pre-existing; checked 17 Dec: pass | keep |
+| W05 | Mao Enka | 真央 炎華: true centre + flame flower | SSR | void | attacker (Skirmisher) | Weekly rate-up (window 4) | Magenta hair like Aoi Ren. pre-existing; checked 17 Dec: pass | keep |
+| W06 | Kotone Kin | 琴音 金: koto sound + gold | SR | flame | attacker (Duelist) | Core standard | Chestnut waves: near Koume (V11, moved to rust). pre-existing; checked 17 Dec: pass | keep |
+| W07 | Yoru Shiro | 夜 白: night + white | SR | storm | attacker (Vanguard) | Core standard | Platinum undercut = Otoha (V05, reworked) and Shizuku Rei (undercut). pre-existing; checked 17 Dec: pass | keep |
 | W08 | Himari Rosa | 陽葵 + Spanish/Latin rosa: sunflower + rose | SR | bloom | tank (Bulwark) | Core standard | Rose-gold braids: Miya (ash-pink) uses a witch hat to separate. pre-existing; Rosa breaks Heartland rule (accepted legacy) | keep |
-| W09 | Shizuku Rei | 雫 零: droplet + zero | SR | tide | tank (Bulwark) | Core standard | Undercut shared with Yoru Shiro. pre-existing | keep |
-| W10 | Hotaru Ame | 蛍 雨: firefly + rain | SSR | flame | attacker (Finisher) | Weekly rate-up (window 3) | Auburn: near Hiiro (V02) and Momiji (V16, reworked). pre-existing | keep |
+| W09 | Shizuku Rei | 雫 零: droplet + zero | SR | tide | tank (Bulwark) | Core standard | Undercut shared with Yoru Shiro. pre-existing; checked 17 Dec: pass | keep |
+| W10 | Hotaru Ame | 蛍 雨: firefly + rain | SSR | flame | attacker (Finisher) | Weekly rate-up (window 3) | Auburn: near Hiiro (V02) and Momiji (V16, reworked). pre-existing; checked 17 Dec: pass | keep |
 | W11 | Renka Kuro | 恋華 黒: love flower + black | SSR+ | flame | attacker (Finisher) | Weekly SSR+ pickup | Black bob = Urara (V08, reworked); Kuro- cluster. Renka Sekiyō checked: pass | rename: Renka Sekiyō |
-| W12 | Sumire Hai | 菫 灰: violet + ash | R | tide | healer (Warden) | Core standard | Lavender-silver like Nyxara and revamped Seraphine. pre-existing | keep |
-| W13 | Mio Aoba | 澪 青葉: waterway + green leaves | SSR | bloom | attacker (Skirmisher) | Weekly rate-up | Mint: near Seiran; Ao- cluster. pre-existing | keep |
-| W14 | Beniko Ran | 紅子 蘭: crimson child + orchid | SSR | flame | attacker (Vanguard) | Weekly rate-up | Dark-red long hair: near Tsubaki (V06) and Hotaru. pre-existing | keep |
+| W12 | Sumire Hai | 菫 灰: violet + ash | R | tide | healer (Warden) | Core standard | Lavender-silver like Nyxara and revamped Seraphine. pre-existing; checked 17 Dec: pass | keep |
+| W13 | Mio Aoba | 澪 青葉: waterway + green leaves | SSR | bloom | attacker (Skirmisher) | Weekly rate-up | Mint: near Seiran; Ao- cluster. pre-existing; checked 17 Dec: pass | keep |
+| W14 | Beniko Ran | 紅子 蘭: crimson child + orchid | SSR | flame | attacker (Vanguard) | Weekly rate-up | Dark-red long hair: near Tsubaki (V06) and Hotaru. pre-existing; checked 17 Dec: pass | keep |
 | W15 | Sora Ao | 空 青: sky + blue | SR | storm | attacker (Duelist) | Core standard | Cobalt ponytail = revamped Mizuki; Ao/Aoi/Aoba cluster. Sora Ikazuchi checked: pass | rename: Sora Ikazuchi 空 雷 |
-| W16 | Gin Nekomata | 銀 猫又: silver + forked-tail cat spirit | SR | void | tank (Bulwark) | Core standard | Grey hair + fur: Saeka (V15) recoloured away. FAIL-ish: Gin is a famous Bleach name; Raf asked for no Bleach names | rename: Hagane Ceniza 鋼 + Spanish ceniza (ash) |
+| W16 | Gin Nekomata | 銀 猫又: silver + forked-tail cat spirit | SR | void | tank (Bulwark) | Core standard | Grey hair + fur: Saeka (V15) recoloured away. FAIL: Gin is a well-known name from another anime franchise; Raf asked for no franchise names | rename: Hagane Ceniza 鋼 + Spanish ceniza (ash) |
 
 ## Lookalike pairs and clusters
 | Pair / cluster | Shared traits | Fix | Whose side |
@@ -525,9 +525,10 @@ Kanji for the women are my proposals (the sheets only give romaji).
 | Unit id | Current | Proposed | Kanji / meaning | Why |
 |---|---|---|---|---|
 | jin | Jin Kurogane | **Jin Amaya** | 仁 雨夜: benevolence + rainy night (fits "Rain Sword") | The exact full name is a Square Enix character; also the Kuro- cluster |
-| dren | Kaien | **Wataru Hōsen** | 渡 縫線: to cross over + seam line (he stitches people to tears) | Kaien is a famous Bleach character, and Raf asked for no Bleach names |
-| (women) | Gin Nekomata | **Hagane Ceniza** | 鋼 steel + Spanish *ceniza*, ash | Gin is a famous Bleach name; beastfolk naming rule |
+| dren | Kaien | **Wataru Hōsen** | 渡 縫線: to cross over + seam line (he stitches people to tears) | Kaien is a well-known character from another anime franchise; Raf asked for no franchise names |
+| (women) | Gin Nekomata | **Hagane Ceniza** | 鋼 steel + Spanish *ceniza*, ash | Gin is a well-known name from another anime franchise; beastfolk naming rule |
 | (women) | Renka Kuro | **Renka Sekiyō** | 恋華 赤陽: love flower + red sun | Kuro- cluster |
+| aoi | Aoi Ren | **Aoi Hibiki** | 葵 響: hollyhock + echo | Exact full name of the main heroine of Akiba Girls (visual novel); also the Ao- cluster. Found in the 17 Dec originality pass |
 | (women) | Sora Ao | **Sora Ikazuchi** | 空 雷: sky + thunder | Ao- cluster; fits her storm look |
 | lunette | Kohaku | optional **Kohaku Cinta** | 琥珀 amber + Spanish *cinta*, ribbon | Beastfolk rule; nine-ribbon thief |
 | ylva | Fuyuka | optional **Fuyuka de Escarcha** | 冬華 winter flower + Spanish *de escarcha*, of the frost | Rimeguard rule |
@@ -553,4 +554,21 @@ Legacy names (Nyxara Mikazuki, Seraphine Shion, Vorr) are kept as exceptions to 
 3. The 5 variety reworks (V03, V04, V05, V08, V16): approve the changes so they can be redrawn and briefed in batch 02.
 4. Which new concepts to approve for concept art (my top 6: Yaeko Kitō, Hisame de Invierno, Gekka Sanguina, Sachi Usami, Tachikawa Mineko, Mayumi Ceiba).
 5. Gin Nekomata's cat ears (still open from the design README) and the rename.
-6. Renames for Claude: Jin Kurogane and Kaien.
+6. Renames for Claude: Jin Kurogane, Kaien, Aoi Ren.
+7. V07 is renamed Kozue Shiokaze because she shared the protagonist's family name (Hayase).
+
+## Update 17 Dec 2026: Gamer's cast-revamp batch 1 (3d5c214)
+Looked at the revamp designs and pixel sprites for Nyxara, Homura, Seraphine, Vorr, Mizuki, Shiden, Kohaku and Jin.
+
+| Revamp | New look | Effect on lookalikes |
+|---|---|---|
+| Nyxara | Long lavender hair, dark purple slit dress, violet crescent energy arc | **Worse**: now very close to revamped Seraphine (lavender hair, lilac/white gown, gold staff); Sumire Hai (W12) is lavender-silver too. Ruri Caelestis stays blue with star sigils, no crescents |
+| Seraphine | Lavender hair, lilac/white gown, gold halo staff, book | Same cluster. Her old black hair was the separator; suggest Gamer gives Seraphine silver-white or pale gold hair |
+| Mizuki | Bright blue high ponytail, navy coat, thigh boots, sword | Still very close to Sora Ao (W15, cobalt ponytail). The rename to Sora Ikazuchi fixes the name; Gamer should change one hair colour or style |
+| Kohaku | Orange fox hair and tails, red/white outfit | Easier: Tamao (cream cat) is clearly separate with the calico tweak; Kiyora (miko) still avoids red/white |
+| Shiden | Ash-blond hair, black coat with yellow lightning, rifle | No clash; only rifle user |
+| Homura | Black armour, red flames, red sword | Hiiro Favilla keeps the crimson coat; Ryōka Draconia keeps gold/red |
+| Vorr | Blue-grey oni, chains, lightning | Yaeko Kitō keeps red horns and black/gold |
+| Jin | Straw hat, red coat, black hair, two swords | No clash with the variety set |
+
+Also: the originality pass on 17 Dec covered the existing names. Aoi Ren is an exact match (see renames). Common given names that belong to famous characters on their own (Kairi, Seiran, Fuyuka, Tsubame, Kuroha, Mizuki, Kohaku) pass the full-name rule but are listed for Raf's awareness. Vorr shares a name with a Heroes of Might and Magic III character (legacy, kept).
