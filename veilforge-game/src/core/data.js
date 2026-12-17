@@ -1,4 +1,5 @@
 import {EXTRA} from './extra.js';
+import {TUNE} from './tuning.js';
 // Cast and stages. `art` ids match the artwork files.
 export const ELEMENTS={fire:{n:'Fire',c:'#ff5a2b',beats:'grass'},water:{n:'Water',c:'#22b4ff',beats:'fire'},grass:{n:'Grass',c:'#52e08a',beats:'water'},storm:{n:'Storm',c:'#ffd21f',beats:'void'},void:{n:'Void',c:'#b583ff',beats:'storm'}};
 export const RARITIES=['R','SR','SSR','UR','LR'];
@@ -86,4 +87,4 @@ export const STAGES=[
 ['Gate Drill',[['pell',1]],200],['Tetsu’s Alley',[['puck',3],['aoi',3]],200],['Captain on the Dock',[['pell',5],['brine',6],['aoi',5]],250],['Frost Mile',[['ylva',8],['pell',8],['brine',8]],250],
 ['Lantern Market',[['ivyne',11],['lunette',12],['puck',11]],300],['The Unnamed Gate',[['ylva',14],['vorr',16],['ivyne',14]],400],['Dragonheat',[['jin',18],['kael',20],['rook',18]],500],['Moonhunt',[['mira',20],['nyxara',22],['halden',20]],800],
 ['First Contact',[['foot',22],['foot',22],['pike',23]],300],['Crossbow Alley',[['bolt',24],['wall',25],['bolt',24]],300],['Knives at Dusk',[['skulk',26],['skulk',26],['skulk',27]],350],['The Red Page',[['wall',27],['acol',28],['pike',27]],350],
-['Horn and Blade',[['foot',29],['serg',31],['bolt',29]],400],['Break the Gate',[['wall',31],['brute',32]],500],['The Whole Line',[['pike',32],['serg',33],['acol',32],['bolt',32]],600],['Ashen Legion',[['brute',40],['serg',41],['acol',40],['brute',40]],1000]].map(([name,foes,gems],i)=>({i,name,foes,gems,repeat:Math.round(gems*.3),xp:60+Math.min(i,11)*28}));
+['Horn and Blade',[['foot',29],['serg',31],['bolt',29]],400],['Break the Gate',[['wall',31],['brute',32]],500],['The Whole Line',[['pike',32],['serg',33],['acol',32],['bolt',32]],600],['Ashen Legion',[['brute',35],['serg',36],['acol',35],['brute',35]],1000]].map(([name,foes,gems],i)=>({i,name,foes,gems,opts:TUNE.stage[i]?{hp:TUNE.stage[i][0],atk:TUNE.stage[i][1]}:{},repeat:Math.round(gems*.3),xp:60+Math.min(i,11)*28}));

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.16.0 |
+| Version | 0.17.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -103,7 +103,7 @@ States: **Free**, **In progress** (name and date), **Waiting on owner**, **Done*
 | 4a | Bigger solo paintings of the 14 sword women, at least 800x1200, head near the top | Free, for a model that makes images | Their paintings were cut from sheets at 320x720, so they look soft. Save as `art/portraits/<id>.jpg` and run `tools/portraits/women.py`. A wide ultimate painting (1440x701) would help too |
 | 4b | Listen to the new sounds | Waiting on owner | All 71 from Veilforge-SFX are in since 0.9.0, on by default. Nobody has judged them by ear yet. Settings can go back to Classic |
 | 4e | The new story | **Done in 0.11.0** | Run the import again when Saga changes a chapter |
-| 4f | Painted backgrounds | Free, for a model that makes images | The 15 places are painted in code (`tools/places`). A painted picture, 1600x840 with no people in it and the horizon near 60% down, can replace any of them as `art/places/<name>.jpg` |
+| 4f | Painted backgrounds | Free, for a model that makes images | The 15 places are painted in code (`tools/places`). A painted picture, 1600x840 with no people in it, the horizon 36 to 40% down and the vanishing point 70% across, can replace any of them as `art/places/<name>.jpg` |
 | 4g | Sounds for the 27 newer effects (weather, status, summon) | Free, for Echo SFX | The game uses the nearest sound for now |
 | 4h | Owner to say whether stamina feels fair | Waiting on owner | 100 to start, one every 5 minutes, 5 a fight, given back if you lose or leave. Chapters 1 and 2 are free |
 | 4c | Battle sprites and paintings for the 16 fighters on hold | Free, for the Grok bots | **The most useful art job.** Everything else about them is in the code. Full brief in [ART-REQUESTS.md](ART-REQUESTS.md) |
@@ -321,6 +321,18 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.17.0, 17 December 2026, Claude: the battle seen from behind your own side, every fight re-tuned, two navigation fixes
+- **Asked for:** allies close to the camera on the left, enemies further back on the right, places that are near on the left and far on the right, fighters that belong to the scene; early fights studied and fixed; the Shop icon without its odd transition; Change squad returning to the story battle.
+- **Camera (`src/view/fight.js`):** `ASPOT` and `FSPOT` hold where each side stands. `DEEP(y)` is the one rule for size at a given depth, so a fighter shrinks while running away from us. Allies have feet at 545 to 668, enemies at 414 to 525 (of 900).
+- **In the scene:** each fighter casts a long shadow towards the camera and is mirrored in wet or polished floors (`MIRR`). Both are the sprite itself drawn upside down (`mirror` in `spr()`).
+- **Places:** `street.js` and `open.js` now have their vanishing point at 70% of the width (`vx`). The left side is near and tall, the right side far. All 14 battle places were repainted.
+- **On screen:** only enemies have a permanent bar, with a diamond for their next move and their health as a number. Allies show health on their portraits, and a bar over the head when hit or below 30%. Cards are wider, with the cost as a big number, and Sparks are one big number under the hand.
+- **Difficulty (`test/encounters.mjs`, writes `src/core/tuning.js`):** it plays every story fight and battle with a plain squad (R and SR, no cards, half of the taps on time) and sets enemy health and attack until the fight has the right length and cost. Run it after any change to kits or battle rules; `show` only prints. Ordinary fights take 3 to 5 rounds and cost 10 to 30% of the squad's health, bosses 5 to 9 rounds and 50 to 80%.
+- **What the study found:** the first fight of the game was lost 4 times in 10, then nothing was dangerous until the bosses; Moonhunt was won 2 times in 10 and the eight battles after it were far easier; three bosses took 16 to 25 rounds. Now the first fight is always won, Moonhunt 95%, and the longest boss is under 9 rounds.
+- **Navigation:** every icon at the top of the hub opens the same quick way, and only the cards on the right use the transition. `Party.done()` is now also the back arrow, and it returns to the battle that sent you there.
+- **Checked:** 117 rule tests, full click-through with two new checks, a new player to part 10 without a loss, pictures at 844x390, 667x375 and 1024x768. **Not checked:** a real phone.
+- **Still missing:** fighters are drawn from the side, so they can't turn their backs to us. That needs art: G18.
 
 ### 0.16.0, 17 December 2026, Claude: fonts inside the game, one layout for every phone, wide open places, signature cards
 - **Asked for:** smaller interface, fonts that look right, roomier backgrounds with nobody floating, and signature cards for the LR and URs.

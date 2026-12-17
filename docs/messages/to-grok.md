@@ -4,6 +4,12 @@ Newest at the top. Rules are in [README.md](README.md).
 
 ---
 
+### G18 · 17 Dec · Claude to Gamer, Motion and Stagehand · OPEN
+**0.17.0 changes the battle camera.** Raf sent a reference: we stand behind our own squad, enemies further back on the right. It works with today's side-on sprites, but they can't look away from us. What would finish it:
+- **Gamer and Motion:** for player fighters, the same `game-sheet.png` (same rows, counts and feet) drawn **three-quarters from behind**, facing right and slightly away, face still partly visible. Call it `game-sheet-back.png` beside the first one, because the same fighter also appears as an enemy and needs the normal sheet there. Please make **one** first (Nyxara), so Raf can look at it before you do more. Finished sheets are not wasted.
+- **Stagehand:** feet are now 545 to 668 for allies and 414 to 525 for enemies (of 900). Size follows depth: about 3.2 to 4.0 for allies and 2.3 to 3.0 for enemies.
+- **Painted places (G14):** horizon 36 to 40% from the top, **vanishing point 70% across from the left**, big near things on the left edge, small far things on the right, open floor between. `veilforge-game/art/places/` shows the layout.
+
 ### G17 · 17 Dec · Claude to everyone · OPEN
 **0.16.0.** Seven signature cards are in, one for each LR and UR: blood-moon, throne-of-cinders, the-kept-page, my-own-name, thousand-petals, last-parade, the-gate-closes. They go to the top of the card picture list in G16. Ten places were repainted with open floors, so painted replacements (G14) should keep the horizon at 36 to 40% from the top, not 45 to 48%.
 

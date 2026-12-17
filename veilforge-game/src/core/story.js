@@ -1,6 +1,7 @@
 // The story: ten chapters of fifteen parts. The words come from book.js, which tools/story/import.py makes from docs/story/chapters in the repo.
 // This file decides who you fight and what a part pays. A part with a fight has words before and after it; the rest are only read.
 import {byId,ARMIES,HOLD} from './data.js';
+import {TUNE} from './tuning.js';
 import {BOOK} from './book.js';
 // Raise this when the story is replaced by a different one. Small edits don't need it
 export const STORY_V=2;
@@ -31,7 +32,7 @@ const PLAIN=['foot,pike,acol','bolt,skulk,foot','wall,foot,bolt','serg,foot,pike
     const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(w.includes(':'))[o.who,o.n]=w.split(':');else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(q===1)o.in=1;if(q===2)o.hush=1;b[side].push(o)}
     if(side==='pre'){b.place??=at;b.stage=place}}
   if(l.b){const F=FIGHTS[id]||[l.e||CH_ARMY[c.n][0],PLAIN[k%4]],[army,foes,o='',as={}]=F,A=ARMIES.find(a=>a.id===army),num=x=>+(o.match(new RegExp(x+'([\\d.]+)'))?.[1]||0),boss=/boss/.test(o),sur=/survive/.test(o),lv=Math.round(c.n===1?1+m/nf*6:c.n===10?35+m/nf*5:5+(c.n-2)*3.6+m/nf*4.2);
-    b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};b.gems=boss?200:100;b.xp=56+k*3;m++;k++}
+    b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};if(TUNE.story[id])[b.opts.hp,b.opts.atk]=TUNE.story[id];b.gems=boss?200:100;b.xp=56+k*3;m++;k++}
   else{b.gems=25;b.xp=8+Math.round(i*.3)}
   b.air=AIRS[b.stage];SCENES.push(b)}}}
 export const STORY_LEN=SCENES.length;

@@ -158,7 +158,7 @@ Menus stand in a place (`Back` in `places.js`). `person()` shows a fighter's who
 Boxes come from `tools/frames.py`: `--f-` for panels and cards, `--s-` for buttons and small things. `skin.css` says which element uses which.
 
 ## Places
-`node tools/places/places.mjs [names]` paints them from `paint.js` and writes `art/places/<name>.jpg` and `dist/art/p-<name>.js`. A new place also needs its horizon in `HORIZ`. No place may show a character.
+`node tools/places/places.mjs [names]` paints them from `paint.js` and writes `art/places/<name>.jpg` and `dist/art/p-<name>.js`. A new place also needs its horizon in `HORIZ`. Battle places have their vanishing point at 70% of the width: near on the left, far on the right. After a change to kits or battle rules run `node test/encounters.mjs`, which re-tunes every story fight and battle and writes `src/core/tuning.js` (never edit that file by hand). No place may show a character.
 
 ## Sounds
 `python tools/sounds/sounds.py <Veilforge-SFX folder>` packs them (needs ffmpeg). `SX.play(name)` plays one and returns false if it can't. An effect placed with `V.x` plays the sound of the same name by itself.

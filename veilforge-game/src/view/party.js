@@ -2,8 +2,8 @@
 // Places 0 to 2 are the front row and 3 to 4 the back row. Enemies go for the back row less often (BACK_ROW in battle.js). Place 0 leads: their painting is on the hub
 const SPOTS=[[84,83],[53,87],[22,83],[68.500,47],[37.500,47]];
 const Party={sel:null,el:'all',drag:null,from:'stages',
- open(){if(UI.tab!=='party')this.from=document.body.dataset.m==='menu'?UI.tab:UI.from||'stages';this.sel=null;$('modal').hidden=true;UI.go('party')},
- done(){const b=UI.bv;this.sel=null;UI.go(this.from==='party'?'home':this.from,-1);if(b!=null)UI.brief(b)},
+ open(){if(UI.tab!=='party')this.from=document.body.dataset.m==='menu'?UI.tab:UI.from||'stages';this.sel=null;$('modal').hidden=true;UI.go('party');this.ret=true},
+ done(){const r=this.ret,b=r?UI.bv:null;this.sel=null;UI.go(!r||!this.from||this.from==='party'?'home':this.from,-1);if(b!=null)UI.brief(b)},
  pow:id=>{const o=S.units[id];return power(id,o.lv,o.star,held(S,id))},
  html(){const q=S.squad,foes=UI.bv!=null?UI.game(UI.bv).foes:null,on=activeSyn(q,S.wild),own=UI.owned().filter(id=>this.el==='all'||byId[id].el===this.el).sort((a,b)=>q.includes(b)-q.includes(a)||this.pow(b)-this.pow(a));
   return`<div class="pty"><div class="tabs">${[0,1,2].map(i=>`<button data-a="team" data-v="${i}" aria-pressed="${S.team===i}">Team ${i+1}</button>`).join('')}</div>
