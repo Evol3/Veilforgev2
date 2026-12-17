@@ -1,0 +1,4 @@
+# Only needed to remake art. Building and testing the game need nothing extra.
+numpy
+opencv-python
+Pillow

@@ -1,0 +1,169 @@
+# Veilforge: rules for anyone (or any AI) working on this code
+
+> **Start with [docs/HANDOFF.md](docs/HANDOFF.md).** It holds the task board and the change history. Claim your task there first, and add an entry there after every change. A change that is not logged is not finished.
+
+Veilforge is a sideways gacha and squad-battle prototype that runs in a browser.
+Loop: win battles, earn gems, summon, build a squad, win harder battles. Nothing costs real money.
+
+## Commands
+| Task | Command |
+|---|---|
+| Rule tests (no install needed, Node 22+) | `npm test` |
+| Build `dist/index.html` | `npm run build` (Python 3) |
+| Click-through test | `PLAYWRIGHT_DIR=/path/to/node_modules/ npm run e2e` |
+
+A change is done when the rule tests pass, the click-through test passes with zero console errors, this file still matches the code, and `docs/HANDOFF.md` has a new entry.
+
+## Layout
+- `src/core/` holds the rules. No screen, sound, clock or hidden randomness is allowed here, so the rules can be tested and later ported to an engine.
+  - `data.js` cast, elements, stages. `gacha.js` rates, pity, 50/50, hints. `flow.js` summon states. `save.js` currencies, duplicates, log. `battle.js` turns and damage. `events.js` trials, raid, missions. `weapons.js` weapons, their banner and drops. `synergy.js` synergies. `story.js` every scene and story fight. `extra.js` is written by the importer.
+- `src/view/` draws and plays back what the rules decided. It must never decide a result.
+- `dist/art.js` holds shared pictures. `dist/art/<id>.js` is one fighter's full art and `dist/art/t-g<n>.js` holds eight card pictures each. They load only when needed, and at most 26 fighters stay in graphics memory.
+
+## Banners and rates
+| Rarity | UR banner | LR banner | Standard |
+|---|---|---|---|
+| LR | none | 1.0% | none |
+| UR | 2.0% | none | 1.0% |
+| SSR | 4.5% | 5.5% | 5.5% |
+| SR | 40.5% | 40.5% | 40.5% |
+| R | 53.0% | 53.0% | 53.0% |
+
+- Four limited banners take turns, a week each from Monday (`TURNS` in `gacha.js`). `liveBanner(day)` says which is open. Standard is always open.
+- `head` is the limited fighter. They are the only UR or LR on their banner and can't be summoned, bought or hinted at anywhere else.
+- `up` is the raised SSR: half of all SSRs there, and the next one for certain after a miss. They are in the standard pool too.
+- Shirase and Renka are the UR fighters of the standard banner and appear on no other.
+- The weapon banner features the limited fighter's signature. The screen calls `setWeek(day)`.
+
+## Pity
+- **Banner fighter:** guaranteed within 120 pulls (`HEAD`). The count resets only when they arrive.
+- **SSR or better:** the counter resets on any SSR, UR or LR. Pulls 1 to 29 use the table. From pull 30, pull `n` adds `93.5% x (n - 29) / 31` to the SSR rate, taken from SR and R in proportion. Pull 60 is always SSR or better. UR and LR rates never change.
+- All limited banners share one set of counters. Standard has its own. Both carry across weeks and sessions.
+
+## Duplicates and shards
+| | R | SR | SSR | UR | LR |
+|---|---|---|---|---|---|
+| Shards from a duplicate | 5 | 15 | 60 | 200 | 500 |
+| Recruit price | 20 | 60 | 300 | 1,000 | 3,000 |
+
+A star costs `duplicate value x 2 x (current stars + 1)`, up to 5 stars. Each star adds 8% to stats.
+
+## Summon states
+`Idle -> PullRequest -> Anticipation -> RarityImpact -> Reveal -> Summary -> Idle`
+
+- **PullRequest** charges gems, rolls, converts duplicates, writes the log and saves, all in one step before any animation. Closing the page mid-animation loses nothing.
+- **Anticipation:** the hero crosses the water and cuts the veil three times. Each cut shows one hint in the world around them.
+- **RarityImpact:** the veil tears open in the true colour, then one star falls for each card.
+- **Reveal** repeats once per card. **Skip** works in Anticipation, RarityImpact and Reveal, and goes to Summary.
+- An event that isn't allowed in the current state is ignored. A pull without enough gems returns to Idle and costs nothing.
+
+## Hints can be wrong, on purpose
+Hints are drawn after the cards and never change them. They describe the best card in the pull.
+
+| Best card | Blue | Gold | Crimson | Prism |
+|---|---|---|---|---|
+| R or SR | 80% | 17% | 3% | never |
+| SSR | 20% | 65% | 15% | never |
+| UR | 10% | 30% | 45% | 15% |
+| LR | 5% | 15% | 40% | 40% |
+
+- The element hint is right 70% of the time. The shadow is the real fighter 55% of the time.
+- Prism always means UR or LR. Keep one hint that never lies, so that players can trust something.
+- In a ten-pull, simulated chance of at least one SSR or better: blue 20%, gold 78%, crimson 91%, prism 100%.
+
+## Seeds
+Set a seed in Settings, or open the page with `#seed-yourword`. The same seed, pity and banner give the same cards. The generator is mulberry32, and its position is saved, so a reload continues the sequence. Without a seed, each summon starts from a fresh random number.
+
+## Saves
+JSON in `localStorage` under `veilforge.v4`. `clean()` checks every field, and unreadable data starts a new save. A `veilforge.v3` save is converted on first load by `migrate()` and the old copy is never touched. If the shape changes, raise `v` and convert again. Never rename fighter ids. The log keeps the last 200 pulls.
+
+## Battles
+- Up to 5 against up to 4, turn based. The fastest acts first, once each a round. Chill and Haste change speed.
+- Fire beats Grass, Grass beats Water, Water beats Fire (40% more damage, 25% less the other way). Storm and Void each deal 40% more to the other.
+- A tap as the ring closes: perfect gives 30% more damage, good gives 12%. On defence, perfect blocks 65% and good blocks 30%.
+- There is no Auto. The player picks every action and taps every ring. Never add one back.
+- Energy fills from acting and being hit. An ultimate needs 100. Choosing it opens a 4 second charge: popping a light adds 9.5%, a tap 2.2%, holding 13% a second. The charge scales damage from 0.8 to 1.25. Enemy ultimates are answered with a Block ring.
+- `src/core/kits.js` holds every skill, passive, status effect and the `TIER` table. Screen text is built from those numbers by `tell()`, so never write a description by hand.
+
+| Rarity | Skills | Passives | Ultimate film |
+|---|---|---|---|
+| R | 1 | 1 | about 2.4 s, 3 shots |
+| SR | 1 | 1 | about 2.9 s, 3 shots |
+| SSR | 2 | 1 | about 4.2 s, 4 shots |
+| UR | 2 | 2 | about 5.5 s, 4 shots |
+| LR | 3 | 2 and an awakening | about 6.3 s, 4 shots |
+
+- Status effects: Burn, Poison, Stun, Chill, Weaken, Break, Mark, Silence, Power, Guard, Regen, Haste. Shields are separate. They count down at the end of the owner's turn. Nobody can be stunned two rounds running, and raid bosses can't be stunned.
+- A fighter missing from `KITS` gets a complete automatic kit for their role, element and rarity.
+
+## Break, chain and signs
+All numbers are at the top of `battle.js`.
+- **Break:** enemies only. Bar by rarity in `BREAK`, plus `BREAK_BOSS` for bosses, plus 5% for each level above the squad's average + 2. A strike takes 1, a skill 2, an ultimate 4, a joint ultimate 6, plus 1 for a perfect tap, doubled by the winning element. At 0 they are Broken: the next turn is lost and damage taken is x`BROKEN`. Each break makes the bar `TIRE` times longer.
+- **Chain:** perfect adds one, good keeps it, a miss ends it. Ultimates leave it alone.
+- **Signs:** `intent(u)` must tell the truth. A test compares it with what the enemy does.
+- **Fury:** after round `FURY` enemies hit harder each round.
+
+## Fighters on hold
+`HOLD` in `data.js` lists fighters whose rules are finished and whose battle sprites are not. They are in `ALL` and `byId`, never in `UNITS`, so they can't be pulled, fought or seen. Their banners and synergies are left out by themselves, and a soldier takes their place as commander. To release one: put the 30-pose sheet in `art/spritesheets/<id>.jpg`, run `tools/sheets/grid.py <id>`, take the id out of `HOLD`, build and test. In `story.js`, `[art=id]` before a line shows it only once that fighter is released.
+
+## Ultimates
+`src/view/ult.js` cuts shots together: wind-up, portrait close-up, the fighter's own scene in `SET`, their full painting (`f-<id>.js`), then the killing blow. Joint ultimates use `CUTS.joint` and the nine scenes in `joint.js`. Scenes only play back; damage lands after the film. A fighter without a scene gets a general one. Tapping jumps to the last shot.
+
+## Code-drawn sprites
+Only story enemies use these now. `tools/pixel/` draws them: `px.py` (skeleton, light, outline), `moves.py` (poses), `gear.py` (weapons, hair, the outfit class), `cast.py` (fighters and story enemies), `export.py` (writes `dist/art/s-<id>.js`, 8 x 8 frames of 112 x 84). Rows: idle, walk, attack, first skill, other skills, ultimate, hurt, KO. SSR and above have moves of their own in `OWN`; R and SR share sets by weapon. A fighter without a sheet falls back to their painted cut-out in battle.
+
+## Adding fighters
+1. Save one full-body picture per fighter as `cast/in/<id>.jpg` (or .png, .webp): head to boots, one pose, plain flat background that is not a colour the fighter wears.
+2. Add a row to `cast/cast.csv`. Elements: fire, water, grass, storm, void. Roles: Finisher, Duelist, Marksman, Vanguard, Skirmisher, Warden, Bulwark. Effects: pillar, waves, petals, bolts, crescent, beam, orbs. `pool` is `yes` for summons or `raid` for a weekly boss reward.
+3. Run `python tools/import_cast.py` (needs Pillow, numpy and OpenCV), then `npm test` and `npm run build`. Stats come from rarity and role. Rows with mistakes are skipped and listed.
+
+Adding fighters never changes a rarity's rate. It splits that rate between more fighters. Rates live in `RATES` in `gacha.js`.
+
+## Events
+- **Trial:** the enemy element changes daily. Three tiers. The first 3 wins a day pay dust and gems, then it is practice.
+- **Raid:** the boss changes each Monday. 3 fights a day, 6 rounds each, and the boss acts twice a round. Damage adds up all week. Milestones pay automatically, and at 100,000 the boss joins the player. Raid fighters are never summoned or sold.
+- **Missions:** four daily goals and a bonus. They reset at local midnight.
+- **Training:** dust buys levels. Level `n` costs `10 + 6n`, up to level 40.
+- Turning the clock back never resets anything. Days are device time, so a real release needs server time.
+
+## Weapons
+- Seven types. A fighter holds only their own type. Every fighter has a signature from the start, at level 1, and it can't be lost. While you own a fighter, nobody else can hold their signature.
+- Each weapon adds attack and one trait that changes play. Traits use the same words as passives in `kits.js`. A signature raised to level 10 must stay its fighter's best weapon; a test checks it.
+- A copy is a level. A copy of a full weapon becomes ore. Ore also raises weapons (`10 + 10 x level`). Story, stages, trials and raids drop weapons and ore.
+- Banner: signature 3%, SSR 10%, SR 42%, R 45%. Soft pity from 35, hard pity 50, half of signatures are the featured one, then guaranteed. Its pity never touches fighter pity. 100 tokens, one per pull, buy the featured weapon. Odds are on screen before the pull.
+
+## Synergies
+`synergy.js`: fifteen, based on who people are. All members in the squad turns it on: a passive, a squad skill (4 round cooldown) and a joint ultimate (two members at 100 energy, both emptied). LR fighters can fill one gap in one synergy, and the player picks which. Nothing may require one: a test plays all 66 story fights with a squad that has none.
+
+## Story
+`story.js` is one text. `CH_ARMY` says which army each chapter fights. The comment at its top explains the marks. Three choices are remembered (`bind`, `dose`, `calls`) and change lines, never fights. Scenes show painted people only. Anyone without a painting speaks by name alone; never put pixel sprites in a scene. `node test/balance.mjs` prints win rates for every fight.
+
+## Screens
+Hub, Story, Battles, Events, Summon, Weapons, Fighters, Shop, in that order. The hub shows one fighter, five words, one moving card and a row of small icons; keep it that sparse. The menu button at the top right (`Menu` in `hub.js`) opens every screen from anywhere. The top line holds the name and currencies; page content always starts below it. A sideways swipe changes screen. Any drag over 12 px cancels the tap under it, so a swipe can't spend gems. Long lists go in an element with class `sc`, which scrolls by dragging even on a turned phone.
+Menus stand in a place (`Back` in `places.js`). `person()` shows a fighter's whole painting in a slanted frame in front of a place. The old cut-outs looked badly cropped, so don't go back to them. Real see-through pictures are requested in `docs/ART-REQUESTS.md`.
+Boxes come from `tools/frames.py`: `--f-` for panels and cards, `--s-` for buttons and small things. `skin.css` says which element uses which.
+
+## Places
+`node tools/places/places.mjs [names]` paints them from `paint.js` and writes `art/places/<name>.jpg` and `dist/art/p-<name>.js`. A new place also needs its horizon in `HORIZ`. No place may show a character.
+
+## Sounds
+`python tools/sounds/sounds.py <Veilforge-SFX folder>` packs them (needs ffmpeg). `SX.play(name)` plays one and returns false if it can't. An effect placed with `V.x` plays the sound of the same name by itself.
+
+## Stamina, gifts and news
+Rules are in `life.js`. A fight costs `COST_ST` (5), taken by `payIn()` when it starts and held in the save. `played()` keeps it on a win and returns it on a loss; `giveBack()` returns it on leaving or after a crash. Story chapters up to `FREE_CH` (2) are free. Every release needs an entry in `news.js`.
+
+## Sprites from sheets
+All fighters are cut from generated sheets by `tools/sheets/grid.py`, and the five armies by `grunts.py` (run it for a whole army at a time), into 8 x 8 frames of 256 x 192, feet at 105,173. See [docs/SPRITE-SHEETS.md](docs/SPRITE-SHEETS.md). Their ids are in `HI` in `sprite.js`. The owner rejected sprites warped from portraits. `tools/sheets/sheets.py` is the older two-pose version, kept for reference.
+
+## Pixel effects
+`python tools/effects/effects.py <Veilforge-Attacks folder>` copies the sheets to `art/effects/` and packs them. `V.x(key, x, y, size)` plays one, with its anchor on x,y. `sigX(id)` gives the effect an ultimate is built around: the fighter's own, or their element's. A signature effect belongs to the fighter in its `character_id` and nobody else; a test checks it. Use `landX` or the `hits` list to line up shakes and damage with the frames.
+
+## Painted art
+`python tools/portraits/women.py` makes the sword women from `art/women/`, or from `art/portraits/<id>.jpg` once a bigger painting exists.
+`python tools/portraits/portraits.py` reads `art/portraits`, `art/ultimates` and `art/entrance.jpg`, then makes `<id>.js` (cut-out, backdrop, full picture), `t-<id>.js` (card), `f-<id>.js` (ultimate) and `scene.js` (hub).
+
+## Testing
+`e2e/run.mjs` clicks through everything with the robot player in `e2e/bot.mjs`. `e2e/look.mjs W H tag` photographs every screen, `e2e/joint.mjs` the joint ultimates. `.claude/agents/veilforge-tester.md` describes a tester agent to run before publishing.
+
+## Content
+Characters, names and art must be original. Other games are references for feel and layout only.

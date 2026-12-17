@@ -1,0 +1,68 @@
+// Turn-based squad fights. Each fighter acts once a round, fastest first.
+import {byId,ELEMENTS} from './data.js';
+import {kitOf,STATUS} from './kits.js';
+import {wById,wAtk} from './weapons.js';
+import {synById,activeSyn,ACTIVE_CD} from './synergy.js';
+// w is the weapon in hand: {id, lv}
+export const statsOf=(id,lv,star=0,w=null)=>{const u=byId[id],k=(1+(lv-1)*.05)*(1+star*.08);return{hp:Math.round(u.hp*k),atk:Math.round(u.atk*k*(1+(w?wAtk(w.id,w.lv,id):0))),def:Math.round(u.def*k),spd:u.spd}};
+export const power=(id,lv,star,w)=>{const s=statsOf(id,lv,star,w);return Math.round(s.hp*.25+s.atk*2.5+s.def*1.2)};
+export const edge=(a,d)=>ELEMENTS[a].beats===d?1.4:ELEMENTS[d].beats===a&&ELEMENTS[a].beats!==d?.75:1;
+const HIT={perfect:1.3,good:1.12,none:1},BLOCK={perfect:.35,good:.7,none:1};
+// Break: every enemy has a bar. Each action against them takes some off, twice as much with the winning element, and a perfect tap takes one more.
+// Empty, they are Broken: they lose their next turn and take 30% more until it has passed. Then the bar is full again, and 40% longer each time so nobody can be held down for a whole fight.
+// An enemy above your level has a longer bar. From round 20 on the enemy hits 15% harder each round (Fury), so a battle can never stall for ever
+export const BREAK={R:7,SR:10,SSR:14,UR:18,LR:22},BREAK_BOSS=6,TIRE=1.4,FURY=20,BROKEN=1.3,CHAIN_UP=.04,CHAIN_MAX=5;
+const bite=type=>type==='strike'?1:type==='ult'?4:type[0]==='j'?6:2;
+export class Battle{
+  // opts: hp multiplies enemy health, acts is enemy turns a round, rounds is a round limit, boss shrugs off stuns
+  constructor(squad,foes,rng,opts={}){this.rng=rng;this.opts=opts;const avg=squad.reduce((x,u)=>x+u.lv,0)/(squad.length||1),bar=(id,lv)=>Math.round((BREAK[byId[id].rarity]+(opts.boss?BREAK_BOSS:0))*(1+.05*Math.max(0,lv-avg-2)));const mk=(id,lv,star,side,i,w)=>{const s=statsOf(id,lv,star,w);if(side)s.hp=Math.round(s.hp*1.35*(opts.hp||1));return{k:side?'e'+i:'p'+i,id,side,i,lv,...s,max:s.hp,en:side?0:20,...(side?{br:bar(id,lv),brMax:bar(id,lv),broken:0}:{}),cds:kitOf(id).s.map(()=>0),st:{},sh:0,used:{},w,x:w?[{n:wById[w.id].name,...wById[w.id].trait}]:[]}};
+    this.all=[...squad.map((u,i)=>mk(u.id,u.lv,u.star,0,i,u.w)),...foes.map(([id,lv],i)=>mk(id,lv,0,1,i))];this.round=0;this.queue=[];this.over=null;this.actor=null;this.chain=0;this.st={perfect:0,turns:0,dmg:0};this.ev=[];
+    this.syn=activeSyn(squad.map(u=>u.id),opts.wild).map(y=>({...y,def:synById[y.id],mem:y.who.map(id=>this.all.find(u=>!u.side&&u.id===id).k),cd:0}));for(const y of this.syn)for(const k of y.mem)this.all.find(u=>u.k===k).x.push(y.def.p);
+    for(const u of this.all)for(const p of this.pas(u,'start')){this.give(u,p);this.ev.push({t:'passive',k:u.k,n:p.n})}this.opening=this.ev;this.ev=[]}
+  pas(u,on){return[...kitOf(u.id).p,...u.x].filter(p=>p.on===on)}
+  sum(u,on,k='up'){return this.pas(u,on).reduce((x,p)=>x+(p[k]||0),0)}
+  side(s){return this.all.filter(u=>u.side===s&&u.hp>0)}
+  speed(u){return u.spd*(u.st.haste?1.3:1)*(u.st.slow?.7:1)}
+  order(l){return l.sort((a,b)=>this.speed(b)-this.speed(a)||a.side-b.side||a.i-b.i)}
+  // who is coming up, for the turn bar
+  ahead(n){const l=[...this.queue.filter(u=>u.hp>0)];if(!(this.opts.rounds&&this.round>=this.opts.rounds))while(l.length<n&&this.all.some(u=>u.hp>0)){l.push(...this.lineup());}return l.slice(0,n)}
+  lineup(){const l=this.order(this.all.filter(u=>u.hp>0));for(let i=1;i<(this.opts.acts||1);i++)l.push(...this.side(1));return l}
+  add(u,s,t,src){if(u.hp<=0)return false;if(s==='stun'&&(this.opts.boss&&u.side||u.used.stun===this.round)){s='weak'}const o=u.st[s]||{n:0};if(s==='stun')u.used.stun=this.round+1;u.st[s]={t:Math.max(o.t||0,t),n:s==='poison'?Math.min(3,o.n+1):1,v:Math.max(o.v||0,src?src.atk:0)};this.ev.push({t:'status',k:u.k,s});return true}
+  heal(u,p){if(u.hp<=0)return;const n=Math.min(u.max-u.hp,Math.round(u.max*p*(u.side?.6:1)));if(n>0){u.hp+=n;this.ev.push({t:'heal',k:u.k,n})}}
+  shield(u,p){if(u.hp<=0)return;const n=Math.round(u.max*p);u.sh=Math.max(u.sh,n);this.ev.push({t:'shield',k:u.k,n})}
+  give(a,o){const q=this.side(a.side);if(o.clean)for(const u of q)for(const s in u.st)if(!STATUS[s].good)delete u.st[s];if(o.heal)for(const u of q)this.heal(u,o.heal);if(o.shield)this.shield(a,o.shield);if(o.sqShield)for(const u of q)this.shield(u,o.sqShield);for(const[s,t]of o.self||[])this.add(a,s,t);for(const[s,t]of o.sq||[])for(const u of q)this.add(u,s,t);if(o.en)a.en=Math.min(100,a.en+o.en)}
+  hurt(d,n){const s=Math.min(d.sh,n);d.sh-=s;n-=s;const real=Math.min(n,d.hp);d.hp-=real;if(d.side)this.st.dmg+=real+s;
+    if(d.hp<=0){const l=this.pas(d,'last')[0],sv=this.all.find(u=>u.side===d.side&&u!==d&&u.hp>0&&!u.used.save&&this.pas(u,'save')[0]);if(l&&!d.used.last){d.used.last=1;d.hp=Math.round(d.max*l.hp);this.ev.push({t:'passive',k:d.k,n:l.n})}else if(sv){sv.used.save=1;const p=this.pas(sv,'save')[0];d.hp=Math.round(d.max*p.hp);d.st={};this.ev.push({t:'passive',k:sv.k,n:p.n})}}
+    if(d.hp>0&&d.hp<d.max/2){const a=kitOf(d.id).a;if(a&&!d.used.wake){d.used.wake=1;this.give(d,a);this.ev.push({t:'awaken',k:d.k,n:a.n})}for(const p of this.pas(d,'low'))if(!d.used.low){d.used.low=1;this.give(d,p);this.ev.push({t:'passive',k:d.k,n:p.n})}}
+    if(d.hp<=0)d.st={};return{real,s}}
+  // Starts the next turn. Poison and burn bite first, then a stunned fighter loses the turn. `open` says what happened.
+  next(){if(this.over)return null;this.queue=this.queue.filter(u=>u.hp>0);if(!this.queue.length){if(this.opts.rounds&&this.round>=this.opts.rounds){this.over=this.opts.survive?'win':'time';return null}this.round++;for(const y of this.syn)y.cd=Math.max(0,y.cd-1);this.queue=this.lineup()}else this.queue=this.round?[...this.order(this.queue.filter((u,i,l)=>l.indexOf(u)===i)),...this.queue.filter((u,i,l)=>l.indexOf(u)!==i)]:this.queue;
+    const a=this.actor=this.queue.shift(),o=this.open={ticks:[],skip:false};this.ev=[];a.cds=a.cds.map(c=>Math.max(0,c-1));const big=a.side&&this.opts.boss?.35:1;
+    for(const s of['burn','poison'])if(a.st[s]&&a.hp>0){const n=Math.max(1,Math.round(s==='burn'?a.st[s].v*.35:a.st[s].v*.16*a.st[s].n+a.max*.02*a.st[s].n*big));this.hurt(a,n);o.ticks.push({k:a.k,s,n,down:a.hp<=0})}
+    if(a.st.regen)this.heal(a,.07);if(a.hp>0)for(const p of this.pas(a,'turn')){const w=this.side(a.side).sort((x,y)=>x.hp/x.max-y.hp/y.max)[0];if(w.hp<w.max)this.heal(w,p.low)}if(a.hp>0)for(const p of this.pas(a,'ward')){const w=this.side(a.side).sort((x,y)=>x.hp/x.max-y.hp/y.max)[0];this.shield(w,p.p)}
+    if(a.hp<=0||a.st.stun||a.broken){o.skip=true;o.stun=a.hp>0;o.broken=!!a.broken;if(a.hp>0){if(a.broken){a.broken=0;a.br=a.brMax=Math.round(a.brMax*TIRE)}this.close(a)}}o.ev=this.ev;this.end();return a}
+  close(a){for(const s in a.st)if(--a.st[s].t<=0)delete a.st[s]}
+  end(){if(!this.side(1).length)this.over='win';else if(!this.side(0).length)this.over='lose'}
+  // c0, c1 are synergy actives. j0, j1 are joint ultimates
+  partner(a,i){const y=this.syn[i];return y&&y.mem.includes(a.k)?y.mem.map(k=>this.all.find(u=>u.k===k)).find(u=>u!==a&&u.hp>0&&u.en>=100&&!u.st.mute):null}
+  move(a,t){const k=kitOf(a.id);if(t[0]==='c')return this.syn[+t[1]]?.def.a;if(t[0]==='j')return this.syn[+t[1]]?.def.j;return t==='strike'?{n:'Strike',on:'one',hits:1,m:1}:t==='ult'?k.u:k.s[+t[1]]}
+  can(a,t){if(t[0]==='c'){const y=this.syn[+t[1]];return!!y&&y.cd===0&&y.mem.includes(a.k)&&!a.st.mute&&y.mem.some(k=>k!==a.k&&this.all.find(u=>u.k===k).hp>0)}if(t[0]==='j')return a.en>=100&&!a.st.mute&&!!this.partner(a,+t[1]);return t==='strike'||(t==='ult'?a.en>=100:!!this.move(a,t)&&a.cds[+t[1]]===0)&&!a.st.mute}
+  hit(a,d,m,pierce=0){const K=this.pas(a,'vs'),df=d.def*(1-pierce)*(d.st.crack?.6:1),e=edge(byId[a.id].el,byId[d.id].el),cr=.12+this.pas(a,'crit').reduce((x,p)=>x+p.up,0),crit=this.rng()<cr;let up=1;for(const p of K)if(d.st[p.st])up+=p.up;if(d.hp>d.max*.8)for(const p of this.pas(a,'fresh'))up+=p.up;if(d.hp<d.max*.35)up+=this.sum(a,'execute');if(a.st.power)up*=1.25;if(a.st.weak)up*=.75;if(d.st.mark)up*=1.2;if(d.st.guard)up*=.65;if(d.broken)up*=BROKEN;if(a.side&&this.round>FURY)up*=1+(this.round-FURY)*.15;if(!a.side&&this.chain)up*=1+CHAIN_UP*Math.min(CHAIN_MAX,this.chain);
+    const n=Math.max(1,Math.round(a.atk*m*e*up*(100/(100+df*.6))*(.95+this.rng()*.1)*(crit?1.5:1)*(a.side?.82:1))),r=this.hurt(d,n);d.en=Math.min(100,d.en+10);
+    if(d.hp>0)for(const p of this.pas(d,'hurt')){if(p.en)d.en=Math.min(100,d.en+p.en);if(p.back&&this.rng()<p.chance)this.add(a,...p.back,d)}if(d.hp>0)for(const p of this.pas(a,'hit'))if(this.rng()<p.chance)this.add(d,...p.fx,a);if(d.hp<=0)for(const p of this.pas(a,'kill'))a.en=Math.min(100,a.en+p.en);
+    return{k:d.k,n,crit,e,block:r.s>0&&!r.real,down:d.hp<=0,took:r.real+r.s}}
+  // timing is the tap on the ring. charge, 0 to 1, is how full the player pressed an ultimate
+  act(type,target,timing='none',charge=null){const a=this.actor;if(!a||this.open.skip||!this.can(a,type))return null;const foes=this.side(1-a.side),t=foes.find(u=>u.k===target)||foes[0],o=this.move(a,type),big=type==='ult'||type[0]==='j',mate=type[0]==='j'?this.partner(a,+type[1]):null,q=big&&!a.side?.8+.45*(charge??.5):(a.side?BLOCK:HIT)[timing],hits=[];this.ev=[];if(!a.side&&o.m&&!big)this.chain=timing==='perfect'?this.chain+1:timing==='good'?this.chain:0;if(timing==='perfect'){this.st.perfect++;const w=a.side?t:a;w.en=Math.min(100,w.en+(a.side?15:5)+this.sum(w,'perfect','en'));if(!a.side&&this.pas(a,'quick').length)a.cds=a.cds.map(c=>Math.max(0,c-1))}this.st.turns++;
+    if(big){a.en=this.sum(a,'keep','en');if(mate)mate.en=this.sum(mate,'keep','en')}else a.en=Math.min(100,a.en+(type==='strike'?30:20));if(type[0]==='c')this.syn[+type[1]].cd=ACTIVE_CD;if(type==='strike')for(const p of this.pas(a,'link'))for(const u of this.side(a.side))if(u!==a)u.en=Math.min(100,u.en+p.en);if(type[0]==='s'&&type!=='strike')a.cds[+type[1]]=o.cd;
+    if(o.m){if(o.on==='rand')for(let i=0;i<o.hits;i++){const l=this.side(1-a.side);if(l.length)hits.push(this.hit(a,l[Math.floor(this.rng()*l.length)],o.m*q,o.pierce))}
+      else for(const f of o.on==='all'?foes:[t])for(let i=0;i<o.hits;i++)if(f.hp>0)hits.push(this.hit(a,f,o.m*q*(mate?(1+mate.atk/a.atk)/2:1)*(big&&o.on==='all'&&foes.length===1?1.35:1),o.pierce));
+      for(const k of new Set(hits.map(h=>h.k)))for(const[s,n,c]of o.fx||[])if(this.rng()<c)this.add(this.all.find(u=>u.k===k),s,n,a);
+      if(type==='strike'){for(const p of this.pas(a,'echo'))if(t.hp>0)hits.push({...this.hit(a,t,p.m*q),extra:1});for(const p of this.pas(a,'cleave'))for(const f of foes)if(f!==t&&f.hp>0)hits.push({...this.hit(a,f,p.m*q),extra:1})}
+      if(a.side&&timing==='perfect')for(const p of this.pas(t,'counter'))if(t.hp>0&&a.hp>0)hits.push({...this.hit(t,a,p.m),back:1})}
+    if(!a.side)for(const k of new Set(hits.filter(h=>!h.back).map(h=>h.k))){const f=this.all.find(u=>u.k===k);if(f.hp<=0||f.broken)continue;f.br=Math.max(0,f.br-Math.round((bite(type)+(timing==='perfect'?1:0))*(edge(byId[a.id].el,byId[f.id].el)>1?2:1)));if(!f.br){f.broken=1;a.en=Math.min(100,a.en+15);this.ev.push({t:'break',k:f.k})}}
+    const sum=hits.reduce((x,h)=>x+(h.back?0:h.took),0),dr=(o.drain||0)+this.pas(a,'leech').reduce((x,p)=>x+p.up,0);if(dr&&sum&&a.hp>0)this.heal(a,sum*dr/a.max);
+    this.give(a,{heal:o.heal,clean:o.clean,shield:o.shield,sqShield:o.sqShield,self:(o.self||[]).map(([s,n])=>[s,n+1]),sq:o.sq});this.close(a);this.end();return{a,type,o,hits,ev:this.ev,target:t.k,timing,mate}}
+  // what an enemy means to do on its next turn, so the player can plan: strike, skill, help or ult. Broken and stunned enemies do nothing
+  intent(u){if(u.hp<=0)return null;if(u.broken||u.st.stun)return'none';if(u.st.mute)return'strike';if(u.en>=100)return'ult';const hurt=this.side(u.side).some(x=>x.hp<x.max*.7),l=kitOf(u.id).s.filter((o,i)=>u.cds[i]<=1&&!(o.heal&&!hurt)).reverse();return l.length?l[0].m?'skill':'help':'strike'}
+  plan(a){const foes=this.side(1-a.side),mine=this.side(a.side),score=f=>edge(byId[a.id].el,byId[f.id].el)/(f.hp/f.max+.35)*(f.st.mark?1.2:1)*(a.side?(.6+this.rng()*.8):1),t=foes.slice().sort((x,y)=>score(y)-score(x))[0],hurt=mine.some(u=>u.hp<u.max*.7);let type='strike';const jo=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'j'+i)),co=a.side?-1:this.syn.findIndex((y,i)=>this.can(a,'c'+i));if(jo>=0)type='j'+jo;else if(this.can(a,'ult'))type='ult';else{const l=kitOf(a.id).s.map((o,i)=>['s'+i,o]).filter(([k,o])=>this.can(a,k)&&!(o.heal&&!hurt)).reverse();if(l.length)type=l[0][0];if(co>=0&&this.round%4===2)type='c'+co}return{type,target:t.k}}
+}

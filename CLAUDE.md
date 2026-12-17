@@ -1,5 +1,8 @@
 # CLAUDE.md
 
+<!-- veilforge-start-here -->
+> **Working on Veilforge? Read [START-HERE.md](START-HERE.md) first.** The live game is in `veilforge-game/`. `src/`, `server/` and `public/` at the top of this repo are an old prototype: don't build on them. START-HERE.md says where each bot puts its work and how to mark it ready.
+
 Character design concepts live in `art/character-designs/`.
 
 Read `art/character-designs/README.md` first. Those images are concept art for new characters. Do not copy them into `public/veilforge/`, and do not treat them as finished sprites, cards, or roster entries.

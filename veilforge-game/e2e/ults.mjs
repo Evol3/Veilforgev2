@@ -1,0 +1,4 @@
+// Pictures of every shot of an ultimate: node e2e/ults.mjs id,id   Saves shots/u-<id>-<n>.png
+import {open} from './open.mjs';const{b,p,errs,adv,shot}=await open(844,390),V=(f,a)=>p.evaluate(f,a);await V(()=>{for(const u of __vf.UNITS)__vf.S.units[u.id]={lv:9,xp:0,star:0,n:1};__vf.S=__vf.S;__vf.UI.go('roster')});
+for(const id of process.argv[2].split(',')){await V(id=>__vf.ACT.det(id),id);await p.waitForTimeout(700);await V(id=>__vf.ACT.film(id),id);await p.waitForFunction(()=>document.body.dataset.m==='film',null,{timeout:30000});const S=await V(()=>__vf.UI.film.shots.map(s=>[s.n,s.a,s.d]));let t=0,i=0;for(const[n,a,d]of S)for(const f of n==='set'?[.3,.5,.62,.75]:n==='blow'?[.28,.5]:[.55]){const to=a+d*f;await adv(to-t);t=to;await shot(`u-${id}-${i++}`)}console.log(id,i);await V(()=>__vf.ACT.endfilm())}
+console.log(errs);await b.close();

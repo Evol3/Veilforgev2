@@ -1,0 +1,4 @@
+// How hard is the tower? node test/climb.mjs   Prints the share of wins at each floor for a few squads and levels
+import {Battle} from '../src/core/battle.js';import {makeRng} from '../src/core/gacha.js';import {floorOf} from '../src/core/tower.js';import {sigId} from '../src/core/weapons.js';import {play} from './balance.mjs';
+const sq=[['aoi','pell','brine','ylva','ivyne'],['aoi','wynn','jin','rook','mira'],['kael','seraphine','jin','rook','nyxara']];
+for(const q of sq){console.log(q.join());for(const d of[-8,0]){let o='';for(let i=0;i<50;i+=i%10===8?1:2){const f=floorOf(i),lv=Math.max(1,Math.min(40,Math.round(3+i*.78)+d));let w=0;for(let k=0;k<20;k++){const r=makeRng(i*100+k);if(play(new Battle(q.map(id=>({id,lv,star:0,w:{id:sigId(id),lv:1+Math.floor(i/10)}})),f.foes,r,f.opts),r,.6).over==='win')w++}o+=` ${i+1}:${w*5}`}console.log((d<0?d:'+'+d),o)}}

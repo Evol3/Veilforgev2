@@ -1,0 +1,5 @@
+// Pictures of joint ultimates and painted shots: node e2e/joint.mjs [ids]
+import {open} from './open.mjs';const{b,p,errs,adv,shot}=await open(844,390),V=(f,a)=>p.evaluate(f,a);await V(()=>{for(const u of __vf.UNITS)__vf.S.units[u.id]={lv:9,xp:0,star:0,n:1};__vf.S=__vf.S;__vf.UI.go('roster')});
+for(const y of (process.argv[2]||'yard,pages,crew,gates,winter,mercy,report,court,tide').split(',')){const id=await V(y=>__vf.SYN.find(x=>x.id===y).who[0],y);await V(id=>__vf.ACT.det(id),id);await p.waitForTimeout(500);await V(([y,id])=>__vf.ACT.jfilm(y+':'+id),[y,id]);await p.waitForFunction(()=>document.body.dataset.m==='film');await adv(1.1);if(y==='yard'||y==='gates')await shot('j-'+y+'0');await adv(1.35);await shot('j-'+y+'1');await adv(.85);await shot('j-'+y+'2');await V(()=>__vf.ACT.endfilm())}
+for(const id of['kael','pell']){await V(id=>__vf.ACT.det(id),id);await p.waitForTimeout(500);await V(id=>__vf.ACT.film(id),id);await p.waitForFunction(()=>document.body.dataset.m==='film');const t=await V(()=>__vf.UI.film.shots.find(s=>s.n==='art').a);await adv(t+.45);await shot('j-art-'+id);await V(()=>__vf.ACT.endfilm())}
+console.log(errs);await b.close();

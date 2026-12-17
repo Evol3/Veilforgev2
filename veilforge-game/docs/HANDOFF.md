@@ -1,0 +1,445 @@
+# Veilforge: project hand-off
+
+**This is the shared logbook.** Several AI models work on this project in turn. Read this file before touching anything, and update it after every change. If it isn't written here, the next model doesn't know it.
+
+| | |
+|---|---|
+| Owner | Rafael. He has the final say on look, story and rules |
+| Version | 0.10.1 |
+| Last updated | 16 December 2026, by Claude |
+| Main copy | This folder. Work here, not in an old download |
+| State | Playable prototype. All checks pass |
+
+## Contents
+1. [How AI models share this project](#how-ai-models-share-this-project)
+2. [What it is](#what-it-is)
+3. [What works today](#what-works-today)
+4. [Task board](#task-board)
+5. [Decisions already made](#decisions-already-made)
+6. [How the code fits together](#how-the-code-fits-together)
+7. [Cast](#cast) and [synergies](#synergies)
+8. [Working on it](#working-on-it)
+9. [Known limits](#known-limits)
+10. [Change history](#change-history)
+
+## How AI models share this project
+
+### Before you start
+1. Read this file, then [AGENTS.md](../AGENTS.md) for the exact rules and numbers.
+2. Read the newest three entries in the [change history](#change-history).
+3. Pick a task from the [task board](#task-board). Set it to **In progress**, with your name and the date, and save this file before doing anything else.
+4. If someone else's task is in progress and needs the same files, pick another one or ask the owner.
+
+### While you work
+- One task at a time, one model per file. `src/view/app.js` and `src/view/page.html` are used by almost everything, so never let two models edit them at once.
+- Edit `src`, never `dist/index.html`. It is made from `src` and will be overwritten.
+- Never rename a fighter id, and never change the save format without converting old saves.
+- If the owner asks for something that conflicts with a decision below, point it out and ask.
+
+### Before you hand over
+1. Run `npm run build` and `npm test`. Run `npm run e2e` if you changed anything in `src/view`.
+2. Look at the screens you changed at 844x390 and 700x390.
+3. Update this file: the task board, anything in it that is no longer true, and a new entry at the top of the change history.
+4. Update [AGENTS.md](../AGENTS.md) if a rule, number or folder changed.
+5. Say plainly what you did not finish or test. A half-done job that is written down is fine. One that isn't will be broken by the next model.
+
+### Entry to copy
+```
+### 0.0.0, DD Month YYYY, <your model name>: <what changed in a few words>
+- **Asked for:** what the owner wanted, in his words if short
+- **Changed:** what is different now
+- **Files:** the ones that matter
+- **Checked:** what you ran, and the result
+- **Not done or not tested:** be honest
+- **Next:** what the next model should do or watch for
+```
+Raise the last number for a fix and the middle number for a new feature. Keep `package.json` the same. Never rewrite or delete old entries.
+
+### Who suits what
+| Work | Needs | Files |
+|---|---|---|
+| Paintings and sprite sheets | A model that makes images | `art/` only |
+| Turning art into game files | Python, and a model that can look at pictures | `tools/`, `dist/art/` |
+| Rules and balance | Node, strong at logic | `src/core/`, `test/` |
+| Screens and animation | A model that can look at screenshots | `src/view/` |
+| Story and dialogue | Strong at writing | `src/core/story.js` |
+| Testing | A browser it can control | `e2e/`. Reports problems, does not fix them |
+
+## What it is
+An original sideways gacha RPG for phones. It runs in a browser with nothing to install, and there is no real money in it.
+
+**The loop:** read the story and win battles, earn gems, summon fighters and weapons, build a squad, win harder battles.
+
+**The story:** Soren Hale, a message-runner at Ash Academy, can call people out of the veil. Every call brings him nearer to his lost sister Juniper, and also opens the door that Cassian Reeve is building. Vesper sews the veil shut. Caldera worships it open.
+
+**Where things are**
+- Offline: open `dist/index.html`.
+- Online: https://claude.ai/artifact/GSzxFaZQJL1CPCizTbuyrS. Public to anyone with the link. Only Claude can update it, from `dist/`.
+- Grok's repos, all public: art in https://github.com/Evol3/Veilforgev2, effects in https://github.com/Evol3/Veilforge-Attacks, sounds in https://github.com/Evol3/Veilforge-SFX. This project has not been uploaded there, because the owner hasn't said yes to that.
+
+## What works today
+| Part | State |
+|---|---|
+| Daily life | Stamina and player level, daily gifts, gift box, patrol while away, daily, weekly and one-time missions, Veil Pass (bought with gems), a festival for each banner, pop-ups, news |
+| Rift Tower | 50 floors, five armies, a guardian every tenth |
+| Summoning | Four limited banners that take turns weekly, and a standard one. Guarantees, hints that can lie, a full summon film, history |
+| Battles | Turn based, manual only. Timing rings, charged ultimates, status effects, turn order |
+| Fighters | 33, two of them raid rewards. Levels, stars, skills, passives |
+| Weapons | 7 types, 54 weapons, own banner and pity, tokens, drops, levels |
+| Synergies | 15, each with a passive, a squad skill and a joint ultimate |
+| Story | 10 chapters, 66 fights, 3 remembered choices |
+| Events | Festival, daily element trial, weekly raid, patrol, missions |
+| Saves | Kept in the browser. Older saves convert by themselves |
+
+## Task board
+States: **Free**, **In progress** (name and date), **Waiting on owner**, **Done** (move it to the change history).
+
+| # | Task | State | Notes |
+|---|---|---|---|
+| 1 | Better poses for the fighters whose sheets repeat one pose: Akari, Fuyuka, Kohaku, Kairi, Garan, Seiran, Mizuki | Free, for a model that makes images | Most useful: hurt, knocked down, a second attack. Six-pose sheet, see [SPRITE-SHEETS.md](SPRITE-SHEETS.md). Nyxara, Homura and Seraphine are finished, no more needed |
+| 2 | Pixel sprites for the story creatures: Thread-Hand, Low Walker, Drill Echo, Roll-Caller, Glass Fever, The Door, and for Rhea, Maris, Orla and Isolde | Free, for a model that makes images | They still use the old code-drawn look. The soldiers are done |
+| 3 | Owner to say whether the new battle sprites are right | Waiting on owner | In the game since 0.5.0 |
+| 4 | Redo two sprite sheets: Gin Nekomata and Sumire Hai | Free, for a model that makes images | Both came out as Nyxara: white hair and a crescent moon on the forehead. Gin needs cat ears, an eyepatch and a greatsword. Sumire needs lavender hair, a grey coat and a greatsword. They go in the game as soon as the sheets match `art/women/` |
+| 4a | Bigger solo paintings of the 14 sword women, at least 800x1200, head near the top | Free, for a model that makes images | Their paintings were cut from sheets at 320x720, so they look soft. Save as `art/portraits/<id>.jpg` and run `tools/portraits/women.py`. A wide ultimate painting (1440x701) would help too |
+| 4b | Listen to the new sounds | Waiting on owner | All 71 from Veilforge-SFX are in since 0.9.0, on by default. Nobody has judged them by ear yet. Settings can go back to Classic |
+| 4e | The new story (Saga, in Veilforgev2 `docs/story`) | Waiting on Saga | The owner's decisions are in. Put it in only when all ten chapters are marked ready in its README. The player can choose the hero's name (`{binder}` tokens). Then: replace the text in `src/core/story.js`, raise `STORY_V`, and set a place for each chapter in `CHP` in `src/view/places.js`. Players keep everything they own |
+| 4f | Painted backgrounds | Free, for a model that makes images | The 15 places are painted in code (`tools/places`). A painted picture, 1600x840 with no people in it and the horizon near 60% down, can replace any of them as `art/places/<name>.jpg` |
+| 4g | Sounds for the 27 newer effects (weather, status, summon) | Free, for Echo SFX | The game uses the nearest sound for now |
+| 4h | Owner to say whether stamina feels fair | Waiting on owner | 100 to start, one every 5 minutes, 5 a fight, given back if you lose or leave. Chapters 1 and 2 are free |
+| 4c | Battle sprites and paintings for the 16 fighters on hold | Free, for the Grok bots | **The most useful art job.** Everything else about them is in the code. Full brief in [ART-REQUESTS.md](ART-REQUESTS.md) |
+| 4i | Owner to approve the 239 weapons | Waiting on owner | Not in the game |
+| 4j | Gear, weekly boss with phases, guided start | Free, for Claude | Top of [ROADMAP.md](ROADMAP.md) |
+| 4d | Signature effects for SR and R fighters | Free, for Forge FX | They use the shared effect for their element now |
+| 5 | Paintings for Soren, Juniper, Cassian, Rhea, Maris, Orla, Isolde, Odessa | Waiting on owner | Until then they speak by name only. Keep them out of summons until the owner decides |
+| 6 | Owner to say whether the new rates and weekly turns feel right | Waiting on owner | Banner fighter 2% (UR) or 1% (LR), guaranteed within 120. Was LR 0.1, UR 1.9 |
+| 7 | Test on real phones: speed, heat, sound, touch | Waiting on owner | Only tested in a desktop browser at phone sizes |
+| 8 | Owner to read the dialogue in chapters 2 to 10 | Waiting on owner | Claude wrote it from the agreed outline |
+| 9 | Grow the cast towards about 100 | Free, after 2 | Needs art first |
+| 10 | Choose an engine for a store release | Waiting on owner | Unity and Godot were discussed. `src/core` has no screen code, so it can be ported |
+| 11 | Server for accounts, purchases and the clock | Free, after 10 | Saves and dates are on the device now and can be edited |
+| 12 | Check rights to AI-made art, and each country's rules on paid random items | Waiting on owner | Before any public release. Needs a professional |
+
+## Decisions already made
+
+**Who makes what (owner, 16 December):** Claude does code, rules, fights and ultimates. The Grok bots do characters, sprites, paintings, effects, sounds and story. Claude doesn't make art unless the owner asks, and lists what is needed in [ART-REQUESTS.md](ART-REQUESTS.md).
+Do not undo these without asking the owner. Add a row when the owner decides something new.
+1. **No Auto battle.** The player chooses every action and taps every ring.
+2. **Original only.** Dokkan Battle, Legends and Mirrors High are references for feel, never for names or art. Nothing from Shadow of Asteria belongs here.
+3. **Story scenes show painted characters only.** Anyone without a painting speaks by name alone.
+4. **The hub is a menu with a transition**, not a character walking around.
+5. **No picture is laid over a second copy of itself.**
+6. **Weapon pity and fighter pity never touch.** A squad with no synergy must be able to clear the story.
+7. **Rejected art:** Grok's first sprite sheets (the early ones), and sprites warped from portraits. The magenta sheets in `art/spritesheets/` are newer and are not the rejected ones.
+8. **Wanted sprite style:** Akari's. See [SPRITE-SHEETS.md](SPRITE-SHEETS.md).
+9. **The main menu stays sparse:** one fighter, five words, one small moving card and a row of small icons (news, gifts, missions, daily gift and pass, shop). The owner found an early version over-populated, then asked for these icons himself. Anything else goes behind the menu button.
+10. **Limited fighters are exclusive.** Nyxara, Homura, Seraphine and Vorr appear only on their own banner, never on another, in the standard pool or in the shop. A test checks it.
+11. **On a banner, the fighter's animation comes first.** Text steps aside while they show their skills and ultimate. The summon buttons always stay.
+12. **Signature effects belong to one fighter each.** The owner checked this himself. The link comes from `character_id` in the effect's own notes, and a test fails if two fighters share one.
+13. **The box style.** Panels, buttons and cards use the framed boxes from the owner's battle mock-up, in `tools/frames.py`. No flat rounded web-style boxes.
+14. **Bright, not dark.** Menus stand in places from the game. A fighter only appears behind a menu that is about them, so nothing is spoiled. Banners may show their fighter.
+15. **Full odds on every banner,** for each rarity and each fighter, worked out from the real rates by `oddsOf()`.
+16. **Stamina** limits how much is played in a day. It never blocks raids, practice, chapter one or cleared floors.
+
+## How the code fits together
+`build.py` joins everything in `src` into one page, `dist/index.html`. There is no framework and nothing to install.
+
+```
+src/core  (rules, no screen)  ->  src/view  (draws what the rules decided)  ->  dist/index.html
+art/      (paintings)         ->  tools/    (cut, shrink, animate)          ->  dist/art/*.js
+```
+
+### Rules: `src/core`
+| File | What it decides |
+|---|---|
+| `data.js` | Fighters, elements, stages, and story people who can't be summoned (`NPCS`) |
+| `extra.js` | Fighters added by `tools/import_cast.py`. Empty now. Never edit by hand |
+| `kits.js` | Every skill, passive and status effect. Screen text is built from its numbers |
+| `gacha.js` | Summon rates, pity, 50/50, hints, the seeded random generator |
+| `weapons.js` | Weapons, traits, their banner, drops |
+| `synergy.js` | The nine synergies and the wildcard |
+| `battle.js` | Turns, damage, status effects, what enemies do |
+| `story.js` | Every scene and story fight, as plain text |
+| `events.js` | Trials, raid, missions |
+| `life.js` | Stamina, player level, gift box, weekly and one-time missions, festival, Veil Pass. Prices and rewards are at the top of each part |
+| `news.js` | The news page and planned maintenance (`CARE`). **Add an entry with every release** |
+| `tower.js` | The 50 floors |
+| `habits.js` | Daily gifts, patrol, three saved teams, suggested squad, settings |
+| `effects.js` | Who owns which signature effect, and their chant. Written by `tools/effects/effects.py` |
+| `flow.js` | The steps of a summon |
+| `save.js` | The save file, converting old saves, rewards |
+
+### Screens: `src/view`
+| File | What it shows |
+|---|---|
+| `page.html`, `skin.css` | Layout, then the box style and colours on top. `tools/frames.py` draws the boxes |
+| `places.js` | The painted places, and which screen, chapter or fight uses which |
+| `office.js` | Stamina, gifts, missions, pass, news and pop-ups |
+| `weather.js` | Weather, vibration, and the new sound set (`SX`) |
+| `app.js` | Menus, buttons, swiping, starting fights, the main loop |
+| `hub.js`, `vn.js`, `arms.js` | Hub and full menu, story scenes, weapons screen |
+| `fight.js` | Battles: rings, charging, the skill buttons |
+| `ult.js`, `joint.js` | Ultimates and joint ultimates |
+| `cinema.js`, `veil.js` | The summon film, and the sea, curtain and flight it happens in |
+| `banner.js` | The summon screen's show: portrait, skills, ultimate |
+| `sprite.js`, `art.js` | Battle sprites, and loading paintings when needed |
+| `effects.js` | Draws the pixel effects. `V.x` puts one on the stage |
+| `gl.js`, `v.js`, `fx.js`, `scenery.js` | Drawing, camera, effects, backdrops |
+| `audio.js`, `sound.js` | Music and the classic sounds, made in code. `SX` swaps in the new ones |
+
+### Things that catch people out
+- All files share one space after the build, so two files can't use the same top-level name. `export` must start its line.
+- Text typed by hand in `app.js` for a skill will go out of date. Change the numbers in `kits.js` and the text follows.
+- The stage is turned on its side on an upright phone, so "left" and "down" are swapped there. Use `moved()` in `app.js`.
+- Any drag over 12 pixels cancels the tap under it. This stops a swipe from spending gems. Keep it.
+
+### Art files: `dist/art`
+| File | Contents | Size |
+|---|---|---|
+| `<id>.js` | Cut-out, backdrop and full painting | 640x960, 480x720, 800x1200 |
+| `t-<id>.js` | Small card picture | 320x480 |
+| `f-<id>.js` | Ultimate painting | 1440x701, or 800x1800 (tall) for the sword women |
+| `s-<id>.js` | Battle sprites, 8 columns by 8 rows | 256x192 a frame for the 73 ids in `HI`, 112x84 for story creatures |
+| `x.js`, `x-<id>.js`, `x-air.js` | Shared pixel effects, one fighter's own, and weather | as drawn |
+| `p-<place>.js` | Places | 1280x672 |
+| `t-army<letter>.js` | Portraits of one army, eight together | 320x480 |
+| `sfx.js` | The new sounds, AAC | 1.9 MB, loads after the first touch |
+| `scene.js` | The old sky, still used in some ultimates | 806x1200 |
+
+Sprite rows: idle 6, walk 8, attack 7, first skill 6, other skills 6, ultimate 8, hurt 3, knocked down 6. All face right, with the feet at 105,173 (46,76 in the small ones).
+
+### Save file
+Kept in the browser as `veilforge.v4`. Older `veilforge.v3` saves are converted on first load and the old copy is left alone.
+
+| Field | Meaning |
+|---|---|
+| `gems`, `shards`, `dust`, `ore`, `tok` | Summoning, recruiting and stars, training, weapon levels, weapon tokens |
+| `units`, `squad` | Owned fighters by id, and up to five chosen |
+| `pity`, `log`, `pulls` | Fighter banner pity and history |
+| `w`, `eq`, `wp`, `wlog` | Weapons, who holds what, weapon pity and history |
+| `wild` | The synergy chosen for a wildcard |
+| `story` | Progress, scenes read, a scene still to finish, choices |
+| `cleared`, `ev`, `daily` | Stages, events and missions, last daily gift |
+| `st`, `stAt`, `pxp`, `tea`, `brew`, `buys`, `buyDay` | Stamina, when it was counted, player experience, refills, gem refills today |
+| `got`, `wk`, `wdone`, `goals`, `fest`, `pass`, `seen` | Gifts taken, week's counters, missions taken, festival, pass, news and pop-ups seen |
+| `tower`, `gifts`, `patrol`, `team`, `teams`, `opt` | Floor, daily gifts taken, patrol start, saved squads, settings |
+
+## Cast
+The id is used in file names and saves. **Never rename an id**; change only the display name.
+
+| Fighter | Id | Rarity | Element | Signature weapon |
+|---|---|---|---|---|
+| Nyxara Mikazuki | `nyxara` | LR | Void | Moonfall (blade) |
+| Homura Infernum | `kael` | UR | Fire | Ember Arm (heavy) |
+| Seraphine Shion | `seraphine` | UR | Grass | Margin Quill (focus) |
+| Vorr | `vorr` | UR | Storm | Star Anchor (chain) |
+| Mizuki | `mira` | SSR | Water | Tidewright Rapier (spear) |
+| Shiden | `rook` | SSR | Storm | Ash Repeater (ranged) |
+| Kohaku | `lunette` | SSR | Grass | Nine Ribbons (dagger) |
+| Jin Kurogane | `jin` | SSR | Fire | Twin Rain (blade) |
+| Garan | `halden` | SSR | Grass | Hundred-Year Beads (focus) |
+| Kairi | `brine` | SR | Water | Kraken Hook (heavy) |
+| Fuyuka | `ylva` | SR | Water | Grown Bow (ranged) |
+| Seiran | `ivyne` | SR | Void | Measured Glass (spear) |
+| Tetsu | `puck` | SR | Fire | Doorstop (heavy) |
+| Akari | `wynn` | SR | Grass | Chapel Lantern (focus) |
+| Aoi Ren | `aoi` | R | Fire | Academy Steel (blade) |
+| Tsubame | `pell` | R | Storm | Errand Spear (spear) |
+| Toma Arata | `toma` | R | Storm | Compass Knife (dagger) |
+| Kaien | `dren` | SSR | Water | Split Chain (chain) |
+| Kuroha | `sable` | UR | Void | Mute Hook (dagger) |
+| Shirase Kuren | `shirase` | UR | Fire | Kuren, the Last Petal (heavy) |
+| Renka Kuro | `renka` | UR | Void | Parade Ruby (heavy) |
+| Emiri Hisui | `emiri` | SSR | Grass | Hisui Greatsword (heavy) |
+| Mao Enka | `mao` | SSR | Void | Loud Pink (blade) |
+| Hotaru Ame | `hotaru` | SSR | Storm | Lantern Cleaver (heavy) |
+| Mio Aoba | `mio` | SSR | Water | Lakebed Sword (blade) |
+| Beniko Ran | `beniko` | SSR | Fire | Forge Heart (heavy) |
+| Suzume Kogane | `suzume` | SR | Fire | West Road Slab (heavy) |
+| Kotone Kin | `kotone` | SR | Storm | Gold Leaf (blade) |
+| Yoru Shiro | `yoru` | SR | Void | Midnight Post (heavy) |
+| Himari Rosa | `himari` | SR | Grass | Briar Cross (heavy) |
+| Shizuku Rei | `shizuku` | SR | Water | Cold Drop (heavy) |
+| Sora Ao | `sora` | SR | Storm | Lightning Rod (heavy) |
+| Hinata Ori | `hinata` | R | Grass | Orchard Steel (blade) |
+
+Names, looks and rarities of the sword women are Grok's. Elements, skills, weapons and partners were chosen by Claude and can change.
+
+**Ashen Legion**, Caldera's soldiers, enemies only: `foot`, `pike`, `wall`, `bolt`, `skulk` (R), `acol`, `serg` (SR), `brute` (SSR).
+
+Kaien and Kuroha are raid rewards and cannot be summoned.
+
+## Synergies
+| Synergy | Who | Joint ultimate |
+|---|---|---|
+| Ash Academy | Aoi, Tsubame, Toma | Final Bell |
+| Stolen Pages | Seraphine, Kohaku | Forged Ending |
+| Saltwife Crew | Kairi, Tetsu | Kraken Engine |
+| Two Lost Gates | Jin, Homura | Ash and Rain |
+| Winter Road | Fuyuka, Garan | The Shrine Wakes |
+| Two Mercies | Akari, Seiran | Last Light |
+| No Names | Vorr, Shiden | Thunder Report |
+| The Quiet Court | Kuroha, Kaien | Silent Tide |
+| Black Tide | Mizuki, Kairi | Drowned Moon |
+| Crimson Court | Shirase, Renka | Red Eclipse |
+| Evening Fires | Hotaru, Beniko | Sunset Anvil |
+| Loud and Quiet | Mao, Mio | Neon Undertow |
+| Rose and Jade | Emiri, Himari | Garden of Blades |
+| Cold Front | Sora, Shizuku | Frozen Lightning |
+| Long Watch | Suzume, Yoru, Hinata | All Three Shifts |
+
+Nyxara is a wildcard and can stand in for one missing person.
+
+## Working on it
+| Task | Command | Needs |
+|---|---|---|
+| Build the game | `npm run build` | Python 3 |
+| Test the rules | `npm test` | Node 22 or newer |
+| Check difficulty | `npm run balance` | Node |
+| Click through the game | `npm run e2e` | Node, then `npm install --no-save playwright` and `npx playwright install chromium` once |
+| Remake art | see [AGENTS.md](../AGENTS.md) | `pip install -r requirements.txt` |
+
+Always build after changing anything in `src`. The game in `dist` does not update by itself.
+
+| To change | Edit |
+|---|---|
+| Names, stats, rarities | `src/core/data.js` |
+| Skills and passives | `src/core/kits.js` |
+| Summon rates and pity | `src/core/gacha.js` |
+| Weapons and their banner | `src/core/weapons.js` |
+| Story text and fights | `src/core/story.js` (plain text, explained at the top) |
+| Colours and boxes | `tools/frames.py`, `src/view/skin.css` |
+| Layout | `src/view/page.html` |
+| News, maintenance | `src/core/news.js` |
+| A gift to every player | `SENT` in `src/core/life.js` |
+| Stamina prices | `COSTS` in `src/core/life.js` |
+| Ultimate animations | `src/view/ult.js`, `src/view/joint.js` |
+
+## Known limits
+- Fonts load from Google, so offline play uses a plainer font.
+- Saves belong to one browser. Use Settings to copy a save to another device.
+- The separate "Veilforge story" document still has the old character names. `src/core/story.js` is the correct version.
+
+## Change history
+Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.10.1, 17 December 2026, Claude: room to fight, overlaps fixed, game added to the repo
+- **Asked for:** "still a few bits that are overlapping, the battle still feels squashed", "update the repo too as you go", and notes so the Grok bots use the right folder.
+- **Battle:** the bottom panel is 92 pixels tall instead of 132, and each side stands in two spread rows (`FORM` in `view/fight.js`). Chains and damage totals sit in the empty middle. Status marks sit under the health bars.
+- **Overlaps:** home news card and painting, summon dates and title, "Squad" over the rarity, stage names over helmets, long story titles.
+- **New check:** `e2e/office.mjs` now prints `OVERLAP` when two pieces of text lie on each other on any screen. Run it at 740x360, 844x390 and 667x375 after every change to a screen.
+- **Repo:** the game is in Veilforgev2 under `veilforge-game/`, with `START-HERE.md` at the top of the repo.
+- **Checked:** 103 of 103 rule tests, and every screen by eye at three phone sizes. Not tried on a real phone.
+- **Next:** Grok's new sprites, the ten story chapters, sounds and effects. All are in the repo and none are in the game yet. Grok is out of usage until 24 December.
+
+### 0.10.0, 16 December 2026, Claude: break, chains, enemy signs, flat stamina, armies by chapter
+- **Asked for:** stamina that visibly goes down, "always 5", from after chapter 2. Grunts as enemies that change with the chapter and story. Rivals from the SSR, UR and LR fighters, and more fighters of high rarity. Ideas written down for later. Then: Claude works on "the game and gameplay, mechanics, fighting, polish the ults", the Grok bots make the art, and Claude says what art is needed. "Some images look really badly cropped."
+- **Fighting:** enemies have a break bar. Each hit takes some off, double with the winning element, one more for a perfect tap. Empty, the enemy is Broken: it loses its next turn and takes 30% more. The bar is 40% longer after each break, and longer on enemies above your level. A sign by each enemy shows its next move. Perfect taps in a row build a chain, 4% each up to 20%. The total of a multi-hit move is shown. From round 20 the enemy hits 15% harder each round, so no fight can stall. Enemy health is 8% higher to balance this. The pause screen explains every sign.
+- **Ultimates:** the last blow is no longer hidden by a grey flash. It now has the fighter's colour, the picture is cut in two on SSR and above, and the camera pushes in through every scene.
+- **Stamina:** every fight takes 5 when it starts and gives it back if you lose or leave. Chapters 1 and 2 are free.
+- **Armies:** each chapter has its own army (`CH_ARMY` in `story.js`).
+- **Pictures:** menus and story show the whole painting in a slanted frame. The cut-outs that looked badly cropped are no longer used.
+- **16 new fighters written but switched off:** 2 LR, 5 UR, 9 SSR, with kits, weapons, synergies, banners and rival lines. They are in `HOLD` in `data.js` and appear nowhere until they have battle sprites. Claude's stand-in sprites were rejected by the owner and deleted.
+- **New documents:** [ART-REQUESTS.md](ART-REQUESTS.md) for the Grok bots, [ROADMAP.md](ROADMAP.md) with the plan and spare ideas.
+- **Files:** `core/battle.js`, `life.js`, `data.js`, `kits.js`, `story.js`, `tower.js`, `gacha.js`; `view/fight.js`, `ult.js`, `fx.js`, `places.js`, `skin.css`.
+- **Checked:** 103 of 103 rule tests, the full click-through, and a robot new player through the first eight story parts. Looked at every ultimate.
+- **Not done or not tested:** nobody has played the new fights on a real phone, and the difficulty comes from simulations. Nobody has listened to the sounds.
+- **New from Grok, 17 December, read but not in the game:** eight redesigned fighters in Veilforgev2 `art/character-designs/cast-revamp/` (waiting on the owner, because six no longer match their paintings), Kasting's names for the 16 fighters on hold, and the approved story plan. No chapter is ready yet.
+- **Next:** pull the Grok repos for new sheets and release fighters from `HOLD`. Then gear and the weekly boss from the roadmap.
+
+### 0.9.0, 16 December 2026, Claude: a new look, places, full odds, new sounds
+- **Asked for:** menus "still look like a website", "more dynamic, fluid", the box style from his battle picture ("just the box nothing else"), less dark, backgrounds "based on the game not spoiling characters", banner pop-ups with featured and rate details, and the new sounds used.
+- **Added:** the framed box style everywhere. Fifteen places painted in code behind menus, story and battles. A rates window with Featured, Rates, Everyone and Rules. A mark under every touch, slanted bands between screens, cards that fly in. All 71 sounds, on by default, with the music stepping back for big moments.
+- **Changed:** the battle screen: portrait box with health and energy, silver, purple and gold skill cards, round squad skills, element badges by each health bar. Fighters stand higher so the panel never covers them. Locked battles no longer show who is inside. Story tiles show places.
+- **Files:** new `view/places.js`, `view/skin.css`, `tools/frames.py`, `tools/places/`, `tools/sounds/`. `fight.js`, `hub.js`, `vn.js`, `app.js`, `office.js`, `weather.js`, `gacha.js` (`oddsOf`).
+- **Checked:** 96 of 96 rule tests, one of which compares the shown odds with 40,000 real pulls on each banner. Full click-through, and a robot new player to part 10. Looked at every screen, wide and narrow.
+- **Not done or not tested:** nobody has listened to the sounds. Not tried on a real phone.
+
+### 0.8.0, 16 December 2026, Claude: stamina, gifts, news, the Rift Tower and four new armies
+- **Asked for:** look at other gachas and add what makes sense for phones; use the new ambience; then stamina, login bonuses, missions, gifts, a daily pass, banner pop-ups and an information page.
+- **Added:** stamina with player level. Daily gifts that lose nothing if a day is missed. A gift box. Patrol rewards while away. Weekly missions and goals. The Veil Pass. A festival track of 1,350 gems for each banner. News. Three saved teams and a suggested squad. Training five levels at once. Settings for music, vibration and battery. The Rift Tower. Rimeguard, Thornwild, Onikage Host and Voidsworn, 32 soldiers with sprites and portraits, using the names in the new story bible. Weather, a tear that opens serious fights, a boss aura, and status effects from Veilforge-Attacks batch 3.
+- **Fixed:** beaten enemies stood up again after falling. They now fall and fade.
+- **Changed art:** all Ashen Legion sprites were cut again from Grok's polished sheets.
+- **Left out:** the drawn summon effects in `gacha/`, because they clash with the painted summon film.
+- **Story:** untouched, because it is being rewritten. The save knows which story it belongs to (`STORY_V`).
+- **Files:** new `core/life.js`, `news.js`, `tower.js`, `habits.js`, `view/office.js`, `view/weather.js`, `test/climb.mjs`, `e2e/new.mjs`, `e2e/office.mjs`. `data.js` and `kits.js` build all five armies from one table.
+
+### 0.7.0, 16 December 2026, Claude: 14 new fighters, the Ashen Legion, signature effects in every ultimate
+- **Asked for:** "use the current things to update and upgrade characters, also use their notes", then "you should also have new effect sprites for the characters you can use too and implement the ults to be part and connected". The owner pointed at Veilforge-Attacks and stressed that the signature effects are for certain characters.
+- **Added, fighters:** 14 of Grok's 16 sword women, each with skills, a weapon, a partner and their own ultimate scene. Shirase and Renka are the UR fighters of the Standard Veil, at 1%. SSR there is now 5.5%.
+- **Added, enemies:** eight Ashen Legion soldiers. They replace the Caldera Guard in 31 story fights, and have eight new battles in Battles.
+- **Added, effects:** all 36 from Veilforge-Attacks. The 18 signature ones go only to their owner. The shared ones are used for hits, criticals, spells, healing, buffs, curses, arrows, charging up, and a glow on anyone whose ultimate is ready.
+- **Changed, ultimates:** one connected sequence now: chant and charge, close-up, the scene, the painting, then the killing blow with the same effect landing on the enemy. Chants are Forge FX's where they exist. Some ultimates took the effect's name: Homura's is Dragonwake, Seraphine's Unwritten End, Mizuki's Third Tide.
+- **Held back:** Gin, Sumire and all the sounds. Reasons are on the task board.
+- **Changed art:** the Pikeman's pointed helm is toned down to steel in his sprite. In the chibi sheet it read as a white hood.
+- **Files:** `data.js`, `kits.js`, `weapons.js`, `synergy.js`, `story.js`, `gacha.js`, `ult.js`, `joint.js`, `fight.js`, `banner.js`, `app.js`, `page.html`, new `core/effects.js` and `view/effects.js`, new tools `effects.py`, `grunts.py`, `women.py`, new `e2e/ults.mjs`.
+- **Checked:** 77 of 77 rule tests. Full click-through. A robot new player won the first 18 story fights without a loss. Looked at every new ultimate.
+- **Not done or not tested:** a real phone. The new women are not in the story yet. The game folder is 37 MB, loaded piece by piece.
+- **Next:** tasks 4 and 4a for an image model.
+
+### 0.6.0, 16 December 2026, Claude: exclusive banners, fighter showcase, new summon film
+- **Asked for:** "the characters should be exclusive for them and only should appear on said banner and not on others, also display on the banner the character that is there for that limited time, show their full power as a show off display, with their animation being prioritised also we need to work on the summoning animation".
+- **Changed, banners:** four limited banners take turns, a week each from Monday: Moonhunt (Nyxara, with Mizuki raised), Ember Throne (Homura, Jin), Unwritten Deaths (Seraphine, Kohaku), Star Chain (Vorr, Shiden). The raised SSR is also in the standard pool. The limited fighter is the only UR or LR on the banner, at 2% or 1%, and is guaranteed within 120 pulls. That count and the SSR pity are shared by all limited banners, so nothing is lost when the week ends. Closed banners can be watched but not pulled. The weapon banner follows the same fighter.
+- **Changed, summon screen:** plays the fighter's portrait, every skill and their whole ultimate in a loop. Sound only on the first loop. A tap starts or stops the show.
+- **Changed, summon film:** the hero runs across a night sea and cuts a curtain of light three times. Hints show in the world: its colour, the element breaking over the water, a giant shadow behind it. Then it tears open, one star falls for each summon in its rarity's colour, and fighters arrive. SSR get a close-up and their painting. UR bring the scene from their ultimate. LR keep the moonrise, now after a hush.
+- **Old saves:** the old Moonhunt pity carries over. A promised UR became 60 of the 120.
+- **Files:** `gacha.js`, `save.js`, `weapons.js`, `cinema.js`, `app.js`, `page.html`, `build.py`, new `veil.js` and `banner.js`.
+- **Checked:** 74 of 74 rule tests, the full click-through, and a robot new player through story part 9 without a loss. Looked at 844x390 and 700x390.
+- **Not done or not tested:** speed on a real phone. `veil.js` works the graphics chip harder than anything else in the game. The turns use the phone's own clock, so a release needs a server.
+- **Next:** task 6b, or more limited fighters. To add one: give them a line in `BANNERS` and `TURNS` in `gacha.js`.
+
+### 0.5.0, 16 December 2026, Claude: simpler main menu, new battle sprites for all 19 fighters
+- **Asked for:** "I think we still need to work on the main menu it looks over populated look at genshin look at wuthering waves". Earlier the same day: every sprite in Akari's style.
+- **Changed, menu:** the hub shows the squad leader's painting, Story with the current chapter, then Battle, Summon and Fighters, and two small icons. The seven picture tiles are gone. The side bar is gone from every screen. A menu button at the top right opens all eight screens from anywhere.
+- **Changed, sprites:** all 19 fighters now use smooth chibi sprites. Most poses come from Grok's 30-pose sheets. Knocked down for Nyxara, and hurt and knocked down for Homura and Seraphine, come from Gemini's sheets in `art/concepts/`. Gemini's other poses are not used yet.
+- **Files:** `hub.js`, `app.js`, `page.html`, `sprite.js`, new `tools/sheets/grid.py`, new `art/spritesheets/`, `dist/`.
+- **Checked:** 68 of 68 rule tests. Full click-through passed with no errors. Looked at the screens at 844x390 and 700x390.
+- **Not done or not tested:** not tried on a real phone. Sprite files total about 5.6 MB, up from about 1 MB, loaded one fighter at a time. `tools/sheets/sheets.py` is replaced by `grid.py` and kept only for reference.
+- **Next:** tasks 1 and 2 for an image model, then 4 once the owner has chosen.
+
+### 0.4.2, 16 December 2026, Gemini: expanded Nyxara to 18 sprites before hitting image-gen quota
+- **Asked for:** 30 sprites per character in Akari's chibi style
+- **Changed:** added two more 6-pose 3x2 sheets for Nyxara (`nyxara_attack.png` for attack/combo frames and `nyxara_skill.png` for skill/casting frames), bringing Nyxara to 18 sprites total
+- **Files:** `art/concepts/nyxara_attack.png`, `art/concepts/nyxara_skill.png`, `docs/HANDOFF.md`
+- **Checked:** visually inspected both new sheets and verified 1248x832 PNG output via PowerShell
+- **Not done or not tested:** Nyxara's remaining 12 poses (idle/run sheet and ultimate/hurt/KO sheet), Homura (`kael`) and Seraphine (`seraphine`) 24 additional poses each, and the other 15 fighters — blocked by image generation quota (`ResourceExhausted HTTP 429`, ~167h48m reset)
+- **Next:** once image generation quota resets (or sheets are generated externally), finish the remaining 2 sheets for Nyxara, 4 sheets each for Homura and Seraphine, stitch/organize into 30-sprite sheets, and update `docs/SPRITE-SHEETS.md` for 30 poses
+
+### 0.4.1, 16 December 2026, Gemini: first three 6-pose chibi sprite sheets
+- **Asked for:** edit the sprite sheets to match Akari's chibi pixel style (confirmed to start with 3 fighters in the 6-pose 3x2 magenta-background format from [SPRITE-SHEETS.md](SPRITE-SHEETS.md))
+- **Changed:** generated 1248x832 6-pose 3x2 chibi sprite sheets (idle, run, attack, cast, hurt, knocked down; facing right on solid magenta) for Nyxara (`nyxara`), Homura (`kael`), and Seraphine (`seraphine`)
+- **Files:** `art/concepts/nyxara.png`, `art/concepts/kael.png`, `art/concepts/seraphine.png`, `docs/HANDOFF.md`
+- **Checked:** visually inspected all three generated sheets against their portraits in `art/portraits/` and Akari's chibi style; verified PNG dimensions (1248x832) and magenta corner pixels via PowerShell
+- **Not done or not tested:** remaining 15 fighters (awaiting owner approval of these 3); `tools/sheets/sheets.py` 6-pose support, adding IDs to `HI` in `src/view/sprite.js`, and `npm run build` / `npm test` / `npm run e2e` (`src/`, `test/`, `e2e/`, and `tools/` are not in this folder yet)
+- **Next:** once the owner approves the look of `nyxara`, `kael`, and `seraphine`, generate the remaining 15 sheets in `art/concepts/`, and update `tools/sheets/sheets.py` + `src/view/sprite.js` once `tools/` and `src/` are copied over
+
+### 0.4.0, 16 December 2026, Claude: project moved to the owner's PC
+- **Asked for:** all files in the VeilForge folder, a clean structure, and a hand-off document that several AI models can follow.
+- **Changed:** original art is now inside the project in `art/`. Tools read from it and also work on Windows. Test files renamed: `new.test.js` to `progression.test.js`, `bal.mjs` to `balance.mjs`. Eight unused sprite and card files removed. Added `README.md`, this file, `SPRITE-SHEETS.md`, and short pointer files so each AI tool finds the rules.
+- **Checked:** built from a fresh copy and got the same game as the online one. 68 of 68 rule tests and the full click-through passed, with no errors.
+- **Not tested:** the commands on Windows itself.
+- **Next:** task 1 or 4, whichever art arrives first.
+
+### 0.3.2, 16 December 2026, Claude: Akari's new sprite, fighter profiles, tester fixes
+- **Asked for:** sprites and profiles like the Akari concept sheet.
+- **Changed:** Akari's battle sprite is cut from that sheet. Profiles show battle pose, casting pose and weapon. The first ten story summons are free. A story choice interrupted by closing the game comes back. Loading a save asks first. The defeat screen suggests filling the squad.
+- **Files:** `tools/sheets/sheets.py`, `sprite.js`, `app.js`, `arms.js`, `save.js`.
+- **Tried and dropped:** making the other 18 by bending their portraits. The owner said they looked awful. They were never published.
+- **Checked:** rule tests and click-through passed. A robot new player cleared the first ten story parts without losing.
+
+### 0.3.1, 16 December 2026, Claude: new interface
+- **Asked for:** a modern, clear interface that is easy to click through, in battle too.
+- **Changed:** side menu to every screen, rounded glass style, round skill buttons with an energy ring, turn order along the top.
+- **Files:** `page.html` rewritten, `app.js`, `fight.js`.
+
+### 0.3.0, 16 December 2026, Claude: weapons, synergies, story, hub
+- **Asked for:** a long feature list, then new names and designs from Grok's repo.
+- **Changed:** Auto removed. Added weapons with their own banner, nine synergies with joint ultimates, charged ultimates, the hub, eight swipeable screens, and the ten-chapter visual novel. All 19 fighters took Grok's new names and paintings. Saves moved from v3 to v4.
+- **Changed after feedback:** the hub no longer has a walking character. Story scenes no longer show pixel sprites. Paintings are shown whole, because cut-outs over their own backgrounds looked doubled.
+- **Checked:** a separate tester agent played it. Its main findings were fixed in 0.3.2.
+
+### 0.2.0, 16 December 2026, Claude: battles and events
+- **Changed:** turn-based battles with status effects, passives and a battle panel. Full-screen ultimates that get longer and stronger with rarity. Code-drawn pixel sprites. Daily trials, weekly raid, missions, training.
+- **Dropped:** Grok's sprite sheets. The owner rejected them.
+
+### 0.1.0, 16 December 2026, Claude: first playable
+- **Changed:** summoning with pity, 50/50 and hints that can lie, the summon film, fighter list, saves, simple battles. Story outline agreed and improved from Grok's draft.

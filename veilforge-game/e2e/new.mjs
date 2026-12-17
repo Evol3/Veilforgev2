@@ -1,0 +1,11 @@
+// Pictures of the tower, patrol, gifts, teams, settings and each army in battle: node e2e/new.mjs width height tag [names]
+import {open} from './open.mjs';const[w,h,tag]=[+process.argv[2]||844,+process.argv[3]||390,process.argv[4]||'w'],only=process.argv[5]?.split(',');const{b,p,errs,adv,shot}=await open(w,h),V=(f,a)=>p.evaluate(f,a);
+await V(()=>{const s=__vf.S;for(const u of __vf.UNITS.slice(0,17))s.units[u.id]={lv:22,xp:0,star:1,n:1};s.squad=['nyxara','kael','aoi','pell','brine'];s.dust=3400;s.shards=900;s.ore=150;s.tower=33;s.gifts=3;s.patrol=Date.now()-5.4*36e5;s.story={v:1,at:14,seen:14,pick:{}};s.cleared=10;__vf.S=s});
+const pic=async(n,f,a,t=1.2)=>{if(only&&!only.includes(n))return;await V(f,a);await p.waitForTimeout(700);await adv(t);await shot(tag+'-'+n)};
+await pic('home',()=>__vf.UI.go('home'));await pic('tower',()=>{__vf.UI.sp=2;__vf.UI.go('stages')});await pic('tower1',()=>__vf.ACT.tw(0));await pic('patrol',()=>{__vf.UI.ev='patrol';__vf.UI.go('events')});await pic('gift',()=>__vf.UI.gift());await pic('took',()=>__vf.ACT.take());
+await pic('opt',()=>__vf.UI.settings());await pic('more',()=>__vf.UI.more());await pic('squad',()=>{__vf.UI.bv='f12';__vf.UI.sqed()});await pic('best',()=>__vf.ACT.best());await pic('brief',()=>__vf.UI.brief('f39'));await V(()=>__vf.ACT.shut());
+await pic('train',()=>{__vf.ACT.det('kael');__vf.ACT.train('kael')},0,.3);await pic('star',()=>__vf.ACT.asc('kael'),0,.3);
+for(const[n,v]of[['ash','f9'],['rime','f19'],['thorn','f27'],['oni','f33'],['void','f49'],['raid','raid']]){if(only&&!only.includes(n))continue;await V(v=>{__vf.S={...__vf.S,tower:50,squad:['nyxara','kael','aoi','pell','brine']};__vf.UI.battle(v)},v);await p.waitForFunction(()=>__vf.F.on);await adv(.5);await shot(`${tag}-${n}0`);for(let i=0;i<300&&!await V(()=>!!__vf.F.pick);i++)await adv(.1);
+ await V(()=>{const l=__vf.F.b.all;for(const u of l){if(u.side)u.st={burn:{t:2,n:1,v:9}};else u.st={slow:{t:2,n:1}}}l[0].st={power:{t:2,n:1}};const f=l.filter(u=>u.side);if(f[1])f[1].st={mark:{t:2,n:1}};__vf.F.hud()});await adv(.3);await shot(`${tag}-${n}1`);
+ if(n==='rime'){await V(()=>{const F=__vf.F,u=F.b.all.filter(u=>u.side)[0];u.hp=0;F.play(u,'ko',{then:null})});await adv(1);await shot(tag+'-ko')}await V(()=>__vf.ACT.leave());await p.waitForTimeout(200)}
+console.log(errs);await b.close();

@@ -1,0 +1,13 @@
+// Takes pictures of every screen: node e2e/look.mjs width height tag
+import {open} from './open.mjs';const[w,h,tag]=[+process.argv[2]||844,+process.argv[3]||390,process.argv[4]||'n'],only=process.argv[5]?.split(',');const{b,p,errs,adv,shot}=await open(w,h),V=(f,a)=>p.evaluate(f,a),idle=()=>p.waitForTimeout(700);
+await V(()=>{const s=__vf.S;for(const u of __vf.UNITS.slice(0,17))s.units[u.id]={lv:12,xp:0,star:1,n:1};s.squad=['nyxara','kael','aoi','pell','brine'];s.dust=340;s.ore=150;s.tok=62;s.wp={pity:21,sure:true};s.w={'blade-2':{lv:3,n:3},'heavy-1':{lv:2,n:2},'sig-kael':{lv:4,n:3}};s.ev.dmg=22000;s.ev.got=2;s.ev.m={win:3,perfect:6,trial:1,raid:0};s.story={at:14,seen:14,pick:{bind:'burn'}};s.cleared=5;__vf.S=s});
+const pic=async(n,f,a,t=1.6)=>{if(only&&!only.includes(n))return;await V(f,a);await idle();await adv(t);await shot(tag+'-'+n)},go=t=>__vf.UI.go(t);
+await pic('home',go,'home');
+await pic('story',go,'story');await pic('story10',()=>{__vf.S={...__vf.S,story:{at:60,seen:60,pick:{}}};__vf.UI.go('story')});await pic('stages',go,'stages');await pic('trial',go,'events');await pic('raid',()=>__vf.ACT.ev('raid'));await pic('miss',()=>__vf.ACT.ev('missions'));
+await pic('summon',go,'summon');await pic('weapons',()=>{__vf.Arms.tab='ban';__vf.UI.go('weapons')});await pic('arms',()=>__vf.ACT.wtab('own'));await pic('roster',go,'roster');
+for(const d of['st','sk','we','bo'])await pic('det-'+d,d=>{__vf.ACT.det('kael');__vf.ACT.dv(d)},d);
+await pic('shop',go,'shop');await pic('brief',()=>__vf.UI.brief('s14'));await pic('squad',()=>__vf.ACT.sqed());await V(()=>__vf.ACT.shut());
+if(!only||only.includes('forge')){await V(()=>{__vf.S={...__vf.S,gems:9999};__vf.ACT.wpull(10)});await idle();await adv(1.2);await shot(tag+'-forge');await adv(1.6);await p.waitForTimeout(500);await shot(tag+'-forge2');await V(()=>__vf.ACT.wdone())}
+for(const[n,i,k]of[['vn',0,8],['vn2',13,5],['vn3',65,9]])if(!only||only.includes(n)){await V(i=>__vf.UI.scenePlay(i,'pre',()=>{}),i);await p.waitForFunction(()=>__vf.VN.on);for(let j=0;j<k;j++){await V(()=>__vf.VN.tap());await V(()=>__vf.VN.tap());await adv(.3)}await adv(2.5);await shot(tag+'-'+n);await V(()=>__vf.ACT.vout())}
+if(!only||only.includes('fight')){await V(()=>__vf.UI.battle('s17'));await p.waitForFunction(()=>__vf.F.on);for(let i=0;i<200&&!await V(()=>!!__vf.F.pick);i++)await adv(.1);await V(()=>{for(const u of __vf.F.b.all)if(!u.side)u.en=100;__vf.F.hud()});await adv(.1);await shot(tag+'-fight');await p.click('[data-act=ult]');await adv(1.3);await V(()=>__vf.F.press());await adv(.3);await shot(tag+'-charge');await V(()=>__vf.ACT.leave())}
+console.log(errs);await b.close();

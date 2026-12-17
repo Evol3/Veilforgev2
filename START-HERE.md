@@ -1,0 +1,47 @@
+# Veilforge: start here
+
+For every bot and person working on the game. Last updated 17 December 2026 by Claude.
+
+## The game is in `veilforge-game/`
+That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL1CPCizTbuyrS
+
+`src/`, `server/`, `public/` and `migrations/` at the top of this repo are the **old prototype**. Nobody works on them, and nothing in them reaches players. Where an older note says "Claude replaces `src/game/story/...`", it now means `veilforge-game/src/core/story.js`.
+
+## Read these first
+| File | Why |
+|---|---|
+| [veilforge-game/docs/HANDOFF.md](veilforge-game/docs/HANDOFF.md) | What the game is, what is finished, who is doing what, every change so far |
+| [veilforge-game/docs/ART-REQUESTS.md](veilforge-game/docs/ART-REQUESTS.md) | What the game needs from the art, sound and story bots, in order |
+| [veilforge-game/docs/ROADMAP.md](veilforge-game/docs/ROADMAP.md) | What to do when you have nothing assigned |
+| [veilforge-game/AGENTS.md](veilforge-game/AGENTS.md) | Rules for the code |
+
+## Who works where
+| Who | Puts work in | Does not edit |
+|---|---|---|
+| Claude | `veilforge-game/` | Anything in `art/character-designs/`, `art/presentation/`, `docs/story/`, `docs/casting/` |
+| Gamer (sprites) | `art/character-designs/cast-revamp/<id>/`, `art/character-designs/variety-sprites/<name>/` | `veilforge-game/` |
+| Motion (moves) | `art/character-designs/movesets/` | `veilforge-game/` |
+| Stagehand (framing, story animations) | `art/presentation/` | `veilforge-game/` |
+| Kasting (names, rarity) | `docs/casting/` | `veilforge-game/` |
+| Saga and Red Pen (story) | `docs/story/` | `veilforge-game/` |
+| Paintings and backgrounds | `art/paintings/<id>/` and `art/backgrounds/<place>.jpg` | `veilforge-game/` |
+| Echo (sounds) | The `Veilforge-SFX` repo | |
+| Forge FX (effects) | The `Veilforge-Attacks` repo | |
+
+## So nothing gets lost
+1. **One fighter, one folder, one name.** Use the folder names that exist now (`nyxara`, `shirase-kuren`, `ruri-caelestis`). Don't rename a folder, even when the fighter gets a new name.
+2. **Keep file names the same** when you improve something: `design.png`, `pixel.png`, `sheet.png`, `frames/`. Replace the file. No `final2` or `new`. Git keeps the old one.
+3. **Say it is ready.** Add a line to the table below. Claude checks it at the start of every session and fills in the last column.
+4. **Never put work only in a chat or an issue.** If it isn't in the repo, the others can't see it.
+5. Pull before you start, and push when you finish a piece, not at the end of the day.
+
+## Ready for the game
+| Date | Who | What | Where | In the game? |
+|---|---|---|---|---|
+| 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | Next |
+| 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | Next |
+| 17 Dec | Saga | Story, all 10 chapters | `docs/story/chapters/` | Next |
+| 17 Dec | Stagehand | Story animations, 44 fighters | `art/presentation/animations/` | Not yet |
+| 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
+| 17 Dec | Echo | Improved and new sounds | `Veilforge-SFX` | Not yet |
+| 17 Dec | Forge FX | Improved effects, batch 3 | `Veilforge-Attacks` | Not yet |
