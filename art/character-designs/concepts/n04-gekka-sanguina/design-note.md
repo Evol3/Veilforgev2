@@ -20,3 +20,8 @@
 - **A (recommended):** the "bat-wing cloak" is drawn as literal bat wings in black with crimson membranes. It gives the strongest silhouette at sprite size and the most LR spectacle, but it adds actual wings to her design.
 - **B:** a literal fabric cloak with bat-wing scalloped hems and a high collar. It is truer to the word "cloak", but the silhouette is narrower and less distinctive.
 - Pick A to keep the wings, or B to keep her wingless. A hybrid (cloak that flares into wing shapes during her ultimate) is possible.
+
+## Decision (Kasting 01B review)
+- **Version A (real bat wings) is locked as primary.**
+- `variant-b.png` stays in this folder as her **alt outfit / idle cloak** look.
+- **Ultimate:** the fabric cloak bursts open into full bat wings (B → A transformation) as the ult's signature moment.

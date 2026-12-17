@@ -5,7 +5,7 @@
 
 ## Design pillars
 - **Silhouette hook:** sharp ink-black bob 🔒 under a small tilted navy hat with a white rose; short white capelet; slim rapier line.
-- **Palette (60/30/10):** white #F2F1EE and navy #1F2A55 (outfit) / ink black #14141A (hair) / silver #C8CCD6 accents; white rose #FFFFFF with pale blush #F3D6DC.
+- **Palette (60/30/10):** white #F2F1EE and navy #1F2A55 (outfit) / ink black #14141A (hair) / silver #C8CCD6 accents; white rose #FFFFFF. (Pale blush #F3D6DC from the brief is not used in the drawn design, so it is not on the palette bar.)
 - **Shape language:** squares and clean lines (proud, formal).
 - **Motif:** white roses of House Shirobara; rose guard, rose corsage, rose on the hat.
 - **Appeal:** proud ojou-sama fencer; poised stance, cool stare. Fitted coat-dress with a modest slit. Adult, nothing explicit.
@@ -23,3 +23,6 @@
 
 ## Open choices
 - The white capelet is drawn as a longer shoulder cape that falls to about the hip at the back; if Kasting wants a strictly short capelet, that is a small edit.
+
+## Revisions
+- 01A review fix: the palette bar was repainted with exact fills and labels (#14141A, #F2F1EE, #1F2A55, #C8CCD6, #FFFFFF). The mislabelled pink swatch (#FFFFFF) and the unused blush swatch were removed; the roses are drawn pure white.
