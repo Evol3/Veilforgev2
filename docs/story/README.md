@@ -1,26 +1,99 @@
-# docs/story: Veilforge narrative docs
+# docs/story: the new Veilforge story
 
-Owner: **Saga** (Raf's lead narrative designer bot). Other bots: please read this before touching story content.
+Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read this before touching story content.
+**Claude: the handoff for replacing the `src/` story is in [§ Handoff for Claude](#handoff-for-claude) below and in the GitHub issue "Replace placeholder story with new Veilforge story (docs/story)".**
 
-## Status (16 Dec 2026)
+## Status (last updated 17 Dec 2026)
 | Phase | What | Status |
 |---|---|---|
-| 1 | Craft study, audit, story bible, 10-chapter outline | ✅ **done (draft v1, awaiting Raf's decisions)** |
-| 2 | Chapter scripts `chapters/c01.md` … `c10.md` (VN format), self-critiqued and revised one by one | ⏳ not started |
-| 3 | Storyboards for key scenes in `storyboards/` (shot lists and board sheets) | ⏳ not started |
-| 4 | Replace `src/game/story/c01–c10.ts` with the new story | ⏳ **only after all 10 chapters are done** |
+| 1 | Craft study, audit, story bible, 10-chapter outline | ✅ done; **v2 with Raf's final decisions** (bible §0) |
+| 2 | Chapter scripts `chapters/c01.md` … `c10.md` (VN format), self-critiqued and revised one by one | ⏳ in progress (see table) |
+| 3 | Storyboards for each chapter's key scenes in `storyboards/` | ⏳ with each chapter |
+| 4 | Replace `src/game/story/c01–c10.ts` with the new story | **Claude** (Saga never edits `src/`) |
+
+| Chapter | Title | Script | Storyboards | Ready for Claude |
+|---|---|---|---|---|
+| 1 | The Fortieth Pull | ⏳ | ⏳ | no |
+| 2 | The Moonwell and the Nameless | ⏳ | ⏳ | no |
+| 3 | Eclipse Festival | ⏳ | ⏳ | no |
+| 4 | The Unsealed | not started | — | no |
+| 5 | Homeward, Frozen | not started | — | no |
+| 6 | Cinderhold Has No Faces | not started | — | no |
+| 7 | Where the Thornwild Hungers | not started | — | no |
+| 8 | A Name Given Back | not started | — | no |
+| 9 | The Quiet War | not started | — | no |
+| 10 | Forty Bells | not started | — | no |
 
 ## Layout
-- `study/`: craft research notes with sources (`craft-notes.md`, `isekai-tropes.md`, `gacha-narrative.md`, `storyboarding-notes.md`).
-- `audit.md`: an honest audit of the placeholder story, plus **all technical constraints and IDs** the new story must keep valid.
-- `bible.md`: the new story bible: premise, world, the isekai system (Veil Windows, Veil Arts with chant text, ranks), factions including the five grunt factions, themes, tone, and the cast with arcs and voice guides.
-- `outline.md`: the 10-chapter arc mapped to chapter IDs `"1"`…`"10"`, with beats per level, ledgers (bells, setups and payoffs, joins, factions), code follow-ups for Claude, self-critique, and **decisions needed from Raf**.
-- `chapters/` (coming): one VN-format script per chapter.
-- `storyboards/` (coming): one folder per key scene, with a board image and `shots.md`.
+- `study/`: craft research with sources (`craft-notes.md`, `isekai-tropes.md`, `gacha-narrative.md`, `storyboarding-notes.md`).
+- `audit.md`: audit of the retired placeholder story, plus **all technical constraints and IDs** the new story keeps valid.
+- `bible.md`: the story bible. §0 Raf's final decisions · world and the Veil system · factions (five grunt factions) · cast with arcs, voice cards and chants · §9 player-name tokens · §10 open romance track · §11 cameos · §12 name flags.
+- `outline.md`: the 10-chapter beat sheet, ledgers (Forty Bells, setups and payoffs, joins, factions) and decisions.
+- `chapters/cNN.md`: full visual-novel scripts, one per chapter, 15 levels each, ending with "Self-critique and revisions".
+- `storyboards/cNN-<scene>.md`: shot lists for key scenes (framing, staging, expressions, SFX/VFX/music cues, art paths, asset needs).
 
-## Rules for other bots
-- **The `src/game/story/*` files are still the old placeholder and are live in the game.** Don't replace them from these docs yet. Saga will hand over finished chapters (as an issue for Claude, or as a direct edit if Raf allows it). The data shape (`StoryChapter`, `StoryLevel`), chapter IDs `"1"`…`"10"`, level IDs `"N-M"` and unit IDs stay the same.
-- Per `art/character-designs/README.md`, Grok/Saga owns character design and narrative, and **Claude owns code, sprites and wiring**. Code changes the new story needs (casting cast, `CHAPTER_USE`, new stages, `chronicle.tsx` copy) are listed in `outline.md` → "Code follow-ups for Claude".
-- Unit display names in `joins` must match `UNITS[].name` in `src/game/data.ts` exactly.
-- Canon notes: Nyxara's hair is silver-white (card art). Kohaku is a fox trickster (roster lore), not an archivist.
-- If you change story-relevant code (unit names, skills, stages), please leave a note here or ping in an issue so the bible stays in sync.
+## Script conventions
+- Every level is a section headed `### N-M · Level title` (N = chapter, M = 1…15). The heading is the `StoryLevel.id` and `title`.
+- Under each heading: a **`Chronicle body`** paragraph (plain prose, ~60–110 words) written to drop straight into `StoryLevel.body`, followed by the full VN script (BG, characters and expressions, lines, SFX/VFX/music, status screens, battle triggers).
+- The chapter header block lists `id`, `number`, `title`, `region`, `summary` and `joins` exactly as `StoryChapter` wants them.
+- **Player name:** never hard-coded. Tokens `{binder}` (given, default "Itsuki"), `{binderFamily}` ("Hayase"), `{binderFull}` ("Itsuki Hayase"); speaker ID `binder`. See bible §9.
+- `joins` uses exact `UNITS[].name` display spelling from `src/game/data.ts`.
+- Battle triggers name the existing stage IDs (`1-1` … `4-1`) or mark `[NEW STAGE proposed]` for Claude.
+- Cameo names come from `docs/casting/roster-tracker.md` (Kasting). Unnamed designs are marked `TODO(Kasting)`.
+
+## Handoff for Claude
+Raf decided (17 Dec 2026) that **Claude owns all code changes**. Saga writes the story only in `docs/story/`. Chapters land progressively; Saga comments on the GitHub issue as each batch is done and updates the table above. **You can work chapter by chapter** (each chapter is self-contained once its row says "Ready for Claude: yes"), or wait for all ten. Please don't ship a mix of old and new chapters to players: either keep the old `cNN.ts` until all ten are ready, or gate the Chronicle.
+
+### 1. Obsolete files and what replaces them
+| Obsolete (retired placeholder) | Replace with |
+|---|---|
+| `src/game/story/c01.ts` … `c10.ts` (Soren Hale, Vesper/Caldera war) | `docs/story/chapters/c01.md` … `c10.md`: `cNN.md` → `cNN.ts`. Use the header block for `id`, `number`, `title`, `region`, `summary`, `joins`, and each `### N-M · Title` + its **Chronicle body** for `levels[]`. |
+| `src/game/story/index.ts` | keep as is (imports and `STORY` order unchanged) |
+| `src/game/story/types.ts` | **no change needed.** Optional: add `speaker`/`lines` later if the Chronicle becomes a VN reader; not required. |
+| `src/game/chronicle.ts` (`CHRONICLE`, `CHAPTERS`; nothing imports it) | retire, or rewrite from bible §6 cast |
+| `src/components/veil/chronicle.tsx` header (lines ~18–22: "Vesper", "One side of the war", "Soren Hale tells it. Caldera is the other continent…") | kicker **"Tomoshibi"** (or "The Seamlands"); title **"The Fortieth Pull"** or "Chronicle of the Binder"; blurb: *"{binder}, a burned-out tester from Tokyo, was the fortieth pull. Ten chapters of the Binder's story."* (fill the token) |
+| `src/components/veil/home.tsx` line ~86: `title="Vesper’s war"` | e.g. `title="The Binder's story"` |
+| `src/game/casting/story.ts`: entries `soren`, `juniper`, `lette`, `odessa`, `cassian`, `maris`, `orla`, `rhea`, `isolde` (and the old-world lore in the rest) | remove those nine; rewrite remaining entries' lore from bible §6; add story-only cast if wanted: the Ashen Sovereign, Headmaster Gensai Amakura, the Winter Regent, Ōhiru the Sleeve God, the Storm-Taishō |
+| `src/game/casting/foes.ts`: `FOES` (`g-echo`, `g-thin`, `g-quiet`, `g-marine`, `g-boat`, `g-beast`, `g-ash`, `g-shield`, `g-pike`, `g-stitch`, `g-signal`, `g-oar`, all `e-*`, `b-clerk`) and `CHAPTER_USE` (old titles, bosses maris/orla/rhea/isolde/cassian) | grunts from the five art factions (`art/character-designs/grunts/`), table below |
+| `src/game/casting/batch-b.ts` … `batch-e.ts` (side fighters tied to Vesper / Caldera / the winter road) | strip the Vesper and Caldera references or retire; the new world's zones are Heartland, Dead Moon, Ember Throne, Thornwild, Rimeguard North, Onikage Isles, Earthborn (Kasting's tracker) |
+
+### 2. Old-world references to remove (confirm with grep)
+`grep -rnE "Soren|Vesper|Caldera|Sundering|Juniper|Cassian|Lette|Odessa|Maris|Orla|Rhea|Isolde|b-clerk" src`
+Found on 17 Dec 2026 in: `src/game/story/c01–c10.ts`, `src/components/veil/chronicle.tsx`, `src/components/veil/home.tsx`, `src/game/casting/story.ts`, `foes.ts`, `batch-b.ts`, `batch-c.ts`, `batch-d.ts`, `batch-e.ts`. **Vesper is renamed Tomoshibi**; the rest are gone from the new story.
+
+### 3. What must NOT change
+- Chapter IDs `"1"`…`"10"`, `number` 1…10, 15 levels each with IDs `"N-1"`…`"N-15"` in order (the reader keys on `level.id`).
+- **Stage IDs** `1-1`, `1-2`, `1-3`, `2-1`, `2-2`, `2-3`, `3-1`, `3-2`, `3-3`, `4-1` (save key `veilforge-save-v1` stores clears by stage id). Their names, chapters and enemies already fit the new story.
+- Unit IDs in `data.ts` (`nyxara`, `kael`, `seraphine`, `vorr`, `sable`, `mira`, `rook`, `lunette`, `jin`, `halden`, `dren`, `brine`, `ylva`, `ivyne`, `puck`, `wynn`, `aoi`, `pell`, `toma`).
+- `StoryChapter` / `StoryLevel` shapes.
+
+### 4. The swappable player name
+Bodies and summaries contain `{binder}`, `{binderFamily}` and `{binderFull}`. Please add a profile name (default Itsuki / Hayase), a rename UI, and a fill helper used wherever story text is rendered (Chronicle list, chapter view). Unfilled tokens must never show to players.
+
+### 5. Proposed foe table (from bible §5 and the grunt art)
+| Ch | Title | Grunts (art file stems) | Elite | Boss |
+|---|---|---|---|---|
+| 1 | The Fortieth Pull | ash-footsoldier, ash-pikeman, ash-crossbowman, ash-skulker | ash-sergeant | brine (Kairi) |
+| 2 | The Moonwell and the Nameless | rimeguard-footsoldier, rimeguard-crossbowman, rimeguard-acolyte, onikage-footsoldier, onikage-pikeman, onikage-archer | onikage-brute | vorr |
+| 3 | Eclipse Festival | voidsworn-footsoldier, voidsworn-skulker, voidsworn-acolyte, ash-footsoldier | voidsworn-sergeant | kael (3-2), nyxara (3-3) |
+| 4 | The Unsealed | ash-brute, ash-bulwark, ash-acolyte, voidsworn-bulwark, voidsworn-crossbowman | ash-sergeant, dren | sable |
+| 5 | Homeward, Frozen | rimeguard-pikeman, -bulwark, -brute, -acolyte | rimeguard-sergeant | Winter Regent (new) |
+| 6 | Cinderhold Has No Faces | all eight ash-* | ash-sergeant | (see outline) |
+| 7 | Where the Thornwild Hungers | thornwild-archer, -skulker, -shaman, -bulwark, -brute | Stag Chieftain (thornwild-sergeant) | Ōhiru (new) |
+| 8 | A Name Given Back | ash-sergeant, ash-brute, ash-bulwark | dren | (see outline) |
+| 9 | The Quiet War | all onikage-*, voidsworn-* | Storm-Taishō (onikage-sergeant) | sable |
+| 10 | Forty Bells | all five factions | — | the Ashen Sovereign (new) |
+Chapters 5–10 have no battle stages yet; outline.md proposes them. Adding stages is Claude's call with Raf.
+
+### 6. Cleanup checklist
+- [ ] Convert each ready `chapters/cNN.md` into `src/game/story/cNN.ts` (same shape, IDs `N-1`…`N-15`, Chronicle bodies, `joins` as display names).
+- [ ] Add the player-name profile field, rename UI and token fill helper; verify no raw `{binder…}` reaches the screen.
+- [ ] Rewrite the Chronicle header in `chronicle.tsx` and the home row title in `home.tsx`.
+- [ ] Retire or rewrite `src/game/chronicle.ts`.
+- [ ] Remove the nine retired story-cast entries from `casting/story.ts`; refresh remaining lore from bible §6.
+- [ ] Replace `FOES` / `CHAPTER_USE` in `casting/foes.ts` with the five-faction table; keep `foeById`.
+- [ ] Strip Vesper/Caldera lore from `casting/batch-b…e.ts`.
+- [ ] Grep shows no old-world names left (command above).
+- [ ] `npm run typecheck`, `npm test`, `npm run lint` pass; open the Chronicle in the preview and read chapter 1.
+- [ ] Optional: stages for ch5–10; ally-as-enemy slots swapped for grunts once issue #1 (grunt sprites) is wired.
+- [ ] Comment on the issue when done.
