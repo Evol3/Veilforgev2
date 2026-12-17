@@ -3,10 +3,10 @@ ART.p={};
 const needP=k=>once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k])});
 // hz: where the horizon is in each picture
 const HORIZ={city:.6,academy:.62,harbour:.55,dock:.55,snow:.58,market:.6,moonwell:.57,tower:.72,road:.6,festival:.62,forest:.6,storm:.6,ashen:.6,hollow:.6,forge:.66};
-// one place for each chapter. A rewritten story only has to change this line
-const CHP=['','academy','moonwell','road','harbour','snow','market','forest','harbour','storm','hollow'],ARMP={ash:'ashen',rime:'snow',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
+// one place for each chapter, for menus. Scenes carry their own
+const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ARMP={ash:'ashen',rime:'snow',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
 const chPlace=n=>CHP[n]||'city';
-const stagePlace=g=>g.kind==='story'?chPlace(SCENES[g.i].ch).replace('harbour','dock'):g.kind==='tower'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','snow','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
+const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='tower'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','snow','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
  const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,tint:(o.tint||[1,1,1]).map(v=>v*d)})}

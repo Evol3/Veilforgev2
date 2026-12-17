@@ -2,14 +2,17 @@
 import {byId,HERO,STAGES,UNITS} from './data.js';
 import {WMAX,WCOST,SPARK,wById,wPullOne,freshW,featured,addWeapon,canHold,drop,DROPS} from './weapons.js';
 import {synById} from './synergy.js';
-import {STORY_LEN,SCENES,STORY_V} from './story.js';
+import {STORY_LEN,SCENES,STORY_V,NAME} from './story.js';
 import {freshEv,cleanEv} from './events.js';
 import {TOWER_LEN} from './tower.js';
 import {freshLife,cleanLife} from './life.js';
 import {cleanHabits,freshOpt} from './habits.js';
 import {BANNERS,COST,DUPE,PRICE,HEAD,LIMITED,isLive,freshPity,pull,hints,makeRng} from './gacha.js';
 export const KEY='veilforge.v4',OLD_KEY='veilforge.v3',LOG_MAX=200,LV_MAX=40,STAR_MAX=5;
-export const fresh=()=>({v:4,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,tower:0,gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),...freshLife(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
+// letters, spaces, hyphens and apostrophes of any language, up to 14 each. null means the player hasn't chosen yet
+const nm_=(x,d)=>(typeof x==='string'?x:'').replace(/[^\p{L}\p{M}\p{N} .’'-]/gu,'').trim().slice(0,14)||d;
+export const cleanName=n=>n&&typeof n==='object'?{g:nm_(n.g,NAME.g),f:nm_(n.f,NAME.f)}:null;
+export const fresh=()=>({v:4,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),...freshLife(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
 // v3 saves keep everything. Weapons, synergies and the story start fresh on top of them
 export const migrate=o=>o&&typeof o==='object'&&o.v===3?{...o,v:4}:o;
 const int=(v,d,a=0,b=1e9)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.floor(v))):d;
@@ -22,7 +25,8 @@ export function clean(o){o=migrate(o);const s=fresh();if(!o||typeof o!=='object'
   s.ore=int(o.ore,0);s.tok=int(o.tok,0);if(o.wp)s.wp={pity:int(o.wp.pity,0,0,49),sure:o.wp.sure===true};for(const id in o.w||{})if(wById[id])s.w[id]={lv:int(o.w[id]?.lv,1,1,WMAX),n:int(o.w[id]?.n,1,1)};for(const id in o.eq||{})if(s.units[id]&&canHold(s,id,o.eq[id])&&!Object.values(s.eq).includes(o.eq[id]))s.eq[id]=o.eq[id];
   s.wlog=(Array.isArray(o.wlog)?o.wlog:[]).filter(l=>l&&wById[l.id]).slice(0,LOG_MAX).map(l=>({id:l.id,n:int(l.n,0),at:int(l.at,1,1,50),t:int(l.t,0,0,9e15),flip:['sure','won','lost'].includes(l.flip)?l.flip:null}));s.wild=synById[o.wild]?o.wild:null;s.tower=int(o.tower,0,0,TOWER_LEN);cleanHabits(s,o);
   // A rewritten story gets a new STORY_V. Players start reading it from the beginning and keep everything they own
-  if(o.story&&int(o.story.v,1)===STORY_V){s.story.at=int(o.story.at,0,0,STORY_LEN);s.story.seen=int(o.story.seen,s.story.at,s.story.at,STORY_LEN);if(Number.isInteger(o.story.due)&&o.story.due>=0&&o.story.due<s.story.at)s.story.due=o.story.due;for(const k of['bind','dose','calls','gift'])if(typeof o.story.pick?.[k]==='string')s.story.pick[k]=o.story.pick[k].slice(0,12)}
+  if(o.story&&int(o.story.v,1)===STORY_V){s.story.at=int(o.story.at,0,0,STORY_LEN);s.story.seen=int(o.story.seen,s.story.at,s.story.at,STORY_LEN);if(Number.isInteger(o.story.due)&&o.story.due>=0&&o.story.due<s.story.at)s.story.due=o.story.due;for(const k of['gift'])if(typeof o.story.pick?.[k]==='string')s.story.pick[k]=o.story.pick[k].slice(0,12)}else if(o.story?.pick?.gift)s.story.pick.gift='1';
+  s.name=cleanName(o.name)
   cleanLife(s,o);
   if(typeof o.seed==='string'&&o.seed){s.seed=o.seed.slice(0,40);s.rng=int(o.rng,0,0,4294967295)}return s}
 // The old save is read once and left where it is, so nothing is lost if something goes wrong
@@ -49,7 +53,9 @@ export function loot(s,kind,rng,chance=1){const ore={easy:12,mid:26,hard:45,boss
 export function winStage(s,i){const st=STAGES[i],first=s.cleared<=i,gems=first?st.gems:st.repeat,units={...s.units};for(const id of s.squad)units[id]=addXp(units[id],st.xp);return{save:{...s,gems:s.gems+gems,units,cleared:Math.max(s.cleared,i+1)},gems,first,xp:st.xp}}
 // the story: first wins pay gems and a weapon, replays pay a little experience
 export const storyOpen=(s,i)=>i<=s.story.at&&i<STORY_LEN;
-export function winScene(s,i,rng){const b=SCENES[i],first=i===s.story.at,units={...s.units},xp=first?b.xp:Math.round(b.xp*.4);for(const id of s.squad)units[id]=addXp(units[id],xp);const l=loot({...s,units,gems:s.gems+(first?b.gems:0),story:first?{...s.story,at:i+1,due:i,seen:Math.max(s.story.seen,i+1)}:s.story},b.boss?'boss':i<18?'easy':i<42?'mid':'hard',rng,first?(b.boss?1:.45):.1);return{...l,gems:first?b.gems:0,first,xp}}
+export function winScene(s,i,rng){const b=SCENES[i],first=i===s.story.at,units={...s.units},xp=first?b.xp:Math.round(b.xp*.4);for(const id of s.squad)units[id]=addXp(units[id],xp);const l=loot({...s,units,gems:s.gems+(first?b.gems:0),story:first?{...s.story,at:i+1,due:i,seen:Math.max(s.story.seen,i+1)}:s.story},b.boss?'boss':b.ch<4?'easy':b.ch<8?'mid':'hard',rng,first?(b.boss?1:.45):.1);return{...l,gems:first?b.gems:0,first,xp}}
+// a part with no fight pays once, for reading it
+export function readScene(s,i){const b=SCENES[i],first=i===s.story.at;if(!b?.read||i>s.story.at)return null;if(!first)return{save:s,first,gems:0,xp:0};const units={...s.units};for(const id of s.squad)units[id]=addXp(units[id],b.xp);return{save:{...s,units,gems:s.gems+b.gems,story:{...s.story,at:i+1,seen:Math.max(s.story.seen,i+1)}},first,gems:b.gems,xp:b.xp}}
 // due is a won fight whose closing scene has not been read to its end yet
 export const sceneDone=s=>({...s,story:{...s.story,due:null}});
 export const pickStory=(s,key,v)=>({...s,story:{...s.story,pick:{...s.story.pick,[key]:v}}});

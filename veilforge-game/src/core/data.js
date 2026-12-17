@@ -78,11 +78,7 @@ skulk:['Skulker','Behind you','R','void','Skirmisher',660,104,50,114,'Two Cuts',
 const CALLED={tbolt:'Archer',obolt:'Archer',tacol:'Shaman'},SAID={racol:'Reads the old frost',tacol:'Reads the bones',oacol:'Reads the paper seals',vacol:'Reads what isn’t there'};
 const SOLDIERS=ARMIES.flatMap(a=>Object.entries(JOBS).map(([k,[name,title,r,el,...x]])=>{const cf=x.pop();return{...n(a.p+k,`${a.s} ${CALLED[a.p+k]||name}`,SAID[a.p+k]||title,r,a.el||el,...x),cf,job:k,army:a.id}}));
 export const NPCS=[
-n('soren','Soren Hale','Message-runner of Ash Academy','R','storm','Skirmisher',800,118,60,110,'Answer'),n('juniper','Juniper Hale','Ship’s medic of the Mercy','SR','grass','Warden',900,130,70,104,'Roll Call'),n('cassian','Cassian Reeve','Binder','LR','void','Warden',1400,180,100,100,'Courtesy'),n('odessa','Odessa Kline','Marshal of Vesper','SSR','fire','Vanguard',1150,160,95,96,'Burn the Tents'),
-n('rhea','Rhea Mal','The Correction','UR','fire','Duelist',1280,180,90,116,'Second Lesson'),n('maris','Maris Kade','Admiral of Caldera','UR','water','Marksman',1320,176,96,98,'With Regret','beam'),n('orla','Orla Venn','Keeper of Ash','SSR','fire','Skirmisher',1080,160,78,108,'Burned Map','pillar'),n('isolde','Isolde Quen','The True Word','UR','storm','Warden',1300,168,96,104,'Plain Truth','bolts'),
-n('echo','Drill Echo','Half a breath late','R','void','Duelist',620,92,50,92,'Late Step'),n('husk','Thread-Hand','Something pulling','R','storm','Skirmisher',600,96,46,100,'Pull Under','bolts'),n('walker','Low Walker','Already fed','SR','water','Vanguard',900,118,70,84,'Salt Road','waves'),
-...SOLDIERS,
-n('roll','The Roll-Caller','It has your name','SSR','void','Warden',1500,128,80,78,'Attendance'),n('fever','Glass Fever','It walked off the quay','UR','grass','Skirmisher',1450,160,84,100,'Last Breath','petals'),n('door','The Door','Built from every call','LR','void','Finisher',1700,190,110,90,'Open Crown')];
+...SOLDIERS];
 export const POOL=UNITS.filter(u=>!u.raid); // raid fighters are earned, never summoned
 export const byId=Object.fromEntries([...ALL,...NPCS].map(x=>[x.id,x]));
 export const HERO='aoi'; // who strikes the veil; every player starts with them

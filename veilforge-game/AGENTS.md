@@ -106,7 +106,7 @@ All numbers are at the top of `battle.js`.
 - **Fury:** after round `FURY` enemies hit harder each round.
 
 ## Fighters on hold
-`HOLD` in `data.js` lists fighters whose rules are finished and whose battle sprites are not. They are in `ALL` and `byId`, never in `UNITS`, so they can't be pulled, fought or seen. Their banners and synergies are left out by themselves, and a soldier takes their place as commander. To release one: put the 30-pose sheet in `art/spritesheets/<id>.jpg`, run `tools/sheets/grid.py <id>`, take the id out of `HOLD`, build and test. In `story.js`, `[art=id]` before a line shows it only once that fighter is released.
+`HOLD` in `data.js` lists fighters whose rules are finished and whose battle sprites are not. They are in `ALL` and `byId`, never in `UNITS`, so they can't be pulled, fought or seen. Their banners and synergies are left out by themselves, and a soldier takes their place as commander. To release one: put the 30-pose sheet in `art/spritesheets/<id>.jpg`, run `tools/sheets/grid.py <id>`, take the id out of `HOLD`, build and test.
 
 ## Ultimates
 `src/view/ult.js` cuts shots together: wind-up, portrait close-up, the fighter's own scene in `SET`, their full painting (`f-<id>.js`), then the killing blow. Joint ultimates use `CUTS.joint` and the nine scenes in `joint.js`. Scenes only play back; damage lands after the film. A fighter without a scene gets a general one. Tapping jumps to the last shot.
@@ -135,10 +135,10 @@ Adding fighters never changes a rarity's rate. It splits that rate between more 
 - Banner: signature 3%, SSR 10%, SR 42%, R 45%. Soft pity from 35, hard pity 50, half of signatures are the featured one, then guaranteed. Its pity never touches fighter pity. 100 tokens, one per pull, buy the featured weapon. Odds are on screen before the pull.
 
 ## Synergies
-`synergy.js`: fifteen, based on who people are. All members in the squad turns it on: a passive, a squad skill (4 round cooldown) and a joint ultimate (two members at 100 energy, both emptied). LR fighters can fill one gap in one synergy, and the player picks which. Nothing may require one: a test plays all 66 story fights with a squad that has none.
+`synergy.js`: fifteen, based on who people are. All members in the squad turns it on: a passive, a squad skill (4 round cooldown) and a joint ultimate (two members at 100 energy, both emptied). LR fighters can fill one gap in one synergy, and the player picks which. Nothing may require one: a test plays every story fight with a squad that has none.
 
 ## Story
-`story.js` is one text. `CH_ARMY` says which army each chapter fights. The comment at its top explains the marks. Three choices are remembered (`bind`, `dose`, `calls`) and change lines, never fights. Scenes show painted people only. Anyone without a painting speaks by name alone; never put pixel sprites in a scene. `node test/balance.mjs` prints win rates for every fight.
+The words are in `book.js`, made by `tools/story/import.py` from `docs/story/chapters/` in the repo. Never edit `book.js`: change the chapters and run the tool again. `FIGHTS` in `story.js` says who is fought in which part; its comment explains the marks. `STORY_V` goes up only when the story is replaced, because that sends every player back to chapter 1. `{binder}` in a text becomes the player's own name through `tokens()`; always pass story text through it. Scenes show painted people only. Anyone without a painting speaks by name alone; never put pixel sprites in a scene. `node test/balance.mjs` prints win rates for every fight.
 
 ## Screens
 Hub, Story, Battles, Events, Summon, Weapons, Fighters, Shop, in that order. The hub shows one fighter, five words, one moving card and a row of small icons; keep it that sparse. The menu button at the top right (`Menu` in `hub.js`) opens every screen from anywhere. The top line holds the name and currencies; page content always starts below it. A sideways swipe changes screen. Any drag over 12 px cancels the tap under it, so a swipe can't spend gems. Long lists go in an element with class `sc`, which scrolls by dragging even on a turned phone.

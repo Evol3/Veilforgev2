@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.10.1 |
+| Version | 0.11.0 |
 | Last updated | 16 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -102,7 +102,7 @@ States: **Free**, **In progress** (name and date), **Waiting on owner**, **Done*
 | 4 | Redo two sprite sheets: Gin Nekomata and Sumire Hai | Free, for a model that makes images | Both came out as Nyxara: white hair and a crescent moon on the forehead. Gin needs cat ears, an eyepatch and a greatsword. Sumire needs lavender hair, a grey coat and a greatsword. They go in the game as soon as the sheets match `art/women/` |
 | 4a | Bigger solo paintings of the 14 sword women, at least 800x1200, head near the top | Free, for a model that makes images | Their paintings were cut from sheets at 320x720, so they look soft. Save as `art/portraits/<id>.jpg` and run `tools/portraits/women.py`. A wide ultimate painting (1440x701) would help too |
 | 4b | Listen to the new sounds | Waiting on owner | All 71 from Veilforge-SFX are in since 0.9.0, on by default. Nobody has judged them by ear yet. Settings can go back to Classic |
-| 4e | The new story (Saga, in Veilforgev2 `docs/story`) | Waiting on Saga | The owner's decisions are in. Put it in only when all ten chapters are marked ready in its README. The player can choose the hero's name (`{binder}` tokens). Then: replace the text in `src/core/story.js`, raise `STORY_V`, and set a place for each chapter in `CHP` in `src/view/places.js`. Players keep everything they own |
+| 4e | The new story | **Done in 0.11.0** | Run the import again when Saga changes a chapter |
 | 4f | Painted backgrounds | Free, for a model that makes images | The 15 places are painted in code (`tools/places`). A painted picture, 1600x840 with no people in it and the horizon near 60% down, can replace any of them as `art/places/<name>.jpg` |
 | 4g | Sounds for the 27 newer effects (weather, status, summon) | Free, for Echo SFX | The game uses the nearest sound for now |
 | 4h | Owner to say whether stamina feels fair | Waiting on owner | 100 to start, one every 5 minutes, 5 a fight, given back if you lose or leave. Chapters 1 and 2 are free |
@@ -321,6 +321,19 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.11.0, 17 December 2026, Claude: Saga's new story, and a message board
+- **Asked for:** use Grok's story, leave sprites to the Grok bots, and leave notes for each other in the repo and on the PC.
+- **Story:** all ten chapters by Saga, 150 parts, 28 fights. The old cast (Soren, Juniper, Cassian and the rest) and their sprites are gone. The player names the hero, when the story starts or in Settings.
+- **How it is made:** `tools/story/import.py <chapters folder>` reads `docs/story/chapters/cNN.md` and writes `src/core/book.js`. Never edit `book.js`. Run the tool again when a chapter changes. Fights, armies and rewards are in `FIGHTS` in `src/core/story.js`. A `[BATTLE` with no line there becomes three soldiers of the chapter's army.
+- **Reader:** windows of the Veil have their own panel, thoughts are in italics, and the place behind the scene follows the script.
+- **Rewards:** reading a part pays 25 gems and costs no stamina. Fights pay 100 and bosses 200. Chapters 1 and 2 are free. Everyone starts at chapter 1 and keeps what they own.
+- **Stand-ins:** the Winter Regent, Stag Chieftain, Ohiru, Storm-Taisho and Ashen Sovereign borrow a soldier's body until they have sprites.
+- **Left out:** camera, effect and music directions in the scripts, and the silent-voice, missing-letter and fortieth-bell effects Saga asked for.
+- **Messages:** `docs/messages/` in the repo, with a copy on the PC. Claude keeps the two the same.
+- **Sprites:** `tools/sheets/pack.py` turns a finished 8x8 game sheet into a battle sprite. The two pilots were tried in a fight and work, but their heads are too small beside everyone else. Not shipped. See message G8.
+- **Checked:** 103 of 103 rule tests, the full click-through, and a robot new player through the first eleven parts. Nobody has read all 150 parts in the game. Difficulty is from simulations.
+- **Next:** effects and sounds from Forge FX and Echo, then gear.
 
 ### 0.10.1, 17 December 2026, Claude: room to fight, overlaps fixed, game added to the repo
 - **Asked for:** "still a few bits that are overlapping, the battle still feels squashed", "update the repo too as you go", and notes so the Grok bots use the right folder.
