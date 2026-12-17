@@ -1,6 +1,6 @@
 # Rarity: who is what, how strong, and how often they come
 
-Since 0.12.0 rarities, names and roles of the 16 fighters on hold follow Kasting's casting sheet. The owner chose this on 17 December 2026. Elements are still the old ones until he confirms the change.
+Since 0.12.0 rarities, names and roles of the 16 fighters on hold follow Kasting's casting sheet. The owner chose this on 17 December 2026. Elements follow the sheet too since 0.13.0.
 
 ## How strong each rarity is
 `node test/rarity.mjs` puts every fighter in the same squad, against the same five armies, 80 fights at each enemy strength, and finds how strong the enemies can get before the squad wins only half. The average SSR is 100. A fighter marked * is on hold.

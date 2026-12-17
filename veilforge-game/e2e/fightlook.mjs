@@ -1,7 +1,7 @@
 // Pictures of the battle screen in its main states: node e2e/fightlook.mjs width height tag
 import {open} from './open.mjs';import {bot} from './bot.mjs';const[w,h,tag]=[+process.argv[2]||844,+process.argv[3]||390,process.argv[4]||'f'];const{b,p,errs,adv,shot}=await open(w,h),V=(f,a)=>p.evaluate(f,a);
 const till=async(f,n=400)=>{for(let i=0;i<n;i++){if(await V(f))return true;await adv(.05)}return false};
-await V(()=>{const s=__vf.S;for(const u of __vf.UNITS.slice(0,17))s.units[u.id]={lv:20,xp:0,star:1,n:1};s.squad=['nyxara','kael','aoi','pell','brine'];s.story={at:60,seen:60,pick:{}};s.cleared=5;__vf.S=s;__vf.UI.battle('s37')});await p.waitForFunction(()=>__vf.F.on);
+await V(()=>{const s=__vf.S;for(const u of __vf.UNITS.slice(0,17))s.units[u.id]={lv:20,xp:0,star:1,n:1};s.squad=['nyxara','kael','aoi','pell','brine'];s.story={at:60,seen:60,pick:{}};s.cleared=5;__vf.S=s;__vf.UI.battle('1')});await p.waitForFunction(()=>__vf.F.on);
 await till(()=>!!__vf.F.pick);await adv(.2);await shot(tag+'-1turn');
 await V(()=>{const F=__vf.F,u=F.b.side(0);u[0].en=u[2].en=u[3].en=100;F.b.add(u[1],'burn',2,u[0]);F.b.add(u[1],'power',2);F.b.sp=5;u[4].hp*=.2;F.hud()});await till(()=>__vf.F.pick&&__vf.F.actor.id==='nyxara'||(__vf.F.pick&&(document.querySelector('[data-act=strike]').click(),false)));await adv(.2);await shot(tag+'-2ready');
 // break an enemy to see the rush

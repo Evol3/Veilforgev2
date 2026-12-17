@@ -1,14 +1,14 @@
 // Daily trials, the weekly raid boss and daily missions. The day number is passed in, so tests can move time.
-import {UNITS,ELEMENTS,byId} from './data.js';
+import {NPCS,UNITS,ELEMENTS,byId} from './data.js';
 import {makeRng,rank} from './gacha.js';
 export const dayOf=(ms,offsetMin=0)=>Math.floor((ms-offsetMin*6e4)/864e5),weekOf=day=>Math.floor((day+3)/7); // weeks start on Monday
 const ORDER=['fire','water','grass','storm','void'];
 export const TRIAL_RUNS=3,RAID_RUNS=3,RAID_ROUNDS=6;
-export const TIERS=[{n:'Easy',lv:1,dust:40,gems:20},{n:'Hard',lv:14,dust:90,gems:40},{n:'Brutal',lv:26,dust:170,gems:70}];
+export const TIERS=[{n:'Easy',lv:1,dust:200,gems:40,ore:50},{n:'Hard',lv:14,dust:450,gems:80,ore:110},{n:'Brutal',lv:26,dust:850,gems:140,ore:190}];
 export const trialEl=day=>ORDER[((day%5)+5)%5];
 export const counterTo=el=>Object.keys(ELEMENTS).find(k=>ELEMENTS[k].beats===el);
-// the same three fighters for everyone, all day
-export function trialFoes(day,tier){const r=makeRng(day*7+tier),l=UNITS.filter(u=>u.el===trialEl(day)&&rank(u.rarity)<=[2,3,3][tier]).map(u=>[r(),u.id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return[0,1,2].map(i=>[l[i%l.length],TIERS[tier].lv])}
+// the same three fighters for everyone, all day. Where an element has too few, soldiers of that element fill in
+export function trialFoes(day,tier){const r=makeRng(day*7+tier),l=UNITS.filter(u=>u.el===trialEl(day)&&rank(u.rarity)<=[2,3,3][tier]).map(u=>[r(),u.id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(l.length<3)l.push(...NPCS.filter(u=>u.army&&u.el===trialEl(day)).map(u=>[r(),u.id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));return[0,1,2].map(i=>[l[i%l.length],TIERS[tier].lv])}
 export const RAIDERS=UNITS.filter(u=>u.raid).map(u=>u.id);
 export const raidBoss=day=>RAIDERS[weekOf(day)%RAIDERS.length];
 export const RAID_FOE=day=>[[raidBoss(day),byId[raidBoss(day)].rarity==='UR'?8:12]],RAID_OPTS={hp:14,acts:2,boss:true,rounds:RAID_ROUNDS};
@@ -26,7 +26,7 @@ export const ready=(s,m)=>progress(s,m)>=m.n&&!s.ev.c.includes(m.id);
 export const anyReady=s=>MISSIONS.some(m=>ready(s,m));
 export function claim(s,id){const m=MISSIONS.find(x=>x.id===id);if(!m||!ready(s,m))return null;return{...s,gems:s.gems+m.gems,dust:s.dust+(m.dust||0),tea:(s.tea||0)+(m.tea||0),ev:{...s.ev,c:[...s.ev.c,id]}}}
 // Trials can be replayed without limit for practice; only the first wins of the day pay.
-export function winTrial(s,tier){const t=TIERS[tier],pay=s.ev.trial<TRIAL_RUNS,n=bump(s,'trial');return{pay,save:pay?{...n,gems:n.gems+t.gems,dust:n.dust+t.dust,ev:{...n.ev,trial:n.ev.trial+1}}:n,gems:pay?t.gems:0,dust:pay?t.dust:0}}
+export function winTrial(s,tier){const t=TIERS[tier],pay=s.ev.trial<TRIAL_RUNS,n=bump(s,'trial');return{pay,save:pay?{...n,gems:n.gems+t.gems,dust:n.dust+t.dust,ore:n.ore+t.ore,ev:{...n.ev,trial:n.ev.trial+1}}:n,gems:pay?t.gems:0,dust:pay?t.dust:0,ore:pay?t.ore:0}}
 export const canRaid=s=>s.ev.raid<RAID_RUNS;
 // Damage adds up all week. Milestones pay out as soon as they are passed, so none can be missed.
 export function endRaid(s,dmg,boss){const ev={...s.ev,raid:s.ev.raid+1,dmg:s.ev.dmg+dmg};let n=bump({...s,ev},'raid');const won=[];

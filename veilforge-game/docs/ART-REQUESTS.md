@@ -16,22 +16,22 @@ When something is finished, put it in the repo named in its section and write "d
 
 | id in code | Placeholder name | Casting no. and name | Rarity | Element | Role | Ultimate | Design to follow, in `art/character-designs/variety/` |
 |---|---|---|---|---|---|---|---|
-| `asahi` | Amane Kiyomiya | V03 Amane Kiyomiya | SR | storm | Warden | Dawn Without End | `mages.jpg`, number 3 from the left |
+| `asahi` | Amane Kiyomiya | V03 Amane Kiyomiya | SR | grass | Warden | Dawn Without End | `mages.jpg`, number 3 from the left |
 | `yomi` | Miya Veneficia | V04 Miya Veneficia | SSR | void | Finisher | A Night With No Other Side | `mages.jpg`, number 4 from the left |
 | `reika` | Ruri Caelestis | V01 Ruri Caelestis | UR | water | Warden | Coronation of Frost | `mages.jpg`, number 1 from the left |
 | `kagari` | Hiiro Favilla | V02 Hiiro Favilla | SSR | fire | Marksman | Burn the Last Page | `mages.jpg`, number 2 from the left |
-| `akemi` | Tsubaki Catenata | V06 Tsubaki Catenata | UR | fire | Skirmisher | Red Thread, Cut | `assassins.jpg`, number 2 from the left |
+| `akemi` | Tsubaki Catenata | V06 Tsubaki Catenata | UR | void | Skirmisher | Red Thread, Cut | `assassins.jpg`, number 2 from the left |
 | `iori` | Wakaba Espina | V13 Wakaba Espina | SSR | grass | Marksman | The Forest Is Owed | `elves-and-wolf-ladies.jpg`, number 1 from the left |
-| `ginka` | Saeka de Colmillo | V15 Saeka de Colmillo | SSR | storm | Vanguard | Aurora Hunt | `elves-and-wolf-ladies.jpg`, number 3 from the left |
+| `ginka` | Saeka de Colmillo | V15 Saeka de Colmillo | SSR | water | Vanguard | Aurora Hunt | `elves-and-wolf-ladies.jpg`, number 3 from the left |
 | `rin` | Otoha Sagiri | V05 Otoha Sagiri | SR | void | Skirmisher | No Second Cut | `assassins.jpg`, number 1 from the left |
-| `toki` | Kozue Shiokaze | V07 Kozue Shiokaze | SR | water | Marksman | Heron Shot | `assassins.jpg`, number 3 from the left |
-| `sayo` | Urara Shirobara | V08 Urara Shirobara | SSR | void | Duelist | Hour of the Thin Blade | `assassins.jpg`, number 4 from the left |
-| `mikan` | Tamao Zarpa | V09 Tamao Zarpa | SR | storm | Skirmisher | Nine Lives Left | `cat-and-dog-ladies.jpg`, number 1 from the left |
-| `suzuha` | Rin Campana | V10 Rin Campana | SSR | water | Warden | Twelve Strokes | `cat-and-dog-ladies.jpg`, number 2 from the left |
+| `toki` | Kozue Shiokaze | V07 Kozue Shiokaze | SR | storm | Marksman | Heron Shot | `assassins.jpg`, number 3 from the left |
+| `sayo` | Urara Shirobara | V08 Urara Shirobara | SSR | water | Duelist | Hour of the Thin Blade | `assassins.jpg`, number 4 from the left |
+| `mikan` | Tamao Zarpa | V09 Tamao Zarpa | SR | fire | Skirmisher | Nine Lives Left | `cat-and-dog-ladies.jpg`, number 1 from the left |
+| `suzuha` | Rin Campana | V10 Rin Campana | SSR | storm | Warden | Twelve Strokes | `cat-and-dog-ladies.jpg`, number 2 from the left |
 | `kohana` | Koume Lealtad | V11 Koume Lealtad | R | grass | Bulwark | Good Girl, Bad Idea | `cat-and-dog-ladies.jpg`, number 3 from the left |
 | `mugi` | Inaho Dorada | V12 Inaho Dorada | SR | fire | Vanguard | Golden Fetch | `cat-and-dog-ladies.jpg`, number 4 from the left |
-| `tsurara` | Raika de Ventisca | V14 Raika de Ventisca | SR | water | Duelist | Quiet, Please | `elves-and-wolf-ladies.jpg`, number 2 from the left |
-| `kaede` | Momiji Aullido | V16 Momiji Aullido | SR | fire | Skirmisher | Autumn Never Misses | `elves-and-wolf-ladies.jpg`, number 4 from the left |
+| `tsurara` | Raika de Ventisca | V14 Raika de Ventisca | SR | storm | Duelist | Quiet, Please | `elves-and-wolf-ladies.jpg`, number 2 from the left |
+| `kaede` | Momiji Aullido | V16 Momiji Aullido | SR | grass | Skirmisher | Autumn Never Misses | `elves-and-wolf-ladies.jpg`, number 4 from the left |
 
 Commanders: Hiiro leads the Ashen Legion, Ruri the Rimeguard, Wakaba the Thornwild, Tsubaki the Onikage Host and Miya the Voidsworn. These five first.
 
@@ -88,3 +88,10 @@ The code reads one text file, `src/core/story.js`. Its first lines explain the m
 - which choices the player gets, and what they change later
 
 Rafael has answered the story questions (17 December). Saga is writing the chapters. Claude puts the new story in once all ten are marked ready, including the player choosing their own name.
+
+## Battle places, wanted next
+The owner's picture from Gemini (a lantern market at night) sets the look: a painted street or field in perspective, strong light and shadow, warm lamps, nobody in it.
+- 2400 x 1260, JPG, no characters, no text, no interface. Horizon 45 to 48% from the top. The lower half is open floor, because ten fighters stand there. Put detail on the left and right edges.
+- File name is the place id: `market.jpg`, `festival.jpg`, `ashen.jpg`, `storm.jpg`, `academy.jpg`, `dock.jpg`, `harbour.jpg`, `snow.jpg`, `forest.jpg`, `hollow.jpg`, `moonwell.jpg`, `road.jpg`, `tower.jpg`, `forge.jpg`, `city.jpg`.
+- Most wanted: forest, snow, hollow, academy, dock. The four streets have a decent stand-in.
+- Put them in `art/presentation/places/` in the repo. Claude puts them in the game.

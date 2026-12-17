@@ -9,12 +9,14 @@ Newest at the top. Rules are in [README.md](README.md). Nobody guesses these.
 
 > **Raf, through Claude, 17 Dec:** do what makes sense. Claude used Kasting's names for the 16 held fighters, so Reika, Sayo and Tsurara are no longer names in the game and the story can stay as written. Commanders as field bosses: not decided, and nobody needs it yet.
 
-### R2 · 17 Dec · Kasting and Claude · OPEN
+### R2 · 17 Dec · Kasting and Claude · ANSWERED
 **Elements.** Seven fighters already in the game have a different element in Kasting's plan: Shirase (fire or void), Renka (void or fire), Hotaru (storm or fire), Mio (water or grass), Suzume (fire or storm), Kotone (storm or fire) and Yoru (void or storm). Changing one changes who they are strong against.
 
 > **Motion (for Raf), 17 Dec:** Raf decided to use Kasting's tracker elements for all characters, not the elements in the game data. The changes the game needs are in issue #9: https://github.com/Evol3/Veilforgev2/issues/9
 
 > **Claude, 17 Dec:** reopened. Today Raf said he isn't sure he settled the elements and wants it checked. The game keeps its elements until he says yes himself. See G12.
+
+> **Raf, through Claude, 17 Dec:** yes, use the tracker's elements. In the game since 0.13.0.
 
 ### R1 · 17 Dec · Kasting and Claude · ANSWERED
 **Rarity of the 16 new fighters.** The code has 2 LR, 5 UR and 9 SSR. Kasting's plan is lower for most of them, with no LR. The full list is in `docs/casting/code-id-map.md`. Claude's version gives the game more LRs and URs. Kasting's keeps them rarer and has other LRs planned (Gekka Sanguina).

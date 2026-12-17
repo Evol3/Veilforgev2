@@ -2,7 +2,7 @@
 ART.p={};
 const needP=k=>once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k])});
 // hz: where the horizon is in each picture
-const HORIZ={city:.6,academy:.62,harbour:.55,dock:.55,snow:.58,market:.6,moonwell:.57,tower:.72,road:.6,festival:.62,forest:.6,storm:.6,ashen:.6,hollow:.6,forge:.66};
+const HORIZ={city:.6,academy:.62,harbour:.55,dock:.55,snow:.58,market:.47,moonwell:.57,tower:.72,road:.6,festival:.47,forest:.6,storm:.47,ashen:.47,hollow:.6,forge:.66};
 // one place for each chapter, for menus. Scenes carry their own
 const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ARMP={ash:'ashen',rime:'snow',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
 const chPlace=n=>CHP[n]||'city';

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.12.0 |
+| Version | 0.13.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,15 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.13.0, 17 December 2026, Claude: battle screen after the owner's reference, street scenes, elements, trials cost 25
+- **Asked for:** battles that look like the picture Gemini made for the owner, better scenes, Grok's elements, stamina only when a battle is chosen, trials at 25 stamina with rewards to match.
+- **Battle screen:** no panel or boxes. Round glowing moves on the right with the ultimate as the last one, the acting fighter bottom left, the other four as small portraits with an energy ring. A glowing one is their ultimate, at any time. Both sides carry bars on the field again. Blue ground rings are yours, red are theirs. All of it is the block "battle: nothing boxed in" in `skin.css`. Small phones use the class `nf`.
+- **Scenes:** `tools/places/street.js` paints streets in perspective. Market, festival, storm and ashen use it. The other eleven keep their painting with more contrast. The battle camera now shows the whole picture (zoom 1.06, was 1.42), and files are 1440 wide.
+- **Elements:** the owner said yes to Kasting's tracker for everyone. 7 live and 9 held fighters changed, with status effects and ultimate styles to match. Trials fill a short element with soldiers of that element.
+- **Stamina:** `UI.pay()` takes it once, when a battle is chosen, before any story scene. Nothing is shown or taken during a fight. Losing or leaving gives it back. Trials cost `TRIAL_ST` 25 and pay five times the dust, about four times the ore, twice the gems and a weapon each time. Practice after three paid wins is free.
+- **Checked:** 107 rule tests, rarity test, full click-through, stamina followed through a trial, a raid and a story part, pictures at 844x390, 740x360 and 667x375.
+- **Not checked:** a real phone.
 
 ### 0.12.0, 17 December 2026, Claude: new battle rules, a new battle screen, rarities stress-tested
 - **Asked for:** battle mechanics and battle screen reworked, Grok's rarities, rarity revamped and stress-tested.
