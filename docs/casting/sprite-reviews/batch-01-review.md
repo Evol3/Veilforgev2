@@ -205,3 +205,14 @@ Not part of this review's scope. Gamer's audit notes Gin's idle frames don't sho
 3. **Renka / Shirase**: magenta ombre on Renka's lower hair; broad white front panel on Shirase (§3.2).
 4. **Sumire**: cool blue-grey hair and robes (§3.3).
 5. Optional polish: Ruri constellation idle and starfall, Rin round sound rings, Wakaba splitting arrow and leaves, Raika brighter cyan tips.
+
+## Re-review — Gamer batch 7 (d0be86c, 4eb7a72, a35a551), 2026-12-17
+
+- **Kotone Kin — approved.** Jet black twin tails, gold accents and crimson sash read clearly; the Hinata clash is resolved.
+- **Renka Kuro — approved.** Magenta ombre lands; no longer reads as a red-haired twin of Tsubaki or Shirase.
+- **Shirase Kuren — approved.** The white front panel and crimson cord split her from the red-robe group.
+- **Sumire Hai — approved.** Blue-grey with charcoal and steel reads cool. Watch her next to Shizuku Rei in team comps, but the silhouettes differ (scythe versus blade).
+- **Tsubaki Catenata — accepted for now.** The gold chain loop is readable in idle and walk, and attack-3 has a good crimson arc. Polish is deferred to a low-priority pass, not blocking:
+  1. Attack-2: draw one continuous chain from the hand to the sickle instead of floating fragments.
+  2. Thicken the chain links to 2px with a dark outline at chibi size.
+  3. Boost petal opacity, or drop the petals entirely.
