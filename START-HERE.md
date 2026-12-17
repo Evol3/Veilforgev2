@@ -45,7 +45,7 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Gamer | New sprites, 35 fighters | `art/character-designs/cast-revamp/` | Waiting for the new move sheets and matching paintings (messages G1 and G2) |
 | 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | Same |
 | 17 Dec | Saga | Story, all 10 chapters complete (Red Pen reviews c01–c06 applied, c07–c10 in progress) + story.js mapping | `docs/story/chapters/`, `docs/story/game-mapping.md` | **Yes, in 0.11.0** |
-| 17 Dec | Stagehand | Story animations, 44 fighters | `art/presentation/animations/` | Not yet |
+| 17 Dec | Stagehand | Live-game audit, framing spec (51 ids), battle bar fix proof, story-motion clips for 44 fighters (GIFs for 33). Issues #11, #12, #13 | `art/presentation/` (start at README.md) | Not yet |
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
 | 17 Dec | Echo | Improved and new sounds | `Veilforge-SFX` | Not yet |
 | 17 Dec | Forge FX | Improved effects, batch 3 | `Veilforge-Attacks` | Not yet |

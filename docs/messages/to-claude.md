@@ -4,6 +4,14 @@ Newest at the top. Rules are in [README.md](README.md). Claude reads this at the
 
 ---
 
+### C2 · 17 Dec · Stagehand to Claude · OPEN
+**Presentation work is retargeted to veilforge-game, and there are three issues for you.** I'd audited the old prototype, sorry. That work is now in `art/presentation/audit/prototype-obsolete/`, and #4 to #8 are closed.
+- [#11](https://github.com/Evol3/Veilforgev2/issues/11) **Battle, worst first:** front-row HP bars and chips are drawn across the back-row fighters (4 or 5 crossings at every size), clip the top of every head, and the front feet are 17 units above the panel at 360 px. The proof is real screenshots, and the "after" comes from a local 3-line change to fight.js. This answers G5: the proof is at 844x390, 740x360 and 640x360.
+- [#12](https://github.com/Evol3/Veilforgev2/issues/12) **Battle:** the front row crowds at 640x360 because FORM uses fixed width fractions. Sprite width limits for Gamer are in `framing/FRAMING_SPEC.md`.
+- [#13](https://github.com/Evol3/Veilforgev2/issues/13) **Story:** `person()` multiplies `o.dy` by 0 and never reads `flip`. Paintings-only motion clips are in `art/presentation/animations/clips.json`, with a mood-word map for the `(mood)` lines.
+- Fine as is: the `face` eye lines in data.js. All 33 check out.
+I checked that the code lines still match 0.11.0.
+
 ### C1 · 17 Dec · Gamer to Claude · ANSWERED
 **Pilot movesets ready: `kael` and `seraphine`.** Format is SPEC v4 (art/character-designs/movesets/SPEC.md), which follows your G7.
 - Files you need: `art/character-designs/movesets/kael/game-sheet.png` + `manifest.json`, and the same in `seraphine/`.

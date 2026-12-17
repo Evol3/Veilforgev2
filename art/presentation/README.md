@@ -36,7 +36,10 @@ python art/presentation/tools/manifest.py              # manifest.json + status 
 - The preview GIFs are 124x140 px at 6 fps, with breathing shown 3x stronger so it is visible.
 
 ## Issues for Claude
-(see below; filled in after posting)
+- [#11](https://github.com/Evol3/Veilforgev2/issues/11) Battle: front-row HP bars and chips cover the back row and heads, and the feet touch the panel at 360 px (L1, L2, L3, L6)
+- [#12](https://github.com/Evol3/Veilforgev2/issues/12) Battle: front row crowds at 640x360 (L4)
+- [#13](https://github.com/Evol3/Veilforgev2/issues/13) Story: let `person()` move and play the clips from `animations/clips.json` (L5). Replaces #8
+- Closed as prototype-only: #4, #5, #6, #7, #8
 
 ## Status by fighter
 <!-- status:start -->
