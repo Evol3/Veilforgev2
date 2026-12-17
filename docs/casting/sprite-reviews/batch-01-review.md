@@ -1,6 +1,6 @@
 # Sprite review: batch 01 and clash fixes G1–G6
 
-From Kasting, 17 Dec 2026. Reviewed against `sprite-briefs/batch-01.md`, `concept-briefs/gamer-suggestions.md`, Gamer's `art/character-designs/cast-revamp/AUDIT.md`, the revamp art, the Atelier concepts in `art/character-designs/concepts/` (01a: Amane, Miya, Otoha, Kozue, Urara; 01b: Koume, Momiji, Yaeko, Hisame, Gekka) and Saga's scripts in `docs/story/` (c01–c07).
+From Kasting, 17 Dec 2026. Reviewed against `sprite-briefs/batch-01.md`, `concept-briefs/gamer-suggestions.md`, Gamer's `art/character-designs/cast-revamp/AUDIT.md`, the revamp art, the Atelier concepts in `art/character-designs/concepts/` (01a: Amane, Miya, Otoha, Kozue, Urara; 01b: Koume, Momiji, Yaeko, Hisame, Gekka) and Saga's scripts in `docs/story/` (c01–c07, plus the uncommitted c08 draft).
 
 Deliveries reviewed:
 - **Sprite batch 01**, commit `6214f91`: `art/character-designs/variety-sprites/<slug>/` (design.png, pixel.png, sheet.png, frames, GIFs).
