@@ -38,7 +38,7 @@ export function doPull(s,bannerId,n,now=0,entropy=()=>Math.floor(Math.random()*4
   const rng=makeRng(s.seed!=null?s.rng:entropy()),r=pull(s.pity[b.pity],b,n,rng),h=hints(r.cards,rng,b),next={...s,gems:s.gems-cost,units:{...s.units},pity:{...s.pity,[b.pity]:r.st},pulls:s.pulls+n};if(s.seed!=null)next.rng=rng.state();
   const cards=r.cards.map((c,i)=>{const own=next.units[c.id];let shards=0;if(own){shards=DUPE[c.rarity];next.shards+=shards;next.units[c.id]={...own,n:own.n+1}}else next.units[c.id]={lv:1,xp:0,star:0,n:1};return{...c,isNew:!own,shards,no:s.pulls+i+1}});
   next.log=[...cards.map(c=>({id:c.id,b:bannerId,n:c.no,at:c.at,t:now,flip:c.flip})).reverse(),...s.log].slice(0,LOG_MAX);
-  for(const c of cards)if(c.isNew&&next.squad.length<5)next.squad=[...next.squad,c.id];let sv=next;const extra=[];for(const id of bonusCards(n,rng)){const a=addCard(sv,id);sv=a.save;extra.push({id,lv:a.lv,isNew:a.isNew,ore:a.ore})}if(s.seed!=null)sv={...sv,rng:rng.state()};return{save:sv,cards,hints:h,extra}}
+  for(const c of cards)if(c.isNew&&next.squad.length<5)next.squad=[...next.squad,c.id];let sv=next;const extra=[];for(const id of bonusCards(n,rng,sv.units)){const a=addCard(sv,id);sv=a.save;extra.push({id,lv:a.lv,isNew:a.isNew,ore:a.ore})}if(s.seed!=null)sv={...sv,rng:rng.state()};return{save:sv,cards,hints:h,extra}}
 export const starCost=(id,star)=>DUPE[byId[id].rarity]*(star+1)*2;
 export const trainCost=lv=>10+lv*6;
 export function train(s,id){const u=s.units[id];if(!u||u.lv>=LV_MAX)return null;const c=trainCost(u.lv);if(s.dust<c)return null;return{...s,dust:s.dust-c,units:{...s.units,[id]:{...u,lv:u.lv+1}}}}

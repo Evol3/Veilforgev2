@@ -91,7 +91,7 @@ Rafael has answered the story questions (17 December). Saga is writing the chapt
 
 ## Battle places, wanted next
 The owner's picture from Gemini (a lantern market at night) sets the look: a painted street or field in perspective, strong light and shadow, warm lamps, nobody in it.
-- 2400 x 1260, JPG, no characters, no text, no interface. Horizon 45 to 48% from the top. The lower half is open floor, because ten fighters stand there. Put detail on the left and right edges.
+- 2400 x 1260, JPG, no characters, no text, no interface. Horizon 36 to 40% from the top. The lower half is open floor, because ten fighters stand there. Put detail on the left and right edges.
 - File name is the place id: `market.jpg`, `festival.jpg`, `ashen.jpg`, `storm.jpg`, `academy.jpg`, `dock.jpg`, `harbour.jpg`, `snow.jpg`, `forest.jpg`, `hollow.jpg`, `moonwell.jpg`, `road.jpg`, `tower.jpg`, `forge.jpg`, `city.jpg`.
 - Most wanted: forest, snow, hollow, academy, dock. The four streets have a decent stand-in.
 - Put them in `art/presentation/places/` in the repo. Claude puts them in the game.

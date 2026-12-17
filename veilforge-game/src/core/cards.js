@@ -39,7 +39,16 @@ const CARDL=[
 ['battle-rhythm','pas','SR','Battle Rhythm','hit-spark',{p:{on:'perfect',en:7}}],
 ['hunters-patience','pas','SSR','Hunter’s Patience','double-x-slash',{p:{on:'fresh',up:.2}}],
 ['spite','pas','SSR','Spite','guard-break',{p:{on:'counter',m:.6}}],
-['phoenix-feather','pas','UR','Phoenix Feather','fire-burst',{p:{on:'last',hp:.25}}]];
+['phoenix-feather','pas','UR','Phoenix Feather','fire-burst',{p:{on:'last',hp:.25}}],
+// signature cards: only their own fighter can hold one. They change how the ultimate looks (SIGSET in sigcards.js) and give it a rule of its own (twist, see act() in battle.js)
+['blood-moon','ult','LR','Blood Moon','moonfall',{own:'nyxara',mod:{m:.2},twist:{again:.35}}],
+['throne-of-cinders','ult','UR','Throne of Cinders','dragonwake',{own:'kael',mod:{m:.28},twist:{detonate:1.2}}],
+['the-kept-page','ult','UR','The Kept Page','unwritten-end',{own:'seraphine',mod:{m:.25,heal:.08},twist:{revive:.4}}],
+['my-own-name','ult','UR','My Own Name','star-chain',{own:'vorr',mod:{m:.36,fx:[['mark',2,1]],sq:[['guard',2]]},twist:{bite:6}}],
+['thousand-petals','ult','UR','Thousand Petals','crimson-requiem',{own:'shirase',mod:{m:.3},twist:{cull:.2}}],
+['last-parade','ult','UR','The Last Parade','ruby-lotus-severance',{own:'renka',mod:{m:.3,hits:2},twist:{encore:50}}],
+['the-gate-closes','ult','UR','The Gate Closes','mute-hook',{own:'sable',mod:{m:.18,fx:[['mute',2,1]]},twist:{sparks:3}}]];
+export const TWIST={again:v=>`then the moon falls again for ${Math.round(v*100)}%, and 30% harder on Marked enemies`,detonate:v=>`every Burn explodes for ${Math.round(v*100)}% of attack`,revive:v=>`fallen allies stand up with ${Math.round(v*100)}% health`,bite:v=>`takes ${v} more off every break bar`,cull:v=>`finishes anyone left under ${Math.round(v*100)}% health. Bosses lose half of that`,encore:v=>`every enemy it fells gives ${v} energy back`,sparks:v=>`the squad gains ${v} sparks`};
 export const CARDS=CARDL.map(([id,k,r,n,x,o])=>({id,k,r,n,x,...o})),cardById=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 // the first four, so that every player can try each slot
 export const STARTER=['quick-draw','kindling','lingering-flame','steady-breath'];
@@ -47,7 +56,7 @@ const upc=(v,q)=>v==null?v:v*q,capc=c=>Math.min(1,Math.round(c*100)/100),finec=v
 const fxs=(a=[],b=[],q=1)=>{const o=a.map(f=>[...f]);for(const[s,t,c]of b){const h=o.find(f=>f[0]===s),n=capc(c*q);if(h){h[1]=Math.max(h[1],t);h[2]=capc(1-(1-(h[2]??1))*(1-n))}else o.push([s,t,n])}return o};
 const sts=(a=[],b=[])=>{const o=a.map(f=>[...f]);for(const[s,t]of b){const h=o.find(f=>f[0]===s);if(h)h[1]+=t;else o.push([s,t])}return o};
 // a move with a card on it
-export function boost(o,c,lv=1){const q=1+STEP*(lv-1),d=o.m||!c.help?c.mod:c.help,n={...o};if(d.m&&n.m)n.m=finec(n.m*(1+(d.m>0?d.m*q:d.m*(2-q))));if(d.hits&&n.m)n.hits=(n.hits||1)+d.hits;if(d.fx&&n.m)n.fx=fxs(n.fx,d.fx,q);for(const k of['drain','pierce','heal','shield','sqShield'])if(d[k])n[k]=finec((n[k]||0)+upc(d[k],q));if(n.pierce)n.pierce=Math.min(.9,n.pierce);for(const k of['self','sq'])if(d[k])n[k]=sts(n[k],d[k]);return n}
+export function boost(o,c,lv=1){const q=1+STEP*(lv-1),d=o.m||!c.help?c.mod:c.help,n={...o};if(d.m&&n.m)n.m=finec(n.m*(1+(d.m>0?d.m*q:d.m*(2-q))));if(d.hits&&n.m)n.hits=(n.hits||1)+d.hits;if(c.twist){const[k,v]=Object.entries(c.twist)[0];n.twist={[k]:k==='encore'?Math.round(v*q):k==='sparks'||k==='bite'?v:finec(v*q)}}if(d.fx&&n.m)n.fx=fxs(n.fx,d.fx,q);for(const k of['drain','pierce','heal','shield','sqShield'])if(d[k])n[k]=finec((n[k]||0)+upc(d[k],q));if(n.pierce)n.pierce=Math.min(.9,n.pierce);for(const k of['self','sq'])if(d[k])n[k]=sts(n[k],d[k]);return n}
 const techMv=(c,lv)=>{const q=1+STEP*(lv-1),o=cmv(c.n,c.mv);return{...o,m:finec(o.m*q),...(o.heal?{heal:finec(o.heal*q)}:{}),...(o.sqShield?{sqShield:finec(o.sqShield*q)}:{}),...(o.drain?{drain:finec(o.drain*q)}:{}),...(o.fx?{fx:o.fx.map(([s,t,k])=>[s,t,capc(k*q)])}:{})}};
 const pasOf=(c,lv)=>{const q=1+STEP*(lv-1),p={n:c.n,...c.p};for(const k of['up','shield','m','hp','en'])if(p[k])p[k]=k==='en'?Math.round(p[k]*q):finec(p[k]*q);return p};
 export const firstHit=k=>Math.max(0,k.s.findIndex(o=>o.m));
@@ -60,15 +69,20 @@ export const openSlot=(s,u,k)=>(s.units[u]?.lv||0)>=SLOT_LV[k];
 export const deckOf=(s,u)=>Object.keys(SLOTS).filter(k=>openSlot(s,u,k)&&s.deck[u]?.[k]&&cardLv(s,s.deck[u][k])).map(k=>({id:s.deck[u][k],lv:cardLv(s,s.deck[u][k])}));
 export const holderOf=(s,id)=>Object.keys(s.deck).find(u=>Object.values(s.deck[u]).includes(id))||null;
 // one card serves one fighter. Putting it on somebody takes it from whoever had it. null takes the slot's card off
-export function setCard(s,u,k,id){if(!s.units[u]||!openSlot(s,u,k)||id&&(!cardLv(s,id)||cardById[id].k!==k))return null;const deck={};for(const x in s.deck){const d={...s.deck[x]};if(id)for(const y in d)if(d[y]===id)delete d[y];if(Object.keys(d).length)deck[x]=d}const d={...deck[u]};if(id)d[k]=id;else delete d[k];if(Object.keys(d).length)deck[u]=d;else delete deck[u];return{...s,deck}}
+export function setCard(s,u,k,id){if(!s.units[u]||!openSlot(s,u,k)||id&&(!cardLv(s,id)||cardById[id].k!==k||cardById[id].own&&cardById[id].own!==u))return null;const deck={};for(const x in s.deck){const d={...s.deck[x]};if(id)for(const y in d)if(d[y]===id)delete d[y];if(Object.keys(d).length)deck[x]=d}const d={...deck[u]};if(id)d[k]=id;else delete d[k];if(Object.keys(d).length)deck[u]=d;else delete deck[u];return{...s,deck}}
 // every copy after the first is a level. Copies of a full card turn into ore
-export const CARD_ORE={R:10,SR:25,SSR:70,UR:160};
+export const CARD_ORE={R:10,SR:25,SSR:70,UR:160,LR:300};
 export function addCard(s,id){const h=s.cards[id],n=(h?.n||0)+1;if(h?.lv>=CMAX)return{save:{...s,ore:s.ore+CARD_ORE[cardById[id].r],cards:{...s.cards,[id]:{lv:CMAX,n}}},lv:CMAX,isNew:false,ore:CARD_ORE[cardById[id].r]};const lv=(h?.lv||0)+1;return{save:{...s,cards:{...s.cards,[id]:{lv,n}}},lv,isNew:!h,ore:0}}
 export const CRATES={R:.55,SR:.32,SSR:.11,UR:.02};
-export function drawCard(rng,rates=CRATES){let x=rng(),r='R';for(const k of['UR','SSR','SR'])if((x-=rates[k])<0){r=k;break}const l=CARDS.filter(c=>c.r===r);return l[Math.floor(rng()*l.length)].id}
+// half of the UR cards are signatures, but only of fighters the player has (units). Nobody draws a card they can't use
+export function drawCard(rng,units={},rates=CRATES){let x=rng(),r='R';for(const k of['UR','SSR','SR'])if((x-=rates[k])<0){r=k;break}const sg=r==='UR'?CARDS.filter(c=>c.own&&units[c.own]):[],l=sg.length&&rng()<.5?sg:CARDS.filter(c=>c.r===r&&!c.own);return l[Math.floor(rng()*l.length)].id}
 // cards come on top of the fighters of a summon and never instead of one: two with ten, and one in five singles
-export const bonusCards=(n,rng)=>n>=10?[drawCard(rng),drawCard(rng)]:rng()<.2?[drawCard(rng)]:[];
-export function cleanCards(s,o){const c={},d={};if(o.cards&&typeof o.cards==='object')for(const id in o.cards)if(cardById[id]){const n=Math.max(1,Math.floor(+o.cards[id]?.n||1)),lv=Math.max(1,Math.min(CMAX,Math.floor(+o.cards[id]?.lv||1)));c[id]={lv,n}}s.cards=o.cards&&typeof o.cards==='object'?c:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}]));const used=new Set();for(const u in o.deck||{})if(s.units[u])for(const k in SLOTS){const id=o.deck[u]?.[k];if(id&&s.cards[id]&&cardById[id].k===k&&!used.has(id)){used.add(id);(d[u]||={})[k]=id}}s.deck=d}
+export const bonusCards=(n,rng,units)=>n>=10?[drawCard(rng,units),drawCard(rng,units)]:rng()<.2?[drawCard(rng,units)]:[];
+// the sure way: a signature can always be made from ore, so luck and money are never the only road to one
+export const SIG_ORE={UR:600,LR:900};
+export const sigOf_=u=>CARDS.find(c=>c.own===u);
+export function craftSig(s,u){const c=sigOf_(u);if(!c||!s.units[u]||cardLv(s,c.id)||s.ore<SIG_ORE[c.r])return null;return addCard({...s,ore:s.ore-SIG_ORE[c.r]},c.id).save}
+export function cleanCards(s,o){const c={},d={};if(o.cards&&typeof o.cards==='object')for(const id in o.cards)if(cardById[id]){const n=Math.max(1,Math.floor(+o.cards[id]?.n||1)),lv=Math.max(1,Math.min(CMAX,Math.floor(+o.cards[id]?.lv||1)));c[id]={lv,n}}s.cards=o.cards&&typeof o.cards==='object'?c:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}]));const used=new Set();for(const u in o.deck||{})if(s.units[u])for(const k in SLOTS){const id=o.deck[u]?.[k];if(id&&s.cards[id]&&cardById[id].k===k&&(!cardById[id].own||cardById[id].own===u)&&!used.has(id)){used.add(id);(d[u]||={})[k]=id}}s.deck=d}
 // in words, from the same numbers
-export function tellCard(id,lv=1,unit=null){const c=cardById[id];if(c.k==='tech')return tell(techMv(c,lv));if(c.k==='pas')return tellP(pasOf(c,lv));const q=1+STEP*(lv-1),d=unit&&c.k==='skill'&&!kitOf(unit).s[firstHit(kitOf(unit))].m?c.help:c.mod,a=[];if(d.hits)a.push(`One more hit, each ${Math.round(-d.m*(2-q)*100)}% lighter`);else if(d.m)a.push(`${Math.round(d.m*q*100)}% more damage`);const r={...d};delete r.m;delete r.hits;if(r.fx)r.fx=r.fx.map(([s,t,k])=>[s,t,capc(k*q)]);for(const k of['drain','pierce','heal','sqShield'])if(r[k])r[k]=finec(r[k]*q);if(Object.keys(r).length){if(r.pierce){a.push(`ignores ${Math.round(r.pierce*100)}% of defence`);delete r.pierce}if(Object.keys(r).length)a.push(tell(r).replace(/^./,x=>a.length?x.toLowerCase():x))}const t=a.join(', ');return t[0].toUpperCase()+t.slice(1)}
-export const cardPower=l=>l.reduce((a,{id,lv})=>a+({R:60,SR:110,SSR:180,UR:280})[cardById[id].r]*(1+.12*(lv-1)),0);
+export function tellCard(id,lv=1,unit=null){const c=cardById[id];if(c.k==='tech')return tell(techMv(c,lv));if(c.k==='pas')return tellP(pasOf(c,lv));const q=1+STEP*(lv-1),d=unit&&c.k==='skill'&&!kitOf(unit).s[firstHit(kitOf(unit))].m?c.help:c.mod,a=[];if(d.hits)a.push(`One more hit, each ${Math.round(-d.m*(2-q)*100)}% lighter`);else if(d.m)a.push(`${Math.round(d.m*q*100)}% more damage`);const r={...d};delete r.m;delete r.hits;if(r.fx)r.fx=r.fx.map(([s,t,k])=>[s,t,capc(k*q)]);for(const k of['drain','pierce','heal','sqShield'])if(r[k])r[k]=finec(r[k]*q);if(Object.keys(r).length){if(r.pierce){a.push(`ignores ${Math.round(r.pierce*100)}% of defence`);delete r.pierce}if(Object.keys(r).length)a.push(tell(r).replace(/^./,x=>a.length&&!r.fx&&!r.sq&&!r.self?x.toLowerCase():x))}if(c.twist){const[k,v]=Object.entries(c.twist)[0];a.push(TWIST[k](k==='encore'?Math.round(v*q):k==='sparks'||k==='bite'?v:v*q))}const t=a.join(', ');return t[0].toUpperCase()+t.slice(1)}
+export const cardPower=l=>l.reduce((a,{id,lv})=>a+({R:60,SR:110,SSR:180,UR:280,LR:360})[cardById[id].r]*(1+.12*(lv-1)),0);

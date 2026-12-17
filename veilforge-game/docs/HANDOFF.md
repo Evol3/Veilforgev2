@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.15.0 |
+| Version | 0.16.0 |
 | Last updated | 17 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -321,6 +321,15 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.16.0, 17 December 2026, Claude: fonts inside the game, one layout for every phone, wide open places, signature cards
+- **Asked for:** smaller interface, fonts that look right, roomier backgrounds with nobody floating, and signature cards for the LR and URs.
+- **Fonts:** Barlow and Barlow Condensed (Open Font License) are embedded by `build.py` from `art/fonts/`. The page used to ask Google for them, which a published page most likely can't do, so players saw a plain fallback.
+- **Layout:** the stage is always `STAGE` (430) pixels high and the whole of it is scaled to the phone, in `fit()`. Sizes in CSS are stage pixels. Don't add `max-height` media queries. Pointer positions are divided by `G.z`.
+- **Places:** `tools/places/open.js` paints ten open places in real perspective with the horizon at 36 to 40% and a clear floor. The four streets moved to the same horizon. Only `city` (the hub) is an old painting. `ARENA` sends fights away from open water and the hub skyline. `PDIM` darkens bright places in a fight.
+- **Signature cards:** seven, one for each LR and UR in the game. `own` and `twist` in `cards.js`, rules in `Battle.twist()`, scenes in `src/view/sigcards.js`. Only the owner can hold one. Half of the UR card draws are signatures, but only of fighters the player has. Any of them can be made for 600 ore (900 for the LR), so nobody depends on luck.
+- **Strength:** measured beside the best general UR card for an ultimate, every signature is about equal or better. When Homura, Vorr or Renka change, run that check again.
+- **Checked:** 117 rule tests, full click-through, every signature scene, pictures at 844x390 and 740x340. **Not checked:** a real phone.
 
 ### 0.15.0, 17 December 2026, Claude: ability cards, a hand of cards in battle, fighters stand on the floor
 - **Asked for:** scenes that fit the characters, nobody floating, and ability cards that come with summons, go on a fighter like equipment and make skills and ultimates stronger with more animation. Possibly sold later.

@@ -77,9 +77,18 @@ export class Battle{
       if(type==='strike'){for(const p of this.pas(a,'echo'))if(t.hp>0)hits.push({...this.hit(a,t,p.m*q),extra:1});for(const p of this.pas(a,'cleave'))for(const f of foes)if(f!==t&&f.hp>0)hits.push({...this.hit(a,f,p.m*q),extra:1})}
       if(a.side&&timing==='perfect')for(const p of this.pas(t,'counter'))if(t.hp>0&&a.hp>0)hits.push({...this.hit(t,a,p.m),back:1});
       if(a.side&&timing==='perfect'&&t.hp>0){this.st.parry++;this.spark(1);if(a.hp>0){hits.push({...this.hit(t,a,PARRY_M*(this.role(t)==='Duelist'?2:1)),back:1,parry:1});this.chip(a,2,t)}}}
-    if(!a.side)for(const k of new Set(hits.filter(h=>!h.back).map(h=>h.k)))this.chip(this.all.find(u=>u.k===k),bite(type)+(timing==='perfect'?1:0)+(this.role(a)==='Vanguard'?1:0),a);
+    const tw=type==='ult'&&o.twist;if(tw)this.twist(a,tw,foes,hits,q);
+    if(!a.side)for(const k of new Set(hits.filter(h=>!h.back).map(h=>h.k)))this.chip(this.all.find(u=>u.k===k),(tw?.bite||0)+bite(type)+(timing==='perfect'?1:0)+(this.role(a)==='Vanguard'?1:0),a);
     const sum=hits.reduce((x,h)=>x+(h.back?0:h.took),0),dr=(o.drain||0)+this.pas(a,'leech').reduce((x,p)=>x+p.up,0);if(dr&&sum&&a.hp>0)this.heal(a,sum*dr/a.max);
     this.give(a,{heal:o.heal,clean:o.clean,shield:o.shield,sqShield:o.sqShield,self:(o.self||[]).map(([s,n])=>[s,n+1]),sq:o.sq});if(!free)this.close(a);this.end();return{a,type,o,hits,ev:this.ev,target:t.k,timing,mate}}
+  // what a signature card adds to an ultimate, after it has landed
+  twist(a,w,foes,hits,q){const left=()=>foes.filter(f=>f.hp>0);
+    if(w.again)for(const f of left())hits.push({...this.hit(a,f,a.kit.u.m*w.again*q*(f.st.mark?1.3:1),a.kit.u.pierce),sig:1});
+    if(w.detonate)for(const f of left())if(f.st.burn){hits.push({...this.hit(a,f,w.detonate*q,.3),sig:1})}
+    if(w.cull)for(const f of left()){const c=f.max*(this.opts.boss?w.cull/2:w.cull);if(f.hp<=c){if(this.opts.boss)hits.push({...this.hit(a,f,w.cull*4*q,.5),sig:1});else{const n=f.hp;f.sh=0;f.used.last=f.used.save=1;f.hp=0;f.st={};this.st.dmg+=n;hits.push({k:f.k,n,crit:true,e:1,down:true,took:n,sig:1})}}}
+    if(w.encore){const n=foes.filter(f=>f.hp<=0).length;if(n)a.en=Math.min(90,a.en+w.encore*n)}
+    if(w.sparks&&!a.side)this.spark(w.sparks);
+    if(w.revive)for(const u of this.all)if(u.side===a.side&&u.hp<=0){u.hp=Math.round(u.max*w.revive);u.st={};u.en=0;this.ev.push({t:'heal',k:u.k,n:u.hp},{t:'passive',k:u.k,n:'Stands up'})}}
   // takes n off an enemy's break bar, double with the winning element
   chip(f,n,by){if(f.hp<=0||f.broken||!f.side)return;f.br=Math.max(0,f.br-Math.round(n*(edge(byId[by.id].el,byId[f.id].el)>1?2:1)));if(!f.br){f.broken=1;by.en=Math.min(100,by.en+15);this.st.breaks++;this.rushed={k:f.k,by:by.k};this.ev.push({t:'break',k:f.k})}}
   // who may follow up on the enemy that just broke: the three hardest hitters, without the one who broke it

@@ -1,7 +1,7 @@
 // Pixel effects. Shared ones live in x.js; the fighters' own are in x-sig.js, and only their owner can use one.
 // V.x puts one on the stage: its anchor sits on x,y, and s is stage units per sheet pixel
 const XF={};
-const loadX=f=>once(f,async()=>{await RAW(f);const d=ART.x;ART.x=null;await Promise.all(Object.entries(d).map(async([k,j])=>{await G.load('x.'+k,j.src,true);if(!j.own)FXI[k]={src:j.src,n:j.n,w:j.w,h:j.h,peak:j.peak};delete j.src;XF[k]=j}))});
+const loadX=f=>once(f,async()=>{await RAW(f);const d=ART.x;ART.x=null;await Promise.all(Object.entries(d).map(async([k,j])=>{await G.load('x.'+k,j.src,true);FXI[k]={src:j.src,n:j.n,w:j.w,h:j.h,peak:j.peak};delete j.src;XF[k]=j}))});
 const needX=ids=>Promise.all([loadX('x'),ids.some(id=>SIGNATURE[id])&&loadX('x-sig')]);
 const SPELL={fire:'fire-burst',water:'ice-shard-burst',grass:'nature-thorn-bloom',storm:'lightning-strike',void:'void-rift'},SWING={heavy:'heavy-crescent-slash',blade:'sword-slash-arc',spear:'sword-slash-arc',dagger:'double-x-slash',chain:'double-x-slash',ranged:'hit-spark',focus:'hit-spark'};
 const spell=id=>SPELL[byId[id].el],swing=id=>SWING[byId[id].npc?{foot:'blade',pike:'spear',wall:'heavy',bolt:'ranged',skulk:'dagger',acol:'focus',serg:'blade',brute:'heavy'}[byId[id].job]||'blade':TYPE_OF[id]];
