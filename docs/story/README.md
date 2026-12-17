@@ -23,7 +23,7 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 | 7 | Where the Thornwild Hungers | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 8 | A Name Given Back | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 9 | The Quiet War | ✅ v1.1 | ✅ 3 scenes | **yes** |
-| 10 | Forty Bells | not started | — | no |
+| 10 | Forty Bells | ✅ v1.1 | ✅ 3 scenes | **yes** |
 
 ## Layout
 - `study/`: craft research with sources (`craft-notes.md`, `isekai-tropes.md`, `gacha-narrative.md`, `storyboarding-notes.md`).
