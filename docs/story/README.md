@@ -15,7 +15,7 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 | Chapter | Title | Script | Storyboards | Ready for Claude |
 |---|---|---|---|---|
 | 1 | The Fortieth Pull | ✅ v1.1 | ✅ 3 scenes | **yes** |
-| 2 | The Moonwell and the Nameless | ⏳ | ⏳ | no |
+| 2 | The Moonwell and the Nameless | ✅ v1.1 | ✅ 3 scenes | **yes** |
 | 3 | Eclipse Festival | ⏳ | ⏳ | no |
 | 4 | The Unsealed | not started | — | no |
 | 5 | Homeward, Frozen | not started | — | no |
