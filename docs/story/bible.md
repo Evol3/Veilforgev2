@@ -248,7 +248,7 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 - **Need:** to forgive herself, and to trust what can't be measured, the heroes and the boy who calls them.
 - **Truth:** *"Mending isn't winning. It's staying."*
 - **Flaw:** cynicism and rigid caution. She mothers by scolding.
-- **Arc:** ch1 the Mender who patches Itsuki's hoodie and scolds him for binding · ch4 Kaien kills the Headmaster in front of her; she becomes acting head and has to step back again, and this time she chooses to step *forward* · ch8 faces Kaien and confesses; her lantern saves his life · ch10 "Mend Lamp" holds the last tear long enough for Kaien's choice.
+- **Arc:** ch1 the Mender who patches Itsuki's hoodie and scolds him for binding · ch4 Kaien kills the Headmaster in front of her; she becomes acting head and has to step back again, and this time she chooses to step *forward* · ch8 faces Kaien and confesses (she closed the lantern on his hand); her lantern, held high, lights the breakout · ch10 "Mend Lamp" holds the last tear long enough for Kaien's choice.
 - **Voice card:** brisk, practical, older-sister register. Questions as orders ("Did you eat?"), medical shorthand. **Never says:** "miracle" without scorn (until ch10). Calls Itsuki "Hoodie".
 - **Skill:** [Mend Lamp]. **Veil Art: [Lantern Till Morning]**
   > *Small light. Small door. Small hand to hold it shut.*
@@ -381,7 +381,7 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 
 ## 8. Recurring motifs and devices
 - **The phone at 3%**: it never dies until it's no longer needed: 3% (ch1–5), 2% (from the end of ch5 through ch8), 1% (ch9). His mother's voicemails, 14 months unanswered (61 at the start of ch1, 62 by its end). Ch10: through the gate's last opening it plays her first voicemail in full; he calls back, gets her voicemail, leaves his own message, and the phone dies at 0%.
-- **The Forty Bells**: a hidden counter in {binder}'s Ledger, revealed in ch8. A bell rings when someone chooses a bond freely in his sight; chains never ring. **Slow reveal (series rule, after Red Pen c01 S10 / c02 S2):** ch1–2 show only an unreadable gold flicker with each bell; ch3's gold oath flares the first readable numeral (5) for everyone; ch4–7 show the numeral without explanation; ch8 names it and adds the "/40". Ledger: 1–15 by ch6, 16–18 ch7–8, 19–21 ch9, 22–39 the re-sworn company and 40 {binder} staying (ch10). Reward offered at 39: a safe Homeward Gate, declined; the Veil answers with Oath Eclipse.
+- **The Forty Bells**: a hidden counter in {binder}'s Ledger, revealed in ch8. A bell rings when someone chooses a bond freely, for him or in his sight; chains never ring. (Bell 17, Kohaku stealing his name back in the vault, is chosen *for* him.) **Slow reveal (series rule, after Red Pen c01 S10 / c02 S2):** ch1–2 show only an unreadable gold flicker with each bell; ch3's gold oath flares the first readable numeral (5) for everyone; ch4–7 show the numeral without explanation; ch8 names it and adds the "/40". Ledger: 1–15 by ch6, 16–18 ch7–8, 19–21 ch9, 22–39 the re-sworn company and 40 {binder} staying (ch10). Reward offered at 39: a safe Homeward Gate, declined; the Veil answers with Oath Eclipse.
 - **Self-sworn oaths (ch10)**: after Unbind All the company swear as themselves, not through the Veil ("Through the Veil: NO · Unravel: — · Release: either side"). The Loom can't eat them.
 - **Grey chain vs. gold oath** on Veil Windows: the visual thesis.
 - **Name Integrity %**: the cost made visible.

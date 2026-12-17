@@ -7,7 +7,7 @@
 ## Beats
 | Beat | Emotional turn | Key line | Visual moment | Gameplay hook |
 |---|---|---|---|---|
-| A | surrender | "That's the point." | {binder} kneeling in ash, Ledger open over his palm | Ledger 21 bonds |
+| A | surrender | "That's the point." | {binder} kneeling in ash, Ledger open over his palm | Ledger: every bond he holds |
 | B | release | "UNBIND ALL." | every chain snapping; the white cord from his chest parting | BONDS: 0, timers vanish |
 | C | first yes | "Fine print's mine this time, *Captain*." | Kairi's sideways handshake | OATH card: Through the Veil: NO |
 | D | joy, building | "THAT'S TWENTY-TWO!" → 39 | Tetsu's hammer on the Bell Engine; the counter climbing | FORTY BELLS 22→39 |
@@ -20,7 +20,7 @@
 | # | Shot / angle | On screen | BG | Dialogue | SFX · VFX · music | Timing | Transition |
 |---|---|---|---|---|---|---|---|
 | 1 | WS, high angle | {binder} kneeling alone in a ring of kneeling, ash-crowned friends | the Loom's heart | — | silence; one high held note | 3s | cut |
-| 2 | insert, Ledger | twenty-one bonds, every timer bleeding red | — | — | tick | 2s | cut |
+| 2 | insert, Ledger | every bond he holds, every timer bleeding red, Kairi's grey chain at the top | — | — | tick | 2s | cut |
 | 3 | MS, the Sovereign, tea in hand | — | — | "What are you doing, kouhai?" | — | 2s | cut |
 | 4 | MCU, {binder} | — | — | "So I'm taking the chains off. All of them. Mine too." | — | 3s | cut |
 | 5 | CU, the Sovereign, very still | — | — | "They could simply go." / "That's the point." | — | 3s | cut |

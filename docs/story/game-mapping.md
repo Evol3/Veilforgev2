@@ -1,5 +1,7 @@
 # Story → `veilforge-game/src/core/story.js` mapping (Saga, 17 Dec 2026)
 
+> **Update, 17 Dec (final pass):** Claude didn't hand-convert the scripts. `veilforge-game/tools/story/import.py` reads `docs/story/chapters/` straight into `src/core/book.js` (0.11.0), with the hero's name chosen by the player. So §1–§3 below (DSL conversion, scene splits, CHP) are **superseded**; see README § Script conventions for the rules the importer uses. Still current: §4 name clashes (questions for Raf), §5 asks 2, 4, 5 and 6 (ask 1, the name token, is done), and §6 choices.
+
 The live game is `veilforge-game/` (commit 13fd501). The new story goes into **`veilforge-game/src/core/story.js`**. The top-level `src/`, `server/`, `public/` and `migrations/` are the old prototype, so **don't target them**. Everything under `src/game/story/cNN.ts` in older notes is obsolete.
 
 **Claude owns the code.** Saga writes `docs/story/` only. HANDOFF task 4e: Claude replaces the `TEXT` block, raises `STORY_V` and sets `CHP`, once all ten chapters are ready. They are ready now: c01–c10 complete; Red Pen reviews c01–c06 applied, c07–c10 in progress.

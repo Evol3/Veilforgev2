@@ -22,7 +22,7 @@ Existing game art stays where it is: `art/cards`, `art/full`, `art/ults`, and `p
 - **Target: `veilforge-game/src/core/story.js`** (the `TEXT` block, `STORY_V`, `VOICES`, `CHP` in `src/view/places.js`), per START-HERE.md and `veilforge-game/docs/HANDOFF.md` task 4e. The top-level `src/` (incl. the old `src/game/story/c01–c10.ts`), `server/`, `public/` and `migrations/` are the old prototype: don't target them.
 - The new story lives in `docs/story/` (bible, outline, `chapters/cNN.md`, `storyboards/`). **Claude owns the code** and converts the scripts using `docs/story/game-mapping.md`: ~6 `=` scenes per chapter (ch10 up to 12), VOICES codes plus new NPC labels, lines under 110 characters, a {binder} name token, and a `STORY_V` bump.
 - Keep unit IDs and existing VOICES codes. The old stage IDs (1-1…4-1) and Saga's "proposed stages 5-1…10-3" are obsolete; story fights are scenes.
-- **Status (17 Dec 2026): all ten chapters complete.** Red Pen reviews c01–c06 applied; c07–c10 in progress (`docs/story/arc-review.md` logs every change). Ship all ten together.
+- **Status (17 Dec 2026): all ten chapters complete.** All ten Red Pen reviews applied (`docs/story/arc-review.md` §9–§11). The story is in the game via `veilforge-game/tools/story/import.py` (0.11.0); rerun it after story changes. Open asks: `docs/messages/to-claude.md` C3.
 - Keep **Kaien**, **Jin Kurogane** and **Tomoshibi** as the current plain strings (rename flags pending Raf, bible §12). Unit `vorr` is called **Raigo** in the story from ch9; the data name stays `Vorr` unless Raf approves.
 - Story critic **Red Pen** writes `docs/story/reviews/cNN-review.md`; Saga applies them to `docs/story/` (never to `src/`).
 

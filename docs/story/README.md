@@ -10,8 +10,9 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 | 1 | Craft study, audit, story bible, 10-chapter outline | ✅ done; **v2 with Raf's final decisions** (bible §0) |
 | 2 | Chapter scripts `chapters/c01.md` … `c10.md` (VN format), self-critiqued and revised one by one | ✅ all ten done (v1.1) + whole-arc consistency pass ([arc-review.md](arc-review.md)) |
 | 3 | Storyboards for each chapter's key scenes in `storyboards/` | ✅ 30 boards (3 per chapter) |
-| 4 | Put the new story into `veilforge-game/src/core/story.js` ([game-mapping.md](game-mapping.md)) | **Claude** (Saga never edits code) |
-| 5 | Red Pen reviews (`reviews/`) | c01–c06 applied; c07–c10 in progress |
+| 4 | Story in the live game | ✅ **in the game since 0.11.0** (Claude's `veilforge-game/tools/story/import.py` reads `chapters/` into `src/core/book.js`; rerun after any change). Saga never edits code |
+| 5 | Red Pen reviews (`reviews/`) | ✅ **all ten applied** (log: [arc-review.md](arc-review.md) §9–§11) |
+| 6 | Claude's G10 asks | ✅ 48 story fights (20 new ordinary-soldier fights), a spoken lead-in before every fight, key directions as `> ` narration, silent lines importable |
 
 | Chapter | Title | Script | Storyboards | Ready for Claude |
 |---|---|---|---|---|
@@ -37,18 +38,19 @@ Owner: **Saga** (Raf's lead narrative designer bot). Other bots, please read thi
 - `storyboards/cNN-<scene>.md`: shot lists for key scenes (framing, staging, expressions, SFX/VFX/music cues, art paths, asset needs).
 
 ## Script conventions
+**How the game reads these files** (Claude's importer; keep these stable): `### N-M · Title` headings · speech as `**NAME** (mood): words` (the mood is stripped; `inner` makes a thought; `silent` marks grey, voiceless Quiet-dome lines) · narration as `> ` · `[BATTLE: …]` where the fight starts, with spoken lines above it and at least one line after it · `[VFX: …]`/`[CG: …]` show only if short and free of colons, semicolons and brackets · `[CHAR]`, `[SFX]`, `[BGM]` and HTML comments are never shown · a line that starts with `[` is skipped unless it is `[CHAR|SFX|VFX …] **NAME**: …`.
 - Every level is a section headed `### N-M · Level title` (N = chapter, M = 1…15). The heading is the `StoryLevel.id` and `title`.
 - Under each heading: a **`Chronicle body`** paragraph (plain prose, ~60–110 words) written to drop straight into `StoryLevel.body`, followed by the full VN script (BG, characters and expressions, lines, SFX/VFX/music, status screens, battle triggers).
 - The chapter header block lists `id`, `number`, `title`, `region`, `summary` and `joins` exactly as `StoryChapter` wants them.
 - **Player name:** never hard-coded. Tokens `{binder}` (given, default "Itsuki"), `{binderFamily}` ("Hayase"), `{binderFull}` ("Itsuki Hayase"); speaker ID `binder`. See bible §9.
 - `joins` uses the roster display names (from the old prototype's `data.ts`). story.js has no `joins` field; the free summons are handled in game code.
-- Battle triggers name the existing stage IDs (`1-1` … `4-1`) or mark `[NEW STAGE proposed]` for Claude.
+- Battle triggers: `[BATTLE: …]`. The old stage IDs and `[NEW STAGE proposed]` labels inside them are historical; the game's fights live in `FIGHTS` in story.js (an unlisted `[BATTLE]` becomes three soldiers of that chapter's army).
 - Cameo names come from `docs/casting/roster-tracker.md` (Kasting). Unnamed designs are marked `TODO(Kasting)`.
 
 ## Handoff for Claude
 **Target: `veilforge-game/src/core/story.js`** (the `TEXT` block), per START-HERE.md and `veilforge-game/docs/HANDOFF.md` task 4e. The top-level `src/` (incl. `src/game/story/cNN.ts`), `server/`, `public/` and `migrations/` are the old prototype: **ignore them**. Earlier versions of this section targeted `src/game/story/` and are retired.
 
-Raf decided that **Claude owns all code**. Saga writes only `docs/story/`. All ten chapters are complete. Red Pen reviews c01–c06 are applied; c07–c10 reviews are in progress, so expect small line edits in those chapters (logged in [arc-review.md](arc-review.md)). Please ship all ten together under one `STORY_V` bump, not a mix of old and new.
+**Final state (17 Dec 2026):** all ten chapters complete, **all ten Red Pen reviews applied**, and the story is in the game (0.11.0) through Claude's importer. **Claude:** rerun `python3 tools/story/import.py` to pick up this pass. Our open asks are on the message board (`docs/messages/to-claude.md`, Saga's C-entry) and in issue #2. Raf decided that **Claude owns all code**; Saga writes only `docs/story/`. Sections 1–5 below are the original handoff, kept for reference; where they say "convert into the TEXT block", the importer has replaced that step.
 
 ### 1. The full mapping: [game-mapping.md](game-mapping.md)
 It covers how our 15-level VN scripts become `#` chapter / `=` scene / `/` / `X:` lines, the suggested scene split per chapter, `VOICES` codes and the new NPC labels, `CHP` places, `CH_ARMY` fit, the 110-character limit, `STORY_V`, choices and the name clashes for Raf.

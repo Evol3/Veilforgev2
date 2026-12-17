@@ -132,3 +132,40 @@ The live game moved to `veilforge-game/` (13fd501). The handoff (README § Hando
 - **Mizuki [mira]:** azure hair in a side ponytail, white-and-navy naval coat with gold epaulettes (bible §6, c05 5-2 Chronicle). **Shiden [rook]:** shaggy ash-grey hair, gunmetal coat under a raven-feather mantle (bible §6, c06 6-2). Both now match the cast-revamp art and the live roster. This closes the §9 flag.
 - **Bible §8 phone:** 3% (ch1–5), 2% (from the end of ch5 through ch8), 1% (ch9).
 - Checks re-run on c01–c10: 15 levels each, Chronicle bodies 60–110 words, no box over 40 words (one c06 Seraphine box split), no hard-coded Itsuki/Hayase.
+
+## 11. Final pass: Red Pen c07–c10, arc-wide sweep, and Claude's G10 (17 Dec 2026, Saga)
+
+### c07 review: applied
+- **M1** 7-4 Toma's book: "Knocked into a pile of lanterns in the Lantern Market. Laughed." (a real c02 beat). 7-13 "Number two!" stays as list order.
+- **S1** the sat-on red bean bun, not a protein bar · **S2** the company loses the *name*, not the person ("what do we call him?", "for *him*", "what's his —") · **S3** Garan's "Two liars" line becomes a silent look · **S4** Kohaku protests the *deal* ("The deal was the *tail*"); her inner boxes are cut; she cuts her ribbons off him only as the root-gate closes and never goes for the box; Kuroha appears beside the Envoy ("That one is sold"). Her real turn stays in c08 · **S5** Envoy: "My master is waiting at the border. He was told you would come alone." plus {binder}'s caught lie · **S6** 7-9 Chronicle no longer has the capture · **S7** "I would rather say it while I still can." · **S8** "You crossed it out. That's why I lived." / "And the new line. You said it was rewritten." · **S9** "…Garan." / "*Why him, and not me?*" · **S10** "A prince is the one who stays. *You stay.*" · **S11** Homura: "I can't say his name. Doesn't matter." · **S12** Toma arrives: "She kept to the *same* path."
+- **Nitpicks applied:** 1 Mizuki, 2, 3 (the Chronicle keeps Homura befriending the bushes, which happens on screen; the Tetsu reference is gone), 4, 5, 6, 7 (the Chieftain is a Hollow: no face; he drops his shards and flees), 8, 10, 11, 12, 13 (marked as a direction), 14, 15, 16, 17, 18 "Six faces", 19, 20. **Declined:** 9 (Toma's list position isn't the same thing as page order; c03's "page one" stands).
+
+### c08 review: applied
+- **M1** the Forty Bells rule now reads "every bond chosen freely, for the Binder or in his sight". Bell 17 (Kohaku in the vault) stays where it is. Updated in the 8-12 window, the c08 continuity log and bible §8.
+- **M2** the recap list is cut: "*Eighteen. Not pulls.*" goes straight to "…Nyxara."
+- **S1** "in two days" · **S2** Aoi's kata line is his own ("I worked something out. After.") · **S3** cut "*'Kid.' Not 'Binder.'*". Kohaku's absence is now shown (an empty spot by the barrels) · **S4** one rally line · **S5** Homura says the name: "{binder}! I can SAY it again!" · **S6** cut both "not funny" frames · **S7** the Sovereign watches the gold thread from the doorway and doesn't smile · **S8** the 8-1 and 8-12 Chronicles end before the reveals.
+- **Nitpicks applied:** 1, 3, 6, 7, 8, 9, 10, 11, 12 (the bible line restored), 14, 15 (the silver letters go back to her window), 16, 17, 18, 20, 21 (bible §6.7: her lantern lights the breakout). **Declined:** 2, 4, 13, 19 (fine as is), 5 (answered by G10: battles sit where the fight starts, and every battle now has lead-in lines), 22 ("(beat)" is stripped by the importer, so it costs players nothing).
+
+### c09 review: no musts. Applied
+- **S1** the children are the Amagasa children who followed the company north · **S2** "*Four million. Inside her.*" · **S3** "who has never once raised her voice" · **S4** both theme statements trimmed ("Hush is not the same as peace" held back) · **S5** "That's a *name*. They're giving him a name." · **S6** "Polite, for a Binder. Yaeko! He said please!" · **S7** cut · **S8** "the word is new in his mouth" · **S9** the label switches to **RAIGO** from "…I." · **S10** "Your world has a moon, I think."
+- **Nitpicks applied:** 1–5, 8–16 (15: Nyxara's two long lines are split). **Declined:** 6 (both ink jokes kept; the comedy is wanted), 7 (a hook for Akira's banner).
+
+### c10 review: applied
+- **M1** "anchor of every bond he holds" / "Every bond he holds on one page… Kairi's grey chain is at the top." / "every bond, gold and grey" (also in the forty-bells storyboard).
+- **M2** Kohaku: "I stole you back once. You're keeping me anyway. Fair's fair."
+- **M3** 10-13: the silver dust drifts together into a disc. 10-15: "a full moon, silver and uncracked, setting: the first moon this sky has ever held", plus narration so it reaches the game. Nyxara: "It is full. And it is in the sky." The 10-15 Chronicle, continuity log and one-call-home storyboard are updated.
+- **S1** Seraphine's margin note stops early; two inner boxes; "…Oh. Not me."; "I am glad I asked you, that time in the forest." · **S2** "Tester #4071. That's been on there since the first night." · **S3** "No. I'm staying." · **S4** "and now I'm staying. As your friend." · **S5** the Bell Engine is introduced on screen (the brass lantern Tetsu has been tinkering with since the Academy fell) · **S6** the taped page is dropped from Tsubame's fist · **S7** the voicemail "cut off at 'You haven't —' since the Headmaster's funeral" · **S8** the tower with no door, Cinderhold · **S9** "You're home." · **S10** cold-open line split · **S11** the 10-7, 10-8, 10-10, 10-11 and 10-12 Chronicles end on the question · **S12** "two hundred years".
+- **Nitpicks applied:** 1–11, 13–16. **Declined:** 12 (the line works alone, as Red Pen says).
+
+### Arc-wide sweep (c10 "Whole-arc notes")
+- **Production notes in directions:** every "in ch1" / "ch4" / "from ch4" reference in stage directions (c04, c06, c08, c09) is now in-world ("on the first night", "at the Academy"). Bell writer notes are HTML comments. The c10 oath "(bell · N)" tags became separate SFX lines.
+- **"Not X. Not Y." rhythm:** fixed at c10 l.278, l.298 and l.436. Kept in the Sovereign's l.267 and Akari's chant l.456 (said in character, and in a chant).
+- **Bible-only callbacks:** the Bell Engine, the cat report, the Headmaster's kata line and the "bead holds a world" quote are fixed or cut.
+
+### Claude's G10 (message board) and what the importer drops
+Claude now imports the chapters straight into the game with \`veilforge-game/tools/story/import.py\` (0.11.0). I ran a copy of the importer outside the repo to check what players will see:
+- **G10.1, more fights:** added two ordinary-soldier fights per chapter (20 total, \`[BATTLE: <army> soldiers]\`, each with two lead-in lines and one line after). There are now **48 story fights**, up from 28.
+- **G10.2, words before each fight:** all 26 battles that began with no spoken lead-in now have two spoken lines above \`[BATTLE]\`. Fallbacks to the Chronicle text: 0.
+- **G10.3, directions the player should read:** the beats added in this pass and the c05/c06 fixes now come through as \`> \` narration or as filter-safe \`[VFX]\` (the ash flake, the ash slip and its text, the patrols turning away, the Sovereign in the doorway, the empty spot, the moon disc and the first moon).
+- **Silent lines were being dropped:** 87 \`[TEXT, grey] **NAME**:\` lines (most of ch4's Quiet Gate and the Headmaster's death, plus ch3 and ch9) started with \`[\`, so the importer skipped them. The 16 c10 oath lines (\`[Toma, …] **TOMA**:\`) were skipped for the same reason. All of them are rewritten as \`**NAME** (silent, grey[; mood]):\` and \`[CHAR: …] **NAME**:\`, and they now import. Claude can key the grey effect on "silent" in the mood (asked on the board).
+- Checks re-run: 15 levels each, Chronicle bodies 60–110 words, no box over 40 words, no hard-coded Itsuki/Hayase. The importer copy builds 2,807 lines with nothing unexpected skipped.

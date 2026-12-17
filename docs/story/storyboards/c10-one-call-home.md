@@ -31,14 +31,14 @@
 | 11 | CU | — | — | "I'll call again. I promise. Save me some curry." | — | 3s | cut |
 | 12 | insert | 0%; the screen goes dark | — | — | phone-off tone | 2s | hold |
 | 13 | UI | VEIL WINDOW · Class: — · Home: HERE · Status: STAYING · 100% | — | — | — | 3s | cut |
-| 14 | MS, Seraphine behind him | — | — | "…{binder}. Welcome home." | — | 3s | fade to dawn |
-| 15 | EWS | Academy steps at dawn; moon setting west, sun rising east | Ash Academy steps | — | "Veilforge" main theme | 4s | cut |
+| 14 | MS, Seraphine behind him | — | — | "…{binder}. You're home." | — | 3s | fade to dawn |
+| 15 | EWS | Academy steps at dawn; a full, uncracked moon setting west (the first this sky has held: the silver dust gathered in 10-13), sun rising east | Ash Academy steps | — | "Veilforge" main theme | 4s | cut |
 | 16 | MS, Toma on the top step | — | — | "Toma Arata. Cartographer. Present." | — | 3s | cut |
 | 17 | montage, 1s each | names answered: Kohaku, Kairi, Kaze's squawk, Raigo "I.", Homura "PRESENT!" … | — | — | — | 8s | cut |
 | 18 | WS | everyone, at once | — | "Garan." / "Present." | — | 3s | cut |
 | 19 | CU, Akari | — | — | "Kaien." / "Present." | — | 3s | cut |
 | 20 | MS, in the square | Kanata with a stack of Name Shards; Daisuke hands him a bun | — | — | — | 3s | cut |
-| 21 | two-shot, {binder} and Nyxara | — | — | "It is full." / her moon, described | — | 8s | cut |
+| 21 | two-shot, {binder} and Nyxara | — | — | "It is full. And it is in the sky." / her moon, described | — | 8s | cut |
 | 22 | insert, hands | she takes his hand, not tentatively | — | "I will keep saying it. Are you listening properly?" / "Every time." | — | 4s | cut |
 | 23 | **FINAL IMAGE**, EWS, from behind | {binder} and Nyxara hand in hand at the centre; moon left, sun right; Garan's statue at the foot; Toma with his book raised | — | — | music swells | 6s | hold |
 | 24 | MS, laughing, looking up | — | — | "Just put 'stayed.'" / "{binder}. Stayed." | — | 3s | cut |
