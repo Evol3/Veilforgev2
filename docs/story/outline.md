@@ -1,6 +1,6 @@
 # VEILFORGE: 10-Chapter Outline
 
-> Status: **draft v1, revised after self-critique (see the end)**. By Saga, 16 Dec 2026. Maps to the existing chapter IDs `"1"`…`"10"`. Each chapter keeps **15 levels** (`N-1`…`N-15`) so the `StoryChapter` shape and the Chronicle reader stay valid. Level numbers below (L1–L15) are story levels. "Stage X-Y" means a **battle stage** in `data.ts` STAGES.
+> Status: **v2, decisions final (17 Dec 2026)**, revised after self-critique (see the end). By Saga. Scripts land in `chapters/cNN.md` (status in README.md). Maps to the existing chapter IDs `"1"`…`"10"`. Each chapter keeps **15 levels** (`N-1`…`N-15`) so the `StoryChapter` shape and the Chronicle reader stay valid. Level numbers below (L1–L15) are story levels. "Stage X-Y" means a **battle stage** in `data.ts` STAGES.
 
 ## Saga shape
 | Act | Chapters | Beat (Save the Cat / kishōtenketsu) |
@@ -16,7 +16,7 @@
 
 ---
 
-## Chapter 1: "The Fortieth Pull" · id `"1"` · region: *Ash Academy, Vesper*
+## Chapter 1: "The Fortieth Pull" · id `"1"` · region: *Ash Academy, Tomoshibi*
 - **Purpose:** the hook. Establish Itsuki's lie, the Veil, binding, Veil Windows, the Academy cast and the Ashen Legion. Plant the cost of forced binding.
 - **Enemy faction:** Ashen Legion (footsoldier, pikeman, crossbowman, skulker; the sergeant is the elite).
 - **Battle stages:** Stage 1-1 *Gate Drill* (pell, aoi) · Stage 1-2 *Tetsu's Alley* (puck, aoi) · Stage 1-3 *Captain on the Dock* (brine boss, pell).
@@ -66,14 +66,14 @@
 - **Comedy beats:** the nameless chase; Vorr letting village kids climb him; Kohaku's receipts.
 - **Storyboard candidates:** L5 *the stolen name* (chibi) · ★ L12–L13 *asking Vorr / Star Chain* · ★ L15 *Nyxara rises*.
 
-## Chapter 3: "Eclipse Festival" · id `"3"` · region: *Vesper, the Eclipse Festival*
+## Chapter 3: "Eclipse Festival" · id `"3"` · region: *Tomoshibi, the Eclipse Festival*
 - **Purpose:** the first **gold oath**. Nyxara as rival. Seraphine's book. Introduce the Voidsworn and Kuroha. Banner sync for Homura (Dragonheat Step) and Nyxara (Moonhunt). The festival set piece.
 - **Enemy factions:** Voidsworn (footsoldier, skulker, acolyte) and the Ashen Legion.
 - **Battle stages:** Stage 3-1 *Ink Cathedral* (seraphine, ivyne) · Stage 3-2 *Dragonheat* (kael boss, jin) · Stage 3-3 *Moonhunt* (nyxara boss).
 - **Featuring:** Itsuki, Nyxara, Seraphine, Seiran, Homura, Jin, Kuroha, the full company.
 - **Key beats:**
   - L1 Nyxara doesn't kill him: "You are much less than I expected. I will wait." She shadows the company in silence (running gag).
-  - L2 Vesper's nobles plan the **Dragonheat Step**, a grand binding at the eclipse to forge a weapon against the Ashen Crown, with Itsuki as their Binder on stage. Akari is furious. Itsuki says no and is told it isn't a question.
+  - L2 Tomoshibi's Lantern Council plan the **Dragonheat Step**, a grand binding at the eclipse to forge a weapon against the Ashen Crown, with Itsuki as their Binder on stage. Akari is furious. Itsuki says no and is told it isn't a question.
   - L3 Ink blooms on his palm: *"Margin note: you die at the festival. — S."*
   - L4 The Ink Cathedral. Seraphine is "editing the battle before it starts". Seiran, the Cathedral's plague-warden, argues cure vs. edit with her.
   - L5 **[Stage 3-1]** Seraphine traps him "for his own good", and Seiran defends the Cathedral. He breaks out with [Seam Sight] on her ink. Unseen, she crosses out a line on page 402.
@@ -369,12 +369,18 @@ I checked the v0 bible and outline against `study/craft-notes.md`, `isekai-trope
 - No refusal of payoff, no voice homogeneity, no non-playable "joins", no absent co-lead, and every faction and every unit is used.
 - Kept from the placeholder: names as power, stitching vs. stepping back (Kaien), polite villains, and one hard moral choice per chapter.
 
-### Decisions needed from Raf before chapter writing
-1. **Protagonist:** a new isekai'd lead, Itsuki Hayase (default name, renamable?), replacing Soren Hale.
-2. **Deaths:** Headmaster (NPC, ch4), Garan (playable, ch7), Kaien (playable, ch10). OK, or use the fallbacks?
-3. **Kohaku's betrayal arc** (with redemption in ch8–10). OK?
-4. **Romance:** keep Itsuki and Nyxara as subtext, or make it open?
-5. **Retire the old world and cast** (Vesper/Caldera war, Juniper, Cassian, Lette, Odessa, Maris, Orla, Rhea, Isolde). That needs Claude to update `casting/` and `foes.ts`.
-6. **The 16 named women and the variety designs** in `art/character-designs`: leave them out for now, or give a few cameo roles (for example Ash Academy students or the Sovereign's lieutenants) as future-banner hooks?
-7. **Who edits `src/game/story/*`:** Claude, per the ownership note, or may Saga edit directly once the chapters are done?
-8. Canon fix: Nyxara's hair is **silver-white** per the card art, not "black with silver tips".
+### Raf's decisions (final, 17 Dec 2026)
+1. **Protagonist:** Itsuki Hayase replaces Soren Hale; **renamable** via the tokens `{binder}` / `{binderFamily}` / `{binderFull}` (bible §9).
+2. **Deaths kept:** Headmaster (ch4), Garan (ch7, permanent), Kaien (ch10, permanent). No fallbacks.
+3. **Kohaku's betrayal and redemption kept.**
+4. **Romance is open:** Itsuki × Nyxara, beats per chapter below and in bible §10.
+5. **Old world and cast retired** (Soren, Vesper/Caldera, the Sundering, Juniper, Cassian, Lette, Odessa, Maris, Orla, Rhea, Isolde). The free city is renamed **Tomoshibi**. Claude cleans up `casting/`, `foes.ts`, the Chronicle header and the home row (see README.md and the GitHub issue).
+6. **Cameos** for the art-folder designs, names from Kasting's roster tracker (bible §11); unnamed designs get `TODO(Kasting)`.
+7. **Claude** replaces the `src/game/story` files from the finished scripts; Saga never edits `src/`.
+8. **Nyxara's hair is silver-white.**
+
+### Romance track by chapter (open)
+ch1 the look in the lake · ch2 sword at his throat, his "you're really pretty for a death threat" · ch3 skewers in silence, binding bounces, back-to-back under the eclipse · ch4 her first laugh; she keeps watch beside him unasked · ch5 "I do not want you to go." · ch6 rooftop, his mother and her full moon, almost-kiss · ch7 too late; she screams · ch8 offered gold oath, confession, first kiss, first "{binder}" · ch9 fights Kuroha for a future · ch10 stays; hand in hand under a full moon.
+
+### Cameos by chapter (bible §11)
+ch1 Tsumugi Haguruma, Hinata Ori, Shizuku Rei · ch2 Otoha Sagiri, Sachi Usami, Amane Kiyomiya, Raika de Ventisca · ch3 Urara Shirobara, Neiro Utashiro, Hiiro Favilla · ch4–10 proposed in bible §11.

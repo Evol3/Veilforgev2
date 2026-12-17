@@ -1,6 +1,16 @@
 # VEILFORGE: Story Bible
 
-> Status: **draft v1 (Phase 1)**, by Saga, 16 Dec 2026. It replaces the placeholder "Vesper/Caldera" war story. The chapter scripts are not written yet (see outline.md). Unit IDs from `src/game/data.ts` are unchanged. Display names are used throughout.
+> Status: **v2, decisions final (17 Dec 2026)**, by Saga. It replaces the retired placeholder war story (Soren Hale, the Vesper/Caldera war). Raf's decisions are in §0 and are canon. Chapter scripts are being written in `chapters/` (see README.md for status). Unit IDs from `src/game/data.ts` are unchanged; display names are used throughout.
+
+## 0. Raf's decisions (final, 17 Dec 2026)
+1. **Itsuki Hayase replaces Soren Hale** as the protagonist, and **players can rename him**. Every script uses the swappable tokens in §9 (`{binder}`, `{binderFamily}`, `{binderFull}`), with speaker ID `binder`.
+2. **All three deaths stay:** Headmaster Amakura (ch4), **Garan** (ch7, permanent) and **Kaien** (ch10, permanent).
+3. **Kohaku's betrayal (ch7) and redemption (ch8–10) stay.**
+4. **The Itsuki × Nyxara romance is open**, built across all ten chapters (track in §10).
+5. **The old world and cast are retired**: Soren, the Vesper/Caldera war and the Sundering, Juniper, Cassian, Lette, Odessa, Maris, Orla, Rhea, Isolde and the clerk/echo foes. Because "Vesper" belonged to the old war, **the native free city is renamed Tomoshibi** (灯火, "lamplight"), the capital of the **Heartland** (Kasting's zone name for native characters).
+6. **Cameos** go to the extra art-folder designs, using the names Kasting assigns in `docs/casting/roster-tracker.md`. A design without a name gets a marked `TODO(Kasting)`, never an invented final name (§11). Naming rule: Japanese by default; beasts and other-zone characters may use a Japanese-plus-exotic mix ("Haruma Infernum" style); never real franchise names or terms.
+7. **Nyxara's hair is silver-white.**
+8. **Claude owns all `src/` code.** Saga writes docs only; the handoff is GitHub issue + notes in CLAUDE.md, AGENTS.md and `docs/story/README.md`.
 
 ## 1. Logline and hook
 **A burned-out night-shift gacha tester hits his 40th pull at 3:12 AM and is pulled through the screen, into a patchwork world where summoning heroes is real, the last man who could do it became a tyrant, and every soldier marching for that tyrant is a person whose name was burned away.**
@@ -35,8 +45,8 @@
 ### 4.1 Veilforge, the Seamlands
 Veilforge is a world **stitched from pieces of dead worlds**. Above it hangs the **Veil**, a sky-wide aurora curtain. When another world ends, the Veil sometimes catches a fragment of it (a city, a forest, a frozen kingdom) and sews it into Veilforge's land. These patches are the **Seamlands**. The seams between them are where **tears** open.
 
-- **Vesper**: the native free city on the Veil's southern edge, all canals, lanterns and festival bunting. Home of **Ash Academy**.
-- **The Moonwell**: a still lake north of Vesper whose water reflects a moon that is not in the sky: Nyxara's dead moon. Beside it stands the **Unnamed Gate**, the ruined gate of **Raikō**, a storm-city fragment that fell in eleven years ago.
+- **Tomoshibi** (灯火): the native free city of the **Heartland** on the Veil's southern edge, all canals, lanterns and festival bunting. Home of **Ash Academy**.
+- **The Moonwell**: a still lake north of Tomoshibi whose water reflects a moon that is not in the sky: Nyxara's dead moon. Beside it stands the **Unnamed Gate**, the ruined gate of **Raikō**, a storm-city fragment that fell in eleven years ago.
 - **The Drowned Reach**: a grey sea full of ships that sank in other worlds and surfaced here, still crewed by the stubborn.
 - **Shirofuyu and the Rime Throne**: a frozen northern kingdom fragment (Fuyuka's home). Under its throne sits the **Homeward Gate**.
 - **Cinderhold**: capital of the **Ashen Crown**, a black-stone city around the **Ash Forge**, ruled by the Ashen Sovereign.
@@ -78,7 +88,7 @@ Anyone with a Veil-sense can open a Veil Window, but only a Binder sees others' 
 
 ### 4.5 Timeline
 - **~300 years ago:** Kanata Shiraishi, 17, is summoned from Japan (in his time, 1999). He becomes the First Binder and binds 999 heroes. In the **First Unmaking** they die holding back the Loom. Kanata survives and learns the Loom eats.
-- **~280 years ago:** Kanata's surviving native companions found **Ash Academy** in Vesper to train Menders and to guard the **Ledger of the First** (his journal) in a sealed vault. Kanata founds the Ashen Crown in Cinderhold.
+- **~280 years ago:** Kanata's surviving native companions found **Ash Academy** in Tomoshibi to train Menders and to guard the **Ledger of the First** (his journal) in a sealed vault. Kanata founds the Ashen Crown in Cinderhold.
 - **~200 years ago:** the Sovereign binds Kuroha, his last summons. He stops binding and begins hollowing instead.
 - **11 years ago:** Raikō falls into the Seamlands beside the Moonwell. Vorr gives his name to its storm. The Sovereign takes the gate, and the Onikage Host is forged.
 - **3 years ago:** the **Seawall Tear**. Headmaster Amakura orders the Academy to "step back" and seal a tear with Kaien's squad still inside. Akari closes the lantern. Kaien crawls out alone and defects.
@@ -156,7 +166,7 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 - **Need:** to lead as service. His throne is the people behind him.
 - **Truth:** *"No throne beneath me — only the ones behind me."*
 - **Flaw:** pride, temper and showboating. He shouts to drown out guilt.
-- **Arc:** ch3 summoned at the festival's grand rite by Vesper nobles who want a weapon, goes berserk (Dragonheat boss); Itsuki refuses to bind him by force and talks him down, and Homura **chooses** him, the first gold oath · ch4 rival-bickering with Nyxara and Aoi, the big brother of the company · ch6 learns the Sovereign brokered his father's pact and wants to burn Cinderhold; Itsuki stops him because the Hollows are people · ch7 holds the line while Garan falls · ch8 leads the company when Itsuki is taken ("a prince is the one who stays") · ch10 Ember Throne full aria with the new line, a fire-crown of the company's names.
+- **Arc:** ch3 summoned at the festival's grand rite by the Lantern Council (Tomoshibi's noble houses) who want a weapon, goes berserk (Dragonheat boss); Itsuki refuses to bind him by force and talks him down, and Homura **chooses** him, the first gold oath · ch4 rival-bickering with Nyxara and Aoi, the big brother of the company · ch6 learns the Sovereign brokered his father's pact and wants to burn Cinderhold; Itsuki stops him because the Hollows are people · ch7 holds the line while Garan falls · ch8 leads the company when Itsuki is taken ("a prince is the one who stays") · ch10 Ember Throne full aria with the new line, a fire-crown of the company's names.
 - **Voice card:** loud, ALL-CAPS energy, royal "I", grand declarations and fire metaphors. A secret softie who brings food. **Never says:** "I can't". Calls Itsuki "my Binder" (which Itsuki hates), Nyxara "Moon-woman" and Aoi "little flame".
 - **Skill:** [Ember Throne]. **Veil Art: [Dragonheat Ascension]**
   > *Crown of my father — I burned you myself!*
@@ -210,7 +220,7 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
   - (ch9) "…I. I am called Raigo. They decided. I accept."
 
 ### 6.6 Kohaku, Nine-Ribbon Thief [lunette] · Nova · Bloom · Skirmisher
-- **Look:** blonde fox-girl with fox ears and tail, pink and white outfit, ribbon blades, cherry blossoms. *(Restored to her roster lore and art. No longer the old story's stern archivist.)*
+- **Look:** blonde fox-girl with fox ears and tail, pink and white outfit, ribbon blades, cherry blossoms. *(Restored to her roster lore and art. No longer the old story's stern archivist. Kasting/Gamer are revamping her look (orange fox, red and white kimono, per docs/casting); scripts describe her by fox ears, tail and ribbon blades so either look works.)*
 - **Ghost:** she was the Sleeve God Ōhiru's pet for three hundred years, and stole her ninth tail (her freedom) from the god's sleeve. Every pact she has made since has ended with someone owning her, so she steals the ending first.
 - **Lie:** *"Everyone sells you eventually. Sell first."*
 - **Want:** never be owned again, and buy her tail free of Ōhiru's claim for good.
@@ -338,15 +348,15 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 
 **Seiran, The Last Dose [ivyne] · Blaze · Void · Warden.** Green hair, glass lance of serum. *Ghost:* she saved a city with a serum no one consented to, and the city hated her. *Lie:* "Survival justifies everything." *Want:* cure the **Hollowing** in Cinderhold. *Need:* consent, to ask first. *Arc:* ch3 met at the Ink Cathedral as Seraphine's opposite (cure vs. edit) · ch6 joins in Cinderhold; her serum can restore names but she learns to ask · ch9 restores the first Onikage soldier who *asks*. *Voice:* clinical, dosage-precise and dry. "Dose: exact. Consent: — ah. Noted." *Aria [Green Measure]:* "Dose: exact. Consent: given. Mercy, measured in glass — **Green Measure.**"
 
-**Tetsu, Workshop Saint [puck] · Blaze · Flame · Vanguard.** Orange hair, goggles, a hammer that is also a wrench (mostly a hammer). *Want:* keep Vesper's dead workshop district breathing out of spite. *Need:* to build for people, not against loss. *Arc:* ch1 Tetsu's Alley, fixing a tear with a hammer and losing · ch4 joins; builds the "Bell Engine" lantern-amp · ch10 the Bell Engine lets the fortieth bell be heard across the battlefield. *Voice:* loud, cheerful, technical nonsense. "Is it broken? Excellent. Now it's MINE." *Aria [Steam Hammer]:* "Pressure up! Valves screaming! Blessed be the spare part — **STEAM HAMMER!**"
+**Tetsu, Workshop Saint [puck] · Blaze · Flame · Vanguard.** Orange hair, goggles, a hammer that is also a wrench (mostly a hammer). *Want:* keep Tomoshibi's dead workshop district breathing out of spite. *Need:* to build for people, not against loss. *Arc:* ch1 Tetsu's Alley, fixing a tear with a hammer and losing · ch4 joins; builds the "Bell Engine" lantern-amp · ch10 the Bell Engine lets the fortieth bell be heard across the battlefield. *Voice:* loud, cheerful, technical nonsense. "Is it broken? Excellent. Now it's MINE." *Aria [Steam Hammer]:* "Pressure up! Valves screaming! Blessed be the spare part — **STEAM HAMMER!**"
 
-**Jin Kurogane, Rain Sword [jin] · Nova · Flame · Duelist.** Black hair, red coat, two swords. *Ghost:* retainer of Raikō's lord. The gate fell eleven years ago, and the rain has not stopped since. He has not sheathed his blades. *Lie:* "Vorr's bargain failed us. Nothing given to the storm comes back." *Want:* free his lord's retainers (the Onikage Host). *Need:* to stop blaming Vorr and grieve. *Arc:* ch3 Vesper nobles' hired blade at the Dragonheat stage, beside Homura · leaves the nobles in ch3 and swears to return when the rain calls him · ch9 rejoins at Stormgate and frees the Onikage with Vorr · ch10 the rain stops and he sheathes for the first time. *Voice:* terse, formal samurai cadence, rain imagery. "The rain has not stopped. So neither have I." *Aria [Rain Cut]:* "Rain on my lord's gate — eleven years unsheathed. Two draws. One answer. **Rain Cut.**"
+**Jin Kurogane, Rain Sword [jin] · Nova · Flame · Duelist.** Black hair, red coat, two swords. *Ghost:* retainer of Raikō's lord. The gate fell eleven years ago, and the rain has not stopped since. He has not sheathed his blades. *Lie:* "Vorr's bargain failed us. Nothing given to the storm comes back." *Want:* free his lord's retainers (the Onikage Host). *Need:* to stop blaming Vorr and grieve. *Arc:* ch3 the Lantern Council (Tomoshibi's noble houses)' hired blade at the Dragonheat stage, beside Homura · leaves the nobles in ch3 and swears to return when the rain calls him · ch9 rejoins at Stormgate and frees the Onikage with Vorr · ch10 the rain stops and he sheathes for the first time. *Voice:* terse, formal samurai cadence, rain imagery. "The rain has not stopped. So neither have I." *Aria [Rain Cut]:* "Rain on my lord's gate — eleven years unsheathed. Two draws. One answer. **Rain Cut.**"
 
 **Mizuki, Duelist of the Black Tide [mira] · Nova · Tide · Duelist.** Black hair, teal jacket, rapier. Fences on the decks of sunk ships. "The sea keeps score, and she is ahead." *Ghost:* Kairi's former first mate, left behind when *Saltwife* fled a kraken in their home world, and pulled into the Drowned Reach. *Want:* to beat Kairi's score. *Need:* forgiveness, given and received. *Arc:* ch5 duels Kairi on a sunk deck in the Drowned Reach, then joins · ch10 holds Kairi's flank. *Voice:* playful, theatrical, keeps score aloud. "That's seventeen to me, Captain." *Aria [Coral Waltz]:* "Three steps for the drowned, one riposte for the living — no apology. **Coral Waltz.**"
 
 **Shiden, The Feathered Barrel [rook] · Nova · Storm · Marksman.** Black hair, grey coat, rifle older than the city. "Only takes shots he can live with. That list is short." *Ghost:* he was a Cinderhold Legion marksman before the Hollowing, and his squad was hollowed. *Want:* shoot the Sovereign. *Need:* the shot he can live with is the one that saves, not the one that kills. *Arc:* ch6 the rooftop saint of the Cinderhold resistance, joins · ch8 covers the rescue · ch10 his "Ash Line" shatters the Sovereign's crown, not his head. *Voice:* weary, minimal and dark-funny. "One shot. One I can live with. Rare, these days." *Aria [Ash Line]:* "The list is short. You're not on it. **Ash Line.**"
 
-**Garan, The Walking Shrine [halden] · Nova · Bloom · Warden.** Stone-skinned monk. The beads at his throat are small worlds he promised to carry until they heal. *Want:* to keep his promise to the beads. *Need:* to let someone else carry them. *Arc:* ch2 the Moonwell's shrine-keeper, joins · ch3–6 the company's calm centre, its tea and its grandfather · ch7 holds the collapsing Thornwild gate and turns fully to stone; he gives his beads to Itsuki ("carry them a while"), **a permanent loss** (subject to Raf's approval) · ch10 one bead holds a world small enough to heal, and Itsuki lets it go into the sky. *Voice:* slow, warm, proverbs and tea. "A mountain is just a stone that decided to stay." *Aria [Planet Bead]:* "Small worlds at my throat — heal a little longer. I will carry you. **Planet Bead.**"
+**Garan, The Walking Shrine [halden] · Nova · Bloom · Warden.** Stone-skinned monk. The beads at his throat are small worlds he promised to carry until they heal. *Want:* to keep his promise to the beads. *Need:* to let someone else carry them. *Arc:* ch2 the Moonwell's shrine-keeper, joins · ch3–6 the company's calm centre, its tea and its grandfather · ch7 holds the collapsing Thornwild gate and turns fully to stone; he gives his beads to Itsuki ("carry them a while"), **a permanent loss** (confirmed by Raf) · ch10 one bead holds a world small enough to heal, and Itsuki lets it go into the sky. *Voice:* slow, warm, proverbs and tea. "A mountain is just a stone that decided to stay." *Aria [Planet Bead]:* "Small worlds at my throat — heal a little longer. I will carry you. **Planet Bead.**"
 
 ### 6.15 NPCs and story-only cast
 - **Headmaster Gensai Amakura**: Ash Academy's head, a descendant of the First's companions, and keeper of the vault. Gruff and ruthless for the greater good. He made the Seawall call. Dies covering Aoi in ch4. *Line:* "A school is a promise to the future. Sometimes the future costs a class."
@@ -356,7 +366,7 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 - **Itsuki's mother, Hayase Michiko**: heard only in voicemails (the phone at 3%). Her 14 months of messages are the emotional spine of the "home" want.
 
 ## 7. Relationship map (key dynamics)
-- **Itsuki ↔ Nyxara**: the one who binds and the one who can't be bound. Their bond grows by choice alone, so it is the thesis of the story (romance kept subtext; see decisions).
+- **Itsuki ↔ Nyxara**: the one who binds and the one who can't be bound. Their bond grows by choice alone, so it is the thesis of the story. **The romance is open** (Raf, 17 Dec): slow-burn from enemies to partners, confessed in ch8, with full beats in §10.
 - **Nyxara ↔ Homura**: moon and fire, deadpan and shouting. Comic rivals who become each other's guard.
 - **Seraphine ↔ Seiran**: edit vs. cure; both learn consent.
 - **Akari ↔ Kaien**: teacher and abandoned student, a wound that closes in ch8–10.
@@ -375,3 +385,47 @@ Format: **ghost → lie → want → need → truth**, flaw, arc by chapter, voi
 - **Toma's roll of names**: the company's book. Every chapter adds names, and the epilogue reads them.
 - **Campfire level**: each chapter has one quiet meal scene.
 - **The hoodie**: Akari keeps patching it. By ch10 it is half Veilforge cloth.
+
+## 9. Player name: swappable tokens (for Claude and every writer)
+The protagonist is renamable. Scripts and Chronicle bodies **never hard-code "Itsuki" or "Hayase"** in lines or narration. They use:
+| Token | Default | Used for |
+|---|---|---|
+| `{binder}` | Itsuki | given name: what friends, his mother and narration call him |
+| `{binderFamily}` | Hayase | family name: Seraphine's "Mr. {binderFamily}", formal address, appraisal records |
+| `{binderFull}` | Itsuki Hayase | status screens (`Name: {binderFull}`), the Ledger, formal introductions |
+- **Speaker ID** in scripts: `binder` (display label "{binder}"). Inner monologue uses the same speaker in *italics*.
+- Nicknames are not tokens and never change: "Hoodie" (Akari), "Binder"/"Binder-kun", "Outsider" (Aoi), "Landlubber" (Kairi), "my Binder" (Homura), "kouhai" (the Sovereign), "little bell" (Kuroha), "Tester #4071".
+- Lines written so that **any name works**: no puns on "Itsuki", no kanji jokes. The ch2 stolen-name gag reads the token back as `———` and is funnier with a custom name.
+- Code note: Claude should add a fill helper (e.g. `fillBinder(text, profile)`) used by the Chronicle reader, defaulting to Itsuki / Hayase when no name is saved.
+
+## 10. Open romance track: {binder} × Nyxara (Raf, 17 Dec)
+Slow burn, enemies to partners. The rule of the story applies to love too: **it only counts if it is chosen**. Nothing is forced, nothing is fan-service at her expense, and her deadpan stays intact even when she is in love.
+| Ch | Beat |
+|---|---|
+| 1 | A reflection in the lake, watching him. He sees her once and can't stop thinking about it ("that wasn't a reflection, that was a *look*"). |
+| 2 | Sword at his throat: "Binder. I came to kill you." He says the stupidest true thing ("…you're really pretty for a death threat") and regrets it instantly. |
+| 3 | She shadows him, eats festival skewers beside him in silence. His binding bounces off her, then she fights beside him by choice; back-to-back in the eclipse. "You are less than I expected. …You are also more." |
+| 4 | The first laugh (at the campfire, at Homura). He makes it his secret quest to hear it again. She sits beside him on watch, unasked. |
+| 5 | Midpoint: she sees him reach for the Homeward Gate and his mother's apartment. She says, plainly, "I do not want you to go," and walks away before he can answer. |
+| 6 | A rooftop in Cinderhold; she asks what his mother is like, and tells him what her moon looked like full. An almost-kiss, interrupted by Shiden's rifle shot. |
+| 7 | She hunts ahead alone; arrives too late as he is taken. The only time she screams. |
+| 8 | The unbindable one offers herself: the first offered gold oath, and her name to anchor his. Confession in her register ("I am sorry. I am afraid. Please"), and his, plainly. **First kiss.** He calls her Nyxara; she calls him {binder} for the first time. |
+| 9 | Partners in battle; she faces Kuroha "for a future, not a grave", and wins because she is not alone. |
+| 10 | She chooses to stay after Unbind All. Final image: two figures under a moon that is full again, her hand in his; the voicemail mentions "someone I want you to meet". |
+
+## 11. Cameos from the art folder (names from Kasting's docs/casting/roster-tracker.md)
+Cameos are short, in-character appearances that hook future banners. **Names are Kasting's** and may still change while designs are revamped; if a tracker entry changes, update the scripts by find-and-replace. Designs with no tracker name are marked `TODO(Kasting): name` in the scripts.
+| Ch | Cameo (tracker ID, name) | Role in the story |
+|---|---|---|
+| 1 | N13 Tsumugi Haguruma | Ash Academy second-year with drones; films the duel; helps Tetsu in the alley |
+| 1 | W02 Hinata Ori, W09 Shizuku Rei | Academy drill-line students (shield wall in the night raid) |
+| 2 | V05 Otoha Sagiri, N05 Sachi Usami | Lantern Market: Otoha runs the knife stall Kohaku robs; Sachi runs the dice table |
+| 2 | V03 Amane Kiyomiya | Moonwell temple healer, Garan's shrine apprentice |
+| 2 | V14 Raika de Ventisca | glimpsed on the Frost Mile, a Rimeguard North spellblade tracking the same scouts (seeds ch5) |
+| 3 | V08 Urara Shirobara | daughter of the Lantern Council house that runs the Dragonheat rite; turns on her father |
+| 3 | N11 Neiro Utashiro | the festival's singer; her song is what Kuroha's Mute Hook drinks first |
+| 3 | V02 Hiiro Favilla | an Ember Throne exile in the festival crowd who recognises Homura ("…my prince?"); seeds a side story |
+| 4–10 | to be cast per chapter | Proposed: Ruri Caelestis & Miya Veneficia (Dead Moon, ch9–10), Yaeko Kitō & Ageha Sumizome (Onikage, ch9), Chikage Hacha, Mayumi Ceiba, Wakaba Espina & the beast-kin (Thornwild, ch7), Hisame de Invierno & Saeka de Colmillo (Rimeguard North, ch5), Hazuki Tamaru (Drowned Reach, ch5), Tachikawa Mineko (Earthborn, another summoned Japanese adult, ch6 or ch8), Akira Desertrix (Voidsworn, ch9) |
+
+## 12. Name flags (open for Raf; not changed in the scripts)
+- Kasting's review (docs/casting/review.md) flags **Kaien** (a famous character name from another franchise) and **Jin Kurogane** (an exact full-name match) and proposes **Wataru Hōsen** and **Jin Amaya**. Scripts use the current `data.ts` names so `joins` stays valid. If Raf approves the renames, it is a find-and-replace across `docs/story` plus Claude's `data.ts` change.
