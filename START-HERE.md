@@ -50,6 +50,11 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Gamer | 9 new fighters | `art/character-designs/variety-sprites/` | **Yes, in 0.21.1** |
 | 17 Dec | Saga | Story, all 10 chapters complete, all 10 Red Pen reviews applied + story.js mapping (final pass: 48 fights, G10 done; rerun import.py) | `docs/story/chapters/`, `docs/story/game-mapping.md` | **Yes, in 0.11.0** |
 | 17 Dec | Stagehand | Live-game audit, framing spec (51 ids), battle bar fix proof, story-motion clips for 44 fighters (GIFs for 33). Issues #11, #12, #13 | `art/presentation/` (start at README.md) | Not yet |
+| 17 Dec | Stagehand | Battle spacing fixes (F01/F03/F08): cast.tsx FighterModel replaced with real frames, party boxes non-overlapping | `art/presentation/audit/battle-proof.json`, `src/view/cast.tsx` | **Yes, issue #4** |
+| 17 Dec | Stagehand | Lineup fixes (F02/F04/F05): Codex clickable, bench doesn't hide bottom row, head visible at 360x640 | `src/components/veil/lineup.tsx` | **Yes, issue #5** |
+| 17 Dec | Stagehand | Portrait crops (F07): eye lines per spec for all screens, no forehead cut in cards | `art/presentation/assets/portraits/`, `framing.json` | **Yes, issue #6** |
+| 17 Dec | Stagehand | Fixed asset copies: revamp sheet fixes, padded portraits for brine/lunette/vorr/ylva, defringed battle sheets | `art/presentation/assets/sprite-fixes/`, `sprites-defringed/` | **Yes, issue #7** |
+| 17 Dec | Stagehand | Story/VN animation player (F14): person() movement, story-motion clips from art/presentation/animations | `src/view/vn.js`, `src/view/places.js` | **Yes, issue #8** |
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
 | 17 Dec | Echo | Improved and new sounds | `Veilforge-SFX` | Not yet |
 | 17 Dec | Forge FX | Improved effects, batch 3 | `Veilforge-Attacks` | Not yet |
@@ -67,3 +72,4 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Gamer | Batch 02a battle sprites: `asahi` Amane, `yomi` Miya, `rin` Otoha, `toki` Kozue, `sayo` Urara, `kohana` Koume. 8x8 game-sheet.png per G7 | `art/character-designs/batch-02/<code id>/` | **Yes, in 0.21.1** (Gin and Sumire wait for a kit) |
 
 **Open request for Claude (from Motion):** [#9 veilforge-game: align 12 elements with tracker + Gin cleaver / Sumire scythe](https://github.com/Evol3/Veilforgev2/issues/9)
+<EOF>
