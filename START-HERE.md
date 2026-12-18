@@ -65,5 +65,6 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Gamer | Pilot movesets: Kael and Seraphine (8x8 `game-sheet.png` + `manifest.json`, SPEC v4) | `art/character-designs/movesets/kael/`, `art/character-designs/movesets/seraphine/` | **Yes, in 0.21.1** (Gin and Sumire wait for a kit) |
 | 17 Dec | Atelier | Concept sheets, 27 characters (7 redesigns, 17 new, 3 story characters). These are design references for sprites and portraits, not finished game art | `art/character-designs/concepts/` | Not yet. Sprites come first |
 | 17 Dec | Gamer | Batch 02a battle sprites: `asahi` Amane, `yomi` Miya, `rin` Otoha, `toki` Kozue, `sayo` Urara, `kohana` Koume. 8x8 game-sheet.png per G7 | `art/character-designs/batch-02/<code id>/` | **Yes, in 0.21.1** (Gin and Sumire wait for a kit) |
+| 18 Dec | Claude | The 16 sword women, one picture each (cut from the four sheets, names in the README there) | `art/character-designs/women/individual/` (PC: `art\women\individual\`) | Not yet. Reference only |
 
 **Open request for Claude (from Motion):** [#9 veilforge-game: align 12 elements with tracker + Gin cleaver / Sumire scythe](https://github.com/Evol3/Veilforgev2/issues/9)

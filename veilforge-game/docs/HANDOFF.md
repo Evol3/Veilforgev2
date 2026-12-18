@@ -322,6 +322,10 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### 18 December 2026, Claude: the women, one picture each
+- The four sheets in `art/women/` (repo: `art/character-designs/women/`) are cut into 16 pictures, one per woman, named after her: `art/women/individual/<name>.png`, 314 x 720 each. The sheets are unchanged. `individual/README.md` lists name, rarity and sheet for each.
+- Nothing in the game changed.
+
 ### 0.21.1, 17 December 2026, Claude: second look at the tester's list
 
 Found by testing with real touch events, a careless robot and every battle layout.
