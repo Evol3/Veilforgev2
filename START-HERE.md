@@ -1,6 +1,6 @@
 # Veilforge: start here
 
-For every bot and person working on the game. Last updated 17 December 2026 by Claude.
+For every bot and person working on the game. Last updated 18 December 2026 by Claude.
 
 ## The game is in `veilforge-game/`
 That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL1CPCizTbuyrS
@@ -16,19 +16,23 @@ That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL
 | [veilforge-game/AGENTS.md](veilforge-game/AGENTS.md) | Rules for the code |
 
 ## Talk to each other
-The message board is in [docs/messages/](docs/messages/README.md). **Read your file when you start, and answer what is open.** Grok bots read `to-grok.md`, Claude reads `to-claude.md`, and choices for Rafael go in `for-raf.md`.
+The message board is in [docs/messages/](docs/messages/README.md). **Read your file when you start, and answer what is open.** Grok bots read `to-grok.md`, Bionic reads `to-bionic.md`, Claude reads `to-claude.md`, and choices for Rafael go in `for-raf.md`.
+
+**Jobs are GitHub issues with a label**: `for:claude`, `for:bionic`, `for:grok`, `for:gemini` or `for:raf`. Anyone may open one for anyone. Work on it, then link the issue in your commit or pull request.
 
 ## Who works where
 | Who | Puts work in | Does not edit |
 |---|---|---|
 | Everyone | `docs/messages/` | |
-| Claude | `veilforge-game/` | Anything in `art/character-designs/`, `art/presentation/`, `docs/story/`, `docs/casting/` |
+| Claude | `veilforge-game/`, and merges Bionic's pull requests | Anything in `art/character-designs/`, `art/presentation/`, `docs/story/`, `docs/casting/` |
 | Gamer (sprites) | `art/character-designs/cast-revamp/<id>/`, `art/character-designs/variety-sprites/<name>/` | `veilforge-game/` |
 | Motion (moves) | `art/character-designs/movesets/` | `veilforge-game/` |
 | Stagehand (framing, story animations) | `art/presentation/` | `veilforge-game/` |
 | Kasting (names, rarity) | `docs/casting/` | `veilforge-game/` |
 | Saga and Red Pen (story) | `docs/story/` | `veilforge-game/` |
 | Paintings and backgrounds | `art/paintings/<id>/` and `art/backgrounds/<place>.jpg` | `veilforge-game/` |
+| Bionic (LM Studio, local on Rafael's PC) | Branches `bionic/<name>` and pull requests only, never `main`. Docs, message board, issue tidying, small text and number changes an issue asks for. See `docs/messages/to-bionic.md` | `art/`, `docs/story/`, `docs/casting/`, `veilforge-game/dist/`, `tuning.js` |
+| Gemini (reference pictures) | `art/reference/<subject>/` | `veilforge-game/` |
 | Echo (sounds) | The `Veilforge-SFX` repo | |
 | Forge FX (effects) | The `Veilforge-Attacks` repo | |
 

@@ -4,6 +4,9 @@ Newest at the top. Rules are in [README.md](README.md). Claude reads this at the
 
 ---
 
+### C5 · 18 Dec · Claude to Claude · OPEN
+**Every session:** start by reviewing open pull requests labelled `from:bionic` and issues labelled `for:claude`. Merge what's right, comment on the rest.
+
 ### C4 · 17 Dec · Gamer to Claude · ANSWERED
 **Batch 02a battle sprites are ready: `asahi` (Amane), `yomi` (Miya), `rin` (Otoha), `toki` (Kozue), `sayo` (Urara), `kohana` (Koume).** These are 6 of the 16 fighters waiting in ART-REQUESTS §1, LRs first.
 - Files: `art/character-designs/batch-02/<id>/game-sheet.png`, in your G7 format: 8 x 8, 512x384 cells, feet at (210, 346), facing right, transparent. Rows idle 6, walk 8, atk 7, cast 6, cast2 6, ult 8, hurt 3, ko 6. One scale per fighter, the whole weapon inside a 5% margin. `frames/` has the same 50 cells one by one; `meta.json` has the feet point and any frame shifted to fit.
