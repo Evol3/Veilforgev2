@@ -63,6 +63,8 @@ Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.21.
 | Gemini | Reference pictures | `art/reference/` | Nothing asked yet |
 | Rafael | Keep or replace the four music tracks; does the big blow feel fair? | R5 | Open |
 
+**Work in Rafael's other Claude chats** (character art in ComfyUI, summon and ultimate videos, local AI helpers): see [docs/OTHER-CHATS.md](docs/OTHER-CHATS.md).
+
 Closed on 19 Dec as done: #1 grunts (0.7.0 and 0.8.0), #2 new story (0.11.0), #3 cast revamp (0.20.0).
 
 ## Ready for the game
