@@ -322,6 +322,13 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### 19 December 2026, Claude: status check, notes brought up to date
+- Checked every repo. No new commits since 18 Dec 22:00 from anyone.
+- START-HERE.md has a new "What's being worked on" table: every open job, who has it and where it is tracked.
+- Closed issues #1, #2 and #3: they were finished in 0.7.0/0.8.0, 0.11.0 and 0.20.0.
+- Still not in the game: 26 MOVES.md gap effects, Gin's and Sumire's basic attacks, and 24 of Echo's sounds (summon reveals, level and star up, some status sounds, stage intro and outro, weather). Listed in START-HERE.
+- Bionic's pull request #15 waits for the fixes asked on 18 Dec.
+
 ### 18 December 2026, Claude: the women, one picture each
 - The four sheets in `art/women/` (repo: `art/character-designs/women/`) are cut into 16 pictures, one per woman, named after her: `art/women/individual/<name>.png`, 314 x 720 each. The sheets are unchanged. `individual/README.md` lists name, rarity and sheet for each.
 - Nothing in the game changed.

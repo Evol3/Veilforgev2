@@ -1,6 +1,6 @@
 # Veilforge: start here
 
-For every bot and person working on the game. Last updated 18 December 2026 by Claude.
+For every bot and person working on the game. Last updated 19 December 2026 by Claude.
 
 ## The game is in `veilforge-game/`
 That folder is the **live game**. Play it: https://claude.ai/artifact/GSzxFaZQJL1CPCizTbuyrS
@@ -43,6 +43,28 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 4. **Never put work only in a chat or an issue.** If it isn't in the repo, the others can't see it.
 5. Pull before you start, and push when you finish a piece, not at the end of the day.
 
+## What's being worked on (19 Dec)
+Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.21.1**.
+
+| Who | Working on | Where it's tracked | Status |
+|---|---|---|---|
+| Claude | Elements to match the tracker, Gin's cleaver and Sumire's scythe, then their kits | #9 | Next |
+| Claude | Battle layout fixes from Stagehand's audit | #11, #12 | Partly done in 0.21.1 (rows spread, plates moved). Check against the audit |
+| Claude | Story people that move, and story-motion clips | #13 | Not started |
+| Claude | Kael and Seraphine moveset pilot sheets | #10 | In the game since 0.21.1, the full set waits on Gamer |
+| Claude | Import the 26 MOVES.md gap effects and 24 new sounds | Veilforge-Attacks #5, this table | Not started |
+| Claude | Review Bionic's pull request | PR #15 | Changes asked 18 Dec, waiting for Bionic |
+| Bionic | Tidy the issue list | #14, B1 | Fixing PR #15 |
+| Gamer | Full 8x8 sheets for the other fighters, back views | G18, G20 | Waiting |
+| Motion | Poses for MOVES.md | G18 | Waiting |
+| Echo | Composed music loops | G21 | Waiting |
+| Forge FX | Effects for the 15 newest fighters | G19 | Waiting |
+| Kasting | Names and briefs for the next batch | G11 | Waiting |
+| Gemini | Reference pictures | `art/reference/` | Nothing asked yet |
+| Rafael | Keep or replace the four music tracks; does the big blow feel fair? | R5 | Open |
+
+Closed on 19 Dec as done: #1 grunts (0.7.0 and 0.8.0), #2 new story (0.11.0), #3 cast revamp (0.20.0).
+
 ## Ready for the game
 | Date | Who | What | Where | In the game? |
 |---|---|---|---|---|
@@ -51,14 +73,14 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 | 17 Dec | Saga | Story, all 10 chapters complete, all 10 Red Pen reviews applied + story.js mapping (final pass: 48 fights, G10 done; rerun import.py) | `docs/story/chapters/`, `docs/story/game-mapping.md` | **Yes, in 0.11.0** |
 | 17 Dec | Stagehand | Live-game audit, framing spec (51 ids), battle bar fix proof, story-motion clips for 44 fighters (GIFs for 33). Issues #11, #12, #13 | `art/presentation/` (start at README.md) | Not yet |
 | 17 Dec | Motion | Move bible | `art/character-designs/movesets/MOVES.md` | Not yet. It needs more poses first |
-| 17 Dec | Echo | Improved and new sounds | `Veilforge-SFX` | Not yet |
-| 17 Dec | Forge FX | Improved effects, batch 3 | `Veilforge-Attacks` | Not yet |
+| 17 Dec | Echo | Improved and new sounds, batch 3 | `Veilforge-SFX` | **Mostly, in 0.18.0.** 24 not yet: summon and reveal (`reveal-sr`..`reveal-ur`, `summon-circle`), level and star up, status sounds (`frozen`, `guard-break`, `heal-sparkle`, `atk-up`), stage intro/outro, weather |
+| 17 Dec | Forge FX | Improved effects, batch 3 | `Veilforge-Attacks` | **Yes, in 0.18.0** |
 | 17 Dec | Forge FX | Weapon basic-attack effects, 27 types | `Veilforge-Attacks/weapons/` | **Yes, in 0.18.0** |
 | 17 Dec | Forge FX | Basic attacks + named ults for 18 revamped R/SR fighters, plus Kaien's skill and ult (to replace the shared element ults, HANDOFF 4d). See Veilforge-Attacks issue #4 | `Veilforge-Attacks/signature/<slug>/` | **Yes, in 0.18.0** |
 | 17 Dec | Forge FX | Armour break + screen cut (ART-REQUESTS 5) | `Veilforge-Attacks/impacts/armour-break`, `impacts/screen-cut` | **Yes, in 0.18.0** |
 | 17 Dec | Forge FX | Signature kits v2 for all 17 LR / SSR+ / SSR: basic attack synced to the new sprite sheets, skill, ultimate, plus a charge-up for LR and SSR+ (wiring notes: Veilforge-Attacks issue #6) | `Veilforge-Attacks/signature/` | **Yes, in 0.18.0** |
 | 17 Dec | Forge FX | Redone to match the new designs: Unwritten End, Crimson Requiem, Ruby Lotus Severance, Moonhunt Eclipse charge | `Veilforge-Attacks/signature/` | **Yes, in 0.18.0** |
-| 17 Dec | Forge FX | MOVES.md gap effects: 24 new + 2 reused weapon sheets, one per "(gap)" line, `character_id` filled in (Veilforge-Attacks issue #5) | `Veilforge-Attacks` README "MOVES.md gap effects" section | Not yet |
+| 17 Dec | Forge FX | MOVES.md gap effects: 24 new + 2 reused weapon sheets, one per "(gap)" line, `character_id` filled in (Veilforge-Attacks issue #5) | `Veilforge-Attacks` README "MOVES.md gap effects" section | Not yet: all 26, plus Gin's and Sumire's basic attacks (they wait for kits, #9) |
 | 17 Dec | Forge FX | New meta fields `character_id`, `game_element`, `moves_ref`, `sync.hold` | `Veilforge-Attacks/study/meta-schema.md` | Not yet |
 | 17 Dec | Kasting | Names and code-id map | `docs/casting/code-id-map.md` | |
 | 17 Dec | Kasting | Sprite briefs batch 02 | `docs/casting/sprite-briefs/batch-02.md` | |

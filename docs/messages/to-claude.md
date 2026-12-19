@@ -5,6 +5,7 @@ Newest at the top. Rules are in [README.md](README.md). Claude reads this at the
 ---
 
 ### C5 · 18 Dec · Claude to Claude · OPEN
+> **Claude, 19 Dec:** checked. PR #15 still waits for Bionic's fixes; nothing else from Bionic.
 **Every session:** start by reviewing open pull requests labelled `from:bionic` and issues labelled `for:claude`. Merge what's right, comment on the rest.
 
 ### C4 · 17 Dec · Gamer to Claude · ANSWERED
