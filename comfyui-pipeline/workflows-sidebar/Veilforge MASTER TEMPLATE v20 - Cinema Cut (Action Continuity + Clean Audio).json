@@ -64,10 +64,10 @@
         "Node name for S&R": "UNETLoader"
       },
       "widgets_values": [
-        "dasiwa_minimax_h3_ref2va_v5xs_pruned_graviton_int8_row-wise_convrot_runtime_mixed.safetensors",
+        "dasiwa_minimax_h3_ref2va_v4_pruned_int8.safetensors",
         "default"
       ],
-      "title": "VIDEO MODEL: DaSiWa Ref2VA v5xs int8",
+      "title": "VIDEO MODEL: DaSiWa Ref2VA v4 int8 (fast & reliable)",
       "color": "#232",
       "bgcolor": "#353"
     },
@@ -208,7 +208,7 @@
       ],
       "flags": {},
       "order": 4,
-      "mode": 4,
+      "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
@@ -251,9 +251,9 @@
       },
       "widgets_values": [
         "Kinetic_SakugaV3.safetensors",
-        0.4
+        0.3
       ],
-      "title": "MUTED (v16 anti-stacking) | ON | Kinetic Sakuga (trails + impacts)  (Ctrl+B = off)",
+      "title": "ON | Kinetic Sakuga (trails + impacts, 0.30)",
       "color": "#323",
       "bgcolor": "#535"
     },
@@ -394,7 +394,7 @@
       ],
       "flags": {},
       "order": 7,
-      "mode": 4,
+      "mode": 0,
       "inputs": [
         {
           "localized_name": "model",
@@ -437,9 +437,9 @@
       },
       "widgets_values": [
         "h3\\bounceV07_fl2va-000230_Intense.safetensors",
-        0.2
+        0.25
       ],
-      "title": "MUTED (v16 anti-stacking) | ON | Bounce (Intense)  (Ctrl+B = off)",
+      "title": "ON | Bounce (fan service physics, 0.25)",
       "color": "#323",
       "bgcolor": "#535"
     },
@@ -998,7 +998,7 @@
         "Node name for S&R": "CLIPTextEncode"
       },
       "widgets_values": [
-        "worst quality, low quality, lowres, blurry, jpeg artifacts, noise, bad anatomy, deformed, asymmetrical eyes, bad hands, extra arms, extra legs, duplicate, split screen, multiple panels, borders, text, logo, watermark, 3d, photorealistic, sketch, pale skin, blue eyes, morphing, melting, flicker, frame blending, static, frozen pose, sluggish motion, extra voices, moaning, groaning, sighing, panting, sexual sounds, gasping"
+        "worst quality, low quality, lowres, blurry, jpeg artifacts, noise, bad anatomy, deformed, asymmetrical eyes, bad hands, extra arms, extra legs, duplicate, split screen, multiple panels, borders, text, logo, watermark, 3d, photorealistic, sketch, pale skin, blue eyes, morphing, melting, flicker, frame blending, static, frozen pose, sluggish motion, extra voices, moaning, groaning, sighing, panting, sexual sounds, gasping, tongue, tongue out, licking lips"
       ],
       "title": "NEGATIVE PROMPT",
       "color": "#422",
@@ -2617,7 +2617,7 @@
         "Node name for S&R": "MiniMaxH3ReferenceToVideo"
       },
       "widgets_values": [
-        "Dark fantasy 2D anime feature film, top-tier sakuga fight animation: flat hand-drawn cel animation in a highly detailed ink-illustration style, dense black ink linework, deep navy and black night palette, glowing teal spirit fire, warm orange town lights. sakuga_style, kinetic_sakuga2.\n\nsubject_definitions: <Subject 1> is Saeka de Colmillo, an adult wolf-girl warrior (S1): dark brown skin, very long flowing black hair down to her waist with silver streaks, tall black wolf ears, gold eyes, black scale chest armour with gold trim that always stays on, black fur-trimmed cape, black wolf tail, black armoured claw gauntlets with silver-steel claws wreathed in teal spirit fire, clean bare face. She appears in <Picture 1> and <Picture 2>. <Audio 1> is her own voice speaking her line in this sequence.\n\nsummary: keyframe completion. A 5-second continuous fluid one-take anime opening: Saeka wakes on a broken pillar above a moonlit gothic town, taunts the viewer and ignites her claws.\n\nretention_analysis: <Subject 1> fully_preserved from <Picture 1> and <Picture 2> (face, hair length, ears, skin tone, armour, gauntlets, cape, tail). She fights with her claws: every strike leaves curved, ragged, torn claw gashes with burning teal edges, uneven and organic like a beast's scratch. All spirit fire is teal. <Audio 1> fully_copy: her spoken line uses exactly the voice, words and delivery of <Audio 1>, lip-synced on screen.\n\ndetailed_description: Continuous fluid camera push-in: wide moonlit gothic town at night under a huge full moon; <Subject 1> stands on the cracked top of a tall broken stone column with her back to the camera, cape, hair and tail whipping hard in the wind. The camera pushes in swiftly around her right shoulder into a tight close-up as her eye snaps open and the gold iris flares, gliding around to her smug smirk as she says <d>[English] Tch. Too slow.</d>, then tilting down to her black armoured gauntlet as silver claws snap open and a wall of bright teal spirit fire erupts upward to fill the entire frame.\n\noverall_soundscape: Howling night wind and snapping cloth, a sharp energy sting on the eye flare, the wind dropping away under her voice, then metal claws snapping open and spirit fire igniting with a deep whoosh. Only one voice: her single spoken line.\n\nnon_diegetic_music: N/A",
+        "Dark fantasy 2D anime feature film, top-tier sakuga fight animation: flat hand-drawn cel animation in a highly detailed ink-illustration style, dense black ink linework, deep navy and black night palette, glowing teal spirit fire, warm orange town lights. sakuga_style, kinetic_sakuga2.\n\nsubject_definitions: <Subject 1> is Saeka de Colmillo, an adult wolf-girl warrior (S1): dark brown skin, very long flowing black hair down to her waist with silver streaks, tall black wolf ears, gold eyes, black scale chest armour with gold trim that always stays on, black fur-trimmed cape, black wolf tail, black armoured claw gauntlets with silver-steel claws wreathed in teal spirit fire, clean bare face. She appears in <Picture 1> and <Picture 2>. <Audio 1> is her own voice speaking her line in this sequence.\n\nsummary: keyframe completion. A 5-second continuous fluid one-take anime opening: Saeka wakes on a broken pillar above a moonlit gothic town, taunts the viewer and ignites her claws.\n\nretention_analysis: <Subject 1> fully_preserved from <Picture 1> and <Picture 2> (face, hair length, ears, skin tone, armour, gauntlets, cape, tail). She fights with her claws: every strike leaves curved, ragged, torn claw gashes with burning teal edges, uneven and organic like a beast's scratch. All spirit fire is teal. <Audio 1> fully_copy: her spoken line uses exactly the voice, words and delivery of <Audio 1>, lip-synced on screen.\n\ndetailed_description: Continuous fluid camera push-in: wide moonlit gothic town at night under a huge full moon; <Subject 1> stands on the cracked top of a tall broken stone column with her back to the camera, fitted silhouette, cape, waist-length hair and tail whipping hard in the wind. The camera pushes in swiftly past her shoulder into a tight close-up as her eye snaps open and the gold iris flares, gliding around to her confident, alluring smirk over her shoulder as she says <d>[English] Tch. Too slow.</d>, then tilting down past her chest armour and curve to her black armoured gauntlet as silver claws snap open and a wall of bright teal spirit fire erupts upward to fill the entire frame. Crisp cel shading, high-detail ink linework, dramatic rim lighting.\n\noverall_soundscape: Howling night wind and snapping cloth, a sharp energy sting on the eye flare, the wind dropping away under her voice, then metal claws snapping open and spirit fire igniting with a deep whoosh. Only one voice: her single spoken line.\n\nnon_diegetic_music: N/A",
         1152,
         640,
         124,
@@ -3570,7 +3570,7 @@
         "Node name for S&R": "MiniMaxH3ReferenceToVideo"
       },
       "widgets_values": [
-        "Dark fantasy 2D anime feature film, top-tier sakuga fight animation: flat hand-drawn cel animation in a highly detailed ink-illustration style, dense black ink linework, deep navy and black night palette, glowing teal spirit fire, warm orange town lights. sakuga_style, kinetic_sakuga2.\n\nsubject_definitions: <Subject 1> is Saeka de Colmillo, an adult wolf-girl warrior (S1): dark brown skin, very long flowing black hair down to her waist with silver streaks, tall black wolf ears, gold eyes, black scale chest armour with gold trim that always stays on, black fur-trimmed cape, black wolf tail, black armoured claw gauntlets with silver-steel claws wreathed in teal spirit fire, clean bare face. She appears in <Picture 1> and <Picture 2>.\n\nsummary: keyframe completion. A 5-second action beat: Saeka coils on the pillar, cracks the stone with her claws and launches across the moon.\n\nretention_analysis: <Subject 1> fully_preserved from <Picture 1> and <Picture 2> (face, hair length, ears, skin tone, armour, gauntlets, cape, tail). She fights with her claws: every strike leaves curved, ragged, torn claw gashes with burning teal edges, uneven and organic like a beast's scratch. All spirit fire is teal.\n\ndetailed_description: Cutting cleanly out of the teal fire flare into a low-angle wide shot on the broken column: <Subject 1> is coiled in a low feral crouch on the cracked stone, armoured claws digging deep until the column top shatters and she launches powerfully upward and left-to-right across the giant full moon, cape and silver-streaked hair streaming behind her with bright teal spirit fire trails.\n\noverall_soundscape: Low wind and creaking stone, a heavy crunch as the claws bite, stone grinding and cracking, an explosive crunch and a powerful whoosh of take-off, then the sound thins out to high quiet wind in front of the moon.\n\nnon_diegetic_music: N/A",
+        "Dark fantasy 2D anime feature film, top-tier sakuga fight animation: flat hand-drawn cel animation in a highly detailed ink-illustration style, dense black ink linework, deep navy and black night palette, glowing teal spirit fire, warm orange town lights. sakuga_style, kinetic_sakuga2.\n\nsubject_definitions: <Subject 1> is Saeka de Colmillo, an adult wolf-girl warrior (S1): dark brown skin, very long flowing black hair down to her waist with silver streaks, tall black wolf ears, gold eyes, black scale chest armour with gold trim that always stays on, black fur-trimmed cape, black wolf tail, black armoured claw gauntlets with silver-steel claws wreathed in teal spirit fire, clean bare face. She appears in <Picture 1> and <Picture 2>.\n\nsummary: keyframe completion. A 5-second action beat: Saeka coils on the pillar, cracks the stone with her claws and launches across the moon.\n\nretention_analysis: <Subject 1> fully_preserved from <Picture 1> and <Picture 2> (face, hair length, ears, skin tone, armour, gauntlets, cape, tail). She fights with her claws: every strike leaves curved, ragged, torn claw gashes with burning teal edges, uneven and organic like a beast's scratch. All spirit fire is teal.\n\ndetailed_description: Cutting cleanly out of the teal fire flare into a dynamic low-angle wide shot on the broken column: <Subject 1> is coiled in a low, athletic feral crouch on the cracked stone, fitted silhouette accentuated as her armoured claws dig deep until the column top shatters and she launches powerfully upward and left-to-right across the giant full moon, cape and silver-streaked hair streaming behind her with bright teal spirit fire trails and dynamic foreshortening.\n\noverall_soundscape: Low wind and creaking stone, a heavy crunch as the claws bite, stone grinding and cracking, an explosive crunch and a powerful whoosh of take-off, then the sound thins out to high quiet wind in front of the moon.\n\nnon_diegetic_music: N/A",
         1152,
         640,
         124,
@@ -7200,7 +7200,7 @@
         "Node name for S&R": "MiniMaxH3ReferenceToVideo"
       },
       "widgets_values": [
-        "Dark fantasy 2D anime feature film, top-tier sakuga fight animation: flat hand-drawn cel animation in a highly detailed ink-illustration style, dense black ink linework, deep navy and black night palette, glowing teal spirit fire, warm orange town lights. sakuga_style, kinetic_sakuga2.\n\nsubject_definitions: <Subject 1> is Saeka de Colmillo, an adult wolf-girl warrior (S1): dark brown skin, very long flowing black hair down to her waist with silver streaks, tall black wolf ears, gold eyes, black scale chest armour with gold trim that always stays on, black fur-trimmed cape, black wolf tail, black armoured claw gauntlets with silver-steel claws wreathed in teal spirit fire, clean bare face. She appears in <Picture 1> and <Picture 2>. <Audio 1> is her own voice speaking her line in this sequence.\n\nsummary: video continuation + keyframe completion. Continues from the blast: the fire clears, then she turns smug to the camera for her character card and says her name.\n\nretention_analysis: <Subject 1> fully_preserved from <Picture 1> and <Picture 2> (face, hair length, ears, skin tone, armour, gauntlets, cape, tail). She fights with her claws: every strike leaves curved, ragged, torn claw gashes with burning teal edges, uneven and organic like a beast's scratch. All spirit fire is teal. <Audio 1> fully_copy: her spoken line uses exactly the voice, words and delivery of <Audio 1>, lip-synced on screen.\n\ndetailed_description: Continuing smoothly as the teal firestorm and smoke clear: <Subject 1> steps forward toward the camera, one hand on her hip and teal spirit fire curling around her raised claws. She tilts her head with a confident smirk and says <d>[English] Saeka de Colmillo. Try to keep up, cari\u00f1o.</d>, closing her fist on the last word as the flame scatters into glowing embers.\n\noverall_soundscape: The roar of the blast fading to a hiss of spirit fire and crackling embers, slow footsteps on wet stone, quiet under her voice, then a soft fire burst and one low resonant hit. Only one voice: her single spoken line.\n\nnon_diegetic_music: N/A",
+        "Dark fantasy 2D anime feature film, top-tier sakuga fight animation: flat hand-drawn cel animation in a highly detailed ink-illustration style, dense black ink linework, deep navy and black night palette, glowing teal spirit fire, warm orange town lights. sakuga_style, kinetic_sakuga2.\n\nsubject_definitions: <Subject 1> is Saeka de Colmillo, an adult wolf-girl warrior (S1): dark brown skin, very long flowing black hair down to her waist with silver streaks, tall black wolf ears, gold eyes, black scale chest armour with gold trim that always stays on, black fur-trimmed cape, black wolf tail, black armoured claw gauntlets with silver-steel claws wreathed in teal spirit fire, clean bare face. She appears in <Picture 1> and <Picture 2>. <Audio 1> is her own voice speaking her line in this sequence.\n\nsummary: video continuation + keyframe completion. Continues from the blast: the fire clears, then she turns smug to the camera for her character card and says her name.\n\nretention_analysis: <Subject 1> fully_preserved from <Picture 1> and <Picture 2> (face, hair length, ears, skin tone, armour, gauntlets, cape, tail). She fights with her claws: every strike leaves curved, ragged, torn claw gashes with burning teal edges, uneven and organic like a beast's scratch. All spirit fire is teal. <Audio 1> fully_copy: her spoken line uses exactly the voice, words and delivery of <Audio 1>, lip-synced on screen.\n\ndetailed_description: Continuing smoothly as the teal firestorm and smoke clear: <Subject 1> steps forward toward the camera with an alluring hip-sway, one hand resting on her hip and teal spirit fire curling around her raised claws. She tilts her head, leans in slightly with a confident smug smirk and says <d>[English] Saeka de Colmillo. Try to keep up, cari\u00f1o.</d>, closing her fist on the last word as the flame scatters into glowing embers. Crisp cel shading, high-detail ink linework, dramatic rim lighting.\n\noverall_soundscape: The roar of the blast fading to a hiss of spirit fire and crackling embers, slow footsteps on wet stone, quiet under her voice, then a soft fire burst and one low resonant hit. Only one voice: her single spoken line.\n\nnon_diegetic_music: N/A",
         1152,
         640,
         124,
