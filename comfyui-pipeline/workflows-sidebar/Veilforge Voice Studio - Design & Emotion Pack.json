@@ -1,0 +1,2266 @@
+{
+  "id": "veilforge-voice-studio-v1",
+  "revision": 0,
+  "last_node_id": 25,
+  "last_link_id": 24,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        420,
+        460
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "# Veilforge Voice Studio (Design + 5-Emotion Pack)\n\nDesign a brand-new character voice from scratch (or load an existing .wav) and generate 5 emotional performances in one run.\n\n## Quick Start\n1. **New Voice vs Existing .wav:** Set `USE EXISTING .WAV?` (`False` = design new voice from `VOICE CARD`, `True` = load from `LoadAudio`).\n2. **Edit `VOICE CARD`:** Describe age, gender, pitch, texture (raspy, smoky, silky, gravelly), accent (Spanish, French, Japanese-English, British, etc.), and attitude.\n3. **Edit `REFERENCE LINE`:** A 1-2 sentence line in character.\n4. **Audition Emotions 1-5:** Each emotion node clones your locked voice with its own delivery (`Calm/Smug`, `Whisper/Threat`, `Ult Battle Call`, `Hurt/Gritty`, `Card Intro`).\n5. **Save:** Outputs go to `output/veilforge/voices/studio/` and the speaker preset saves to `models/qwen-tts/voices/`.\n\n## Tips for Crisp Voices (No Moans / No Childish Pitch)\n- Always specify age + register: *\"mature adult in their thirties, full chest voice, never childlike\"*.\n- Keep `temperature` between `0.78 - 0.88` for clean diction; avoid `1.1+` unless you want rough straining.\n- Match `language` to the line (`English`, `Spanish`, `Japanese`, etc.)."
+      ],
+      "title": "READ ME: Voice Studio Guide"
+    },
+    {
+      "id": 2,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        500,
+        40
+      ],
+      "size": [
+        380,
+        140
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            1,
+            8
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "They call me Saeka de Colmillo. I hunt beneath the full moon, and nothing I chase has ever escaped me... not once."
+      ],
+      "title": "1. REFERENCE LINE (what the base voice says)"
+    },
+    {
+      "id": 3,
+      "type": "PrimitiveStringMultiline",
+      "pos": [
+        500,
+        220
+      ],
+      "size": [
+        380,
+        240
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "value",
+          "name": "value",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "STRING",
+          "name": "STRING",
+          "type": "STRING",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "A fiery, confident mature adult woman in her thirties with a low, smoky, raspy alto chest voice and a clear Latin American Spanish accent with rolled R's. Sharp, expressive, slightly teasing delivery; crisp diction, never childlike, never girlish."
+      ],
+      "title": "2. VOICE CARD (age, pitch, texture, accent, attitude)"
+    },
+    {
+      "id": 4,
+      "type": "FB_Qwen3TTSVoiceDesign",
+      "pos": [
+        920,
+        40
+      ],
+      "size": [
+        380,
+        380
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "link": 1,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "localized_name": "instruct",
+          "name": "instruct",
+          "type": "STRING",
+          "link": 2,
+          "widget": {
+            "name": "instruct"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "language",
+          "name": "language",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "language"
+          }
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_new_tokens"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "top_p"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "top_k"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "temperature"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "repetition_penalty"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceDesign"
+      },
+      "widgets_values": [
+        "They call me Saeka de Colmillo. I hunt beneath the full moon, and nothing I chase has ever escaped me... not once. So go on, run. I like it when they run.",
+        "A fiery, sassy mature adult Latina woman in her thirties with a very raspy, gravelly, smoky low voice and vocal fry. She has a thick Latin American Spanish accent with hard, strongly trilled rolled R's, Spanish vowels and Spanish rhythm. Her delivery is abrupt, punchy and rude: short clipped phrases, attitude on every word, cocky and dismissive, very emotional and expressive, mocking and impatient, like she can't believe she has to explain herself. Make the rasp much stronger: heavy gravel and grit on every word, a rough, worn, smoky throat. Make her Latin American Spanish accent much stronger: clearly rolled R's, open Spanish vowels, Latina rhythm and melody. She is a mature grown woman in her thirties with a full, womanly, low chest voice; never girlish, never cute, never childlike or high-pitched.",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        11,
+        "fixed",
+        2048,
+        1.0,
+        50,
+        0.85,
+        1.05,
+        "auto",
+        false
+      ],
+      "title": "3. DESIGN VOICE (seed controls voice identity)",
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 5,
+      "type": "PreviewAudio",
+      "pos": [
+        1340,
+        40
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "title": "LISTEN: Base Designed Voice"
+    },
+    {
+      "id": 6,
+      "type": "SaveAudio",
+      "pos": [
+        1340,
+        160
+      ],
+      "size": [
+        280,
+        112
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 4
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "veilforge/voices/studio/00_base_voice"
+      ],
+      "title": "SAVE: Base Voice"
+    },
+    {
+      "id": 7,
+      "type": "LoadAudio",
+      "pos": [
+        920,
+        460
+      ],
+      "size": [
+        320,
+        136
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "audio"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadAudio"
+      },
+      "widgets_values": [
+        "saeka_voice_locked.wav",
+        null,
+        null
+      ],
+      "title": "EXISTING .WAV (used only if Switch = True)"
+    },
+    {
+      "id": 8,
+      "type": "ComfySwitchNode",
+      "pos": [
+        1340,
+        320
+      ],
+      "size": [
+        280,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "switch"
+          }
+        },
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "AUDIO",
+          "link": 5,
+          "shape": 7
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "AUDIO",
+          "link": 6,
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "output",
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            7
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        false
+      ],
+      "title": "USE EXISTING .WAV? (False=Design New | True=LoadAudio)"
+    },
+    {
+      "id": 9,
+      "type": "FB_Qwen3TTSVoiceClonePrompt",
+      "pos": [
+        1660,
+        180
+      ],
+      "size": [
+        320,
+        200
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "ref_audio",
+          "name": "ref_audio",
+          "type": "AUDIO",
+          "link": 7
+        },
+        {
+          "localized_name": "ref_text",
+          "name": "ref_text",
+          "type": "STRING",
+          "link": 8,
+          "widget": {
+            "name": "ref_text"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          }
+        },
+        {
+          "localized_name": "x_vector_only",
+          "name": "x_vector_only",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "x_vector_only"
+          }
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "voice_clone_prompt",
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "links": [
+            9,
+            10,
+            13,
+            16,
+            19,
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceClonePrompt"
+      },
+      "widgets_values": [
+        "",
+        "1.7B",
+        "auto",
+        "bf16",
+        "sdpa",
+        false,
+        false
+      ],
+      "title": "4. LOCK VOICE CLONE PROMPT"
+    },
+    {
+      "id": 10,
+      "type": "FB_Qwen3TTSSaveVoice",
+      "pos": [
+        1660,
+        420
+      ],
+      "size": [
+        300,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "voice_clone_prompt",
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "link": 9
+        },
+        {
+          "localized_name": "filename",
+          "name": "filename",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSSaveVoice"
+      },
+      "widgets_values": [
+        "veilforge_new_character"
+      ],
+      "title": "SAVE SPEAKER PRESET (models/qwen-tts/voices/)"
+    },
+    {
+      "id": 11,
+      "type": "FB_Qwen3TTSVoiceClone",
+      "pos": [
+        2040,
+        40
+      ],
+      "size": [
+        380,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "target_text",
+          "name": "target_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "target_text"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "language",
+          "name": "language",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "language"
+          }
+        },
+        {
+          "localized_name": "ref_audio",
+          "name": "ref_audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "ref_text",
+          "name": "ref_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "ref_text"
+          }
+        },
+        {
+          "localized_name": "voice_clone_prompt",
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "link": 10
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "localized_name": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_new_tokens"
+          }
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "top_p"
+          }
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "top_k"
+          }
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "temperature"
+          }
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "repetition_penalty"
+          }
+        },
+        {
+          "localized_name": "x_vector_only",
+          "name": "x_vector_only",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "x_vector_only"
+          }
+        },
+        {
+          "localized_name": "instruct",
+          "name": "instruct",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "instruct"
+          }
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          }
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          }
+        },
+        {
+          "localized_name": "custom_model_path",
+          "name": "custom_model_path",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_model_path"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            11,
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceClone"
+      },
+      "widgets_values": [
+        "Tch. Too slow.",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        "",
+        11,
+        "fixed",
+        2048,
+        1.0,
+        50,
+        0.8,
+        1.05,
+        false,
+        "low, smug and teasing, slow confident drawl with a slight smirk, crisp diction",
+        "sdpa",
+        false,
+        ""
+      ],
+      "title": "EMOTION 1_Calm_Smug"
+    },
+    {
+      "id": 12,
+      "type": "PreviewAudio",
+      "pos": [
+        2460,
+        40
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 11
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "title": "LISTEN: 1_Calm_Smug"
+    },
+    {
+      "id": 13,
+      "type": "SaveAudio",
+      "pos": [
+        2460,
+        150
+      ],
+      "size": [
+        280,
+        112
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 12
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "veilforge/voices/studio/1_Calm_Smug"
+      ],
+      "title": "SAVE: 1_Calm_Smug"
+    },
+    {
+      "id": 14,
+      "type": "FB_Qwen3TTSVoiceClone",
+      "pos": [
+        2040,
+        330
+      ],
+      "size": [
+        380,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "target_text",
+          "name": "target_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "target_text"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "language",
+          "name": "language",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "language"
+          }
+        },
+        {
+          "localized_name": "ref_audio",
+          "name": "ref_audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "ref_text",
+          "name": "ref_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "ref_text"
+          }
+        },
+        {
+          "localized_name": "voice_clone_prompt",
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "link": 13
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "localized_name": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_new_tokens"
+          }
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "top_p"
+          }
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "top_k"
+          }
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "temperature"
+          }
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "repetition_penalty"
+          }
+        },
+        {
+          "localized_name": "x_vector_only",
+          "name": "x_vector_only",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "x_vector_only"
+          }
+        },
+        {
+          "localized_name": "instruct",
+          "name": "instruct",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "instruct"
+          }
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          }
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          }
+        },
+        {
+          "localized_name": "custom_model_path",
+          "name": "custom_model_path",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_model_path"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            14,
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceClone"
+      },
+      "widgets_values": [
+        "Don't blink. You'll miss your own end.",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        "",
+        12,
+        "fixed",
+        2048,
+        1.0,
+        50,
+        0.78,
+        1.05,
+        false,
+        "quiet, cold, deadly whisper, calm and threatening, controlled breath",
+        "sdpa",
+        false,
+        ""
+      ],
+      "title": "EMOTION 2_Cold_Whisper"
+    },
+    {
+      "id": 15,
+      "type": "PreviewAudio",
+      "pos": [
+        2460,
+        330
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 14
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "title": "LISTEN: 2_Cold_Whisper"
+    },
+    {
+      "id": 16,
+      "type": "SaveAudio",
+      "pos": [
+        2460,
+        440
+      ],
+      "size": [
+        280,
+        112
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 15
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "veilforge/voices/studio/2_Cold_Whisper"
+      ],
+      "title": "SAVE: 2_Cold_Whisper"
+    },
+    {
+      "id": 17,
+      "type": "FB_Qwen3TTSVoiceClone",
+      "pos": [
+        2040,
+        620
+      ],
+      "size": [
+        380,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "target_text",
+          "name": "target_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "target_text"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "language",
+          "name": "language",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "language"
+          }
+        },
+        {
+          "localized_name": "ref_audio",
+          "name": "ref_audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "ref_text",
+          "name": "ref_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "ref_text"
+          }
+        },
+        {
+          "localized_name": "voice_clone_prompt",
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "link": 16
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "localized_name": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_new_tokens"
+          }
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "top_p"
+          }
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "top_k"
+          }
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "temperature"
+          }
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "repetition_penalty"
+          }
+        },
+        {
+          "localized_name": "x_vector_only",
+          "name": "x_vector_only",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "x_vector_only"
+          }
+        },
+        {
+          "localized_name": "instruct",
+          "name": "instruct",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "instruct"
+          }
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          }
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          }
+        },
+        {
+          "localized_name": "custom_model_path",
+          "name": "custom_model_path",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_model_path"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            17,
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceClone"
+      },
+      "widgets_values": [
+        "Lunar Fang! Tear them apart!",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        "",
+        27,
+        "fixed",
+        2048,
+        1.0,
+        50,
+        0.85,
+        1.05,
+        false,
+        "sharp, fierce, commanding battle call, crisp diction, explosive power, no groaning, no moaning",
+        "sdpa",
+        false,
+        ""
+      ],
+      "title": "EMOTION 3_Ult_Battle_Call"
+    },
+    {
+      "id": 18,
+      "type": "PreviewAudio",
+      "pos": [
+        2460,
+        620
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 17
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "title": "LISTEN: 3_Ult_Battle_Call"
+    },
+    {
+      "id": 19,
+      "type": "SaveAudio",
+      "pos": [
+        2460,
+        730
+      ],
+      "size": [
+        280,
+        112
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 18
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "veilforge/voices/studio/3_Ult_Battle_Call"
+      ],
+      "title": "SAVE: 3_Ult_Battle_Call"
+    },
+    {
+      "id": 20,
+      "type": "FB_Qwen3TTSVoiceClone",
+      "pos": [
+        2040,
+        910
+      ],
+      "size": [
+        380,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "target_text",
+          "name": "target_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "target_text"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "language",
+          "name": "language",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "language"
+          }
+        },
+        {
+          "localized_name": "ref_audio",
+          "name": "ref_audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "ref_text",
+          "name": "ref_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "ref_text"
+          }
+        },
+        {
+          "localized_name": "voice_clone_prompt",
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "link": 19
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "localized_name": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_new_tokens"
+          }
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "top_p"
+          }
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "top_k"
+          }
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "temperature"
+          }
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "repetition_penalty"
+          }
+        },
+        {
+          "localized_name": "x_vector_only",
+          "name": "x_vector_only",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "x_vector_only"
+          }
+        },
+        {
+          "localized_name": "instruct",
+          "name": "instruct",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "instruct"
+          }
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          }
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          }
+        },
+        {
+          "localized_name": "custom_model_path",
+          "name": "custom_model_path",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_model_path"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            20,
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceClone"
+      },
+      "widgets_values": [
+        "Tch... not bad. Now it's my turn.",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        "",
+        31,
+        "fixed",
+        2048,
+        1.0,
+        50,
+        0.86,
+        1.05,
+        false,
+        "winded, gritty, defiant smirk through clenched teeth, raspy and fierce, no moaning",
+        "sdpa",
+        false,
+        ""
+      ],
+      "title": "EMOTION 4_Hurt_Gritty"
+    },
+    {
+      "id": 21,
+      "type": "PreviewAudio",
+      "pos": [
+        2460,
+        910
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 20
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "title": "LISTEN: 4_Hurt_Gritty"
+    },
+    {
+      "id": 22,
+      "type": "SaveAudio",
+      "pos": [
+        2460,
+        1020
+      ],
+      "size": [
+        280,
+        112
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 21
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "veilforge/voices/studio/4_Hurt_Gritty"
+      ],
+      "title": "SAVE: 4_Hurt_Gritty"
+    },
+    {
+      "id": 23,
+      "type": "FB_Qwen3TTSVoiceClone",
+      "pos": [
+        2040,
+        1200
+      ],
+      "size": [
+        380,
+        260
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "target_text",
+          "name": "target_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "target_text"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "language",
+          "name": "language",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "language"
+          }
+        },
+        {
+          "localized_name": "ref_audio",
+          "name": "ref_audio",
+          "type": "AUDIO",
+          "link": null
+        },
+        {
+          "localized_name": "ref_text",
+          "name": "ref_text",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "ref_text"
+          }
+        },
+        {
+          "localized_name": "voice_clone_prompt",
+          "name": "voice_clone_prompt",
+          "type": "VOICE_CLONE_PROMPT",
+          "link": 22
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          }
+        },
+        {
+          "localized_name": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_new_tokens"
+          }
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "top_p"
+          }
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "top_k"
+          }
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "temperature"
+          }
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "repetition_penalty"
+          }
+        },
+        {
+          "localized_name": "x_vector_only",
+          "name": "x_vector_only",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "x_vector_only"
+          }
+        },
+        {
+          "localized_name": "instruct",
+          "name": "instruct",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "instruct"
+          }
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          }
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          }
+        },
+        {
+          "localized_name": "custom_model_path",
+          "name": "custom_model_path",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "custom_model_path"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            23,
+            24
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceClone"
+      },
+      "widgets_values": [
+        "Saeka de Colmillo. Try to keep up, cari\u00f1o.",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        "",
+        11,
+        "fixed",
+        2048,
+        1.0,
+        50,
+        0.82,
+        1.05,
+        false,
+        "confident, charismatic, smug and raspy signature introduction, clear ending",
+        "sdpa",
+        true,
+        ""
+      ],
+      "title": "EMOTION 5_Card_Intro"
+    },
+    {
+      "id": 24,
+      "type": "PreviewAudio",
+      "pos": [
+        2460,
+        1200
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 23
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "title": "LISTEN: 5_Card_Intro"
+    },
+    {
+      "id": 25,
+      "type": "SaveAudio",
+      "pos": [
+        2460,
+        1310
+      ],
+      "size": [
+        280,
+        112
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 24
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "filename_prefix"
+          }
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "veilforge/voices/studio/5_Card_Intro"
+      ],
+      "title": "SAVE: 5_Card_Intro"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      4,
+      0,
+      "STRING"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      1,
+      "STRING"
+    ],
+    [
+      3,
+      4,
+      0,
+      5,
+      0,
+      "AUDIO"
+    ],
+    [
+      4,
+      4,
+      0,
+      6,
+      0,
+      "AUDIO"
+    ],
+    [
+      5,
+      4,
+      0,
+      8,
+      1,
+      "AUDIO"
+    ],
+    [
+      6,
+      7,
+      0,
+      8,
+      2,
+      "AUDIO"
+    ],
+    [
+      7,
+      8,
+      0,
+      9,
+      0,
+      "AUDIO"
+    ],
+    [
+      8,
+      2,
+      0,
+      9,
+      1,
+      "STRING"
+    ],
+    [
+      9,
+      9,
+      0,
+      10,
+      0,
+      "VOICE_CLONE_PROMPT"
+    ],
+    [
+      10,
+      9,
+      0,
+      11,
+      7,
+      "VOICE_CLONE_PROMPT"
+    ],
+    [
+      11,
+      11,
+      0,
+      12,
+      0,
+      "AUDIO"
+    ],
+    [
+      12,
+      11,
+      0,
+      13,
+      0,
+      "AUDIO"
+    ],
+    [
+      13,
+      9,
+      0,
+      14,
+      7,
+      "VOICE_CLONE_PROMPT"
+    ],
+    [
+      14,
+      14,
+      0,
+      15,
+      0,
+      "AUDIO"
+    ],
+    [
+      15,
+      14,
+      0,
+      16,
+      0,
+      "AUDIO"
+    ],
+    [
+      16,
+      9,
+      0,
+      17,
+      7,
+      "VOICE_CLONE_PROMPT"
+    ],
+    [
+      17,
+      17,
+      0,
+      18,
+      0,
+      "AUDIO"
+    ],
+    [
+      18,
+      17,
+      0,
+      19,
+      0,
+      "AUDIO"
+    ],
+    [
+      19,
+      9,
+      0,
+      20,
+      7,
+      "VOICE_CLONE_PROMPT"
+    ],
+    [
+      20,
+      20,
+      0,
+      21,
+      0,
+      "AUDIO"
+    ],
+    [
+      21,
+      20,
+      0,
+      22,
+      0,
+      "AUDIO"
+    ],
+    [
+      22,
+      9,
+      0,
+      23,
+      7,
+      "VOICE_CLONE_PROMPT"
+    ],
+    [
+      23,
+      23,
+      0,
+      24,
+      0,
+      "AUDIO"
+    ],
+    [
+      24,
+      23,
+      0,
+      25,
+      0,
+      "AUDIO"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.65,
+      "offset": [
+        0,
+        0
+      ]
+    }
+  },
+  "version": 0.4
+}
