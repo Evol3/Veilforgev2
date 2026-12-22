@@ -1,8 +1,8 @@
 {
   "id": "veilforge-saeka-v16-hq-tuned-v2",
   "revision": 0,
-  "last_node_id": 189,
-  "last_link_id": 349,
+  "last_node_id": 193,
+  "last_link_id": 355,
   "config": {},
   "extra": {
     "ds": {
@@ -1197,7 +1197,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            11
+            354
           ]
         }
       ],
@@ -1245,7 +1245,8 @@
           "name": "STRING",
           "type": "STRING",
           "links": [
-            12
+            12,
+            350
           ]
         }
       ],
@@ -1279,7 +1280,7 @@
           "localized_name": "ref_audio",
           "name": "ref_audio",
           "type": "AUDIO",
-          "link": 11
+          "link": 355
         },
         {
           "localized_name": "ref_text",
@@ -12681,6 +12682,318 @@
         "auto"
       ],
       "title": "SAVE MASTER ULT (Seamless 48fps)"
+    },
+    {
+      "id": 190,
+      "type": "FB_Qwen3TTSVoiceDesign",
+      "pos": [
+        0,
+        2920
+      ],
+      "size": [
+        560,
+        560
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "text",
+          "name": "text",
+          "type": "STRING",
+          "link": 350,
+          "widget": {
+            "name": "text"
+          }
+        },
+        {
+          "localized_name": "instruct",
+          "name": "instruct",
+          "type": "STRING",
+          "link": null,
+          "widget": {
+            "name": "instruct"
+          }
+        },
+        {
+          "localized_name": "model_choice",
+          "name": "model_choice",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "model_choice"
+          }
+        },
+        {
+          "localized_name": "device",
+          "name": "device",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "device"
+          }
+        },
+        {
+          "localized_name": "precision",
+          "name": "precision",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "precision"
+          }
+        },
+        {
+          "localized_name": "language",
+          "name": "language",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "language"
+          }
+        },
+        {
+          "localized_name": "seed",
+          "name": "seed",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "seed"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "max_new_tokens",
+          "name": "max_new_tokens",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "max_new_tokens"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "top_p",
+          "name": "top_p",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "top_p"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "top_k",
+          "name": "top_k",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "top_k"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "temperature",
+          "name": "temperature",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "temperature"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "repetition_penalty",
+          "name": "repetition_penalty",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "repetition_penalty"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "attention",
+          "name": "attention",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "attention"
+          },
+          "shape": 7
+        },
+        {
+          "localized_name": "unload_model_after_generate",
+          "name": "unload_model_after_generate",
+          "type": "BOOLEAN",
+          "link": null,
+          "widget": {
+            "name": "unload_model_after_generate"
+          },
+          "shape": 7
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "links": [
+            351,
+            352,
+            353
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FB_Qwen3TTSVoiceDesign"
+      },
+      "widgets_values": [
+        "They call me Saeka de Colmillo. I hunt beneath the full moon, and nothing I chase has ever escaped me... not once. So go on, run. I like it when they run.",
+        "A fiery, sassy mature adult Latina woman in her thirties with a very raspy, gravelly, smoky low voice and vocal fry. She has a thick Latin American Spanish accent with hard, strongly trilled rolled R's, Spanish vowels and Spanish rhythm. Her delivery is abrupt, punchy and rude: short clipped phrases, attitude on every word, cocky and dismissive, very emotional and expressive, mocking and impatient, like she can't believe she has to explain herself. Make the rasp much stronger: heavy gravel and grit on every word, a rough, worn, smoky throat. Make her Latin American Spanish accent much stronger: clearly rolled R's, open Spanish vowels, Latina rhythm and melody. She is a mature grown woman in her thirties with a full, womanly, low chest voice; never girlish, never cute, never childlike or high-pitched.",
+        "1.7B",
+        "auto",
+        "bf16",
+        "English",
+        11,
+        "fixed",
+        2048,
+        1.0,
+        50,
+        0.9,
+        1.05,
+        "auto",
+        true
+      ],
+      "title": "NEW VOICE DESIGN (edit accent, age, texture, attitude | seed)",
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 191,
+      "type": "PreviewAudio",
+      "pos": [
+        420,
+        2800
+      ],
+      "size": [
+        260,
+        88
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 351
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "PreviewAudio"
+      },
+      "widgets_values": [],
+      "title": "LISTEN: Designed New Voice"
+    },
+    {
+      "id": 192,
+      "type": "SaveAudio",
+      "pos": [
+        420,
+        2920
+      ],
+      "size": [
+        280,
+        112
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 352
+        },
+        {
+          "localized_name": "filename_prefix",
+          "name": "filename_prefix",
+          "type": "STRING",
+          "widget": {
+            "name": "filename_prefix"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "SaveAudio"
+      },
+      "widgets_values": [
+        "veilforge/voices/design/new_character_voice"
+      ],
+      "title": "SAVE Designed New Voice (.flac/.wav)"
+    },
+    {
+      "id": 193,
+      "type": "ComfySwitchNode",
+      "pos": [
+        540,
+        3180
+      ],
+      "size": [
+        260,
+        102
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "switch",
+          "name": "switch",
+          "type": "BOOLEAN",
+          "widget": {
+            "name": "switch"
+          },
+          "link": null
+        },
+        {
+          "localized_name": "on_false",
+          "name": "on_false",
+          "type": "AUDIO",
+          "shape": 7,
+          "link": 353
+        },
+        {
+          "localized_name": "on_true",
+          "name": "on_true",
+          "type": "AUDIO",
+          "shape": 7,
+          "link": 354
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "output",
+          "name": "output",
+          "type": "AUDIO",
+          "links": [
+            355
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfySwitchNode"
+      },
+      "widgets_values": [
+        true
+      ],
+      "title": "USE LOCKED .WAV? (True=LoadAudio | False=Design New Voice)"
     }
   ],
   "links": [
@@ -12763,14 +13076,6 @@
       16,
       1,
       "CLIP"
-    ],
-    [
-      11,
-      20,
-      0,
-      22,
-      0,
-      "AUDIO"
     ],
     [
       12,
@@ -15306,6 +15611,54 @@
       0,
       132,
       4,
+      "AUDIO"
+    ],
+    [
+      350,
+      21,
+      0,
+      190,
+      0,
+      "STRING"
+    ],
+    [
+      351,
+      190,
+      0,
+      191,
+      0,
+      "AUDIO"
+    ],
+    [
+      352,
+      190,
+      0,
+      192,
+      0,
+      "AUDIO"
+    ],
+    [
+      353,
+      190,
+      0,
+      193,
+      1,
+      "AUDIO"
+    ],
+    [
+      354,
+      20,
+      0,
+      193,
+      2,
+      "AUDIO"
+    ],
+    [
+      355,
+      193,
+      0,
+      22,
+      0,
       "AUDIO"
     ]
   ],
