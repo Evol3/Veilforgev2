@@ -2,7 +2,7 @@
   "id": "veilforge-saeka-v16-hq-tuned-v2",
   "revision": 0,
   "last_node_id": 189,
-  "last_link_id": 346,
+  "last_link_id": 349,
   "config": {},
   "extra": {
     "ds": {
@@ -4653,7 +4653,7 @@
       "order": 62,
       "title": "punch",
       "widgets_values": [
-        2.15
+        2.0
       ]
     },
     {
@@ -6784,7 +6784,7 @@
       "order": 93,
       "title": "punch",
       "widgets_values": [
-        2.15
+        2.0
       ]
     },
     {
@@ -9078,7 +9078,6 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            242,
             310
           ]
         }
@@ -9283,7 +9282,7 @@
           "localized_name": "codec",
           "name": "codec",
           "type": "COMBO",
-          "link": 312,
+          "link": null,
           "widget": {
             "name": "codec"
           }
@@ -9292,7 +9291,7 @@
           "localized_name": "complete_audio",
           "name": "complete_audio",
           "type": "AUDIO",
-          "link": 242,
+          "link": 349,
           "shape": 7
         }
       ],
@@ -10839,7 +10838,9 @@
             292,
             295,
             298,
-            301
+            301,
+            347,
+            348
           ]
         }
       ],
@@ -10894,9 +10895,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            288,
-            321,
-            325
+            288
           ]
         }
       ],
@@ -11497,8 +11496,8 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            312,
-            345
+            345,
+            349
           ]
         }
       ],
@@ -11705,7 +11704,7 @@
           "localized_name": "interp_model",
           "name": "interp_model",
           "type": "INTERP_MODEL",
-          "link": 321
+          "link": 347
         },
         {
           "localized_name": "images",
@@ -11804,7 +11803,7 @@
           "localized_name": "interp_model",
           "name": "interp_model",
           "type": "INTERP_MODEL",
-          "link": 325
+          "link": 348
         },
         {
           "localized_name": "images",
@@ -14510,14 +14509,6 @@
       "VIDEO"
     ],
     [
-      242,
-      129,
-      0,
-      132,
-      4,
-      "AUDIO"
-    ],
-    [
       243,
       132,
       0,
@@ -15038,14 +15029,6 @@
       "AUDIO"
     ],
     [
-      312,
-      169,
-      0,
-      132,
-      3,
-      "AUDIO"
-    ],
-    [
       313,
       41,
       0,
@@ -15110,14 +15093,6 @@
       "IMAGE"
     ],
     [
-      321,
-      158,
-      0,
-      174,
-      0,
-      "INTERP_MODEL"
-    ],
-    [
       322,
       173,
       0,
@@ -15140,14 +15115,6 @@
       175,
       1,
       "IMAGE"
-    ],
-    [
-      325,
-      158,
-      0,
-      176,
-      0,
-      "INTERP_MODEL"
     ],
     [
       326,
@@ -15316,6 +15283,30 @@
       189,
       0,
       "VIDEO"
+    ],
+    [
+      347,
+      157,
+      0,
+      174,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      348,
+      157,
+      0,
+      176,
+      0,
+      "INTERP_MODEL"
+    ],
+    [
+      349,
+      169,
+      0,
+      132,
+      4,
+      "AUDIO"
     ]
   ],
   "groups": [
