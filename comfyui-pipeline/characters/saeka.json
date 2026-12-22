@@ -1,0 +1,19 @@
+{
+  "name": "Saeka de Colmillo",
+  "tags": "1girl, solo, mature female, wolf girl, curvy, wide hips, thick thighs, cleavage, midriff, wolf ears, dark skin, yellow eyes, slit pupils, fangs, very long hair, messy hair, black hair, grey hair, streaked hair, gold earrings, fur collar, grey fur trim, black scale armor, gold trim, navy cape, wolf tail, claw gauntlets,",
+  "style": "teal flames, spectral fire, teal glow, floating embers, night, moonlight,\ndetailed eyes, hair strands,\nanime screencap, key animation frame, cinematic widescreen composition, cinematic lighting, rim light, dramatic shadows, intricate details, sharp linework, rich colors",
+  "negative": "worst quality, low quality, lowres, blurry, jpeg artifacts, noise,\ntongue, tongue out, licking lips,\nbad anatomy, deformed, bad face, asymmetrical eyes, bad hands, extra arms, duplicate, multiple views, split screen, multiple panels, diptych, triptych, character sheet, collage, comic, inset, borders,\ntext, logo, watermark, signature,\n3d, realistic, photo, sketch,\nnude, nipples, light skin, pale skin, blue eyes, human ears, face markings, facial tattoo",
+  "ref_image": "wolf_face.png",
+  "lora": "MossMythD4rkL1nes.safetensors",
+  "h3_style": "Dark fantasy 2D anime feature-film key animation in a highly detailed ink-illustration style, dense black ink linework, deep navy and black palette with glowing teal spirit fire. Never 3D, never CGI.",
+  "h3_character": "She is Saeka de Colmillo, an adult wolf girl warrior; she looks exactly like the first and last frames, no face markings. Soft bounce on her chest and hips as she moves.",
+  "h3_audio": "whooshes, claw scratches, water-crash impacts and taiko hits only, no voices.",
+  "voice_dir": "C:\\Users\\JtMis\\Documents\\ComfyUI\\voice",
+  "voice_lines": {
+    "whisper": "saeka_shot02_whisper.wav",
+    "too_slow": "saeka_shot06_tooslow.wav",
+    "card": "saeka_card_intro.wav",
+    "roar": "saeka_battle_roar.wav"
+  },
+  "notes": "Voice C3 (raspy Latina). Attacks are always scratches from giant teal aura claws, never blades. No tongue, no face markings."
+}

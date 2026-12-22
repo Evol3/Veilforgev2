@@ -1,0 +1,645 @@
+{
+ "id": "veilforge-voice-lines",
+ "revision": 0,
+ "last_node_id": 7,
+ "last_link_id": 7,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadAudio",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    380,
+    170
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "audio"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "AUDIO",
+     "name": "AUDIO",
+     "type": "AUDIO",
+     "links": [
+      2,
+      4
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadAudio"
+   },
+   "widgets_values": [
+    "saeka_voice_locked.wav",
+    null,
+    ""
+   ],
+   "title": "LOCKED VOICE (reference wav)",
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 2,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    0,
+    210
+   ],
+   "size": [
+    380,
+    160
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "value",
+     "name": "value",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "value"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "STRING",
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      1,
+      5
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "They call me Saeka de Colmillo. I hunt beneath the full moon, and nothing I chase has ever escaped me... not once. So go on, run. I like it when they run."
+   ],
+   "title": "REFERENCE TEXT: exactly what the reference wav says",
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 3,
+   "type": "FB_Qwen3TTSVoiceClonePrompt",
+   "pos": [
+    420,
+    0
+   ],
+   "size": [
+    360,
+    220
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "ref_audio",
+     "name": "ref_audio",
+     "type": "AUDIO",
+     "link": 2
+    },
+    {
+     "localized_name": "ref_text",
+     "name": "ref_text",
+     "type": "STRING",
+     "link": 1,
+     "widget": {
+      "name": "ref_text"
+     }
+    },
+    {
+     "localized_name": "model_choice",
+     "name": "model_choice",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model_choice"
+     }
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    },
+    {
+     "localized_name": "precision",
+     "name": "precision",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "precision"
+     }
+    },
+    {
+     "localized_name": "attention",
+     "name": "attention",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "attention"
+     }
+    },
+    {
+     "localized_name": "x_vector_only",
+     "name": "x_vector_only",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "x_vector_only"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "unload_model_after_generate",
+     "name": "unload_model_after_generate",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "unload_model_after_generate"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "voice_clone_prompt",
+     "name": "voice_clone_prompt",
+     "type": "VOICE_CLONE_PROMPT",
+     "links": [
+      3,
+      6
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FB_Qwen3TTSVoiceClonePrompt"
+   },
+   "widgets_values": [
+    "",
+    "1.7B",
+    "auto",
+    "bf16",
+    "auto",
+    false,
+    false
+   ],
+   "title": "Lock the voice"
+  },
+  {
+   "id": 4,
+   "type": "FB_Qwen3TTSSaveVoice",
+   "pos": [
+    420,
+    260
+   ],
+   "size": [
+    360,
+    150
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "voice_clone_prompt",
+     "name": "voice_clone_prompt",
+     "type": "VOICE_CLONE_PROMPT",
+     "link": 3
+    },
+    {
+     "localized_name": "filename",
+     "name": "filename",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename"
+     }
+    },
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 4,
+     "shape": 7
+    },
+    {
+     "localized_name": "ref_text",
+     "name": "ref_text",
+     "type": "STRING",
+     "link": 5,
+     "widget": {
+      "name": "ref_text"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "FB_Qwen3TTSSaveVoice"
+   },
+   "widgets_values": [
+    "saeka",
+    ""
+   ],
+   "title": "Save voice preset (name)"
+  },
+  {
+   "id": 5,
+   "type": "FB_Qwen3TTSVoiceClone",
+   "pos": [
+    820,
+    0
+   ],
+   "size": [
+    560,
+    560
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "target_text",
+     "name": "target_text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "target_text"
+     }
+    },
+    {
+     "localized_name": "model_choice",
+     "name": "model_choice",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model_choice"
+     }
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    },
+    {
+     "localized_name": "precision",
+     "name": "precision",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "precision"
+     }
+    },
+    {
+     "localized_name": "language",
+     "name": "language",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "language"
+     }
+    },
+    {
+     "localized_name": "ref_audio",
+     "name": "ref_audio",
+     "type": "AUDIO",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "localized_name": "ref_text",
+     "name": "ref_text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "ref_text"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "voice_clone_prompt",
+     "name": "voice_clone_prompt",
+     "type": "VOICE_CLONE_PROMPT",
+     "link": 6,
+     "shape": 7
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "max_new_tokens",
+     "name": "max_new_tokens",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_new_tokens"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "top_p",
+     "name": "top_p",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "top_p"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "top_k",
+     "name": "top_k",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "top_k"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "temperature",
+     "name": "temperature",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "temperature"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "repetition_penalty",
+     "name": "repetition_penalty",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "repetition_penalty"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "x_vector_only",
+     "name": "x_vector_only",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "x_vector_only"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "instruct",
+     "name": "instruct",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "instruct"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "attention",
+     "name": "attention",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "attention"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "unload_model_after_generate",
+     "name": "unload_model_after_generate",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "unload_model_after_generate"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "custom_model_path",
+     "name": "custom_model_path",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "custom_model_path"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      7
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FB_Qwen3TTSVoiceClone"
+   },
+   "widgets_values": [
+    "Tch. Too slow, cari\u00f1o. Way too slow.",
+    "1.7B",
+    "auto",
+    "bf16",
+    "English",
+    "",
+    0,
+    "fixed",
+    2048,
+    1.0,
+    50,
+    0.9,
+    1.05,
+    false,
+    "",
+    "auto",
+    false,
+    ""
+   ],
+   "title": "NEW LINE (top) | optional delivery note in 'instruct'",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 6,
+   "type": "SaveAudio",
+   "pos": [
+    1420,
+    0
+   ],
+   "size": [
+    420,
+    160
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 7
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveAudio"
+   },
+   "widgets_values": [
+    "veilforge/voices/lines/saeka_line"
+   ],
+   "title": "Saved to output/veilforge/voices/lines"
+  },
+  {
+   "id": 7,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    -520
+   ],
+   "size": [
+    1400,
+    480
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# Veilforge Voice 2 - Character lines in a locked voice\nEvery line a character says, always in **their** voice. It's preloaded with **Saeka (locked: round 4 \"n\", raspier, stronger accent)**.\n\n**Each run**\n1. Green box **target_text**: type the new line. Short lines work best. Use \"...\" for pauses and \"Tch.\" for attitude.\n2. Optional **instruct**: a delivery note such as \"whispering\", \"shouting in rage\", \"laughing mockingly\". The clone model may follow it only lightly.\n3. Batch count 1, then **Run**. The wav lands in output/veilforge/voices/lines and drops straight into the scene workflows' VOICE LINE box.\n\n**New character**\n1. Make their voice in **Voice 1**.\n2. Put the take you love in ComfyUI's **input** folder.\n3. Pick it in the yellow LOCKED VOICE box.\n4. Paste exactly what that take says into REFERENCE TEXT.\n5. Set a preset name in \"Save voice preset\". The preset is saved on the first Run.\n\nUse the GPU only when no video is rendering."
+   ],
+   "title": "READ ME",
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   1,
+   "STRING"
+  ],
+  [
+   2,
+   1,
+   0,
+   3,
+   0,
+   "AUDIO"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0,
+   "VOICE_CLONE_PROMPT"
+  ],
+  [
+   4,
+   1,
+   0,
+   4,
+   2,
+   "AUDIO"
+  ],
+  [
+   5,
+   2,
+   0,
+   4,
+   3,
+   "STRING"
+  ],
+  [
+   6,
+   3,
+   0,
+   5,
+   7,
+   "VOICE_CLONE_PROMPT"
+  ],
+  [
+   7,
+   5,
+   0,
+   6,
+   0,
+   "AUDIO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    80,
+    520
+   ]
+  }
+ },
+ "version": 0.4
+}

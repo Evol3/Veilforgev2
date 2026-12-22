@@ -1,0 +1,14 @@
+{
+  "name": "Gekka Sanguina",
+  "tags": "1girl, solo, mature female, vampire queen, very long silver hair, blunt bangs, red eyes, glowing eyes, crimson tiara, red rose in hair, curvy, large breasts, black gothic gown, bone-white ruffled underskirt, thigh-high slit, black thigh-high stockings, black opera gloves, high-heeled boots, crimson bat wings, holding a black scythe with a thorny gothic head, a crimson rose and a red tassel,",
+  "style": "blood red moon, crimson glow, rose petals, night, gothic city,\ndetailed eyes, hair strands,\nanime screencap, key animation frame, cinematic widescreen composition, cinematic lighting, rim light, dramatic shadows, intricate details, sharp linework, rich colors",
+  "negative": "worst quality, low quality, lowres, blurry, jpeg artifacts, noise,\ntongue, tongue out, licking lips,\nbad anatomy, deformed, bad face, asymmetrical eyes, bad hands, extra arms, duplicate, multiple views, split screen, multiple panels, diptych, triptych, character sheet, collage, comic, inset, borders,\ntext, logo, watermark, signature,\n3d, realistic, photo, sketch,\nnude, nipples, blue eyes, dark skin, face markings, facial tattoo, flame scythe, two scythes",
+  "ref_image": "sanguina_master_v4.png",
+  "lora": "MossMythD4rkL1nes.safetensors",
+  "h3_style": "Dark fantasy 2D anime feature-film key animation in a highly detailed ink-illustration style, dense black ink linework, black, crimson and bone-white palette under a blood-red moon. Never 3D, never CGI.",
+  "h3_character": "She is Gekka Sanguina, an adult vampire queen; she looks exactly like the first and last frames, with her black rose scythe.",
+  "h3_audio": "wing beats, scythe whooshes, wind and a low choir only, no voices.",
+  "voice_dir": "C:\\Users\\JtMis\\Documents\\ComfyUI\\voice\\sanguina",
+  "voice_lines": {},
+  "notes": "LR, void element. Master reference: sanguina_master_v4.png. Ult beat: the cloak bursts open into full bat wings."
+}

@@ -1,8 +1,13 @@
 # Work happening in Rafael's other Claude chats
 
-Last updated 19 December 2026 by Claude. Rafael works with Claude in several chats at once. This page collects what those chats are doing, so every team member (Claude in any chat, Bionic, Grok, Gemini) sees the same picture. **Claude in any chat: add a line here when you start or finish something for Veilforge.**
+Last updated 22 December 2026 (synced from Claude's 20–22 Dec ComfyUI/voice work). Rafael works with Claude in several chats at once. This page collects what those chats are doing, so every team member (Claude in any chat, Bionic, Grok, Gemini) sees the same picture. **Claude in any chat: add a line here when you start or finish something for Veilforge.**
 
 Nothing on this page is in the game yet. It is art and video work happening on Rafael's PC.
+
+## 0. Latest update (20–22 Dec, `comfyui-pipeline/`)
+- **Pipeline synced to `comfyui-pipeline/`:** `HANDOFF.md`, `UPDATE_NOTE_2026-12-20.md`, `VOICES.md`, `bible/saeka_ur_showcase.md`, `tools/`, `skills/`, scripts, and ComfyUI sidebar workflows (`Veilforge_Scene_*`, `Veilforge Saeka v14–v16`, `Veilforge Voice 1/2`, `Veilforge FLUID 1/2`).
+- **Voice creation:** Saeka's English voice is **locked** (`round 4 "n"`, seed 11, Qwen3-TTS 1.7B VoiceDesign).
+- **Video status:** Bleach-cut intro, ult, and card-reveal showcase for Saeka is getting close, **still WIP** (transitions between scenes are still choppy), so no final MP4s are in `art/cinematics/` yet.
 
 ## 1. Character art pipeline (ComfyUI, on Rafael's PC)
 Chats: "Output quality improvement", "WAI Illustrious SDXL ComfyUI setup", "Universal video prompts for ComfyUI".

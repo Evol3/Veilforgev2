@@ -1,0 +1,37 @@
+{
+  "character": "saeka",
+  "camera": "low-angle front view, full body centered, the ruined moonlit plaza of tall stone pillars behind her, giant full moon high behind her head, camera locked off,",
+  "keys": [
+    "crouched low on the stone, both arms drawn back behind her, teal spirit fire swelling on both claw gauntlets, snarling, bared fangs, glowing eyes, looking at viewer,",
+    "leaping up toward the viewer, both arms raised and crossed high above her head, two gigantic translucent teal aura claws extending from her gauntlets, hair and cape whipping upward, savage grin,",
+    "mid-slash, both arms swept down and crossed in front of her body, six enormous glowing teal claw marks tearing across the whole image in a giant X, splashes of glowing sea-water spray, motion lines,",
+    "landing in a deep crouch behind the blazing six-claw X marks that fill the image, cracked stone and water spray bursting outward, one hand on the ground, fierce glowing eyes,",
+    "low crouch, looking up at the viewer with a confident fanged grin, mouth closed into a smirk, the claw marks fading into drifting teal embers around her,"
+  ],
+  "segs": [
+    [
+      0.9,
+      "She explodes upward out of the crouch into the leap, arms swinging up and crossing above her head as the aura claws grow."
+    ],
+    [
+      0.9,
+      "From the top of the leap she swings both giant aura claws down and across in one violent X slash; the six claw marks rip across the frame."
+    ],
+    [
+      0.9,
+      "She drops and lands hard in a crouch behind the hanging X marks, stone cracking, water spray bursting outward; brief impact shake."
+    ],
+    [
+      1.6,
+      "She slowly raises her head, the X marks fade into embers, and a confident fanged smirk spreads; no tongue."
+    ]
+  ],
+  "holds": [
+    2,
+    0,
+    4,
+    4,
+    12
+  ],
+  "voice": []
+}

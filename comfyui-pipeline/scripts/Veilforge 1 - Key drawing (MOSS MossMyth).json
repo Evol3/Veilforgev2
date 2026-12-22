@@ -1,0 +1,135 @@
+{
+ "un": {
+  "class_type": "UNETLoader",
+  "inputs": {
+   "unet_name": "moss_image_sft_int8_convrot.safetensors",
+   "weight_dtype": "default"
+  }
+ },
+ "cl": {
+  "class_type": "CLIPLoader",
+  "inputs": {
+   "clip_name": "qwen3.5_9b_w4a8_gptq.safetensors",
+   "type": "moss_image",
+   "device": "default"
+  }
+ },
+ "va": {
+  "class_type": "VAELoader",
+  "inputs": {
+   "vae_name": "flux2-vae_small.safetensors"
+  }
+ },
+ "lo": {
+  "class_type": "LoraLoader",
+  "inputs": {
+   "model": [
+    "un",
+    0
+   ],
+   "clip": [
+    "cl",
+    0
+   ],
+   "lora_name": "MossMythD4rkL1nes.safetensors",
+   "strength_model": 1.0,
+   "strength_clip": 1.0
+  }
+ },
+ "ref": {
+  "class_type": "LoadImage",
+  "inputs": {
+   "image": "wolf_face.png"
+  }
+ },
+ "pos": {
+  "class_type": "TextEncodeMOSSImageEdit",
+  "inputs": {
+   "clip": [
+    "lo",
+    1
+   ],
+   "prompt": "masterpiece, best quality, highres, absurdres, newest,\nsingle image, 1girl, solo, mature female, wolf girl, curvy, wide hips, thick thighs, cleavage, midriff, wolf ears, dark skin, yellow eyes, slit pupils, fangs, very long hair, messy hair, black hair, grey hair, streaked hair, gold earrings, fur collar, grey fur trim, black scale armor, gold trim, navy cape, wolf tail, claw gauntlets,\nmedium shot from behind and slightly below, she stands on top of a broken stone pillar in a ruined moonlit gothic plaza, the giant full moon ahead of her, mist and embers below, camera locked off,\nback to the viewer, head turned to look back over her shoulder at the viewer, sassy half-lidded eyes, a very slight seductive smirk, one fang just visible, hand resting on her hip, tail curled,\nteal flames, spectral fire, teal glow, floating embers, night, moonlight,\ndetailed eyes, hair strands,\nanime screencap, key animation frame, cinematic widescreen composition, cinematic lighting, rim light, dramatic shadows, intricate details, sharp linework, rich colors",
+   "edit_format": "ai-toolkit",
+   "images.image_0": [
+    "ref",
+    0
+   ],
+   "image_strength": 0.0
+  }
+ },
+ "neg": {
+  "class_type": "TextEncodeMOSSImageEdit",
+  "inputs": {
+   "clip": [
+    "lo",
+    1
+   ],
+   "prompt": "worst quality, low quality, lowres, blurry, jpeg artifacts, noise,\ntongue, tongue out, licking lips,\nbad anatomy, deformed, bad face, asymmetrical eyes, bad hands, extra arms, duplicate, multiple views, split screen, multiple panels, diptych, triptych, character sheet, collage, comic, inset, borders,\ntext, logo, watermark, signature,\n3d, realistic, photo, sketch,\nnude, nipples, light skin, pale skin, blue eyes, human ears, face markings, facial tattoo",
+   "edit_format": "ai-toolkit",
+   "images.image_0": [
+    "ref",
+    0
+   ],
+   "image_strength": 0.0
+  }
+ },
+ "ks": {
+  "class_type": "KSampler",
+  "inputs": {
+   "model": [
+    "lo",
+    0
+   ],
+   "positive": [
+    "pos",
+    0
+   ],
+   "negative": [
+    "neg",
+    0
+   ],
+   "seed": 7101,
+   "steps": 25,
+   "cfg": 2.5,
+   "sampler_name": "er_sde",
+   "scheduler": "simple",
+   "denoise": 1.0,
+   "latent_image": [
+    "lat",
+    0
+   ]
+  }
+ },
+ "dec": {
+  "class_type": "VAEDecode",
+  "inputs": {
+   "samples": [
+    "ks",
+    0
+   ],
+   "vae": [
+    "va",
+    0
+   ]
+  }
+ },
+ "save": {
+  "class_type": "SaveImage",
+  "inputs": {
+   "images": [
+    "dec",
+    0
+   ],
+   "filename_prefix": "veilforge/my_keys/key"
+  }
+ },
+ "lat": {
+  "class_type": "EmptyFlux2LatentImage",
+  "inputs": {
+   "width": 1344,
+   "height": 768,
+   "batch_size": 1
+  }
+ }
+}

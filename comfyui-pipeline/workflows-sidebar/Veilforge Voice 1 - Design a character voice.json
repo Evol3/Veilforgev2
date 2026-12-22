@@ -1,0 +1,285 @@
+{
+ "id": "veilforge-voice-design",
+ "revision": 0,
+ "last_node_id": 3,
+ "last_link_id": 1,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "FB_Qwen3TTSVoiceDesign",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    560,
+    560
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "text",
+     "name": "text",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "text"
+     }
+    },
+    {
+     "localized_name": "instruct",
+     "name": "instruct",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "instruct"
+     }
+    },
+    {
+     "localized_name": "model_choice",
+     "name": "model_choice",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "model_choice"
+     }
+    },
+    {
+     "localized_name": "device",
+     "name": "device",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "device"
+     }
+    },
+    {
+     "localized_name": "precision",
+     "name": "precision",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "precision"
+     }
+    },
+    {
+     "localized_name": "language",
+     "name": "language",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "language"
+     }
+    },
+    {
+     "localized_name": "seed",
+     "name": "seed",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "seed"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "max_new_tokens",
+     "name": "max_new_tokens",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "max_new_tokens"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "top_p",
+     "name": "top_p",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "top_p"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "top_k",
+     "name": "top_k",
+     "type": "INT",
+     "link": null,
+     "widget": {
+      "name": "top_k"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "temperature",
+     "name": "temperature",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "temperature"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "repetition_penalty",
+     "name": "repetition_penalty",
+     "type": "FLOAT",
+     "link": null,
+     "widget": {
+      "name": "repetition_penalty"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "attention",
+     "name": "attention",
+     "type": "COMBO",
+     "link": null,
+     "widget": {
+      "name": "attention"
+     },
+     "shape": 7
+    },
+    {
+     "localized_name": "unload_model_after_generate",
+     "name": "unload_model_after_generate",
+     "type": "BOOLEAN",
+     "link": null,
+     "widget": {
+      "name": "unload_model_after_generate"
+     },
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "FB_Qwen3TTSVoiceDesign"
+   },
+   "widgets_values": [
+    "They call me Saeka de Colmillo. I hunt beneath the full moon, and nothing I chase has ever escaped me... not once. So go on, run. I like it when they run.",
+    "A fiery, sassy mature adult Latina woman in her thirties with a very raspy, gravelly, smoky low voice and vocal fry. She has a thick Latin American Spanish accent with hard, strongly trilled rolled R's, Spanish vowels and Spanish rhythm. Her delivery is abrupt, punchy and rude: short clipped phrases, attitude on every word, cocky and dismissive, very emotional and expressive, mocking and impatient, like she can't believe she has to explain herself. Make the rasp much stronger: heavy gravel and grit on every word, a rough, worn, smoky throat. Make her Latin American Spanish accent much stronger: clearly rolled R's, open Spanish vowels, Latina rhythm and melody. She is a mature grown woman in her thirties with a full, womanly, low chest voice; never girlish, never cute, never childlike or high-pitched.",
+    "1.7B",
+    "auto",
+    "bf16",
+    "English",
+    11,
+    "fixed",
+    2048,
+    1.0,
+    50,
+    0.9,
+    1.05,
+    "auto",
+    false
+   ],
+   "title": "VOICE DESIGN: line (top) + voice description (bottom) | seed",
+   "color": "#232",
+   "bgcolor": "#353"
+  },
+  {
+   "id": 2,
+   "type": "SaveAudio",
+   "pos": [
+    600,
+    0
+   ],
+   "size": [
+    420,
+    160
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "link": 1
+    },
+    {
+     "localized_name": "filename_prefix",
+     "name": "filename_prefix",
+     "type": "STRING",
+     "link": null,
+     "widget": {
+      "name": "filename_prefix"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "localized_name": "audio",
+     "name": "audio",
+     "type": "AUDIO",
+     "links": []
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "SaveAudio"
+   },
+   "widgets_values": [
+    "veilforge/voices/design/new_voice"
+   ],
+   "title": "Saved to output/veilforge/voices/design"
+  },
+  {
+   "id": 3,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    -560
+   ],
+   "size": [
+    1020,
+    520
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {},
+   "widgets_values": [
+    "# Veilforge Voice 1 - Design a new character voice\nDescribe a voice in words and hear it say a line. This is how Saeka's voice was made.\n\n**Each run**\n1. **text** (top box): a line in the character's style. Keep it the same while you compare voices.\n2. **instruct** (bottom box): the **voice card**. Cover age, pitch, texture (raspy, smooth, breathy), accent, attitude and delivery (abrupt, slow, teasing...). It's preloaded with Saeka's locked description as an example.\n3. **seed**: same seed plus same description gives the same voice. Change the seed to hear other takes.\n4. Batch count 1, then **Run**. Takes about 10-20 s on the GPU (only when no video is rendering).\n\n**Tips** (learned on Saeka)\n- Say \"mature woman/man in their thirties, low chest voice, never childlike\" or it can come out young.\n- \"Slow and calm\" makes them flat. \"Abrupt, punchy, clipped, mocking\" gives attitude.\n- Change one thing at a time (rasp, accent, depth) and keep the seed.\n- Every character must sound different: check VOICES.md.\n\n**When you love a take:** open **Veilforge Voice 2**, load that wav, and lock it.\nLanguage: English for now (Japanese and Chinese later, with a native voice per character)."
+   ],
+   "title": "READ ME",
+   "color": "#432",
+   "bgcolor": "#653"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "AUDIO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    80,
+    520
+   ]
+  }
+ },
+ "version": 0.4
+}

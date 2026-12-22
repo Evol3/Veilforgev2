@@ -1,0 +1,31 @@
+{
+  "character": "saeka",
+  "camera": "medium shot from behind and slightly below, she stands on top of a broken stone pillar in a ruined moonlit gothic plaza, the giant full moon ahead of her, mist and embers below, camera locked off,",
+  "keys": [
+    "standing tall with her back to the viewer, weight on one leg, hips cocked, tail swaying, cape and long hair drifting in the wind, looking out at the moon,",
+    "back to the viewer, head turned to look back over her shoulder at the viewer, sassy half-lidded eyes, a very slight seductive smirk, one fang just visible, hand resting on her hip, tail curled,",
+    "turned three-quarters toward the viewer, suddenly feral, snarling with bared fangs, glowing yellow eyes blazing, teal spirit fire erupting from both claw gauntlets, hair and cape whipping up,",
+    "dropped into a feral crouch on all fours on the pillar top, back arched, hips raised, claws ablaze with teal fire digging into the stone, wild grin, glowing eyes locked on the viewer,"
+  ],
+  "segs": [
+    [
+      1.6,
+      "She slowly turns her head to look back over her shoulder at the viewer with sass, the faintest seductive smirk forming; hips sway slightly, tail curls."
+    ],
+    [
+      0.9,
+      "The smirk snaps into a feral snarl: she whips round three-quarters, eyes flaring, teal fire bursting from her claws, hair and cape thrown up."
+    ],
+    [
+      0.9,
+      "She drops hard into a feral crouch on all fours, claws biting into the stone, teal fire flaring, a wild grin; soft bounce on landing."
+    ]
+  ],
+  "holds": [
+    8,
+    14,
+    3,
+    12
+  ],
+  "voice": []
+}
