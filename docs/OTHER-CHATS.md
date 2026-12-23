@@ -9,6 +9,8 @@ Nothing on this page is in the game yet. It is art and video work happening on R
 - **Voice creation:** Saeka's English voice is **locked** (`round 4 "n"`, seed 11, Qwen3-TTS 1.7B VoiceDesign).
 - **Video status:** Bleach-cut intro, ult, and card-reveal showcase for Saeka is getting close, **still WIP** (transitions between scenes are still choppy), so no final MP4s are in `art/cinematics/` yet.
 
+- **Claude's 21–22 Dec notes** (why v9–v14 are built the way they are, the 10 GB VRAM limit, H3 effect embeddings, DaSiWa settings, the move to E:): `comfyui-pipeline/NOTES-2026-12-21-claude.md`. Builders in `comfyui-pipeline/builders/`, Strata operator skill in `comfyui-pipeline/skills/veilforge-comfy-operator/`.
+
 ## 1. Character art pipeline (ComfyUI, on Rafael's PC)
 Chats: "Output quality improvement", "WAI Illustrious SDXL ComfyUI setup", "Universal video prompts for ComfyUI".
 - **Goal:** a dark, ink-heavy 2D anime style where "every moment is a cutscene".
@@ -60,7 +62,7 @@ Chats: "Install skills and Qwen4 on Bionic", "Phone connection to Strata", this 
 ## Paths on Rafael's PC (for Claude in any chat)
 - **ComfyUI:**
   - The real install is `C:\Users\JtMis\AppData\Local\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI`.
-  - Models are in `...\Comfy-Desktop\ComfyUI-Shared\models`.
+  - Models, input and output are in **`E:\ComfyUI-Shared\`** (moved from C: on 21 Dec 2026).
   - Workflows are in `...\user\default\workflows`.
   - `Documents\ComfyUI` also holds workflow files and `veilforge_cut.py`.
 - **The game project:** `E:\VeilForge`.

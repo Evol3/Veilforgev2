@@ -31,7 +31,7 @@ Every character gets one video in three parts, built locally on Rafael's PC in C
 - **Hardware:** Windows 11, RTX 3080 10 GB, 32 GB RAM.
 - **ComfyUI Desktop.** The API runs at `http://127.0.0.1:8188`.
 - **Paths:**
-  - Shared folders: `C:\Users\JtMis\AppData\Local\Comfy-Desktop\ComfyUI-Shared\{input,output,models}`.
+  - Shared folders: **`E:\ComfyUI-Shared\{input,output,models}`** since 21 Dec 2026 (moved from `C:\Users\JtMis\AppData\Local\Comfy-Desktop\ComfyUI-Shared`; see `NOTES-2026-12-21-claude.md`).
   - Install: `...\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI` (has its own `models\qwen-tts`, `custom_nodes`, `user\default\workflows`, which is the sidebar, and `user\comfyui.log`).
   - Work folder: `C:\Users\JtMis\Documents\ComfyUI\` (scripts, `workflows\`, `voice\`, `veilforge_local\`).
 - **Terminal:** ComfyUI's bottom panel → Terminal (or "Open Desktop Terminal"). It runs a venv shell whose working directory is the ComfyUI folder.
