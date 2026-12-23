@@ -1,6 +1,6 @@
 """Animated pictures to a sprite sheet.   Run: python3 tools/motion/film.py <id> <folder with the clips> [quality], then python3 build.py
 Reads art/motion/<id>-film.json: {"scale": size of a drawn pixel in the sheet, "feet": [x, y on the drawing], "lift": how high the leap goes, "light" and "sat": brighter and more colourful than drawn, "size": how large she stands in battle, "hit": {move: seconds}, "combo": [seconds, three],
- "moves": {name: {"from": clip.mp4 or a folder of pictures, "pick": [frame numbers, or [clip, number, {"sq":,"rot":,"dx":,"dy":,"scale":,"feet":}]], "t": seconds each or a list, "feet": [x,y], "scale": n}}}. "same": name uses another move's frames.
+ "moves": {name: {"from": clip.mp4 or a folder of pictures, "pick": [frame numbers, or [clip, number, {"sq":,"rot":,"dx":,"dy":,"scale":,"feet":,"cut":}]], "t": seconds each or a list, "feet": [x,y], "scale": n}}}. "same": name uses another move's frames.
 Writes dist/art/s-<id>.js (frames of 384 x 288, feet at 158,261, eight across, idle first) and the fighter's line in src/view/films.js. The clips are too large for the repo, they are in the owner's Google Drive."""
 import sys,os,json,io,base64,re,cv2,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -9,6 +9,10 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from key import key,fit,rgba
 from look import frames
 W,H,FX,FY,C=384,288,158,261,10
+def read(x): # "cut": everything right of this column of the drawing is painted over with the backdrop
+  p=cv2.imread(x[0])
+  if 'cut' in x[1]:p[:,x[1]['cut']:]=p[2,2]
+  return p
 def main(id,src,q=84):
   J=json.load(open(f'art/motion/{id}-film.json'));S=[];an={}
   names=sorted((m for m in J['moves'] if 'same' not in J['moves'][m]),key=lambda m:m!='idle');clips={}
@@ -22,7 +26,7 @@ def main(id,src,q=84):
   for m,v in J['moves'].items():
     if 'same' in v:an[m]=[an[v['same']][0],v.get('t',an[v['same']][1])]
   rows=-(-len(S)//C);assert rows*H<=4096,'too many frames'
-  one=lambda x:None if x is None else Image.fromarray(rgba(fit(key(cv2.imread(x[0])),x[1]['scale'],*x[1]['feet'],W,H,FX,FY,**{k:x[1][k] for k in('sq','rot','dx','dy') if k in x[1]}),J.get('light',1),J.get('sat',1)))
+  one=lambda x:None if x is None else Image.fromarray(rgba(fit(key(read(x)),x[1]['scale'],*x[1]['feet'],W,H,FX,FY,**{k:x[1][k] for k in('sq','rot','dx','dy') if k in x[1]}),J.get('light',1),J.get('sat',1)))
   O=Image.new('RGBA',(W*C,H*rows))
   with ThreadPoolExecutor(4) as P:
     for i,z in enumerate(P.map(one,S)):
