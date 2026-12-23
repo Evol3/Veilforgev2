@@ -913,17 +913,20 @@ const FIGHTS={
 const CH_ARMY={1:['ash'],2:['rime','oni'],3:['ash','void'],4:['ash','void'],5:['rime'],6:['ash'],7:['thorn'],8:['ash'],9:['oni','void'],10:['ash','rime','thorn','oni','void']};
 // how the air looks in each place
 const AIRS={snow:'snow',dock:'rain',dockn:'rain',storm:'rain',ashen:'ash',forest:'petal',festival:'petal',hollow:'void',moonwell:'void',tower:'void',forge:'ember',city:'ember',road:'ember'};
+// Places painted for one part of the story. The scripts call them by the nearest general place, and this puts the right one there: [chapter, first part, last part, what the script says, the painting]. One without weather in AIRS is not painted yet and is left alone
+const PAINTINGS=[[4,2,11,'academy','siege'],[5,1,3,'dock','wreck'],[5,9,14,'snow','icethrone'],[6,2,2,'tower','undercroft'],[6,3,3,'tower','undercroft'],[6,5,5,'tower','ashen'],[6,7,7,'city','undercroft'],[6,9,9,'tower','undercroft'],[7,1,1,'forge','undercroft'],[7,7,14,'forest','grove'],[7,15,15,'ashen','throne'],[8,1,1,'ashen','throne'],[8,3,4,'forge','undercroft'],[8,5,5,'forge','ashen'],[8,6,13,'ashen','throne'],[9,1,1,'forge','undercroft']].filter(x=>AIRS[x[4]]);
+const spot=(n,j,k)=>PAINTINGS.find(x=>x[0]===n&&j>=x[1]&&j<=x[2]&&x[3]===k)?.[4]||k;
 // the hero's name belongs to the player
 const NAME={g:'Itsuki',f:'Hayase'};
 const tokens=(t,n)=>{const g=n?.g||NAME.g,f=n?.f||NAME.f;return t.replace(/\{binderFull\}/g,g+' '+f).replace(/\{binderFamily\}/g,f).replace(/\{binder\}/g,g)};
 const CHAPTERS=[],SCENES=[];
 const PLAIN=['foot,pike,acol','bolt,skulk,foot','wall,foot,bolt','serg,foot,pike'];
 {let place='city',k=0;for(const c of BOOK){CHAPTERS.push({n:c.n,title:c.t,place:c.p,about:c.s,from:SCENES.length,size:c.l.length});let m=0;const nf=c.l.filter(l=>l.b).length;for(const[j,l]of c.l.entries()){const i=SCENES.length,id=c.n+'-'+(j+1),b={i,ch:c.n,j,title:l.t,read:!l.b,pre:[],post:[],boss:false,foes:[],opts:{}};
-  const at=place;for(const[side,raw]of[['pre',l.a],['post',l.b||[]]]){let bell=0;for(const[w,t,q,how,cond]of raw){if(w==='*'){bell=t==='felt'?2:1;continue}if(w==='@'){place=t;if(b[side].length||side==='post')b[side].push({at:t});else b.place=t;continue}if(w==='+'){b[side].push({show:t});continue}if(w==='?'){b[side].push({ask:t,opts:q.map((x,v)=>[String(v),x])});continue}
+  const at=spot(c.n,j+1,place);for(const[side,raw]of[['pre',l.a],['post',l.b||[]]]){let bell=0;for(let[w,t,q,how,cond]of raw){if(w==='*'){bell=t==='felt'?2:1;continue}if(w==='@'){place=t;t=spot(c.n,j+1,t);if(b[side].length||side==='post')b[side].push({at:t});else b.place=t;continue}if(w==='+'){b[side].push({show:t});continue}if(w==='?'){b[side].push({ask:t,opts:q.map((x,v)=>[String(v),x])});continue}
     const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(w.includes(':'))[o.who,o.n]=w.split(':');else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(cond)o.if=cond.split('=');if(q===1)o.in=1;if(q===2)o.hush=1;if(how)o.how=how;if(bell){o.bell=bell;bell=0}b[side].push(o)}
     // a bell at the very end rings with the last line
     if(bell){const z=b[side].findLast(x=>x.text);if(z)z.bell=bell}
-    if(side==='pre'){b.place??=at;b.stage=place}}
+    if(side==='pre'){b.place??=at;b.stage=spot(c.n,j+1,place)}}
   if(l.b){const F=FIGHTS[id]||[l.e||CH_ARMY[c.n][0],PLAIN[k%4]],[army,foes,o='',as={}]=F,A=ARMIES.find(a=>a.id===army),num=x=>+(o.match(new RegExp(x+'([\\d.]+)'))?.[1]||0),boss=/boss/.test(o),sur=/survive/.test(o),lv=Math.round(c.n===1?1+m/nf*6:c.n===10?35+m/nf*5:5+(c.n-2)*3.6+m/nf*4.2);
     b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,...(k?{seams:1}:{}),...(boss&&c.n>2?{ward:1}:{}),hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};if(TUNE.story[id])[b.opts.hp,b.opts.atk]=TUNE.story[id];if(STORY_TURNS[id])b.opts.turns=STORY_TURNS[id];b.gems=boss?200:100;b.xp=56+k*3;m++;k++}
   else{b.gems=25;b.xp=8+Math.round(i*.3)}
@@ -2323,9 +2326,13 @@ const PLIGHT={market:[1.06,.95,.84],festival:[1.02,.92,1.06],storm:[.9,.9,.98],a
 // behind a fight every place goes soft, paler in the middle and darker at the edges, so dark and light fighters both stand out
 const CALM=k=>k==='aurora'?[.5,.68,.78,.16,.16]:[...(PLIGHT[k]||[1,1,1]).map((v,i)=>v**2*[.42,.4,.5][i]),.36,.34];
 // one place for each chapter, for menus. Scenes carry their own
-const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ARMP={ash:'ashen',rime:'aurora',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
+const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
+// where the tower, the Reliquary, the rift and the later road battles are fought: they walk through a few places, so two fights in a row look different
+const WAYS={ash:['ashen','forge','siege','throne'],rime:['aurora','snow','icethrone'],thorn:['forest','grove','road'],oni:['storm','festival','wreck'],void:['hollow','tower','moonwell']};
+const wayPlace=(a,i)=>{const l=(WAYS[a]||['ashen']).filter(k=>HORIZ[k]);return l[i%l.length]};
+const ROADS=['academy','market','dock','aurora','market','road','ashen','moonwell','forest','storm','undercroft','tower','wreck','siege','forge','throne'];
 const chPlace=n=>CHP[n]||'city';
-const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'||g.kind==='relic'||g.kind==='run'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','aurora','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
+const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'?wayPlace(g.army,g.i%10===9?0:g.i):g.kind==='relic'||g.kind==='run'?wayPlace(g.army,g.i??(parseInt(String(g.node).replace(/\D/g,''))||0)):g.kind==='stage'?HORIZ[ROADS[g.i]]?ROADS[g.i]:'ashen':g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
  useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k.replace('_boss','')],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,sat:o.sat,calm:o.calm,alpha:o.alpha,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
@@ -2595,6 +2602,12 @@ const Living={m:0,to:0,bolt:9,next:3,
    academy(){fall(16,[1,.74,.84])},academyn(){lamps(7,[1,.74,.38],170,300,.26);fall(7,[.8,.62,.86],30,7)},
    dock(){glint(22,[1,.84,.56],Y-6,70)},dockn(){glint(22,[.7,.84,1],Y-6,70);fog([.26,.34,.5],.24,3)},
    moonwell(){glint(18,[.74,.88,1],Y+20,150);fog([.3,.4,.6],.24,3);rise(8,[.8,.9,1],14,4)},
+   wreck(){fog([.4,.52,.48],.3,5);glint(20,[.62,.85,.74],Y+30,220)},
+   throne(){for(let i=0;i<3;i++)G.q(K.glow,W*(.25+i*.25),220,54,400,.12,[1,.36,.26],.08+.04*Math.sin(T*.5+i*2)+m*.08);rise(16+m*20|0,[.8,.72,.7],m>.5?80:22,4);fog([.3,.26,.28],.22,3)},
+   siege(){heat([1,.42,.16],.24+m*.2);rise(18,[1,.56,.22],80,4);fog([.3,.24,.34],.26,4)},
+   undercroft(){lamps(8,[1,.68,.3],90,260);rise(8,[1,.8,.5],20,3)},
+   grove(){rise(26,m>.5?[1,.5,.2]:[.6,1,.5],m>.5?80:24,5);fog([.16,.34,.24],.26,4)},
+   icethrone(){for(let i=0;i<4;i++)G.q(K.glow,W*(.14+i*.24)+Math.sin(T*.2+i*1.7)*60,100,110,170,Math.sin(T*.17+i)*.25,m>.5?[1,.3,.4]:i%2?[.3,.8,1]:[.3,1,.8],.08+.05*Math.sin(T*.6+i*2.2));fog([.7,.82,.95],.26,4)},
    road(){fall(15,[.95,.46,.16],52)},snow(){fog([.8,.88,.98],.22,4)},
    aurora(){for(let i=0;i<5;i++)G.q(K.glow,W*(.1+i*.2)+Math.sin(T*.21+i*1.7)*70,120,110,190,Math.sin(T*.17+i)*.25,m>.5?[1,.25,.35]:i%2?[.3,.8,1]:[.3,1,.75],.09+.06*Math.sin(T*.6+i*2.2));fog([.72,.84,.95],.24+m*.2,4)}
   })[k]?.();

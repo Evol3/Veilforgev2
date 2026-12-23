@@ -13,9 +13,13 @@ const PLIGHT={market:[1.06,.95,.84],festival:[1.02,.92,1.06],storm:[.9,.9,.98],a
 // behind a fight every place goes soft, paler in the middle and darker at the edges, so dark and light fighters both stand out
 const CALM=k=>k==='aurora'?[.5,.68,.78,.16,.16]:[...(PLIGHT[k]||[1,1,1]).map((v,i)=>v**2*[.42,.4,.5][i]),.36,.34];
 // one place for each chapter, for menus. Scenes carry their own
-const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ARMP={ash:'ashen',rime:'aurora',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
+const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
+// where the tower, the Reliquary, the rift and the later road battles are fought: they walk through a few places, so two fights in a row look different
+const WAYS={ash:['ashen','forge','siege','throne'],rime:['aurora','snow','icethrone'],thorn:['forest','grove','road'],oni:['storm','festival','wreck'],void:['hollow','tower','moonwell']};
+const wayPlace=(a,i)=>{const l=(WAYS[a]||['ashen']).filter(k=>HORIZ[k]);return l[i%l.length]};
+const ROADS=['academy','market','dock','aurora','market','road','ashen','moonwell','forest','storm','undercroft','tower','wreck','siege','forge','throne'];
 const chPlace=n=>CHP[n]||'city';
-const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'||g.kind==='relic'||g.kind==='run'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','aurora','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
+const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'?wayPlace(g.army,g.i%10===9?0:g.i):g.kind==='relic'||g.kind==='run'?wayPlace(g.army,g.i??(parseInt(String(g.node).replace(/\D/g,''))||0)):g.kind==='stage'?HORIZ[ROADS[g.i]]?ROADS[g.i]:'ashen':g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
  useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k.replace('_boss','')],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,sat:o.sat,calm:o.calm,alpha:o.alpha,tint:(o.tint||[1,1,1]).map(v=>v*d)})}

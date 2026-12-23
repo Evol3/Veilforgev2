@@ -10,6 +10,12 @@
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
 
+
+## Story paintings by scene (23 Dec, 0.30 work)
+- `PAINTINGS` in `src/core/story.js` swaps a general place for one painted for that part (wreck, throne, siege, undercroft, grove, icethrone). A row only works once the place has weather in `AIRS`; the painting also needs its `HORIZ` line.
+- The tower, Reliquary, rift and later road battles now walk through several places (`WAYS`, `ROADS` in `src/view/places.js`). Unpainted names are skipped.
+- `Living` already has the moving parts for all six.
+
 ## Contents
 1. [How AI models share this project](#how-ai-models-share-this-project)
 2. [What it is](#what-it-is)
