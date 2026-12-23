@@ -3,19 +3,19 @@ ART.p={};
 const useP=k=>{const i=PUSED.indexOf(k);if(i===PUSED.length-1&&i>=0)return;if(i>=0)PUSED.splice(i,1);PUSED.push(k)};
 const needP=k=>{useP(k);return once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k]);while(PUSED.length>MAXPL){const o=PUSED.shift();if(G.tex['p.'+o]){G.gl.deleteTexture(G.tex['p.'+o].t);delete G.tex['p.'+o]}delete WAIT['p-'+o]}})};
 // hz: where the horizon is in each picture
-const HORIZ={city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,market:.38,moonwell:.38,tower:.38,road:.36,festival:.38,forest:.36,storm:.38,ashen:.38,hollow:.36,forge:.4,academyn:.36,dockn:.36,office:.4,hall:.38,moonlake:.27};
+const HORIZ={city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,aurora:.45,market:.38,moonwell:.38,tower:.38,road:.36,festival:.38,forest:.36,storm:.38,ashen:.38,hollow:.36,forge:.4,academyn:.36,dockn:.36,office:.4,hall:.38,moonlake:.27};
 // nobody fights on open water or in the hub's skyline
 const ARENA={harbour:'dock',city:'market',office:'market',moonlake:'dockn'};
 // the light of each place falls on the fighters in it, so they belong there
 // bright places are drawn darker in a fight, so that fighters and effects stay readable
-const PDIM={snow:.74,dock:.8,academy:.84,road:.86,forest:.88,tower:.9};
-const PLIGHT={market:[1.06,.95,.84],festival:[1.02,.92,1.06],storm:[.9,.9,.98],ashen:[1.1,.88,.8],snow:[.94,1,1.1],forest:[.88,1.02,.88],hollow:[.95,.86,1.12],moonwell:[.82,.9,1.14],dock:[1.04,.97,.9],harbour:[1.04,.97,.9],road:[1.05,.97,.88],academy:[.96,1,1.02],tower:[.92,.94,1.06],forge:[1.1,.92,.82],academyn:[.78,.84,1.08],dockn:[.78,.84,1.08],hall:[1.03,.95,.98]};
+const PDIM={snow:.74,aurora:.8,dock:.8,academy:.84,road:.86,forest:.88,tower:.9};
+const PLIGHT={market:[1.06,.95,.84],festival:[1.02,.92,1.06],storm:[.9,.9,.98],ashen:[1.1,.88,.8],snow:[.94,1,1.1],aurora:[.95,1.02,1.1],forest:[.88,1.02,.88],hollow:[.95,.86,1.12],moonwell:[.82,.9,1.14],dock:[1.04,.97,.9],harbour:[1.04,.97,.9],road:[1.05,.97,.88],academy:[.96,1,1.02],tower:[.92,.94,1.06],forge:[1.1,.92,.82],academyn:[.78,.84,1.08],dockn:[.78,.84,1.08],hall:[1.03,.95,.98]};
 // behind a fight every place goes soft, paler in the middle and darker at the edges, so dark and light fighters both stand out
-const CALM=k=>[...(PLIGHT[k]||[1,1,1]).map((v,i)=>v**2*[.42,.4,.5][i]),.36,.34];
+const CALM=k=>k==='aurora'?[.5,.68,.78,.16,.16]:[...(PLIGHT[k]||[1,1,1]).map((v,i)=>v**2*[.42,.4,.5][i]),.36,.34];
 // one place for each chapter, for menus. Scenes carry their own
-const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ARMP={ash:'ashen',rime:'snow',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
+const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ARMP={ash:'ashen',rime:'aurora',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
 const chPlace=n=>CHP[n]||'city';
-const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'||g.kind==='relic'||g.kind==='run'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','snow','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
+const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'||g.kind==='relic'||g.kind==='run'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','aurora','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
  useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,sat:o.sat,calm:o.calm,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
