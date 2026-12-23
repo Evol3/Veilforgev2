@@ -241,7 +241,7 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 
 `OPENS` in `save.js` says after which story part each menu opens for a new player. `isOpen(S, screen)` is the only check. Saves from before 0.27.1 have no `gate`, so they keep every menu. `e2e/open.mjs` opens all menus unless its fourth argument is true.
 
-## Forks, keys, camp, friendship and the event (0.28 preview)
+## Forks, keys, camp, friendship and the event (0.28)
 - **Road (`trail.js`):** `x9` to `x11` is the quiet road, `y9` to `y11` the guarded one. `closed()` is the only check for a shut node. Keys come from patrols and `y11`. `z13` is the vault, once a week. `CAMP` lists what coins build for good, saved in `S.camp`.
 - **Friendship (`bond.js`, `bondtalk.js`):** points in `S.bond.p`. A won fight gives 2, a treat 6, a favourite treat 12. It never makes anybody stronger. Add a scene by adding it to that fighter's list in `bondtalk.js`: the first opens at level 1, then 3, then 5.
 - **Event (`fair.js` in core and view):** the dates are in `FAIR`. `FNODES` is the road, `FTALK` the scenes, `FSHOP` the shop. `windFair()` runs once a day and turns left-over embers into coins after the end. For the next event, change `FAIR.id`: progress starts again, and the title is kept.

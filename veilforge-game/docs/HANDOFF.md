@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.27.1 |
+| Version | 0.28.0 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -335,11 +335,11 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
-### 0.28 (preview, not live), 23 December 2026, Claude: roads that fork, friendship, the Longest Night
+### 0.28.0, 23 December 2026, Claude: roads that fork, friendship, the Longest Night
 - **Asked for:** maps with forks, keys and lasting uses for coins; friendship levels; an event with its own map.
 - **Changed:** one fork a day on every chapter road, keys and weekly vaults, a camp with five things to build. Friendship with five levels for every fighter, treats, gifts, and a first scene for ten of them. An event from 23 December to 10 January with 16 places, eight lamps, three scenes and a shop.
 - **Checked:** 202 rule tests, all browser tests at 844, the new one at 700 too, a robot new player to part 18, and a robot player for the event's difficulty.
-- **Before release:** version number and news entry. Friendship scenes 2 and 3 are Gemini's.
+- **Live** on Rafael's word, 23 December. Friendship scenes 2 and 3 are Gemini's.
 
 ### 0.27.1, 23 December 2026, Claude: chapter 1 staged, menus one at a time
 - **Asked for:** an honest view of the new chapter 1, and improvements to the game.
