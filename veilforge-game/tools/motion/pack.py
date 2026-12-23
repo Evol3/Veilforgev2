@@ -20,6 +20,7 @@ def strip(cs,s,w,h,fx,fy):
   for i,c in enumerate(cs):S.paste(Image.fromarray(put(c,s,w=w,h=h,fx=fx,fy=fy)),(i*w,0))
   return S
 def effect(im,n,w,h,ax,ay,at,fps,peak,hits,name,own=''):return dict(src=uri(im,82),own=own,role='',pack=own,name=name,chant=None,n=n,fps=fps,w=w,h=h,ax=ax,ay=ay,at=at,peak=peak,hits=hits,loop=False,cols=n,rows=1)
+STANCE=['ginka'] # whose second sheet ends its first row in a cleaner fighting stance than the first sheet has
 def fighter(id,warm):
   C=cells(id,warm,UP);k=1.62/UP;p=lambda r,c,**o:put(C[r,c],k,**o);down=[os.path.exists(H+f'art/motion/{id}-fall.{e}') for e in('png','jpg')]
   if any(down):
@@ -31,7 +32,8 @@ def fighter(id,warm):
     O=Image.open(old).convert('RGBA');lie=lambda c:np.asarray(O.crop((c*256,7*192,c*256+256,7*192+192)))
     hurt=[p(2,0,lean=-.55,dx=-5),p(2,0,lean=-.8,dx=-10,sq=.03),p(2,0,lean=-.25,dx=-4)];ko=[p(2,0,lean=-.7,dx=-6),p(2,0,rot=-.5,dx=4,dy=-6),p(2,0,rot=-.95,dx=34,dy=-14),lie(3),lie(4)]+[lie(5)]*4
     heavy=[hurt[1],hurt[1],hurt[0],p(4,7),p(4,7),hurt[2]];rise=[lie(5),lie(4),lie(3),p(4,7),p(4,7),p(4,7),p(2,0),p(4,0),p(4,1)]
-  R=[[p(0,i) for i in range(6)],[p(1,i) for i in range(7)],[p(2,i) for i in(0,1,2,3,4,5,7,8,8)], # frame 7 of the sheet is a cross, and that is for the ultimate alone
+  idle=[f(0,i) for i in(5,5,4,3,3,4)] if any(down) and id in STANCE else [p(0,i) for i in range(6)]
+  R=[idle,[p(1,i) for i in range(7)],[p(2,i) for i in(0,1,2,3,4,5,7,8,8)], # frame 7 of the sheet is a cross, and that is for the ultimate alone
     
      [p(3,0),p(3,1),p(3,2),p(3,3),p(4,7),p(2,0)],[p(4,1),p(4,2),p(4,3),p(2,7),p(4,7),p(2,0)],[p(4,0),p(4,1),p(4,2),p(4,3),p(4,4),p(2,7),p(4,7),p(2,0)],
      hurt+[p(4,0),p(4,1),p(4,0,dy=-3,sq=-.03),p(4,1,dy=-2)],ko,heavy,rise]

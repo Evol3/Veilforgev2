@@ -339,7 +339,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Asked for:** the movement and impact of the owner's concept sheets, for the fighters we have.
 - **Changed:** Saeka has 38 new frames: dash, three-hit combo, spin and slam, special. Craters, flying stones and dust for heavy blows, and speed lines on every dash. Tools in `tools/motion/`.
 - **Second sheet (18:00):** a flinch, a knockback slide, a launch and fall, getting back up, and a win pose, from the owner's sheet of fallen poses.
-- **Known limits:** her sheets are small copies, so she is soft in close-ups.
+- **Known limits:** her sheets are small copies, so both were redrawn four times larger by an upscaler (`tools/motion/upscale.py`) after the owner found the sprite poor. A few specks of backdrop remain by the arcs of light. Single large poses drawn on the owner's PC (MOSS, 1024 x 1024) are the likely next step.
 - **Next:** sheets for the other fighters. Prompt and moves: https://claude.ai/artifact/HrvwfJrspSijusKbXmevv2
 
 ### 0.29.0, 23 December 2026, Claude: Rift Runs and the leaderboard

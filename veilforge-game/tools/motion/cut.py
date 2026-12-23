@@ -19,30 +19,36 @@ def matte(z,bg,ground,k,ox,oy):
   # light thins out into the backdrop: how much of it there is, from its colour and brightness
   glow=cv2.GaussianBlur(ex,(0,0),.5*k)>13;ga=np.clip(np.maximum(ex/40,(lum-4)/45) if SOLID else np.maximum(ex/95,(lum-20)/120),0,1)
   yy,xx=np.mgrid[0:h,0:w];fx,fy=(xx+ox)/k,(yy+oy)/k;line=(X0<1e6)&(np.abs((fx-X0+21)%42-21)<2.1)|np.any([np.abs(fy-q)<2.1 for q in LY],0)
-  flat=np.abs(d-lum[...,None]).max(2)<13;near=(mx<14)|(line&flat&(lum>-5)&(lum<60))
+  flat=np.abs(d-lum[...,None]).max(2)<13;near=(mx<(8 if BIG else 14))|(line&flat&(lum>-5)&(lum<60))
   q=z/np.maximum(bg,1);shade=(yy>ground-8*k)&(lum<-3)&(lum>-42)&(np.abs(q-q.mean(2,keepdims=True)).max(2)<.13);shade=cv2.morphologyEx(shade.astype(np.uint8),cv2.MORPH_OPEN,np.ones((int(k*1.5),int(k*4)),np.uint8))>0
   free=((near|shade)&~glow).astype(np.uint8);free=cv2.morphologyEx(free,cv2.MORPH_OPEN,np.ones((3,3),np.uint8));n,lab,st,_=cv2.connectedComponentsWithStats(free,connectivity=4);out=np.zeros((h,w),bool)
-  like=(mx<21)&(np.abs(d-lum[...,None]).max(2)<13)|(line&flat&(lum>-8)&(lum<64))
+  like=(mx<(12 if BIG else 21))&(np.abs(d-lum[...,None]).max(2)<13)|(line&flat&(lum>-8)&(lum<64))
   gd=cv2.dilate(glow.astype(np.uint8),np.ones((5,5),np.uint8))>0
   for i in range(1,n):
     x,y,ww,hh,ar=st[i];m=lab==i
     if x==0 or y==0 or x+ww==w or y+hh==h or ar>30*k*k and np.median(mx[m])<13 or gd[m].mean()>.25:out|=m
   for _ in range(int(2.2*k)): # what still looks like the backdrop at the edge is peeled off
     out|=(cv2.dilate(out.astype(np.uint8),np.ones((3,3),np.uint8))>0)&like&~glow
+  if BIG: # pockets of backdrop between an arm and an arc of light, a little lit by it
+    m=(np.abs(d-lum[...,None]).max(2)<8.5)&(lum>-7)&(lum<26);m=cv2.morphologyEx((m|line&flat&(lum<60)).astype(np.uint8),cv2.MORPH_OPEN,np.ones((int(1.2*k),)*2,np.uint8));n,lab,st,_=cv2.connectedComponentsWithStats(m,connectivity=4)
+    for i in range(1,n):
+      if st[i,4]>10*k*k and gd[cv2.dilate((lab==i).astype(np.uint8),np.ones((5,5),np.uint8))>0].mean()>.03 or st[i,4]>10*k*k and st[i,1]+st[i,3]>ground-6*k:out|=(cv2.dilate((lab==i).astype(np.uint8),np.ones((3,3),np.uint8))>0)&(mx<34);glow&=lab!=i
   solid=~out&~glow;solid=cv2.morphologyEx(solid.astype(np.uint8),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(k*1.2)|1,)*2))>0
   a=np.where(glow,ga,np.where(solid&~(out&(mx<6)),1,0)).astype(np.float32);a[(yy>ground+2.5*k)]=0
   n,lab,st,_=cv2.connectedComponentsWithStats((a>.2).astype(np.uint8))
   for i in range(1,n):
     q=lab==i
-    if st[i,4]<4*k*k or not glow[q].any() and (st[i,4]<34*k*k or st[i,4]<.2*st[i,2]*st[i,3] or min(st[i,2],st[i,3])<2.8*k):a[q]=0
+    if st[i,4]<4*k*k or BIG and st[i,3]<3*k and st[i,2]>3*st[i,3] or not glow[q].any() and (st[i,4]<34*k*k or st[i,4]<.2*st[i,2]*st[i,3] or min(st[i,2],st[i,3])<2.8*k):a[q]=0
+  if BIG: # what is left of a ruled line, sticking out
+    on=(a>.05).astype(np.uint8);a[(on>0)&(cv2.morphologyEx(on,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(3.4*k),)*2))==0)&(line|(yy>ground-5*k))&(np.abs(d-lum[...,None]).max(2)<26)&(lum<95)]=0
   a=cv2.GaussianBlur(np.where(a<.05,0,a),(0,0),.36*k);c=np.clip((z-bg*(1-a[...,None]))/np.maximum(a[...,None],.2),0,255);return np.dstack([c*a[...,None],a*255]).astype(np.float32)
 FALL=[6,7,8,8,8];FROWS=[(84,209,188),(211,335,314),(338,465,443),(468,608,586),(611,735,715)];SOLID=False # art/motion/<id>-fall: light hurt, knockback, launch, fallen, getting up
-LY=[125.3,167.5,189,209.5,251.3,293.5,314.5,336,378.5,419.8,441.5,466,504.5,546.5,588.5,609,631.5,673.5,715.5,736]
-WARM=False;LINE=62
+LY=[125.3,167.5,189,209.5,251.3,293.5,314.5,336,378.5,419.8,441.5,446.5,466,504.5,546.5,588.5,609,631.5,673.5,715.5,736]
+WARM=BIG=False;LINE=62
 def cells(id,warm=False,up=2):
-  global WARM,SOLID;WARM=warm;fall=id.endswith('-fall');SOLID=fall;N=FALL if fall else [6,7,9,8,8];rows=FROWS if fall else ROWS;p=[H+f'art/motion/{id}.{e}' for e in('png','jpg')];a=cv2.imread(next(q for q in p if os.path.exists(q)));e=np.median(a[:6].reshape(-1,3),0)
-  if a[:40].reshape(-1,3).std(0).max()<9:return flat(cv2.resize(a,None,fx=W0*up/a.shape[1],fy=W0*up/a.shape[1],interpolation=cv2.INTER_CUBIC),float(up),N) # nothing is written along the top
-  a=cv2.fastNlMeansDenoisingColored(a,None,2.2,2.2,5,11);bg=backdrop(a);f=a.shape[1]/W0;s=up/f*1.0
+  global WARM,SOLID,BIG;WARM=warm;fall=id.endswith('-fall');SOLID=fall;N=FALL if fall else [6,7,9,8,8];rows=FROWS if fall else ROWS;p=[H+f'art/motion/{id}{e}' for e in('-big.jpg','.png','.jpg')];a=cv2.imread(next(q for q in p if os.path.exists(q)));e=np.median(a[:6].reshape(-1,3),0)
+  if a[:40*a.shape[1]//W0].reshape(-1,3).std(0).max()<9:return flat(cv2.resize(a,None,fx=W0*up/a.shape[1],fy=W0*up/a.shape[1],interpolation=cv2.INTER_CUBIC),float(up),N) # nothing is written along the top
+  BIG=a.shape[1]>4000;a=a if BIG else cv2.fastNlMeansDenoisingColored(a,None,2.2,2.2,5,11);bg=backdrop(a);f=a.shape[1]/W0;s=up/f*1.0
   a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC if s>1 else cv2.INTER_AREA).astype(np.float32);bg=cv2.resize(bg,(a.shape[1],a.shape[0]));k=float(up);o={}
   for r,(t,b,gr) in enumerate(rows):
     for c in range(N[r]):
