@@ -246,3 +246,11 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 - **Friendship (`bond.js`, `bondtalk.js`):** points in `S.bond.p`. A won fight gives 2, a treat 6, a favourite treat 12. It never makes anybody stronger. Add a scene by adding it to that fighter's list in `bondtalk.js`: the first opens at level 1, then 3, then 5.
 - **Event (`fair.js` in core and view):** the dates are in `FAIR`. `FNODES` is the road, `FTALK` the scenes, `FSHOP` the shop. `windFair()` runs once a day and turns left-over embers into coins after the end. For the next event, change `FAIR.id`: progress starts again, and the title is kept.
 - **Test by hand:** `node e2e/fair.mjs [w h]`.
+
+## Rift Runs (0.29 preview)
+- **Rules:** `core/run.js`. The run in progress is `S.run` (null when there is none), what is kept between runs is `S.rift`. The road follows from the seed (`roadOf`), so never store it.
+- **Blessings:** `BLESS`. Most are passives in the words of `kits.js`; `runMods()` adds them up and `Battle.bless()` applies them. A new blessing goes in `BLESS` and at the end of `BLESS_LATER`. Small events are in `CHANCE`.
+- **Squad:** the fight gets its own `g.squad`, not `S.squad`. Guests are fighters the player doesn't own. Limited and raid fighters are never guests.
+- **Difficulty:** `RTUNE`, checked by a robot that chooses at random: about 75% wins at depth 1 with ordinary tapping, about 45% at depth 6 and 10 with good tapping.
+- **No stamina, no gems spent.** Points pay a weekly track (`RTRACK`), and coins after that.
+- **Test by hand:** `node e2e/rift.mjs [w h]`.

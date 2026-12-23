@@ -10,7 +10,7 @@ import {starsOf,STAR_MAXES} from './marks.js';
 import {RELICS} from './gear.js';
 import {bondLv} from './bond.js';
 export const FAVS=3,IDLE=300;
-export const FIGHTK={story:'Story',stage:'Roads',tower:'Rift Tower',trial:'Trials',raid:'Raids',relic:'Reliquary',map:'Story roads',fair:'Events'};
+export const FIGHTK={story:'Story',stage:'Roads',tower:'Rift Tower',trial:'Trials',raid:'Raids',relic:'Reliquary',map:'Story roads',fair:'Events',run:'Rift Runs'};
 const SUMS=['sec','days','streak','top','last','since','perfect','parry','breaks','dmg','best'];
 // since and last are day numbers. fav: up to three, the first is the main one. hub: the main favourite stands on the hub instead of the squad's leader
 export const freshMe=()=>({me:{sec:0,days:0,streak:0,top:0,last:0,since:0,perfect:0,parry:0,breaks:0,dmg:0,best:0,k:{},who:{},fav:[],hub:false,title:'new'}});

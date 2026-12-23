@@ -335,6 +335,12 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### 0.29 (preview, not live), 23 December 2026, Claude: Rift Runs
+- **Why:** first in the study of other gacha games. The coordinator chose it; the owner has not tried it yet.
+- **Changed:** a new mode under Events. Three fighters, a road that forks, one of three blessings after each fight, 32 blessings, eight odd events, campfires, allies and guests, ten depths, a weekly reward track. Windows are now centred when they hold long text.
+- **Checked:** rule tests, all browser tests at 844, the new one at 700 too, and a robot player for the difficulty.
+- **Before release:** version number and news entry.
+
 ### 0.28.0, 23 December 2026, Claude: roads that fork, friendship, the Longest Night
 - **Asked for:** maps with forks, keys and lasting uses for coins; friendship levels; an event with its own map.
 - **Changed:** one fork a day on every chapter road, keys and weekly vaults, a camp with five things to build. Friendship with five levels for every fighter, treats, gifts, and a first scene for ten of them. An event from 23 December to 10 January with 16 places, eight lamps, three scenes and a shop.
