@@ -8,6 +8,7 @@ import {weekOf} from './events.js';
 import {fairLv} from './fair.js';
 import {BTURNS} from './turns.js';
 import {tellP} from './kits.js';
+import {noteRun,cleanBoard} from './board.js';
 export const RUN_START=3,RUN_TEAM=5,RUN_DEPTH=10,RUN_LAST=9,RUN_MEND=.06,RUN_UP=.25,RUN_REST=.45;
 // ---------- blessings ----------
 // r: 1 common, 2 rare, 3 pact (strong, with a price). k is 1, or 1.5 once it has been sharpened. mem: what each fighter gets. all: what the whole run gets
@@ -59,7 +60,7 @@ export const CHANCE=[
 // ---------- the run itself ----------
 const seedofR_=(R,n)=>makeRng(R.seed*31+n*977+7),clamp01=x=>Math.min(1,Math.max(0,x)),runAll=(R,k)=>Object.entries(R.bl).map(([id,l])=>blessById[id].all?.(l>1?1.5:1)?.[k]).filter(x=>x!=null);
 const limitedR_=()=>new Set(Object.values(BANNERS).map(b=>b.head).filter(Boolean));
-export const freshRun=()=>({run:null,rift:{w:0,pts:0,got:0,open:0,depth:1,runs:0,wins:0,best:0}});
+export const freshRun=()=>({run:null,rift:{w:0,pts:0,got:0,open:0,depth:1,runs:0,wins:0,best:0,wk:null,log:[],pals:[]}});
 // never a limited fighter as a guest, and nobody who isn't in the game yet
 export const guests=()=>{const no=limitedR_();return UNITS.filter(u=>!u.raid&&!u.npc&&!HOLD.includes(u.id)&&!no.has(u.id)).map(u=>u.id)};
 export function startRun(s,team,depth,seed){team=[...new Set(team)].filter(id=>s.units[id]).slice(0,RUN_START);if(s.run||!team.length||depth<1||depth>s.rift.depth)return null;const R={seed:seed>>>0,lv:fairLv(s),depth,at:'s',done:['s'],n:0,pts:0,team:team.map(id=>({id,hp:1,en:20})),bl:{},offer:null};R.offer=offerBless(s,R,1);return{...s,run:R}}
@@ -85,7 +86,7 @@ export function runFight(s,id){const R=s.run,n=roadOf(R.seed)[id],e=n.kind,a=ARM
 export function runMods(s){const R=s.run,up=standing(R).map(u=>u.id),mem={};for(const u of standing(R)){const m=mem[u.id]={x:[],hp:1,atk:1,def:1,en:u.en,at:u.hp};for(const[id,l]of Object.entries(R.bl)){const q=blessById[id].mem?.(l>1?1.5:1,u.id,up);if(!q)continue;if(q.x)m.x.push(...q.x.filter(p=>!p.sqShield||u.id===up[0]));for(const k of['hp','atk','def'])if(q[k])m[k]*=q[k];if(q.en)m.en=Math.min(100,m.en+q.en)}}return{mem,sparks:runAll(R,'sparks').reduce((a,b)=>a+b,0),bite:runAll(R,'bite').reduce((a,b)=>a+b,0),safe:runAll(R,'safe').length>0}}
 export const standing=R=>R.team.filter(u=>u.hp>0);
 // after a won fight: wounds and energy are kept, everybody recovers a little, the fallen come back weak
-export function wonRun(s,id,left){const n=roadOf(s.run.seed)[id];if(!runOpen(s,id)||!n.army)return null;let R=arriveR_(s.run,id);const mend=RUN_MEND+runAll(R,'mend').reduce((a,b)=>a+b,0);R.team=R.team.map(u=>{const x=left[u.id];return!x?u.hp>0?u:{...u,hp:RUN_UP}:x.hp>0?{...u,hp:clamp01(x.hp+mend),en:Math.min(100,Math.round(x.en))}:{...u,hp:RUN_UP,en:0}});R=addPts(R,RPTS[n.kind]);const t={...s,run:R};if(n.kind==='boss')return endRun(t,true);R.offer=offerBless(s,R,n.kind==='elite'?2:1);return{save:t}}
+export function wonRun(s,id,left,day=0){const n=roadOf(s.run.seed)[id];if(!runOpen(s,id)||!n.army)return null;let R=arriveR_(s.run,id);const mend=RUN_MEND+runAll(R,'mend').reduce((a,b)=>a+b,0);R.team=R.team.map(u=>{const x=left[u.id];return!x?u.hp>0?u:{...u,hp:RUN_UP}:x.hp>0?{...u,hp:clamp01(x.hp+mend),en:Math.min(100,Math.round(x.en))}:{...u,hp:RUN_UP,en:0}});R=addPts(R,RPTS[n.kind]);const t={...s,run:R};if(n.kind==='boss')return endRun(t,true,day);R.offer=offerBless(s,R,n.kind==='elite'?2:1);return{save:t}}
 // every choice. pick is an id, or a or b for something odd, or skip
 export function chooseRun(s,pick){const R0=s.run,o=R0?.offer;if(!o)return null;let R={...R0,offer:null},say='';
   if(o.k==='bless'){if(!o.l.includes(pick))return null;R.bl={...R.bl,[pick]:1}}
@@ -96,8 +97,8 @@ export function chooseRun(s,pick){const R0=s.run,o=R0?.offer;if(!o)return null;l
   return{say,save:{...s,run:R}}}
 // ---------- the end of a run ----------
 export const RTRACK=[{at:100,g:{gems:100}},{at:250,g:{coins:600,dust:200}},{at:450,g:{gems:200,tea:1}},{at:700,g:{ore:150,tok:4}},{at:1000,g:{gems:300,brew:1}}];
-export const rollRift=(s,day)=>{const w=weekOf(day);return s.rift.w>=w?s:{...s,rift:{...s.rift,w,pts:0,got:0}}};
-export function endRun(s,win){const R=s.run,f=s.rift,pts=R.pts,coins=pts*2,far=R.n>=3,news=BLESS_LATER.slice(f.open,f.open+(win?2:far?1:0));let o=giveAll(s,{coins}),q={...f,pts:f.pts+pts,runs:f.runs+1,wins:f.wins+(win?1:0),best:Math.max(f.best,pts),open:f.open+news.length,depth:win?Math.min(RUN_DEPTH,Math.max(f.depth,R.depth+1)):f.depth};const got=[];while(q.got<RTRACK.length&&q.pts>=RTRACK[q.got].at){got.push(RTRACK[q.got].g);o=giveAll(o,RTRACK[q.got].g);q={...q,got:q.got+1}}return{end:{win,pts,coins,got,news,deeper:q.depth>f.depth?q.depth:0,run:R},save:{...o,run:null,rift:q}}}
+export const rollRift=(s,day)=>{const w=weekOf(day);return s.rift.w>=w?s:{...s,rift:{...s.rift,w,pts:0,got:0,wk:null}}};
+export function endRun(s,win,day=0){if(day)s=rollRift(s,day);const R=s.run,f=s.rift,pts=R.pts,coins=pts*2,far=R.n>=3,news=BLESS_LATER.slice(f.open,f.open+(win?2:far?1:0));let o=giveAll(s,{coins}),q={...noteRun(f,R,win,day),pts:f.pts+pts,runs:f.runs+1,wins:f.wins+(win?1:0),best:Math.max(f.best,pts),open:f.open+news.length,depth:win?Math.min(RUN_DEPTH,Math.max(f.depth,R.depth+1)):f.depth};const got=[];while(q.got<RTRACK.length&&q.pts>=RTRACK[q.got].at){got.push(RTRACK[q.got].g);o=giveAll(o,RTRACK[q.got].g);q={...q,got:q.got+1}}return{end:{win,pts,coins,got,news,deeper:q.depth>f.depth?q.depth:0,run:R},save:{...o,run:null,rift:q}}}
 // a save that was changed by hand, or a run from an older version, is dropped rather than half believed
-export function cleanRun(s,o){const n=(v,m,d=0)=>Number.isFinite(v)?Math.min(m,Math.max(0,Math.floor(v))):d,x=o.rift||{},f=s.rift;f.w=n(x.w,1e6);f.pts=n(x.pts,1e6);f.got=n(x.got,RTRACK.length);f.open=n(x.open,BLESS_LATER.length);f.depth=Math.max(1,n(x.depth,RUN_DEPTH,1));f.runs=n(x.runs,1e6);f.wins=n(x.wins,1e6);f.best=n(x.best,1e6);const R=o.run;s.run=null;
+export function cleanRun(s,o){const n=(v,m,d=0)=>Number.isFinite(v)?Math.min(m,Math.max(0,Math.floor(v))):d,x=o.rift||{},f=s.rift;f.w=n(x.w,1e6);f.pts=n(x.pts,1e6);f.got=n(x.got,RTRACK.length);f.open=n(x.open,BLESS_LATER.length);f.depth=Math.max(1,n(x.depth,RUN_DEPTH,1));f.runs=n(x.runs,1e6);f.wins=n(x.wins,1e6);f.best=n(x.best,1e6);cleanBoard(f,x);const R=o.run;s.run=null;
   try{if(R&&Number.isInteger(R.seed)&&R.seed>=0){const N=roadOf(R.seed),fr=v=>Number.isFinite(v)&&v>=0&&v<=1,ids=l=>Array.isArray(l)&&l.every(id=>typeof id==='string'),off=R.offer;if(N[R.at]&&ids(R.done)&&R.done.every(id=>N[id])&&R.done.at(-1)===R.at&&R.team.length>0&&R.team.length<=RUN_TEAM&&R.team.every(u=>byId[u.id]&&!byId[u.id].npc&&fr(u.hp)&&Number.isFinite(u.en))&&R.team.some(u=>u.hp>0)&&Object.entries(R.bl).every(([id,l])=>blessById[id]&&(l===1||l===2))&&(!off||off.k==='rest'||off.k==='forge'||off.k==='chance'&&N[R.at].ev!=null||off.k==='bless'&&ids(off.l)&&off.l.every(id=>blessById[id])||off.k==='ally'&&ids(off.l)&&off.l.every(id=>byId[id])))s.run={seed:R.seed,lv:Math.max(2,n(R.lv,40,2)),depth:Math.max(1,n(R.depth,f.depth,1)),at:R.at,done:R.done.slice(),n:n(R.n,99),pts:n(R.pts,5000),team:R.team.map(u=>({id:u.id,hp:u.hp,en:n(u.en,100)})),bl:{...R.bl},offer:off?{k:off.k,...(off.l?{l:off.l.slice()}:{})}:null}}}catch{s.run=null}return s}

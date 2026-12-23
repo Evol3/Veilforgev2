@@ -5,7 +5,7 @@ await V(()=>{const s=__vf.S;s.name={g:'Itsuki',f:'Hayase'};s.story={v:2,at:40,se
 await pic('new',()=>__vf.UI.go('profile'));
 await V(()=>{const s=__vf.S,U=__vf.UNITS;for(const u of U.slice(0,17))s.units[u.id]={lv:22,xp:0,star:1,n:1};s.squad=['nyxara','kael','aoi','pell','brine'];s.cleared=10;s.tower=33;s.relic=2;s.pxp=900;s.pulls=184;s.stars=[7,7,3,7,5,7,1,3,7,1,0,0,0,0,0,0];const d=s.me.last;
  s.me={...s.me,sec:67440,days:19,streak:6,top:9,since:d-23,perfect:412,parry:126,breaks:88,dmg:1284300,best:21480,k:{story:[31,26],stage:[44,40],tower:[38,33],trial:[12,11],raid:[9,0],relic:[7,7]},who:Object.fromEntries(U.slice(0,12).map((u,i)=>[u.id,[132-i*11,110-i*9]])),fav:['kael','nyxara','aoi'],title:'climb'};__vf.S=s});
-await pic('me',()=>__vf.UI.go('profile'));for(const t of['go','who','rec'])await pic(t,t=>__vf.ACT.ptab(t),t);
+await pic('me',()=>__vf.UI.go('profile'));for(const t of['go','who','rec','rank'])await pic(t,t=>__vf.ACT.ptab(t),t);
 await V(()=>__vf.ACT.ptab('me'));await pic('favs',()=>__vf.ACT.pfav());await V(()=>__vf.ACT.shut(1));await pic('titles',()=>__vf.ACT.ptitles());await V(()=>__vf.ACT.shut(1));await pic('name',()=>__vf.ACT.pname());await V(()=>__vf.ACT.shut?.(1));
 await pic('hub',()=>{__vf.S={...__vf.S,me:{...__vf.S.me,hub:true}};__vf.UI.go('home')});await pic('menu',()=>__vf.ACT.menu());
 console.log(errs);await b.close();

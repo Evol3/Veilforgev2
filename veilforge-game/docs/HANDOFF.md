@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.28.0 |
+| Version | 0.29.0 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -335,11 +335,11 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
-### 0.29 (preview, not live), 23 December 2026, Claude: Rift Runs
-- **Why:** first in the study of other gacha games. The coordinator chose it; the owner has not tried it yet.
-- **Changed:** a new mode under Events. Three fighters, a road that forks, one of three blessings after each fight, 32 blessings, eight odd events, campfires, allies and guests, ten depths, a weekly reward track. Windows are now centred when they hold long text.
+### 0.29.0, 23 December 2026, Claude: Rift Runs and the leaderboard
+- **Why:** first in the study of other gacha games. The owner liked it, asked for a leaderboard in the profile, and asked for the release.
+- **Changed:** a new mode under Events. Three fighters, a road that forks, one of three blessings after each fight, 32 blessings, eight odd events, campfires, allies and guests, ten depths, a weekly reward track. Windows are now centred when they hold long text. A Leaderboard tab in the profile: ten story rivals who climb through the week, your own best runs, and friends added with a score code.
 - **Checked:** rule tests, all browser tests at 844, the new one at 700 too, and a robot player for the difficulty.
-- **Before release:** version number and news entry.
+- **Not done:** scores from all players. The public page can't save visitors' data, so that needs the server in docs/SERVER.md, which the owner decides on.
 
 ### 0.28.0, 23 December 2026, Claude: roads that fork, friendship, the Longest Night
 - **Asked for:** maps with forks, keys and lasting uses for coins; friendship levels; an event with its own map.
