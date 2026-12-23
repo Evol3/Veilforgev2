@@ -333,7 +333,7 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
 ### 0.26.0, 23 December 2026, Claude: bosses that change mid-fight
-- **Why:** the assessment found that no boss ever changed how it fought. Private preview until Rafael says otherwise.
+- **Why:** the assessment found that no boss ever changed how it fought. Live since 23 December on Rafael’s word.
 - **Files:** `src/core/turns.js` (rules, numbers, and which boss has which), `change()` in `src/core/battle.js`, `turned()` in `src/view/fight.js`, `test/turns.test.js`, `e2e/turns.mjs W H tag` (pictures of all seven).
 - **Rules:** one at a time, the new one replaces the old. A Broken boss waits. With a round limit the change also comes after 40% and 70% of the rounds, because the raid boss never gets down to 60%.
 - **A fighter's element is now `u.el`** in a battle, not `byId[u.id].el`, because a boss can change it.
