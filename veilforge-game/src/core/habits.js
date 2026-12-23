@@ -24,6 +24,6 @@ export function toTeam(s,i){if(i===s.team||i<0||i>=TEAMS)return s;const teams=s.
 export function suggest(s,foes,power){const els=foes.map(f=>byId[f[0]].el),hit=(a,d)=>ELEMENTS[a].beats===d?1.4:ELEMENTS[d].beats===a&&ELEMENTS[a].beats!==d?.75:1,fit=id=>{const e=byId[id].el;return els.length?els.reduce((x,d)=>x+hit(e,d)/hit(d,e)**.5,0)/els.length:1};
   const l=Object.keys(s.units).map(id=>[power(id)*fit(id),id]).sort((a,b)=>b[0]-a[0]||(a[1]<b[1]?-1:1)).map(x=>x[1]),q=l.slice(0,5),heals=id=>[...kitOf(id).s,kitOf(id).u].some(o=>o.heal);
   if(q.length===5&&!q.some(heals)){const h=l.slice(5).find(heals);if(h)q[4]=h}return q}
-export const OPTS={gfx:['auto','high','save'],music:[true,false],buzz:[true,false],sfx:['new','old']};
-export const freshOpt=()=>({gfx:'auto',music:true,buzz:true,sfx:'new'});
+export const OPTS={gfx:['auto','high','save'],music:[true,false],buzz:[true,false],sfx:['new','old'],view:['deep','side']};
+export const freshOpt=()=>({gfx:'auto',music:true,buzz:true,sfx:'new',view:'deep'});
 export function cleanHabits(s,o){s.gifts=cnt(o.gifts,1e6);s.patrol=cnt(o.patrol);s.team=Math.min(TEAMS-1,cnt(o.team));s.teams=Array.from({length:TEAMS},(_,i)=>(Array.isArray(o.teams?.[i])?o.teams[i]:[]).filter((x,k,a)=>s.units[x]&&a.indexOf(x)===k).slice(0,5));for(const k in OPTS)if(OPTS[k].includes(o.opt?.[k]))s.opt[k]=o.opt[k];return s}

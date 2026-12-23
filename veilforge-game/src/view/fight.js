@@ -4,6 +4,8 @@
 const ASPOT={1:[[.3,640]],2:[[.38,622],[.19,648]],3:[[.41,620],[.28,585],[.15,645]],4:[[.425,618],[.31,565],[.225,662],[.075,630]],5:[[.43,618],[.335,562],[.175,545],[.24,668],[.08,655]]};
 // rows are far enough apart that the plates over two heads never meet, even on a screen of 16 by 9
 const FSPOT={1:[[.74,525]],2:[[.65,498],[.86,520]],3:[[.61,508],[.885,520],[.75,404]],4:[[.59,506],[.8,526],[.69,398],[.905,404]],5:[[.575,506],[.745,530],[.915,510],[.66,394],[.83,398]]};
+// the other camera, side-on: us on the left, them on the right, on one floor and of one size. Enemies stand mirrored, front row nearest the middle
+const SIDE={1:[[.3,590]],2:[[.38,580],[.2,600]],3:[[.4,585],[.27,548],[.14,598]],4:[[.415,582],[.3,540],[.2,600],[.08,560]],5:[[.42,585],[.315,545],[.215,600],[.13,528],[.06,585]]};
 // one rule for the whole floor: how big a fighter is at a given depth
 const DEEP=y=>1.22*(2.4+(clamp(y,400,690)-430)*.0066)*clamp(G.W/1700,.74,1);
 // how much each floor mirrors what stands on it
@@ -19,7 +21,7 @@ const chip=(s,o)=>`<i class="fx ${STATUS[s].good?'good':''}" style="--s:${STATUS
 const brief=o=>{const a=[];if(o.m)a.push(`${o.on==='all'?'All':o.on==='rand'?'Random':'One'}, ${Math.round(o.m*100)}%${o.hits>1?` x${o.hits}`:''}`);if(o.heal)a.push(`Heal ${Math.round(o.heal*100)}%`);if(o.drain)a.push('Drain');if(o.clean)a.push('Cleanse');if(o.shield||o.sqShield)a.push(o.sqShield?'Squad shield':'Shield');for(const f of[...(o.fx||[]),...(o.self||[]),...(o.sq||[])])a.push(STATUS[f[0]].n);return a.join(', ')};
 const SPKI='<svg viewBox="0 0 24 24"><path d="M12 1l8 11-8 11-8-11z"/></svg>';
 const F={on:false,id:0,waits:[],sp:1,
- pos(u){if(u.side&&this.boss)return[.74*G.W,585];const n=this.b.all.filter(q=>q.side===u.side).length,[a,y]=(u.side?FSPOT:ASPOT)[clamp(n,1,5)][u.i];return[a*G.W,y]},
+ pos(u){if(u.side&&this.boss)return[.74*G.W,585];const n=this.b.all.filter(q=>q.side===u.side).length,[a,y]=(S.opt.view==='side'?SIDE:u.side?FSPOT:ASPOT)[clamp(n,1,5)][u.i];return[(u.side&&S.opt.view==='side'?1-a:a)*G.W,y]},
  barY(u){return this.pos(u)[1]-this.size(u)*(u.id==='vorr'?70:65)},size(u){return u.side&&this.boss?5.4:DEEP(this.pos(u)[1])*(u.side&&this.b.all.filter(q=>q.side).length===1?1.3:1)},mid(u){const[x,y]=this.pos(u);return[x,y-this.size(u)*28]},
  wait(s){const id=this.id;return new Promise(r=>this.waits.push({t:s,r,id}))},
  rise(u){MOTION.includes(u.id)?this.play(u,'up'):this.play(u,'idle',{loop:1})},
