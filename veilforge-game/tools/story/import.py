@@ -7,10 +7,12 @@ D=sys.argv[1] if len(sys.argv)>1 else '../docs/story/chapters'
 IDS={'NYXARA':'nyxara','KOHAKU':'lunette','TOMA':'toma','KAIRI':'brine','HOMURA':'kael','AKARI':'wynn','SERAPHINE':'seraphine','KAIEN':'dren','GARAN':'halden','FUYUKA':'ylva','SEIRAN':'ivyne','VORR':'vorr','AOI':'aoi','TSUBAME':'pell','KUROHA':'sable','JIN':'jin','MIZUKI':'mira','SHIDEN':'rook','TETSU':'puck','HINATA':'hinata','SUZUME':'suzume','SHIZUKU':'shizuku','EMIRI':'emiri','SHIRASE':'shirase','MAO':'mao','KOTONE':'kotone','YORU':'yoru','HIMARI':'himari','HOTARU':'hotaru','RENKA':'renka','MIO':'mio','BENIKO':'beniko','SORA':'sora'}
 NAMES={'HEADMASTER':'Headmaster Gensai','REGENT':'Winter Regent','MUM':'Mum','RAIGO':'vorr:Raigo','SOVEREIGN':'Ashen Sovereign','LORD':'Lord Shirobara'}
 # the first rule that matches the description of a background wins
-PLACE=[('snow',r'rime|shirofuyu|white road|snow|frozen|\bice\b|homeward gate|frost'),('moonwell',r'moonwell|inside the shrine'),('hollow',r'hollow moon|loom|^black|void'),('storm',r'unnamed gate|the gate, in the rain|stormgate|raik|shrine platform|battlement|amagasa|\brain\b'),('forest',r'thornwild|grove|forest|\btree|gate of roots|statue|clearing|leaves'),('tower',r'cathedral|library|bell tower|study|top of the tower|vault'),('ashen',r'ashen throne|throne hall|cinderhold|ash plain|inner stair|behind the throne|inside the walls|black tower|\bash\b(?! academy)'),('forge',r'undercroft|cellar|forge|workshop|tetsu'),('market',r'lantern market|market'),('festival',r'festival|the stage|lantern council|lantern bridge|main canal|the bridge'),('dock',r'dock|lake|deck|ship|cabin|\bsea\b|reach|sunk|seawall'),('city',r'tokyo|office|rooftop|street|alley|canal'),('academy',r'academy|courtyard|hall|infirmary|east wall'),('road',r'road|campfire|camp\b|hill|plain')]
+PLACE=[('office',r'qa office'),('moonlake',r'moon in the lake|lake, dawn'),('snow',r'rime|shirofuyu|white road|snow|frozen|\bice\b|homeward gate|frost'),('moonwell',r'moonwell|inside the shrine'),('hollow',r'hollow moon|loom|^black|void'),('storm',r'unnamed gate|the gate, in the rain|stormgate|raik|shrine platform|battlement|amagasa|\brain\b'),('forest',r'thornwild|grove|forest|\btree|gate of roots|statue|clearing|leaves'),('tower',r'cathedral|library|bell tower|study|top of the tower|vault'),('ashen',r'ashen throne|throne hall|cinderhold|ash plain|inner stair|behind the throne|inside the walls|black tower|\bash\b(?! academy)'),('forge',r'undercroft|cellar|forge|workshop|tetsu'),('market',r'lantern market|market'),('festival',r'festival|the stage|lantern council|lantern bridge|main canal|the bridge'),('dock',r'dock|lake|deck|ship|cabin|\bsea\b|reach|sunk|seawall'),('city',r'tokyo|office|rooftop|street|alley|canal'),('hall',r'appraisal hall'),('academy',r'academy|courtyard|hall|infirmary|east wall'),('road',r'road|campfire|camp\b|hill|plain')]
 def place(t):
   t=t.lower()[4:].strip(' ]');f=re.split(r'\.\s',t)[0]
-  return next((k for x in(f,t) for k,r in PLACE if re.search(r,x)),None)
+  k=next((k for x in(f,t) for k,r in PLACE if re.search(r,x)),None)
+  # these two have a painting for the night too
+  return k+'n' if k in('academy','dock') and re.search(r'night|dead of|small hours|pre-dawn',t) and not re.search(r'nightfall is|day, night',t) else k
 def clean(t):
   t=re.sub(r'^C\d\d_\w+ [—–-] ','',t.replace('*','').replace('`','').replace("'",'’').replace('--','–'))
   t=re.sub(r'(^|[\s(—])"',r'\1“',t).replace('"','”')
@@ -53,7 +55,11 @@ for n in range(1,11):
   for part in re.split(r'^### (?=\d+-\d+ )',s,flags=re.M)[1:]:
     part=re.split(r'^## ',part,flags=re.M)[0];head,body=part.split('\n',1);m=re.match(r'(\d+)-(\d+) · (.+)',head);L=ch['l'];assert int(m[1])==n and int(m[2])==len(L)+1,head
     lv={'t':clean(re.sub(r'\s*\(.*\)$','',m[3])),'a':[],'b':[]};side='a';win=None;cs=None;hold=False
-    def add(*x):lv[side].append(list(x))
+    cond=None
+    def add(*x):
+      x=list(x)
+      if cond:x=x+[0,''][len(x)-2:]+[cond]
+      lv[side].append(x)
     for raw in body.split('\n'):
       l=raw.strip()
       if l.startswith('~~~'):
@@ -80,6 +86,14 @@ for n in range(1,11):
         if k:add('@',k)
         else:skipped['BG? '+l[:70]]+=1
         continue
+      # somebody walks on while the narration talks about them: [SHOW: KAIRI]. A question with two answers: [CHOICE: key | first | second], then [IF key=0] ... [IF key=1] ... [END]
+      m=re.match(r'\[SHOW: *([A-Z]+)\]',l)
+      if m:add('+',IDS[m[1]]);continue
+      m=re.match(r'\[CHOICE: *(c\d+\w*) *\| *(.+?) *\| *(.+?) *\]$',l)
+      if m:add('?',m[1],[clean(m[2]),clean(m[3])]);cs=None;continue
+      m=re.match(r'\[IF (c\d+\w*)=([01])\]$',l)
+      if m:cond=m[1]+'='+m[2];cs=None;continue
+      if l=='[END]':cond=None;cs=None;continue
       m=re.match(r'\[TEXT[^\]:]*: *(.*?)\]$',l)
       if m:add('~',clean(m[1]));continue
       if re.match(r'\[(VFX|CG)',l):

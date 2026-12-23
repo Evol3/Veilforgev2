@@ -292,3 +292,6 @@ p,.dimp,.miss small,.list small{color:#e6e2f8}.dimp,.miss small,.list small,.ft 
 /* a story word, explained beside the line that first uses it, and the glow of a bell */
 #vng{position:absolute;right:18px;top:62px;width:min(290px,42%);padding:10px 14px 11px;background:linear-gradient(120deg,#1c1548f2,#2a2360e0);border-left:3px solid #ffd98a;opacity:0;translate:24px 0;pointer-events:none}#vng.on{opacity:1;translate:0 0;transition:opacity .3s .25s,translate .3s .25s var(--ease)}#vng b{font:800 19px/1.1 var(--d);color:#ffd98a}#vng p{margin:3px 0 0;font:500 14px/1.35 var(--b);color:#f4f1ea}
 #vnr{position:absolute;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 110px 18px #ffc95a}#vnr.on{animation:vnr 2.6s ease-out}@keyframes vnr{8%{opacity:.95}to{opacity:0}}#vnw.bad{filter:drop-shadow(0 0 14px #ff2d4f);box-shadow:inset 0 0 0 2px #ff4662,0 0 50px #ff2d4f80}#vnw.bad b{color:#ff8a9a}
+
+/* menus a new player hasn't reached yet, and the ones that have just opened */
+#stage .deck .door.shut{background:#1b1640c9;color:#b9b2dc;box-shadow:none}#stage .deck .door.shut::before{background:#4b4384}.deck .shut small{color:#a49dcb}.deck .shut svg{fill:#ffffff1f;width:44px;height:44px;bottom:8px}.deck b em{font:700 12px/1 var(--b);font-style:normal;color:#fff;background:#d6305f;padding:3px 7px;margin-left:8px;vertical-align:middle;letter-spacing:0}

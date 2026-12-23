@@ -23,15 +23,15 @@ const FIGHTS={
 '10-3':['ash','serg,!rpike,!ofoot,!tbrute'],'10-6':['ash','brute,acol,serg','boss survive rounds6 hp1.5',{brute:'Ashen Sovereign'}],'10-10':['ash','brute,!vbrute,!oserg,!racol','boss',{brute:'Ashen Sovereign'}]};
 export const CH_ARMY={1:['ash'],2:['rime','oni'],3:['ash','void'],4:['ash','void'],5:['rime'],6:['ash'],7:['thorn'],8:['ash'],9:['oni','void'],10:['ash','rime','thorn','oni','void']};
 // how the air looks in each place
-const AIRS={snow:'snow',dock:'rain',storm:'rain',ashen:'ash',forest:'petal',festival:'petal',hollow:'void',moonwell:'void',tower:'void',forge:'ember',city:'ember',road:'ember'};
+const AIRS={snow:'snow',dock:'rain',dockn:'rain',storm:'rain',ashen:'ash',forest:'petal',festival:'petal',hollow:'void',moonwell:'void',tower:'void',forge:'ember',city:'ember',road:'ember'};
 // the hero's name belongs to the player
 export const NAME={g:'Itsuki',f:'Hayase'};
 export const tokens=(t,n)=>{const g=n?.g||NAME.g,f=n?.f||NAME.f;return t.replace(/\{binderFull\}/g,g+' '+f).replace(/\{binderFamily\}/g,f).replace(/\{binder\}/g,g)};
 export const CHAPTERS=[],SCENES=[];
 const PLAIN=['foot,pike,acol','bolt,skulk,foot','wall,foot,bolt','serg,foot,pike'];
 {let place='city',k=0;for(const c of BOOK){CHAPTERS.push({n:c.n,title:c.t,place:c.p,about:c.s,from:SCENES.length,size:c.l.length});let m=0;const nf=c.l.filter(l=>l.b).length;for(const[j,l]of c.l.entries()){const i=SCENES.length,id=c.n+'-'+(j+1),b={i,ch:c.n,j,title:l.t,read:!l.b,pre:[],post:[],boss:false,foes:[],opts:{}};
-  const at=place;for(const[side,raw]of[['pre',l.a],['post',l.b||[]]]){let bell=0;for(const[w,t,q,how]of raw){if(w==='*'){bell=t==='felt'?2:1;continue}if(w==='@'){place=t;if(b[side].length||side==='post')b[side].push({at:t});else b.place=t;continue}
-    const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(w.includes(':'))[o.who,o.n]=w.split(':');else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(q===1)o.in=1;if(q===2)o.hush=1;if(how)o.how=how;if(bell){o.bell=bell;bell=0}b[side].push(o)}
+  const at=place;for(const[side,raw]of[['pre',l.a],['post',l.b||[]]]){let bell=0;for(const[w,t,q,how,cond]of raw){if(w==='*'){bell=t==='felt'?2:1;continue}if(w==='@'){place=t;if(b[side].length||side==='post')b[side].push({at:t});else b.place=t;continue}if(w==='+'){b[side].push({show:t});continue}if(w==='?'){b[side].push({ask:t,opts:q.map((x,v)=>[String(v),x])});continue}
+    const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(w.includes(':'))[o.who,o.n]=w.split(':');else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(cond)o.if=cond.split('=');if(q===1)o.in=1;if(q===2)o.hush=1;if(how)o.how=how;if(bell){o.bell=bell;bell=0}b[side].push(o)}
     // a bell at the very end rings with the last line
     if(bell){const z=b[side].findLast(x=>x.text);if(z)z.bell=bell}
     if(side==='pre'){b.place??=at;b.stage=place}}
@@ -44,5 +44,5 @@ noteWords(SCENES);
 // the lines of a scene for this player, given the choices they made
 export const linesFor=(lines,pick)=>lines.filter(l=>!l.if||pick[l.if[0]]===l.if[1]);
 // people and places in a scene, so their pictures can load before it starts
-export const castOf=b=>[...new Set([...b.pre,...b.post].map(l=>l.who).filter(w=>w&&byId[w]))];
+export const castOf=b=>[...new Set([...b.pre,...b.post].map(l=>l.who||l.show).filter(w=>w&&byId[w]))];
 export const placesOf=b=>[...new Set([b.place,b.stage,...[...b.pre,...b.post].map(l=>l.at)].filter(Boolean))];

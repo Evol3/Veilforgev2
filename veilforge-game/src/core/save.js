@@ -18,7 +18,10 @@ export const KEY='veilforge.v4',OLD_KEY='veilforge.v3',LOG_MAX=200,LV_MAX=40,STA
 // letters, spaces, hyphens and apostrophes of any language, up to 14 each. null means the player hasn't chosen yet
 const nm_=(x,d)=>(typeof x==='string'?x:'').replace(/[^\p{L}\p{M}\p{N} .’'-]/gu,'').trim().slice(0,14)||d;
 export const cleanName=n=>n&&typeof n==='object'?{g:nm_(n.g,NAME.g),f:nm_(n.f,NAME.f)}:null;
-export const fresh=()=>({v:4,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,cards:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}])),deck:{},gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),gear:freshGear(),relic:0,...freshMarks(),...freshShop(),...freshLife(),...freshMe(),...freshTrail(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
+// A new player meets the menus one at a time. The number is how many story parts have to be finished first. Saves from before 0.28 have no gate, so nothing closes on them
+export const OPENS={party:3,roster:3,shop:3,summon:4,stages:7,events:8,weapons:10};
+export const isOpen=(s,k)=>!s.gate||!(k in OPENS)||s.story.at>=OPENS[k];
+export const fresh=()=>({v:4,gate:true,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,cards:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}])),deck:{},gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),gear:freshGear(),relic:0,...freshMarks(),...freshShop(),...freshLife(),...freshMe(),...freshTrail(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
 // v3 saves keep everything. Weapons, synergies and the story start fresh on top of them
 export const migrate=o=>o&&typeof o==='object'&&o.v===3?{...o,v:4}:o;
 const int=(v,d,a=0,b=1e9)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.floor(v))):d;
@@ -31,8 +34,8 @@ export function clean(o){o=migrate(o);const s=fresh();if(!o||typeof o!=='object'
   s.ore=int(o.ore,0);s.tok=int(o.tok,0);if(o.wp)s.wp={pity:int(o.wp.pity,0,0,49),sure:o.wp.sure===true};for(const id in o.w||{})if(wById[id])s.w[id]={lv:int(o.w[id]?.lv,1,1,WMAX),n:int(o.w[id]?.n,1,1)};for(const id in o.eq||{})if(s.units[id]&&canHold(s,id,o.eq[id])&&!Object.values(s.eq).includes(o.eq[id]))s.eq[id]=o.eq[id];
   s.wlog=(Array.isArray(o.wlog)?o.wlog:[]).filter(l=>l&&wById[l.id]).slice(0,LOG_MAX).map(l=>({id:l.id,n:int(l.n,0),at:int(l.at,1,1,50),t:int(l.t,0,0,9e15),flip:['sure','won','lost'].includes(l.flip)?l.flip:null}));s.wild=synById[o.wild]?o.wild:null;s.tower=int(o.tower,0,0,TOWER_LEN);cleanHabits(s,o);
   // A rewritten story gets a new STORY_V. Players start reading it from the beginning and keep everything they own
-  if(o.story&&int(o.story.v,1)===STORY_V){s.story.at=int(o.story.at,0,0,STORY_LEN);s.story.seen=int(o.story.seen,s.story.at,s.story.at,STORY_LEN);if(Number.isInteger(o.story.due)&&o.story.due>=0&&o.story.due<s.story.at)s.story.due=o.story.due;for(const k of['gift'])if(typeof o.story.pick?.[k]==='string')s.story.pick[k]=o.story.pick[k].slice(0,12)}else if(o.story?.pick?.gift)s.story.pick.gift='1';
-  s.name=cleanName(o.name)
+  if(o.story&&int(o.story.v,1)===STORY_V){s.story.at=int(o.story.at,0,0,STORY_LEN);s.story.seen=int(o.story.seen,s.story.at,s.story.at,STORY_LEN);if(Number.isInteger(o.story.due)&&o.story.due>=0&&o.story.due<s.story.at)s.story.due=o.story.due;for(const k of['gift',...Object.keys(o.story.pick||{}).filter(k=>/^c\d+[a-z]*$/.test(k)).slice(0,60)])if(typeof o.story.pick?.[k]==='string')s.story.pick[k]=o.story.pick[k].slice(0,12)}else if(o.story?.pick?.gift)s.story.pick.gift='1';
+  s.gate=o.gate===true;s.name=cleanName(o.name)
   cleanLife(s,o);cleanCards(s,o);cleanGear(s,o);cleanMarks(s,o);cleanShop(s,o);cleanMe(s,o);cleanTrail(s,o);
   if(typeof o.seed==='string'&&o.seed){s.seed=o.seed.slice(0,40);s.rng=int(o.rng,0,0,4294967295)}return s}
 // The old save is read once and left where it is, so nothing is lost if something goes wrong
