@@ -1,5 +1,5 @@
 """Animated pictures to a sprite sheet.   Run: python3 tools/motion/film.py <id> <folder with the clips> [quality], then python3 build.py
-Reads art/motion/<id>-film.json: {"scale": size of a drawn pixel in the sheet, "feet": [x, y on the drawing], "lift": how high the leap goes, "light" and "sat": brighter and more colourful than drawn, "size": how large the fighter stands in battle, "gap": seconds between the cuts of the first skill, for one that stays on the ground, "reach": how far from the enemy the fighter stops (34 if left out), "hit": {move: seconds}, "combo": [seconds, three],
+Reads art/motion/<id>-film.json: {"scale": size of a drawn pixel in the sheet, "feet": [x, y on the drawing], "lift": how high the leap goes, "light" and "sat": brighter and more colourful than drawn, "size": how large the fighter stands in battle, "gap": seconds between the cuts of the first skill, for one that stays on the ground, "reach": how far from the enemy the fighter stops (34 if left out), "set": seconds of the ultimate's own scene, "hit": {move: seconds}, "combo": [seconds, three],
  "moves": {name: {"from": clip.mp4 or a folder of pictures, "pick": [frame numbers, or [clip, number, {"sq":,"rot":,"dx":,"dy":,"scale":,"feet":,"cut":}]], "t": seconds each or a list, "feet": [x,y], "scale": n}}}. "same": name uses another move's frames.
 "sharp": finer frames for battle.
 Writes dist/art/s-<id>.js (frames of 384 x 288 times sharp, feet at 158,261, trimmed and packed; and a small strip for the pages) and the fighter's line in src/view/films.js. The clips are too large for the repo, they are in the owner's Google Drive."""
@@ -46,6 +46,6 @@ def main(id,src,q=84):
   for r,m in enumerate(PAGE):
     for n in range(min(C,len(an[m][1]))):L.paste(Image.fromarray(Z[an[m][0]+n]).resize((256,192),Image.LANCZOS),(n*256,r*192))
   O=Image.fromarray(O[:high]);a,b=webp(O),webp(L);open(f'dist/art/s-{id}.js','w').write(f'ART.s.{id}={json.dumps(a)};(ART.l=ART.l||{{}}).{id}={json.dumps(b)}')
-  F=open('src/view/films.js').read();D=json.loads(re.search(r'FILMS=(.*);',F).group(1));D[id]=dict(w=4096,h=high,k=k,at=at,an=an,hit=J['hit'],combo=J['combo'],lift=J.get('lift',0),z=J.get('size',1),**{q:J[q] for q in('gap','reach') if q in J})
+  F=open('src/view/films.js').read();D=json.loads(re.search(r'FILMS=(.*);',F).group(1));D[id]=dict(w=4096,h=high,k=k,at=at,an=an,hit=J['hit'],combo=J['combo'],lift=J.get('lift',0),z=J.get('size',1),**{q:J[q] for q in('gap','reach','set') if q in J})
   open('src/view/films.js','w').write(re.sub(r'FILMS=.*;',lambda _:'FILMS='+json.dumps(D,separators=(',',':'))+';',F));O.save(f'/tmp/film-{id}.png');print(len(S),'frames',O.size,len(a)//1024,'+',len(b)//1024,'KB')
 if __name__=='__main__':main(sys.argv[1],sys.argv[2],*map(int,sys.argv[3:4]))
