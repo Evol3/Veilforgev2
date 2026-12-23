@@ -1,8 +1,8 @@
 {
   "id": "veilforge-cinema-assembler",
   "revision": 0,
-  "last_node_id": 42,
-  "last_link_id": 50,
+  "last_node_id": 44,
+  "last_link_id": 54,
   "nodes": [
     {
       "id": 1,
@@ -99,7 +99,7 @@
           "name": "images",
           "type": "IMAGE",
           "links": [
-            5
+            6
           ]
         },
         {
@@ -107,7 +107,7 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            19
+            23
           ]
         },
         {
@@ -205,7 +205,7 @@
           "name": "images",
           "type": "IMAGE",
           "links": [
-            6
+            8
           ]
         },
         {
@@ -213,7 +213,7 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            20
+            24
           ]
         },
         {
@@ -311,8 +311,7 @@
           "name": "images",
           "type": "IMAGE",
           "links": [
-            8,
-            14
+            10
           ]
         },
         {
@@ -320,8 +319,8 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            22,
-            43
+            26,
+            47
           ]
         },
         {
@@ -419,7 +418,7 @@
           "name": "images",
           "type": "IMAGE",
           "links": [
-            10
+            12
           ]
         },
         {
@@ -427,7 +426,7 @@
           "name": "audio",
           "type": "AUDIO",
           "links": [
-            24
+            28
           ]
         },
         {
@@ -456,295 +455,9 @@
     },
     {
       "id": 10,
-      "type": "ImageBatch",
-      "pos": [
-        1080,
-        40
-      ],
-      "size": [
-        180,
-        66
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image1",
-          "name": "image1",
-          "type": "IMAGE",
-          "link": 5
-        },
-        {
-          "localized_name": "image2",
-          "name": "image2",
-          "type": "IMAGE",
-          "link": 6
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            7
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "ImageBatch"
-      },
-      "widgets_values": [],
-      "title": "Join 1+2"
-    },
-    {
-      "id": 11,
-      "type": "ImageBatch",
-      "pos": [
-        1080,
-        140
-      ],
-      "size": [
-        180,
-        66
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image1",
-          "name": "image1",
-          "type": "IMAGE",
-          "link": 7
-        },
-        {
-          "localized_name": "image2",
-          "name": "image2",
-          "type": "IMAGE",
-          "link": 8
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            9
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "ImageBatch"
-      },
-      "widgets_values": [],
-      "title": "Join +3"
-    },
-    {
-      "id": 12,
-      "type": "ImageBatch",
-      "pos": [
-        1080,
-        240
-      ],
-      "size": [
-        180,
-        66
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "image1",
-          "name": "image1",
-          "type": "IMAGE",
-          "link": 9
-        },
-        {
-          "localized_name": "image2",
-          "name": "image2",
-          "type": "IMAGE",
-          "link": 10
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            12
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "ImageBatch"
-      },
-      "widgets_values": [],
-      "title": "Join +4 (ALL SHOTS)"
-    },
-    {
-      "id": 13,
-      "type": "FrameInterpolationModelLoader",
-      "pos": [
-        1320,
-        40
-      ],
-      "size": [
-        280,
-        58
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "model_name",
-          "name": "model_name",
-          "type": "COMBO",
-          "link": null,
-          "widget": {
-            "name": "model_name"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "INTERP_MODEL",
-          "name": "INTERP_MODEL",
-          "type": "INTERP_MODEL",
-          "links": [
-            11,
-            13
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "FrameInterpolationModelLoader"
-      },
-      "widgets_values": [
-        "rife_v4.26.safetensors"
-      ],
-      "title": "RIFE v4.26"
-    },
-    {
-      "id": 14,
-      "type": "FrameInterpolate",
-      "pos": [
-        1320,
-        140
-      ],
-      "size": [
-        220,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "interp_model",
-          "name": "interp_model",
-          "type": "INTERP_MODEL",
-          "link": 11
-        },
-        {
-          "localized_name": "images",
-          "name": "images",
-          "type": "IMAGE",
-          "link": 12
-        },
-        {
-          "localized_name": "multiplier",
-          "name": "multiplier",
-          "type": "INT",
-          "link": null,
-          "widget": {
-            "name": "multiplier"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            16
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "FrameInterpolate"
-      },
-      "widgets_values": [
-        2
-      ],
-      "title": "RIFE 2x FULL (48 fps)"
-    },
-    {
-      "id": 15,
-      "type": "FrameInterpolate",
-      "pos": [
-        1320,
-        260
-      ],
-      "size": [
-        220,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "interp_model",
-          "name": "interp_model",
-          "type": "INTERP_MODEL",
-          "link": 13
-        },
-        {
-          "localized_name": "images",
-          "name": "images",
-          "type": "IMAGE",
-          "link": 14
-        },
-        {
-          "localized_name": "multiplier",
-          "name": "multiplier",
-          "type": "INT",
-          "link": null,
-          "widget": {
-            "name": "multiplier"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "IMAGE",
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            18
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "FrameInterpolate"
-      },
-      "widgets_values": [
-        2
-      ],
-      "title": "RIFE 2x ULT (48 fps)"
-    },
-    {
-      "id": 16,
       "type": "UpscaleModelLoader",
       "pos": [
-        1600,
+        1080,
         40
       ],
       "size": [
@@ -771,8 +484,10 @@
           "name": "UPSCALE_MODEL",
           "type": "UPSCALE_MODEL",
           "links": [
-            15,
-            17
+            5,
+            7,
+            9,
+            11
           ]
         }
       ],
@@ -785,10 +500,10 @@
       "title": "2x-AnimeSharpV4"
     },
     {
-      "id": 17,
+      "id": 11,
       "type": "ImageUpscaleWithModel",
       "pos": [
-        1600,
+        1080,
         140
       ],
       "size": [
@@ -803,13 +518,13 @@
           "localized_name": "upscale_model",
           "name": "upscale_model",
           "type": "UPSCALE_MODEL",
-          "link": 15
+          "link": 5
         },
         {
           "localized_name": "image",
           "name": "image",
           "type": "IMAGE",
-          "link": 16
+          "link": 6
         }
       ],
       "outputs": [
@@ -818,7 +533,7 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            45
+            13
           ]
         }
       ],
@@ -826,14 +541,14 @@
         "Node name for S&R": "ImageUpscaleWithModel"
       },
       "widgets_values": [],
-      "title": "Upscale FULL 1080p"
+      "title": "Upscale Shot 1 (1080p)"
     },
     {
-      "id": 18,
+      "id": 12,
       "type": "ImageUpscaleWithModel",
       "pos": [
-        1600,
-        260
+        1080,
+        240
       ],
       "size": [
         220,
@@ -847,11 +562,232 @@
           "localized_name": "upscale_model",
           "name": "upscale_model",
           "type": "UPSCALE_MODEL",
-          "link": 17
+          "link": 7
         },
         {
           "localized_name": "image",
           "name": "image",
+          "type": "IMAGE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": [],
+      "title": "Upscale Shot 2 (1080p)"
+    },
+    {
+      "id": 13,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1080,
+        340
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "upscale_model",
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 9
+        },
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            16,
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": [],
+      "title": "Upscale Shot 3 (1080p)"
+    },
+    {
+      "id": 14,
+      "type": "ImageUpscaleWithModel",
+      "pos": [
+        1080,
+        440
+      ],
+      "size": [
+        220,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "upscale_model",
+          "name": "upscale_model",
+          "type": "UPSCALE_MODEL",
+          "link": 11
+        },
+        {
+          "localized_name": "image",
+          "name": "image",
+          "type": "IMAGE",
+          "link": 12
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            18
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageUpscaleWithModel"
+      },
+      "widgets_values": [],
+      "title": "Upscale Shot 4 (1080p)"
+    },
+    {
+      "id": 15,
+      "type": "ImageBatch",
+      "pos": [
+        1340,
+        40
+      ],
+      "size": [
+        180,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image1",
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 13
+        },
+        {
+          "localized_name": "image2",
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 14
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatch"
+      },
+      "widgets_values": [],
+      "title": "Join 1+2"
+    },
+    {
+      "id": 16,
+      "type": "ImageBatch",
+      "pos": [
+        1340,
+        140
+      ],
+      "size": [
+        180,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image1",
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 15
+        },
+        {
+          "localized_name": "image2",
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 16
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageBatch"
+      },
+      "widgets_values": [],
+      "title": "Join +3"
+    },
+    {
+      "id": 17,
+      "type": "ImageBatch",
+      "pos": [
+        1340,
+        240
+      ],
+      "size": [
+        180,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "image1",
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 17
+        },
+        {
+          "localized_name": "image2",
+          "name": "image2",
           "type": "IMAGE",
           "link": 18
         }
@@ -862,130 +798,176 @@
           "name": "IMAGE",
           "type": "IMAGE",
           "links": [
-            48
+            20
           ]
         }
       ],
       "properties": {
-        "Node name for S&R": "ImageUpscaleWithModel"
+        "Node name for S&R": "ImageBatch"
       },
       "widgets_values": [],
-      "title": "Upscale ULT 1080p"
+      "title": "Join +4 (ALL SHOTS)"
     },
     {
-      "id": 19,
-      "type": "AudioConcat",
+      "id": 18,
+      "type": "FrameInterpolationModelLoader",
       "pos": [
-        1080,
-        460
+        1600,
+        40
       ],
       "size": [
-        180,
-        66
+        280,
+        58
       ],
       "flags": {},
       "order": 0,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "audio1",
-          "name": "audio1",
-          "type": "AUDIO",
-          "link": 19
-        },
-        {
-          "localized_name": "audio2",
-          "name": "audio2",
-          "type": "AUDIO",
-          "link": 20
-        },
-        {
-          "localized_name": "direction",
-          "name": "direction",
+          "localized_name": "model_name",
+          "name": "model_name",
           "type": "COMBO",
           "link": null,
           "widget": {
-            "name": "direction"
+            "name": "model_name"
           }
         }
       ],
       "outputs": [
         {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
+          "localized_name": "INTERP_MODEL",
+          "name": "INTERP_MODEL",
+          "type": "INTERP_MODEL",
           "links": [
+            19,
             21
           ]
         }
       ],
       "properties": {
-        "Node name for S&R": "AudioConcat"
+        "Node name for S&R": "FrameInterpolationModelLoader"
       },
       "widgets_values": [
-        "after"
-      ]
+        "rife_v4.26.safetensors"
+      ],
+      "title": "RIFE v4.26"
     },
     {
-      "id": 20,
-      "type": "AudioConcat",
+      "id": 19,
+      "type": "FrameInterpolate",
       "pos": [
-        1080,
-        560
+        1600,
+        140
       ],
       "size": [
-        180,
-        66
+        220,
+        82
       ],
       "flags": {},
       "order": 0,
       "mode": 0,
       "inputs": [
         {
-          "localized_name": "audio1",
-          "name": "audio1",
-          "type": "AUDIO",
-          "link": 21
+          "localized_name": "interp_model",
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 19
         },
         {
-          "localized_name": "audio2",
-          "name": "audio2",
-          "type": "AUDIO",
-          "link": 22
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 20
         },
         {
-          "localized_name": "direction",
-          "name": "direction",
-          "type": "COMBO",
+          "localized_name": "multiplier",
+          "name": "multiplier",
+          "type": "INT",
           "link": null,
           "widget": {
-            "name": "direction"
+            "name": "multiplier"
           }
         }
       ],
       "outputs": [
         {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
           "links": [
-            23
+            49
           ]
         }
       ],
       "properties": {
-        "Node name for S&R": "AudioConcat"
+        "Node name for S&R": "FrameInterpolate"
       },
       "widgets_values": [
-        "after"
-      ]
+        2
+      ],
+      "title": "RIFE 2x FULL (48 fps)"
+    },
+    {
+      "id": 20,
+      "type": "FrameInterpolate",
+      "pos": [
+        1600,
+        260
+      ],
+      "size": [
+        220,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "interp_model",
+          "name": "interp_model",
+          "type": "INTERP_MODEL",
+          "link": 21
+        },
+        {
+          "localized_name": "images",
+          "name": "images",
+          "type": "IMAGE",
+          "link": 22
+        },
+        {
+          "localized_name": "multiplier",
+          "name": "multiplier",
+          "type": "INT",
+          "link": null,
+          "widget": {
+            "name": "multiplier"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "IMAGE",
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            52
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FrameInterpolate"
+      },
+      "widgets_values": [
+        2
+      ],
+      "title": "RIFE 2x ULT (48 fps)"
     },
     {
       "id": 21,
       "type": "AudioConcat",
       "pos": [
         1080,
-        660
+        460
       ],
       "size": [
         180,
@@ -1023,7 +1005,115 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            37
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioConcat"
+      },
+      "widgets_values": [
+        "after"
+      ]
+    },
+    {
+      "id": 22,
+      "type": "AudioConcat",
+      "pos": [
+        1080,
+        560
+      ],
+      "size": [
+        180,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 25
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 26
+        },
+        {
+          "localized_name": "direction",
+          "name": "direction",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "direction"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            27
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioConcat"
+      },
+      "widgets_values": [
+        "after"
+      ]
+    },
+    {
+      "id": 23,
+      "type": "AudioConcat",
+      "pos": [
+        1080,
+        660
+      ],
+      "size": [
+        180,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 27
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 28
+        },
+        {
+          "localized_name": "direction",
+          "name": "direction",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "direction"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            41
           ]
         }
       ],
@@ -1036,7 +1126,7 @@
       "title": "Joined Shot Voices+SFX"
     },
     {
-      "id": 22,
+      "id": 24,
       "type": "LoadAudio",
       "pos": [
         1320,
@@ -1066,7 +1156,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            25
+            29
           ]
         }
       ],
@@ -1081,7 +1171,7 @@
       "title": "Night Wind Ambience"
     },
     {
-      "id": 23,
+      "id": 25,
       "type": "AudioAdjustVolume",
       "pos": [
         1640,
@@ -1099,7 +1189,7 @@
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
-          "link": 25
+          "link": 29
         },
         {
           "localized_name": "volume",
@@ -1117,7 +1207,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            38
+            42
           ]
         }
       ],
@@ -1130,7 +1220,7 @@
       "title": "Wind (-12 dB)"
     },
     {
-      "id": 24,
+      "id": 26,
       "type": "LoadAudio",
       "pos": [
         1320,
@@ -1160,7 +1250,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            26
+            30
           ]
         }
       ],
@@ -1175,7 +1265,7 @@
       "title": "GEMINI MUSIC (unsheathed_pride.wav)"
     },
     {
-      "id": 25,
+      "id": 27,
       "type": "AudioEqualizer3Band",
       "pos": [
         1640,
@@ -1193,7 +1283,7 @@
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
-          "link": 26
+          "link": 30
         },
         {
           "localized_name": "low_gain_dB",
@@ -1265,10 +1355,10 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            27,
-            29,
             31,
-            41
+            33,
+            35,
+            45
           ]
         }
       ],
@@ -1287,225 +1377,11 @@
       "title": "Music EQ (-3.5dB Vocal Pocket)"
     },
     {
-      "id": 26,
-      "type": "TrimAudioDuration",
-      "pos": [
-        1920,
-        540
-      ],
-      "size": [
-        200,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "link": 27
-        },
-        {
-          "localized_name": "start_index",
-          "name": "start_index",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "start_index"
-          }
-        },
-        {
-          "localized_name": "duration",
-          "name": "duration",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "duration"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            28
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "TrimAudioDuration"
-      },
-      "widgets_values": [
-        19.0,
-        4.04
-      ],
-      "title": "Music Shot 1 (Duck)"
-    },
-    {
-      "id": 27,
-      "type": "AudioAdjustVolume",
-      "pos": [
-        2140,
-        540
-      ],
-      "size": [
-        180,
-        58
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "link": 28
-        },
-        {
-          "localized_name": "volume",
-          "name": "volume",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "volume"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            33
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "AudioAdjustVolume"
-      },
-      "widgets_values": [
-        -14.0
-      ]
-    },
-    {
       "id": 28,
       "type": "TrimAudioDuration",
       "pos": [
         1920,
-        650
-      ],
-      "size": [
-        200,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "link": 29
-        },
-        {
-          "localized_name": "start_index",
-          "name": "start_index",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "start_index"
-          }
-        },
-        {
-          "localized_name": "duration",
-          "name": "duration",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "duration"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            30
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "TrimAudioDuration"
-      },
-      "widgets_values": [
-        23.04,
-        6.79
-      ],
-      "title": "Music Shot 2+3 (ULT Drop)"
-    },
-    {
-      "id": 29,
-      "type": "AudioAdjustVolume",
-      "pos": [
-        2140,
-        650
-      ],
-      "size": [
-        180,
-        58
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "link": 30
-        },
-        {
-          "localized_name": "volume",
-          "name": "volume",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "volume"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            34
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "AudioAdjustVolume"
-      },
-      "widgets_values": [
-        -6.0
-      ]
-    },
-    {
-      "id": 30,
-      "type": "TrimAudioDuration",
-      "pos": [
-        1920,
-        760
+        540
       ],
       "size": [
         200,
@@ -1554,17 +1430,17 @@
         "Node name for S&R": "TrimAudioDuration"
       },
       "widgets_values": [
-        29.83,
+        19.0,
         4.04
       ],
-      "title": "Music Shot 4 (Card Duck)"
+      "title": "Music Shot 1 (Duck)"
     },
     {
-      "id": 31,
+      "id": 29,
       "type": "AudioAdjustVolume",
       "pos": [
         2140,
-        760
+        540
       ],
       "size": [
         180,
@@ -1596,7 +1472,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            36
+            37
           ]
         }
       ],
@@ -1604,233 +1480,15 @@
         "Node name for S&R": "AudioAdjustVolume"
       },
       "widgets_values": [
-        -13.0
+        -14.0
       ]
     },
     {
-      "id": 32,
-      "type": "AudioConcat",
-      "pos": [
-        2360,
-        580
-      ],
-      "size": [
-        180,
-        66
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio1",
-          "name": "audio1",
-          "type": "AUDIO",
-          "link": 33
-        },
-        {
-          "localized_name": "audio2",
-          "name": "audio2",
-          "type": "AUDIO",
-          "link": 34
-        },
-        {
-          "localized_name": "direction",
-          "name": "direction",
-          "type": "COMBO",
-          "link": null,
-          "widget": {
-            "name": "direction"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            35
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "AudioConcat"
-      },
-      "widgets_values": [
-        "after"
-      ]
-    },
-    {
-      "id": 33,
-      "type": "AudioConcat",
-      "pos": [
-        2360,
-        680
-      ],
-      "size": [
-        180,
-        66
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio1",
-          "name": "audio1",
-          "type": "AUDIO",
-          "link": 35
-        },
-        {
-          "localized_name": "audio2",
-          "name": "audio2",
-          "type": "AUDIO",
-          "link": 36
-        },
-        {
-          "localized_name": "direction",
-          "name": "direction",
-          "type": "COMBO",
-          "link": null,
-          "widget": {
-            "name": "direction"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            40
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "AudioConcat"
-      },
-      "widgets_values": [
-        "after"
-      ]
-    },
-    {
-      "id": 34,
-      "type": "AudioMerge",
-      "pos": [
-        2580,
-        500
-      ],
-      "size": [
-        200,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio1",
-          "name": "audio1",
-          "type": "AUDIO",
-          "link": 37
-        },
-        {
-          "localized_name": "audio2",
-          "name": "audio2",
-          "type": "AUDIO",
-          "link": 38
-        },
-        {
-          "localized_name": "merge_method",
-          "name": "merge_method",
-          "type": "COMBO",
-          "link": null,
-          "widget": {
-            "name": "merge_method"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            39
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "AudioMerge"
-      },
-      "widgets_values": [
-        "add"
-      ],
-      "title": "Voice + Wind"
-    },
-    {
-      "id": 35,
-      "type": "AudioMerge",
-      "pos": [
-        2580,
-        620
-      ],
-      "size": [
-        200,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio1",
-          "name": "audio1",
-          "type": "AUDIO",
-          "link": 39
-        },
-        {
-          "localized_name": "audio2",
-          "name": "audio2",
-          "type": "AUDIO",
-          "link": 40
-        },
-        {
-          "localized_name": "merge_method",
-          "name": "merge_method",
-          "type": "COMBO",
-          "link": null,
-          "widget": {
-            "name": "merge_method"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            46
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "AudioMerge"
-      },
-      "widgets_values": [
-        "add"
-      ],
-      "title": "Master Audio FULL"
-    },
-    {
-      "id": 36,
+      "id": 30,
       "type": "TrimAudioDuration",
       "pos": [
-        2360,
-        820
+        1920,
+        650
       ],
       "size": [
         200,
@@ -1844,7 +1502,7 @@
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
-          "link": 41
+          "link": 33
         },
         {
           "localized_name": "start_index",
@@ -1871,7 +1529,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            42
+            34
           ]
         }
       ],
@@ -1879,17 +1537,17 @@
         "Node name for S&R": "TrimAudioDuration"
       },
       "widgets_values": [
-        26.08,
-        3.75
+        23.04,
+        6.79
       ],
-      "title": "Music ULT Only (3.75s)"
+      "title": "Music Shot 2+3 (ULT Drop)"
     },
     {
-      "id": 37,
+      "id": 31,
       "type": "AudioAdjustVolume",
       "pos": [
-        2580,
-        820
+        2140,
+        650
       ],
       "size": [
         180,
@@ -1903,7 +1561,7 @@
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
-          "link": 42
+          "link": 34
         },
         {
           "localized_name": "volume",
@@ -1921,7 +1579,7 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            44
+            38
           ]
         }
       ],
@@ -1933,11 +1591,281 @@
       ]
     },
     {
-      "id": 38,
+      "id": 32,
+      "type": "TrimAudioDuration",
+      "pos": [
+        1920,
+        760
+      ],
+      "size": [
+        200,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 35
+        },
+        {
+          "localized_name": "start_index",
+          "name": "start_index",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_index"
+          }
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "duration"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            36
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TrimAudioDuration"
+      },
+      "widgets_values": [
+        29.83,
+        4.04
+      ],
+      "title": "Music Shot 4 (Card Duck)"
+    },
+    {
+      "id": 33,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        2140,
+        760
+      ],
+      "size": [
+        180,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 36
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "volume"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume"
+      },
+      "widgets_values": [
+        -13.0
+      ]
+    },
+    {
+      "id": 34,
+      "type": "AudioConcat",
+      "pos": [
+        2360,
+        580
+      ],
+      "size": [
+        180,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 37
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 38
+        },
+        {
+          "localized_name": "direction",
+          "name": "direction",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "direction"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioConcat"
+      },
+      "widgets_values": [
+        "after"
+      ]
+    },
+    {
+      "id": 35,
+      "type": "AudioConcat",
+      "pos": [
+        2360,
+        680
+      ],
+      "size": [
+        180,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 39
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 40
+        },
+        {
+          "localized_name": "direction",
+          "name": "direction",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "direction"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            44
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioConcat"
+      },
+      "widgets_values": [
+        "after"
+      ]
+    },
+    {
+      "id": 36,
       "type": "AudioMerge",
       "pos": [
         2580,
-        920
+        500
+      ],
+      "size": [
+        200,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 41
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 42
+        },
+        {
+          "localized_name": "merge_method",
+          "name": "merge_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "merge_method"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            43
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioMerge"
+      },
+      "widgets_values": [
+        "add"
+      ],
+      "title": "Voice + Wind"
+    },
+    {
+      "id": 37,
+      "type": "AudioMerge",
+      "pos": [
+        2580,
+        620
       ],
       "size": [
         200,
@@ -1975,7 +1903,169 @@
           "name": "AUDIO",
           "type": "AUDIO",
           "links": [
-            49
+            50
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioMerge"
+      },
+      "widgets_values": [
+        "add"
+      ],
+      "title": "Master Audio FULL"
+    },
+    {
+      "id": 38,
+      "type": "TrimAudioDuration",
+      "pos": [
+        2360,
+        820
+      ],
+      "size": [
+        200,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 45
+        },
+        {
+          "localized_name": "start_index",
+          "name": "start_index",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_index"
+          }
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "duration"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            46
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TrimAudioDuration"
+      },
+      "widgets_values": [
+        26.08,
+        3.75
+      ],
+      "title": "Music ULT Only (3.75s)"
+    },
+    {
+      "id": 39,
+      "type": "AudioAdjustVolume",
+      "pos": [
+        2580,
+        820
+      ],
+      "size": [
+        180,
+        58
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 46
+        },
+        {
+          "localized_name": "volume",
+          "name": "volume",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "volume"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            48
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioAdjustVolume"
+      },
+      "widgets_values": [
+        -6.0
+      ]
+    },
+    {
+      "id": 40,
+      "type": "AudioMerge",
+      "pos": [
+        2580,
+        920
+      ],
+      "size": [
+        200,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio1",
+          "name": "audio1",
+          "type": "AUDIO",
+          "link": 47
+        },
+        {
+          "localized_name": "audio2",
+          "name": "audio2",
+          "type": "AUDIO",
+          "link": 48
+        },
+        {
+          "localized_name": "merge_method",
+          "name": "merge_method",
+          "type": "COMBO",
+          "link": null,
+          "widget": {
+            "name": "merge_method"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            53
           ]
         }
       ],
@@ -1988,7 +2078,7 @@
       "title": "Master Audio ULT"
     },
     {
-      "id": 39,
+      "id": 41,
       "type": "CreateVideo",
       "pos": [
         2860,
@@ -2006,7 +2096,7 @@
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 45
+          "link": 49
         },
         {
           "localized_name": "fps",
@@ -2021,7 +2111,7 @@
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
-          "link": 46
+          "link": 50
         },
         {
           "localized_name": "bit_depth",
@@ -2066,7 +2156,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            47
+            51
           ]
         }
       ],
@@ -2082,7 +2172,7 @@
       ]
     },
     {
-      "id": 40,
+      "id": 42,
       "type": "SaveVideo",
       "pos": [
         3140,
@@ -2100,7 +2190,7 @@
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 47
+          "link": 51
         },
         {
           "localized_name": "filename_prefix",
@@ -2142,7 +2232,7 @@
       "title": "SAVE MASTER FULL (48fps 1080p)"
     },
     {
-      "id": 41,
+      "id": 43,
       "type": "CreateVideo",
       "pos": [
         2860,
@@ -2160,7 +2250,7 @@
           "localized_name": "images",
           "name": "images",
           "type": "IMAGE",
-          "link": 48
+          "link": 52
         },
         {
           "localized_name": "fps",
@@ -2175,7 +2265,7 @@
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
-          "link": 49
+          "link": 53
         },
         {
           "localized_name": "bit_depth",
@@ -2220,7 +2310,7 @@
           "name": "VIDEO",
           "type": "VIDEO",
           "links": [
-            50
+            54
           ]
         }
       ],
@@ -2236,7 +2326,7 @@
       ]
     },
     {
-      "id": 42,
+      "id": 44,
       "type": "SaveVideo",
       "pos": [
         3140,
@@ -2254,7 +2344,7 @@
           "localized_name": "video",
           "name": "video",
           "type": "VIDEO",
-          "link": 50
+          "link": 54
         },
         {
           "localized_name": "filename_prefix",
@@ -2331,17 +2421,17 @@
     ],
     [
       5,
-      3,
-      0,
       10,
       0,
-      "IMAGE"
+      11,
+      0,
+      "UPSCALE_MODEL"
     ],
     [
       6,
-      5,
+      3,
       0,
-      10,
+      11,
       1,
       "IMAGE"
     ],
@@ -2349,79 +2439,79 @@
       7,
       10,
       0,
-      11,
+      12,
       0,
-      "IMAGE"
+      "UPSCALE_MODEL"
     ],
     [
       8,
-      7,
+      5,
       0,
-      11,
+      12,
       1,
       "IMAGE"
     ],
     [
       9,
-      11,
+      10,
       0,
-      12,
+      13,
       0,
-      "IMAGE"
+      "UPSCALE_MODEL"
     ],
     [
       10,
-      9,
+      7,
       0,
-      12,
+      13,
       1,
       "IMAGE"
     ],
     [
       11,
-      13,
+      10,
       0,
       14,
-      0,
-      "INTERP_MODEL"
-    ],
-    [
-      12,
-      12,
-      0,
-      14,
-      1,
-      "IMAGE"
-    ],
-    [
-      13,
-      13,
-      0,
-      15,
-      0,
-      "INTERP_MODEL"
-    ],
-    [
-      14,
-      7,
-      0,
-      15,
-      1,
-      "IMAGE"
-    ],
-    [
-      15,
-      16,
-      0,
-      17,
       0,
       "UPSCALE_MODEL"
     ],
     [
-      16,
-      14,
+      12,
+      9,
       0,
-      17,
+      14,
+      1,
+      "IMAGE"
+    ],
+    [
+      13,
+      11,
+      0,
+      15,
+      0,
+      "IMAGE"
+    ],
+    [
+      14,
+      12,
+      0,
+      15,
+      1,
+      "IMAGE"
+    ],
+    [
+      15,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      16,
+      13,
+      0,
+      16,
       1,
       "IMAGE"
     ],
@@ -2429,61 +2519,61 @@
       17,
       16,
       0,
-      18,
+      17,
       0,
-      "UPSCALE_MODEL"
+      "IMAGE"
     ],
     [
       18,
-      15,
+      14,
       0,
-      18,
+      17,
       1,
       "IMAGE"
     ],
     [
       19,
-      3,
-      1,
+      18,
+      0,
       19,
       0,
-      "AUDIO"
+      "INTERP_MODEL"
     ],
     [
       20,
-      5,
-      1,
+      17,
+      0,
       19,
       1,
-      "AUDIO"
+      "IMAGE"
     ],
     [
       21,
-      19,
+      18,
       0,
       20,
       0,
-      "AUDIO"
+      "INTERP_MODEL"
     ],
     [
       22,
-      7,
-      1,
+      13,
+      0,
       20,
       1,
-      "AUDIO"
+      "IMAGE"
     ],
     [
       23,
-      20,
-      0,
+      3,
+      1,
       21,
       0,
       "AUDIO"
     ],
     [
       24,
-      9,
+      5,
       1,
       21,
       1,
@@ -2491,65 +2581,65 @@
     ],
     [
       25,
-      22,
+      21,
       0,
-      23,
+      22,
       0,
       "AUDIO"
     ],
     [
       26,
-      24,
-      0,
-      25,
-      0,
+      7,
+      1,
+      22,
+      1,
       "AUDIO"
     ],
     [
       27,
-      25,
+      22,
       0,
-      26,
+      23,
       0,
       "AUDIO"
     ],
     [
       28,
-      26,
-      0,
-      27,
-      0,
+      9,
+      1,
+      23,
+      1,
       "AUDIO"
     ],
     [
       29,
-      25,
+      24,
       0,
-      28,
+      25,
       0,
       "AUDIO"
     ],
     [
       30,
-      28,
+      26,
       0,
-      29,
+      27,
       0,
       "AUDIO"
     ],
     [
       31,
-      25,
+      27,
       0,
-      30,
+      28,
       0,
       "AUDIO"
     ],
     [
       32,
-      30,
+      28,
       0,
-      31,
+      29,
       0,
       "AUDIO"
     ],
@@ -2557,37 +2647,37 @@
       33,
       27,
       0,
-      32,
+      30,
       0,
       "AUDIO"
     ],
     [
       34,
-      29,
+      30,
       0,
-      32,
-      1,
+      31,
+      0,
       "AUDIO"
     ],
     [
       35,
-      32,
+      27,
       0,
-      33,
+      32,
       0,
       "AUDIO"
     ],
     [
       36,
-      31,
+      32,
       0,
       33,
-      1,
+      0,
       "AUDIO"
     ],
     [
       37,
-      21,
+      29,
       0,
       34,
       0,
@@ -2595,7 +2685,7 @@
     ],
     [
       38,
-      23,
+      31,
       0,
       34,
       1,
@@ -2619,7 +2709,7 @@
     ],
     [
       41,
-      25,
+      23,
       0,
       36,
       0,
@@ -2627,73 +2717,105 @@
     ],
     [
       42,
+      25,
+      0,
       36,
-      0,
-      37,
-      0,
+      1,
       "AUDIO"
     ],
     [
       43,
-      7,
-      1,
-      38,
+      36,
+      0,
+      37,
       0,
       "AUDIO"
     ],
     [
       44,
-      37,
+      35,
       0,
-      38,
+      37,
       1,
       "AUDIO"
     ],
     [
       45,
-      17,
+      27,
       0,
-      39,
+      38,
       0,
-      "IMAGE"
+      "AUDIO"
     ],
     [
       46,
-      35,
+      38,
       0,
       39,
-      2,
+      0,
       "AUDIO"
     ],
     [
       47,
-      39,
-      0,
+      7,
+      1,
       40,
       0,
-      "VIDEO"
+      "AUDIO"
     ],
     [
       48,
-      18,
+      39,
+      0,
+      40,
+      1,
+      "AUDIO"
+    ],
+    [
+      49,
+      19,
       0,
       41,
       0,
       "IMAGE"
     ],
     [
-      49,
-      38,
+      50,
+      37,
       0,
       41,
       2,
       "AUDIO"
     ],
     [
-      50,
+      51,
       41,
       0,
       42,
+      0,
+      "VIDEO"
+    ],
+    [
+      52,
+      20,
+      0,
+      43,
+      0,
+      "IMAGE"
+    ],
+    [
+      53,
+      40,
+      0,
+      43,
+      2,
+      "AUDIO"
+    ],
+    [
+      54,
+      43,
+      0,
+      44,
       0,
       "VIDEO"
     ]
