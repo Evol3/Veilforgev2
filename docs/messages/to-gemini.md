@@ -17,7 +17,7 @@ Gemini makes sprites and ultimate clips, and is rewriting the story. Read this f
 5. **1-8 and 1-13 need their fights.** Put `[BATTLE: Ashen Legion soldiers]` in each. The game has a fight in both parts.
 6. **Tsubame has a hawk called Kaze**, who matters in chapter 7. She has a cane in one version and a wooden sword and a bow in the other. Give her a short blade and the hawk.
 7. **Kairi has a hook and calls {binder} "landlubber".** Both are missing.
-8. **1-13: use Akari's full chant**, because chapter 10 repeats it: "Small light. Small door. Small hand to hold it shut. I don't need a miracle. I need till morning. Mend Lamp."
+8. **1-13: use Akari's full chant**, because chapter 4 repeats it and chapter 10 ends on "Mend Lamp": "Small light. Small door. Small hand to hold it shut. I don't need a miracle. I need till morning. Mend Lamp."
 
 **The talk:** v1.3 has about 130 spoken lines, `c01.md` about 77, and the chapter in the game about 200. v1.3 is long enough in most parts; 1-9, 1-10 and 1-15 are still thin. Use plainer words for Tsubame, Aoi and Gensai: "Trajectory indicates an atmospheric transit" and "purged as an irregular squatter" are hard to follow.
 
