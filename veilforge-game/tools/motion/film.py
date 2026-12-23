@@ -28,7 +28,8 @@ def main(id,src,q=84):
   # sharp: how much finer the battle frames are than 384 x 288. Each frame is trimmed and packed, so that costs no more memory
   k=J.get('sharp',1);w,h=round(W*k),round(H*k)
   one=lambda x:None if x is None else rgba(fit(key(read(x)),x[1]['scale']*k,*x[1]['feet'],w,h,FX*k,FY*k,**{q:x[1][q]*(k if q in('dx','dy') else 1) for q in('sq','rot','dx','dy') if q in x[1]}),J.get('light',1),J.get('sat',1))
-  with ThreadPoolExecutor(4) as P:Z=list(P.map(one,S))
+  kin=[repr(x) for x in S];first=[kin.index(q) for q in kin] # a picture used by several moves is stored once
+  with ThreadPoolExecutor(4) as P:Z=list(P.map(lambda i:one(S[i]) if first[i]==i else None,range(len(S))))
   cut=[]
   for z in Z:
     if z is None:cut.append(None);continue
@@ -39,7 +40,7 @@ def main(id,src,q=84):
     if x+c-a>4096:x=0;y+=tall+2;tall=0
     assert y+d-b<=4096,'too many frames, lower "sharp"'
     O[y:y+d-b,x:x+c-a]=Z[i][b:d,a:c];at[i]=[x,y,c-a,d-b,a,b];x+=c-a+2;tall=max(tall,d-b)
-  high=y+tall;webp=lambda p:(lambda b:(p.save(b,'WEBP',quality=q,method=4),'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode())[1])(io.BytesIO())
+  at=[at[i] for i in first];Z=[Z[i] for i in first];high=y+tall;webp=lambda p:(lambda b:(p.save(b,'WEBP',quality=q,method=4),'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode())[1])(io.BytesIO())
   # the pages play a strip with css: idle, walk and cast2, ten frames each
   L=Image.new('RGBA',(256*C,192*3))
   for r,m in enumerate(PAGE):
