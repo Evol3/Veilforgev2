@@ -16,6 +16,7 @@ import {kitOf,STATUS} from './kits.js';
 import {kitWith} from './cards.js';
 import {wById,wAtk} from './weapons.js';
 import {synById,activeSyn,ACTIVE_CD} from './synergy.js';
+import {withGear} from './gear.js';
 // Levels matter: for each level an enemy stands above a fighter, the fighter deals 5.5% less to it and takes 5.5% more from it, up to 13 levels. Being above an enemy gives nothing extra
 export const GAP=.055,GAP_MAX=13;
 // Armour: the strongest enemy of a hard fight takes 35% less until you Break it, so the winning element and the right moment matter more than raw power
@@ -26,9 +27,9 @@ export const BLOW=.34;const BLOWB={perfect:.34,good:.66,none:1};
 const WIND={n:'Gathers power',on:'none',hits:0,m:0};
 // what a squad's chances look like, for the screens: its power and level against what a fight asks for
 export const threat=(mine,need,lv,foe)=>{const r=mine/need*(1-GAP*.7*Math.min(GAP_MAX,Math.max(0,foe-lv)));return r<.55?3:r<.85?2:r<1.25?1:0};
-// w is the weapon in hand: {id, lv}
-export const statsOf=(id,lv,star=0,w=null)=>{const u=byId[id],k=(1+(lv-1)*.05)*(1+star*.08);return{hp:Math.round(u.hp*k),atk:Math.round(u.atk*k*(1+(w?wAtk(w.id,w.lv,id):0))),def:Math.round(u.def*k),spd:u.spd}};
-export const power=(id,lv,star,w)=>{const s=statsOf(id,lv,star,w);return Math.round(s.hp*.25+s.atk*2.5+s.def*1.2)};
+// w is the weapon in hand: {id, lv}. g is what their gear adds up to, from gearFor()
+export const statsOf=(id,lv,star=0,w=null,g=null)=>{const u=byId[id],k=(1+(lv-1)*.05)*(1+star*.08);return withGear({hp:Math.round(u.hp*k),atk:Math.round(u.atk*k*(1+(w?wAtk(w.id,w.lv,id):0))),def:Math.round(u.def*k),spd:u.spd},g)};
+export const power=(id,lv,star,w,g)=>{const s=statsOf(id,lv,star,w,g);return Math.round(s.hp*.25+s.atk*2.5+s.def*1.2)};
 export const edge=(a,d)=>ELEMENTS[a].beats===d?1.4:ELEMENTS[d].beats===a&&ELEMENTS[a].beats!==d?.75:1;
 const HIT={perfect:1.3,good:1.12,none:1},BLOCK={perfect:.15,good:.65,none:1};
 // Break: every enemy has a bar. Each action against them takes some off, twice as much with the winning element, and a perfect tap takes one more.
@@ -38,8 +39,8 @@ export const BREAK={R:7,SR:10,SSR:14,UR:18,LR:22},BREAK_BOSS=6,TIRE=1.4,FURY=20,
 const bite=type=>type==='strike'?1:type==='ult'?4:type[0]==='j'?6:2;
 export class Battle{
   // opts: hp multiplies enemy health, acts is enemy turns a round, rounds is a round limit, boss shrugs off stuns
-  constructor(squad,foes,rng,opts={}){this.rng=rng;this.opts=opts;const avg=squad.reduce((x,u)=>x+u.lv,0)/(squad.length||1),bar=(id,lv)=>Math.round((BREAK[byId[id].rarity]+(opts.boss?BREAK_BOSS:0))*(1+.05*Math.max(0,lv-avg-2)));const mk=(id,lv,star,side,i,w,c)=>{const kit=kitWith(id,c);const s=statsOf(id,lv,star,w);if(side){s.hp=Math.round(s.hp*2.1*(opts.hp||1));s.atk=Math.round(s.atk*(opts.atk||1))}return{k:side?'e'+i:'p'+i,id,side,i,lv,...s,max:s.hp,en:side?0:20,...(side?{br:bar(id,lv),brMax:bar(id,lv),broken:0}:{}),kit,cds:kit.s.map(()=>0),st:{},sh:0,used:{},w,x:w?[{n:wById[w.id].name,...wById[w.id].trait}]:[]}};
-    this.all=[...squad.map((u,i)=>mk(u.id,u.lv,u.star,0,i,u.w,u.c)),...foes.map(([id,lv],i)=>mk(id,lv,0,1,i))];if(opts.ward){const l=this.all.filter(u=>u.side),q=x=>BREAK[byId[x.id].rarity]*100+x.lv,m=l.reduce((x,y)=>q(y)>q(x)?y:x);m.ward=1;m.en=50}this.round=0;this.queue=[];this.over=null;this.actor=null;this.chain=0;this.sp=SPARK_START;this.rushed=null;this.st={parry:0,breaks:0,perfect:0,turns:0,dmg:0};this.ev=[];
+  constructor(squad,foes,rng,opts={}){this.rng=rng;this.opts=opts;const avg=squad.reduce((x,u)=>x+u.lv,0)/(squad.length||1),bar=(id,lv)=>Math.round((BREAK[byId[id].rarity]+(opts.boss?BREAK_BOSS:0))*(1+.05*Math.max(0,lv-avg-2)));const mk=(id,lv,star,side,i,w,c,g)=>{const kit=kitWith(id,c);const s=statsOf(id,lv,star,w,g);if(side){s.hp=Math.round(s.hp*2.1*(opts.hp||1));s.atk=Math.round(s.atk*(opts.atk||1))}return{k:side?'e'+i:'p'+i,id,side,i,lv,...s,max:s.hp,en:side?0:20,...(side?{br:bar(id,lv),brMax:bar(id,lv),broken:0}:{}),kit,cds:kit.s.map(()=>0),st:{},sh:0,used:{},w,x:[...(w?[{n:wById[w.id].name,...wById[w.id].trait}]:[]),...(g?.x||[])]}};
+    this.all=[...squad.map((u,i)=>mk(u.id,u.lv,u.star,0,i,u.w,u.c,u.g)),...foes.map(([id,lv],i)=>mk(id,lv,0,1,i))];if(opts.ward){const l=this.all.filter(u=>u.side),q=x=>BREAK[byId[x.id].rarity]*100+x.lv,m=l.reduce((x,y)=>q(y)>q(x)?y:x);m.ward=1;m.en=50}this.round=0;this.queue=[];this.over=null;this.actor=null;this.chain=0;this.sp=SPARK_START;this.rushed=null;this.st={parry:0,breaks:0,perfect:0,turns:0,dmg:0};this.ev=[];
     this.syn=activeSyn(squad.map(u=>u.id),opts.wild).map(y=>({...y,def:synById[y.id],mem:y.who.map(id=>this.all.find(u=>!u.side&&u.id===id).k),cd:0}));for(const y of this.syn)for(const k of y.mem)this.all.find(u=>u.k===k).x.push(y.def.p);
     for(const u of this.all)for(const p of this.pas(u,'start')){this.give(u,p);this.ev.push({t:'passive',k:u.k,n:p.n})}this.opening=this.ev;this.ev=[]}
   pas(u,on){return[...u.kit.p,...u.x].filter(p=>p.on===on)}

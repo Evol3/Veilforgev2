@@ -10,9 +10,9 @@ Loop: win battles, earn gems, summon, build a squad, win harder battles. Nothing
 ## Commands
 | Task | Command |
 |---|---|
-| Rule tests (no install needed, Node 22+) | `npm test` |
+| Rule tests (no install needed, Node 22+) | `npm test`. Only the `*.test.js` files. The `.mjs` files in `test/` are balance tools, and `tune.mjs` and `encounters.mjs` **rewrite `data.js` and `tuning.js`**, so run those by name and on purpose |
 | Build `dist/index.html` | `npm run build` (Python 3) |
-| Click-through test | `PLAYWRIGHT_DIR=/path/to/node_modules/ npm run e2e` |
+| Click-through test | `PLAYWRIGHT_DIR=/path/to/node_modules/ npm run e2e`. Seven parts, three at a time. `node e2e/run.mjs 5` runs one |
 
 A change is done when the rule tests pass, the click-through test passes with zero console errors, this file still matches the code, and `docs/HANDOFF.md` has a new entry.
 
@@ -160,10 +160,21 @@ Boxes come from `tools/frames.py`: `--f-` for panels and cards, `--s-` for butto
 ## Places
 `node tools/places/places.mjs [names]` paints them from `paint.js` and writes `art/places/<name>.jpg` and `dist/art/p-<name>.js`. A new place also needs its horizon in `HORIZ`. Battle places have their vanishing point at 70% of the width: near on the left, far on the right. After a change to kits or battle rules run `node test/encounters.mjs`, which re-tunes every story fight and battle and writes `src/core/tuning.js` (never edit that file by hand). No place may show a character.
 
+## Shop, gear and stars (0.22.0)
+**Shop.** `src/core/shop.js` holds every price and rule, `src/view/shop.js` draws it. It is a **test shop**: `order()` gives the goods, writes the purchase down with `test:1` and takes no money. Before real money: accounts, a server that owns the balances, and store receipts, see `docs/SERVER.md`. House rules, checked in `test/shop.test.js`: nothing bought with money is random, fighters and gear are never sold for money, every offer lists exactly what is in it, looks never add strength, and a monthly limit stops a purchase before it happens. Prices are Claude's suggestion until Rafael confirms them (R6).
+
+**Traveller's Road.** 28 days, 30 steps, 40 stamina a step, counted only in fights that are won. One free row, one paid row. The paid row also pays for steps walked before it was bought.
+
+**Gear.** `src/core/gear.js`, `src/view/gear.js`. Four places (crest, band, cloak, sigil), three rarities, six sets, level 12, a bag of 150. It drops only in the Reliquary (Events, 10 stamina, two sets a day, four halls). Always pass `gearFor(S,id)` to `statsOf`, `power` and the squad given to `Battle`. The story and tower are tuned **without** gear, so nothing may need it.
+
+**Stars.** `src/core/marks.js`. Three goals on each of the 16 battles, kept as bits in `S.stars`. A robot player at the battle's own level reaches each goal in 40 to 100% of fights.
+
+**Pictures of all this:** `node e2e/shop.mjs 844 390 tag [names]`.
+
 ## Sounds
 `python tools/sounds/sounds.py <Veilforge-SFX folder>` packs them (needs ffmpeg). `SX.play(name)` plays one and returns false if it can't. An effect placed with `V.x` plays the sound of the same name by itself.
 
-Music: `python tools/sounds/music.py`. `A.play('menu'|'story'|'fight'|'boss'|null)` changes it. A swoosh plays with a movement, never when a picture arrives.
+Music: Rafael's own songs. `python tools/sounds/tracks.py <folder of songs> [ids]` cuts each into a loop of 75 to 110 seconds and packs it as `dist/art/m-<id>.js`. `src/core/music.js` lists them and says which plays where: `songOf(screen)` and `songOfFight(fight)`. `A.play(id|null)` changes it. Only two songs stay unpacked in memory. "Classic" is the last song made by `music.py`. A swoosh plays with a movement, never when a picture arrives.
 
 ## Touch
 Cards and bench fighters can be tapped or carried. Anything that can be held must explain itself (`Press`). Run `e2e/touch.mjs` and `e2e/finger.mjs` after touching input, `e2e/plates.mjs` after moving anything in battle.

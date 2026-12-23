@@ -3,7 +3,7 @@ import {open} from './open.mjs';const[w,h]=[+process.argv[2]||844,+process.argv[
 const drag=async(a,z,mids)=>{await p.mouse.move(...a);await p.mouse.down();for(let i=1;i<=8;i++)await p.mouse.move(a[0]+(z[0]-a[0])*i/8,a[1]+(z[1]-a[1])*i/8);if(mids)await mids();await p.mouse.up();await p.waitForTimeout(160)};
 await V(()=>{const s=__vf.S;for(const u of __vf.UNITS)s.units[u.id]={lv:18,xp:0,star:1,n:1};s.squad=['kael','jin','seraphine','puck'];s.story={at:60,seen:60,pick:{}};s.name={g:'Ana',f:'H'};s.cleared=8;__vf.S=s;__vf.Office.q=[];__vf.Office.box=null;document.getElementById('modal').hidden=true});
 // music: wanted before any touch, playing after the first
-ok('menu music is asked for before a touch',await V(()=>__vf.A.mode==='menu'));await p.mouse.click(w*.3,h*.5);for(let i=0;i<30&&!await V(()=>!!__vf.A.cur);i++)await p.waitForTimeout(200);ok('and plays after the first one',await V(()=>__vf.A.cur&&{track:__vf.A.cur.m,length:+__vf.A.cur.s.buffer.duration.toFixed(1),state:__vf.A.ctx.state}));
+ok('menu music is asked for before a touch',await V(()=>__vf.A.mode==='tracks'));await p.mouse.click(w*.3,h*.5);for(let i=0;i<30&&!await V(()=>!!__vf.A.cur);i++)await p.waitForTimeout(200);ok('and plays after the first one',await V(()=>__vf.A.cur&&{track:__vf.A.cur.m,length:+__vf.A.cur.s.buffer.duration.toFixed(1),state:__vf.A.ctx.state}));
 await go('home');await shot('t-home');
 // gems
 await p.click('#gems');await adv(.2);ok('gem window, not the shop',await V(()=>!!document.querySelector('#modal .gm')&&__vf.UI.tab==='home'));await shot('t-gems');await V(()=>__vf.ACT.shut(1));

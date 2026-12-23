@@ -13,13 +13,13 @@ const PLIGHT={market:[1.06,.95,.84],festival:[1.02,.92,1.06],storm:[.9,.9,.98],a
 // one place for each chapter, for menus. Scenes carry their own
 const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ARMP={ash:'ashen',rime:'snow',thorn:'forest',oni:'storm',void:'hollow'},ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};
 const chPlace=n=>CHP[n]||'city';
-const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='tower'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','snow','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
+const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='tower'||g.kind==='relic'?ARMP[g.army]:g.kind==='stage'?g.i>7?'ashen':['academy','market','dock','snow','market','road','ashen','moonwell'][g.i]:g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
  useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
 // behind the menus: drifts slowly, and swings in when the place changes
 const Back={k:null,was:null,t:9,dir:1,
- of(){const t=UI.tab;return t==='home'?'city':UI.det||t==='roster'||t==='party'?'academy':t==='story'?chPlace(UI.ch):t==='stages'?UI.sp===2?'tower':UI.sp===1?'ashen':'road':t==='events'?UI.ev==='raid'?ELP[byId[raidBoss(dayNow())].el]:UI.ev==='trial'?ELP[trialEl(dayNow())]:'festival':t==='shop'?'market':t==='weapons'?'forge':t==='history'?'moonwell':'city'},
+ of(){const t=UI.tab;return t==='home'?'city':UI.det||t==='roster'||t==='party'?'academy':t==='story'?chPlace(UI.ch):t==='stages'?UI.sp===2?'tower':UI.sp===1?'ashen':'road':t==='events'?UI.ev==='raid'?ELP[byId[raidBoss(dayNow())].el]:UI.ev==='trial'?ELP[trialEl(dayNow())]:UI.ev==='relic'?'moonwell':'festival':t==='shop'?'market':t==='weapons'?'forge':t==='history'?'moonwell':'city'},
  draw(dt,o={}){const k=this.of();if(k!==this.k){if(G.tex['p.'+k]){this.was=this.k;this.k=k;this.t=0;this.dir=UI.dir||1}else{needP(k);if(!this.k)return scene(k)}}this.t+=dt;const q=ease.out(clamp(this.t/.8,0,1));scene(this.k,{z:1.16+(1-q)*.22+Math.sin(G.T*.11)*.015,x:Math.sin(G.T*.07)*.02+(1-q)*.07*this.dir,y:Math.sin(G.T*.09)*.01,...o})}};
 // One fighter standing in front of a place: menus and story. A soft light behind them, and a little breath in the pose
 function person(id,o){if(!has(id))return;const c=elc(id),w=o.w*1.5;G.q(K.glow,o.x,430,o.w*.95,560,0,c.map(v=>v*.55+.1),.3*(o.alpha??1));paint(id,{x:o.x,w,fy:o.fy??280,dy:o.dy,alpha:o.alpha,tint:o.tint,flash:o.flash,flip:o.flip})}

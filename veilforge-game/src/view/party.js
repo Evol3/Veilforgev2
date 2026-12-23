@@ -4,7 +4,7 @@ const SPOTS=[[84,83],[53,87],[22,83],[68.500,47],[37.500,47]];
 const Party={sel:null,el:'all',drag:null,from:'stages',
  open(){if(UI.tab!=='party')this.from=document.body.dataset.m==='menu'?UI.tab:UI.from||'stages';this.sel=null;$('modal').hidden=true;UI.go('party');this.ret=true},
  done(){const r=this.ret,b=r?UI.bv:null;this.sel=null;UI.go(!r||!this.from||this.from==='party'?'home':this.from,-1);if(b!=null)UI.brief(b)},
- pow:id=>{const o=S.units[id];return power(id,o.lv,o.star,held(S,id))},
+ pow:id=>{const o=S.units[id];return power(id,o.lv,o.star,held(S,id),gearFor(S,id))},
  html(){const q=S.squad,foes=UI.bv!=null?UI.game(UI.bv).foes:null,on=activeSyn(q,S.wild),own=UI.owned().filter(id=>this.el==='all'||byId[id].el===this.el).sort((a,b)=>q.includes(b)-q.includes(a)||this.pow(b)-this.pow(a));
   return`<div class="pty"><div class="tabs">${[0,1,2].map(i=>`<button data-a="team" data-v="${i}" aria-pressed="${S.team===i}">Team ${i+1}</button>`).join('')}</div>
   <div class="fld"><span class="rw bk">Back row<small>attacked less</small></span><span class="rw fr_">Front row</span>${SPOTS.map(([x,y],i)=>{const id=q[i];return`<button class="slot ${id?'':'emp'} ${this.sel===i?'on':''}" data-slot="${i}" style="left:${x}%;top:${y}%;z-index:${i<3?3:2};--c:${id?ELEMENTS[byId[id].el].c:'#fff'}" aria-label="${id?`${byId[id].name}, place ${i+1}`:`Empty place ${i+1}`}"><s></s>${id?`${live(id,'idle')}<span class="nm">${i?'':'<u>Leader</u>'}<b>${short(id)}</b><small>${byId[id].role}</small></span>`:'<em>+</em>'}</button>`}).join('')}</div>

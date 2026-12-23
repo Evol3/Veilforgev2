@@ -1,5 +1,5 @@
 // Short sounds made on the spot, and the player for the recorded music.
-const MUSIC=.5;
+const MUSIC=.5,LOUD=['ironmoon','arid','perimeter','pride','coldiron','frozen'];
 const A={ctx:null,on:true,music:true,
  unlock(){if(!this.ctx){try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();const c=this.ctx;this.out=c.createDynamicsCompressor();this.out.connect(c.destination);this.s=c.createGain();this.s.gain.value=.75;this.s.connect(this.out);this.m=c.createGain();this.m.gain.value=this.vol();this.m.connect(this.out);const b=this.nb=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.turnOver()}catch(e){this.on=false;return}}if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{})},
  o(f,f2,d,type='sine',g=.2,at=0,to){if(!this.ctx||!this.on)return;const c=this.ctx,t=c.currentTime+at,o=c.createOscillator(),a=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);a.gain.setValueAtTime(.0001,t);a.gain.exponentialRampToValueAtTime(g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a);a.connect(to||this.s);o.start(t);o.stop(t+d+.02)},
@@ -19,10 +19,12 @@ const A={ctx:null,on:true,music:true,
  boom(){this.o(95,24,1.1,'sine',.95);this.n(.9,1400,.55,'lowpass',0,60);this.n(.15,5000,.3,'highpass');this.o(220,40,.5,'sawtooth',.25)},
  chime(r){const b={spark:[523],blaze:[523,659],nova:[587,740,988],eclipse:[523,659,784,1047,1319]}[r];b.forEach((f,i)=>this.o(f,null,.5+i*.12,'triangle',.13,i*.07))},
  win(){[392,523,659,784,1047].forEach((f,i)=>{this.o(f,null,.5,'sawtooth',.07,i*.1);this.o(f/2,null,.5,'triangle',.12,i*.1)})},lose(){[330,262,196,131].forEach((f,i)=>this.o(f,f*.97,.6,'triangle',.16,i*.2))},
- // Music: one recorded loop for each mood (tools/sounds/music.py). It is asked for by name, loads when first wanted and fades over from the last one.
+ // Music: Rafael’s songs as loops (tools/sounds/tracks.py). core/music.js says which plays where. It is asked for by name, loads when first wanted and fades over from the last one.
  // Browsers keep sound off until the first touch. Everything is loaded before that, so the first touch starts it
  mode:null,bufs:{},cur:null,
  play(m){if(this.mode===m)return;this.mode=m;this.turnOver()},
  fetch(m){return this.bufs[m]||=(async()=>{await RAW('m-'+m);const d=ART.m;ART.m=null;const x=atob(d.d),u=new Uint8Array(x.length);for(let i=0;i<u.length;i++)u[i]=x.charCodeAt(i);return{b:await this.ctx.decodeAudioData(u.buffer),a:d.pad,z:d.pad+d.len}})().catch(e=>{delete this.bufs[m];console.warn('music '+e.message)})},
  async turnOver(){const c=this.ctx,m=this.mode;if(!c||!this.on||this.cur?.m===m)return;const old=this.cur;this.cur=null;if(old){const t=c.currentTime;old.g.gain.cancelScheduledValues(t);old.g.gain.setTargetAtTime(0,t,m?.25:.12);old.s.stop(t+1.6)}if(!m)return;const q=await(this.q=(this.q||Promise.resolve()).then(()=>this.fetch(m)));if(!q||this.mode!==m||this.cur)return;
-  const s=c.createBufferSource(),g=c.createGain(),t=c.currentTime;s.buffer=q.b;s.loop=true;s.loopStart=q.a;s.loopEnd=q.z;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+(m==='menu'||m==='story'?1.2:.25));s.connect(g);g.connect(this.m);s.start(t,q.a);this.cur={m,s,g}}};
+  const s=c.createBufferSource(),g=c.createGain(),t=c.currentTime;s.buffer=q.b;s.loop=true;s.loopStart=q.a;s.loopEnd=q.z;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+(LOUD.includes(m)?.25:1.2));s.connect(g);g.connect(this.m);s.start(t,q.a);this.cur={m,s,g};
+  // a song is about 35 MB once it is unpacked, so only this one and the one before it stay
+  this.last=[m,...(this.last||[]).filter(k=>k!==m)].slice(0,2);for(const k in this.bufs)if(!this.last.includes(k))delete this.bufs[k]}};

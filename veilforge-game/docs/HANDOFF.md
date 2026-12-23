@@ -5,8 +5,8 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.21.1 |
-| Last updated | 17 December 2026, by Claude |
+| Version | 0.22.0 |
+| Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
 
@@ -85,6 +85,9 @@ An original sideways gacha RPG for phones. It runs in a browser with nothing to 
 | Summoning | Four limited banners that take turns weekly, and a standard one. Guarantees, hints that can lie, a full summon film, history |
 | Battles | Turn based, manual only. Timing rings, charged ultimates, status effects, turn order |
 | Fighters | 33, two of them raid rewards. Levels, stars, skills, passives |
+| Gear | Four pieces a fighter, six sets, from the Reliquary (new daily dungeon) |
+| Shop | Test shop, no real money: offers, gems, season road, supplies, looks, recruits, purchase list, monthly limit |
+| Stars | Three on each of the 16 road battles, with gifts |
 | Weapons | 7 types, 54 weapons, own banner and pity, tokens, drops, levels |
 | Synergies | 15, each with a passive, a squad skill and a joint ultimate |
 | Story | 10 chapters, 66 fights, 3 remembered choices |
@@ -108,7 +111,9 @@ States: **Free**, **In progress** (name and date), **Waiting on owner**, **Done*
 | 4h | Owner to say whether stamina feels fair | Waiting on owner | 100 to start, one every 5 minutes, 5 a fight, given back if you lose or leave. Chapters 1 and 2 are free |
 | 4c | Battle sprites and paintings for the 16 fighters on hold | Free, for the Grok bots | **The most useful art job.** Everything else about them is in the code. Full brief in [ART-REQUESTS.md](ART-REQUESTS.md) |
 | 4i | Owner to approve the 239 weapons | Waiting on owner | Not in the game |
-| 4j | Gear, weekly boss with phases, guided start | Free, for Claude | Top of [ROADMAP.md](ROADMAP.md) |
+| 4j | Weekly boss with phases, guided start | Free, for Claude | Top of [ROADMAP.md](ROADMAP.md). Gear is done in 0.22.0 |
+| 4k | Owner to confirm the shop's prices and what is sold | Waiting on owner | R6 on the message board. All of it is in `src/core/shop.js` |
+| 4l | Six more songs | Waiting on owner | They are over the 10 MB that Claude can fetch from Drive. MP3 versions would fit |
 | 4d | Signature effects for SR and R fighters | Free, for Forge FX | They use the shared effect for their element now |
 | 5 | Paintings for Soren, Juniper, Cassian, Rhea, Maris, Orla, Isolde, Odessa | Waiting on owner | Until then they speak by name only. Keep them out of summons until the owner decides |
 | 6 | Owner to say whether the new rates and weekly turns feel right | Waiting on owner | Banner fighter 2% (UR) or 1% (LR), guaranteed within 120. Was LR 0.1, UR 1.9 |
@@ -321,6 +326,15 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.22.0, 23 December 2026, Claude: a shop, gear, stars and Rafael's music
+- **Asked for:** "flesh out the games ui, the game engine and begin to flesh out adding things that can be monetised a shop and so on", with the new music in Drive.
+- **Changed:** The shop is new: offers, gem packs, a four-week season road, supplies, looks (timing ring, veil cut, hub music) and recruits, with a purchase list and a monthly limit. It is a test shop and takes no money. Fighters wear gear, won in a new daily dungeon, the Reliquary. Road battles have three stars. Ten of Rafael's songs replace the old music, except the first hub song, which stays as "Classic".
+- **Files:** `src/core/shop.js`, `gear.js`, `marks.js`, `music.js`, `src/view/shop.js`, `gear.js`, `tools/sounds/tracks.py`, `e2e/shop.mjs`, `e2e/all.mjs`.
+- **Checked:** 139 rule tests, all seven click-through parts with zero console errors, touch tests, every new screen looked at in 844x390 and 700x390. A robot player tried every star goal and every hall of the Reliquary.
+- **Fixed on the way:** `npm test` also started the balance tools, which rewrote `data.js` and `tuning.js` without saying so. It now runs only the tests. Both files are unchanged in this release.
+- **Not done or not tested:** Nobody has listened to the loops: they were cut by measurement, and each song was given its place by its title and style. Not tried on a real phone. Real payments, refunds and age checks do not exist. Halls three and four of the Reliquary may be too easy for a full level 24 or 35 squad: the robot player won every time.
+- **Next:** Prices (R6), then the weekly boss with phases.
 
 ### 19 December 2026, Claude: status check, notes brought up to date
 - Checked every repo. No new commits since 18 Dec 22:00 from anyone.

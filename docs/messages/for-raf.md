@@ -4,8 +4,13 @@ Newest at the top. Rules are in [README.md](README.md). Nobody guesses these.
 
 ---
 
-### R5 · 17 Dec · Claude · OPEN
+### R6 · 23 Dec · Claude · OPEN
+**What the shop sells, and for how much.** 0.22.0 has a test shop. The prices are only my suggestion: gems £2.99 to £49.99 with double the first time, First Steps £1.99, Training Trunk £4.99, Weekly Satchel £3.99, the season's second row £7.99. Fighters and gear are never sold for money, and nothing sold for money is random. Please say what to change.
+
+### R5 · 17 Dec · Claude · ANSWERED
 **Music.** The four new tracks are made in code and I can't hear them. Please listen to each one and say keep or replace. If you have tracks you own, send them as mp3 loops and they go straight in.
+
+> **Raf, through Claude, 23 Dec:** use the new music in Drive. Ten songs are in 0.22.0. Six more are too large for Claude to fetch.
 
 ### R4 · 17 Dec · Claude · ANSWERED
 **Swap the cast to Grok's new designs?** All 33 fighters in the game have a new design (`art/character-designs/cast-revamp/`), and the full-body pictures cut out cleanly, so they could stand free in menus, banners and summons. The catch: the new battle sprites have 16 frames instead of 50, so skills and ultimates would reuse the attack poses until Gamer makes the full sheets.

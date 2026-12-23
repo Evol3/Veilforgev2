@@ -44,7 +44,7 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 5. Pull before you start, and push when you finish a piece, not at the end of the day.
 
 ## What's being worked on (19 Dec)
-Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.21.1**.
+Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.21.1**. **0.22.0** (shop, gear, stars, new music) is on the branch `claude/0.22-shop-gear` and waits for Rafael's go-ahead.
 
 | Who | Working on | Where it's tracked | Status |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.21.
 | Forge FX | Effects for the 15 newest fighters | G19 | Waiting |
 | Kasting | Names and briefs for the next batch | G11 | Waiting |
 | Gemini | Reference pictures | `art/reference/` | Nothing asked yet |
-| Rafael | Keep or replace the four music tracks; does the big blow feel fair? | R5 | Open |
+| Rafael | Try 0.22.0, confirm the shop's prices; does the big blow feel fair? | R6 | Open |
 
 **Work in Rafael's other Claude chats** (character art in ComfyUI, summon and ultimate videos, local AI helpers): see [docs/OTHER-CHATS.md](docs/OTHER-CHATS.md).
 

@@ -4,6 +4,7 @@ import {byId} from './data.js';
 import {liveBanner,BANNERS,daysLeft} from './gacha.js';
 import {weekOf} from './events.js';
 import {CHAPTERS,STORY_V} from './story.js';
+import {RELIC_ST} from './gear.js';
 const num0=(v,b=1e15)=>Number.isFinite(v)?Math.min(b,Math.max(0,Math.floor(v))):0;
 // hands over any mix of rewards
 export const GOODS=['gems','dust','ore','shards','tok','tea','brew'];
@@ -18,7 +19,7 @@ export const stMax=s=>Math.min(200,98+2*playerLv(s.pxp).lv);
 export function staminaAt(s,now){const m=stMax(s);if(s.st>=m||!s.stAt)return{n:s.st,next:0};const t=ST_MIN*6e4,k=Math.max(0,Math.floor((now-s.stAt)/t)),n=Math.min(m,s.st+k);return{n,next:n>=m?0:Math.max(0,Math.min(t,s.stAt+(k+1)*t-now))}}
 // writes the regrown points down, so the clock starts from here
 export function settle(s,now){const a=staminaAt(s,now),t=ST_MIN*6e4;return{...s,st:a.n,stAt:s.stAt>now||!s.stAt||!a.next?now:now-(t-a.next)}}
-export const costOf=g=>g.read?0:g.kind==='story'&&CHAPTERS[FREE_CH]&&g.i<CHAPTERS[FREE_CH].from?0:g.kind==='trial'?g.paid?0:TRIAL_ST:COST_ST;
+export const costOf=g=>g.read?0:g.kind==='story'&&CHAPTERS[FREE_CH]&&g.i<CHAPTERS[FREE_CH].from?0:g.kind==='trial'?g.paid?0:TRIAL_ST:g.kind==='relic'?RELIC_ST:COST_ST;
 // hold remembers what the fight in progress took, so a closed app gives it back too
 export function payIn(s,c,now){const n=settle(s,now);return n.st<c?null:{...n,st:n.st-c,hold:c,stAt:n.st>=stMax(n)?now:n.stAt}}
 export const giveBack=s=>s.hold?{...s,st:Math.min(ST_OVER,s.st+s.hold),hold:0}:s;

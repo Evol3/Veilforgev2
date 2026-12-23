@@ -3,9 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test",
-    "e2e": "node e2e/run.mjs",
+    "test": "node --test test/*.test.js",
+    "e2e": "node e2e/all.mjs",
     "build": "python3 build.py"
   },
-  "version": "0.21.1"
+  "version": "0.22.0"
 }
