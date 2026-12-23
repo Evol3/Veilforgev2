@@ -266,3 +266,9 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 - **Leaderboard:** `core/board.js`, drawn by the Leaderboard tab in `view/profile.js`. Your ten best runs are `S.rift.log`, your best this week is `S.rift.wk`, friends are `S.rift.pals`. Ten story rivals (`RIVALS`) race each week, follow from the week and day, and are always labelled as rivals. Never add invented players.
 - **Friends** come in by a pasted code (`scoreCode`, `readCode`). The check at the end catches typing mistakes, not cheats. There are no scores from strangers until the game has a server: the public page can't save visitors' data. Server rows go into `board()` like friends do.
 - **Test by hand:** `node e2e/rift.mjs [w h]`.
+
+## Battle places that change (0.30)
+- **Painting to place:** `python3 tools/motion/place.py <name> picture.png <ground row> <first row>`, then `HORIZ` and `PLIGHT` in `view/places.js`, `OILS` if it was painted with a calm floor, and weather in `AIRS` (`core/story.js`).
+- **Part of the story:** `PAINTINGS` in `core/story.js` puts a painting on certain chapter parts. Other modes use `WAYS` and `ROADS` in `view/places.js`.
+- **Moving parts and bosses:** `view/living.js`. A second painting `p-<name>_boss.js`, same layout, goes in `BOSSP` and fades in when a boss changes or falls below half health.
+- **Painted effects:** `glow` in `art/motion/<id>-film.json`, then `tools/motion/glow.py`.
