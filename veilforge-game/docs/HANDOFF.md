@@ -5,16 +5,10 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.29.0 |
-| Last updated | 23 December 2026, by Claude |
+| Version | 0.30.0 |
+| Last updated | 24 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
-
-
-## Story paintings by scene (23 Dec, 0.30 work)
-- `PAINTINGS` in `src/core/story.js` swaps a general place for one painted for that part (wreck, throne, siege, undercroft, grove, icethrone). A row only works once the place has weather in `AIRS`; the painting also needs its `HORIZ` line.
-- The tower, Reliquary, rift and later road battles now walk through several places (`WAYS`, `ROADS` in `src/view/places.js`). Unpainted names are skipped.
-- `Living` already has the moving parts for all six.
 
 ## Contents
 1. [How AI models share this project](#how-ai-models-share-this-project)
@@ -340,6 +334,14 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.30.0, 24 December 2026, Claude: moving fighters and painted places
+- `PAINTINGS` in `src/core/story.js` swaps a general place for one painted for that part (wreck, throne, siege, undercroft, grove, icethrone). A row only works once the place has weather in `AIRS`; the painting also needs its `HORIZ` line.
+- The tower, Reliquary, rift and later road battles now walk through several places (`WAYS`, `ROADS` in `src/view/places.js`). Unpainted names are skipped.
+- `Living` already has the moving parts for all six.
+- Aoi has painted fire: `glow` in `art/motion/aoi-film.json`, built with `tools/motion/glow.py aoi <folder>`. Pictures on black can now stand on the ground, be mirrored, and a curved cut can sweep.
+- A tap on an ultimate clip skips it, and the fighters then act the move out themselves (`toSet` in ult.js). The owner asked for this. `node e2e/clip.mjs clip.webm` checks it.
+- `place.py` softens the brightest parts of a painting. Places painted with a calm floor are in `OILS` (places.js) and get less softening in a fight. Second paintings for bosses are in `BOSSP` (living.js).
 
 ### Next version (preview, not live), 23 December 2026, Claude: motion sheets
 - **Asked for:** the movement and impact of the owner's concept sheets, for the fighters we have.

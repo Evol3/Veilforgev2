@@ -1,7 +1,7 @@
 // What moves in a battle place, over its painting: lightning, fog, lanterns, embers, light on water. Only shapes drawn by the machine, so it costs no download.
 // Everything hangs on the clock (G.T), and `m`, 0 to 1, is how serious the fight has become: a boss with a new rule, or at half its health, brings it to 1.
 // If a place has a second painting, `<name>_boss`, the first one fades into it as m rises. Without one, the place only gets darker and redder.
-const BOSSP=[];
+const BOSSP=['tower'];
 const Living={m:0,to:0,bolt:9,next:3,
  begin(k){this.m=this.to=0;this.bolt=9;this.next=2+Math.random()*3;if(BOSSP.includes(k))needP(k+'_boss')},
  rouse(){this.to=1},
@@ -20,7 +20,7 @@ const Living={m:0,to:0,bolt:9,next:3,
    ashen(){heat([1,.32,.08],.32+m*.3);rise(26+m*22|0,[1,.5,.16],90+m*60)},
    festival(){lamps(12,[1,.62,.26],90,300)},market(){lamps(10,[1,.68,.3],110,300)},
    forge(){heat([1,.42,.1],.42+m*.2);rise(20,[1,.62,.2],120,4)},
-   hollow(){const p=.5+.5*Math.sin(T*1.4);G.q(K.glow,W*.62,130,W*(.2+m*.14),110+m*70,-.12,[.6,.25,1],.3+p*.14+m*.25);rise(18,[.72,.42,1],34,5);fog([.2,.1,.34],.3,3)},
+   hollow(){const p=.5+.5*Math.sin(T*1.4);G.q(K.glow,W*.535,190,W*(.07+m*.1),230+m*70,0,[.6,.25,1],.3+p*.14+m*.25);rise(18,[.72,.42,1],34,5);fog([.2,.1,.34],.3,3)},
    forest(){for(let i=0;i<4;i++)G.q(K.glow,W*(.18+i*.21)+Math.sin(T*.13+i)*24,230,52+i*9,430,.32,m>.5?[1,.6,.3]:[.72,1,.62],.09+.05*Math.sin(T*.45+i*1.9));m>.5?rise(20,[1,.52,.18],80):fall(9,[.45,.72,.34],34,7)},
    academy(){fall(16,[1,.74,.84])},academyn(){lamps(7,[1,.74,.38],170,300,.26);fall(7,[.8,.62,.86],30,7)},
    dock(){glint(22,[1,.84,.56],Y-6,70)},dockn(){glint(22,[.7,.84,1],Y-6,70);fog([.26,.34,.5],.24,3)},
