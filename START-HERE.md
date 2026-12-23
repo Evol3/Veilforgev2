@@ -44,7 +44,7 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 5. Pull before you start, and push when you finish a piece, not at the end of the day.
 
 ## What's being worked on (19 Dec)
-Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Next: **0.27.0** (music for summons, title screen, story words and bells) is in the private preview. Live game: **0.26.0** (bosses that change mid-fight) since 23 Dec, after 0.25.0 (story map, coins, skill levels) and 0.24.0 (Seam Sight, ultimate clip player, calmer story scenes) the same day. 0.23.0 the same day brought the player profile. 0.22.0 the same day brought the shop, gear, stars and new music.
+Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.27.0** (summon and title music from the owner's songs, title screen, story words and bells) since 23 Dec, after 0.26.0 (bosses that change mid-fight), 0.25.0 (story map, coins, skill levels) and 0.24.0 (Seam Sight, ultimate clip player, calmer story scenes) the same day. 0.23.0 the same day brought the player profile. 0.22.0 the same day brought the shop, gear, stars and new music.
 
 | Who | Working on | Where it's tracked | Status |
 |---|---|---|---|

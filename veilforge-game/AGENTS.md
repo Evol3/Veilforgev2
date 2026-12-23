@@ -223,7 +223,8 @@ Characters, names and art must be original. Other games are references for feel 
 
 ## Summon music, title screen, story words (0.27.0)
 - `Score` (`src/view/score.js`) owns the music of the summon film and the forge. Any `A.play()` ends it. Don't start a hub song inside the film.
-- To change the music, edit `tools/sounds/pull.c` and run `python3 tools/sounds/pull.py`. Loops must stay eight bars long.
+- The summon and title music are cut from the owner's songs by `python3 tools/sounds/cues.py <folder of the songs>`. He turned down music made in code for these, so don't go back to it. Every piece must start on a downbeat, because the game starts it on the player's cut.
+- The title waits behind a closed veil for a first tap (`Title.gate`), because browsers allow no sound before one. The name, the light and the big flash follow the song's hits (`HITS` in `title.js`); change them together with the song.
 - A new story word goes in `src/core/words.js`: one plain sentence, and nothing the story hasn't told yet.
 - Write `[SFX: a bell]` in a chapter and the game rings it with the next line. Use it only for the Forty Bells.
 

@@ -81,7 +81,7 @@ An original sideways gacha RPG for phones. It runs in a browser with nothing to 
 | Part | State |
 |---|---|
 | Bosses that change (0.26.0) | Story bosses, tower guardians and the raid boss take up a new rule at 60% and 30% health. Seven rules |
-| Music for summons (0.27.0) | A score in fourteen parts that follows the player's cuts, with a fanfare for SSR, UR and LR. `src/view/score.js`, made by `tools/sounds/pull.py` |
+| Music for summons (0.27.0) | Ten pieces of two of the owner's songs that follow the player's cuts, with an entrance for SSR, UR and LR. `src/view/score.js`, cut by `tools/sounds/cues.py` |
 | Title screen (0.27.0) | Moon, logo, Press start. `src/view/title.js`. Also in the menu |
 | Story words and bells (0.27.0) | Fourteen words explained beside their first line (`src/core/words.js`). `[SFX: a bell]` cues in the chapters now ring and glow |
 | Story map (0.25.0) | Every chapter is a road with 15 story nodes and 10 side nodes that fill up daily, a patrol, a trader and one meeting. Coins raise skills |
@@ -337,7 +337,8 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 
 ### 0.27.0, 23 December 2026, Claude: music for summons, a title screen, story words and bells
 - **Why it was silent:** `UI.pull` and `Arms.pull` stopped the hub song and started nothing. They now start `Score`.
-- **The score** (`tools/sounds/pull.c`, `pull.py`, about 1.6 MB in `dist/art/m-pull.js`): five loops of eight bars at 104 beats a minute that fit each other, and nine single pieces. All original, made with the instruments of `music.c`. `Score` starts the loops together and only changes their loudness, so a part always enters in time. It loads on the summon and weapon screens and is dropped on leaving. The Music switch and Sound switch both apply.
+- **The score** (`tools/sounds/cues.py`, 2 MB in `dist/art/m-pull.js`): the owner did not like a first version composed in code, so it is now cut from his songs. Decree of the Frozen Peak has a hush and three steps up to its top; `Score.go()` jumps to the next step on each cut, always from a downbeat. An LR arrives to the last chorus of Crown of Cold Iron. It loads on the summon and weapon screens and is dropped on leaving. The Music switch and Sound switch both apply.
+- **The opening** (`dist/art/m-title.js`, 1.4 MB): Crown of Cold Iron from its first bar. The veil parts on the first tap, the name lands on the second hit, the light on the third, and the whole orchestra comes in at 14.8 seconds. Press start ends it on the song's last chord.
 - **The film:** the gate breathes on the beat, the prompt counts the three cuts, a heart beats under the shadow, stars climb a scale, and the results play as notes. Odds and length did not change.
 - **Title screen:** the first touch unlocks sound in browsers. Pressing twice skips the dive. Tests go through it in `e2e/open.mjs`; pass a third argument to stay on it.
 - **Story:** `import.py` now carries bell cues as `['*','bell']`, or `felt` for a silent one. Status windows about killing, a refused oath or a sealed name have a red edge. No story text changed, so `STORY_V` stays.

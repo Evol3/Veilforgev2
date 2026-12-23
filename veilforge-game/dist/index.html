@@ -383,8 +383,13 @@ p,.dimp,.miss small,.list small{color:#e6e2f8}.dimp,.miss small,.list small,.ft 
 /* 0.27: the title screen, and the same name while it loads */
 #title{position:absolute;inset:0;z-index:12;color:#fff;background:linear-gradient(90deg,#070516d9,#07051670 40%,transparent 62%);transition:opacity .45s}#title[hidden]{display:none}#title.go{opacity:0}#title .lgo{position:absolute;left:5.5%;top:21%}
 .lgo{text-align:left;position:relative;width:max-content}.lgo b{position:relative;display:block;font:italic 800 104px/.92 var(--d);letter-spacing:-.012em;text-transform:uppercase;padding:0 14px 0 4px;color:transparent;background:linear-gradient(176deg,#fff 22%,#d9ccff 48%,#8a6cf0 52%,#ffb8d6 90%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 #1a0f45) drop-shadow(0 0 22px #7d5cffa0)}.lgo i{position:absolute;left:-30px;right:-40px;top:47px;height:3px;rotate:-5deg;background:linear-gradient(90deg,transparent,#fff 18%,#fff 70%,transparent);box-shadow:0 0 14px 2px #b9a4ff;animation:lgc 1s .35s var(--ease) both}@keyframes lgc{from{scale:0 1;opacity:0}}.lgo p{margin:12px 0 0 8px;font:600 19px/1.2 var(--b);color:#e6defc;text-shadow:0 1px 6px #000}.nar .lgo b{font-size:88px}.nar .lgo i{top:40px}
-#stage #title>button{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:5.5%;top:62%;padding:10px 46px 11px 34px;font:italic 800 34px/1 var(--d);color:#2a1330;background:linear-gradient(100deg,#ffd98a,#ff9b3f 60%,#ff5c8a);clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);animation:stt 1.15s infinite alternate ease-in-out}#stage #title>button:focus-visible{outline:3px solid #fff;outline-offset:-5px}@keyframes stt{from{filter:brightness(.92)}to{filter:brightness(1.18);transform:scale(1.03)}}
+#stage #title>.st{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:5.5%;top:62%;padding:10px 46px 11px 34px;font:italic 800 34px/1 var(--d);color:#2a1330;background:linear-gradient(100deg,#ffd98a,#ff9b3f 60%,#ff5c8a);clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);animation:stt 1.15s infinite alternate ease-in-out}#stage #title>.st:focus-visible{outline:3px solid #fff;outline-offset:-5px}@keyframes stt{from{filter:brightness(.92)}to{filter:brightness(1.18);transform:scale(1.03)}}
 #title>p{position:absolute;left:calc(5.5% + 6px);top:80%;margin:0;font:600 15px/1.3 var(--b);color:#e6defc;text-shadow:0 1px 5px #000}
+/* the closed veil before the title: two dark halves that part along a cut when the song begins. The name lands on its second hit */
+#title .vl{position:absolute;inset:0;background:#05040b;clip-path:polygon(0 0,100% 0,100% 38%,0 62%);transition:transform 1.5s cubic-bezier(.6,0,.15,1),opacity .4s 1.1s}#title .vl.b{clip-path:polygon(0 61.8%,100% 37.8%,100% 100%,0 100%)}#title.open .vl{transform:translate(-6%,-70%);opacity:0;pointer-events:none}#title.open .vl.b{transform:translate(6%,70%)}
+#stage #title>.tap{all:unset;box-sizing:border-box;position:absolute;inset:0;cursor:pointer;display:grid;place-content:center}#title .tap span{position:relative;font:italic 800 34px/1 var(--d);color:#fff;text-shadow:0 0 18px #7d5cff,0 0 4px #7d5cff;padding:14px 0;animation:tpb 1.5s infinite alternate ease-in-out}#title .tap span:after{content:"";position:absolute;left:-150px;right:-150px;bottom:0;height:2px;rotate:-6deg;background:linear-gradient(90deg,transparent,#cbbcff,transparent)}#stage #title>.tap:focus-visible span{outline:3px solid #fff;outline-offset:8px}@keyframes tpb{from{opacity:.55}}
+#title:not(.on) .lgo,#stage #title:not(.on)>.st,#title:not(.on)>p{visibility:hidden}#title.on .lgo{animation:lgi .5s cubic-bezier(.1,.9,.2,1)}@keyframes lgi{0%{transform:scale(1.7) rotate(-3deg);opacity:0;filter:brightness(4)}45%{opacity:1}}#title.on>p{animation:tpi .5s .45s backwards}#stage #title.on>.st{animation:tpi .4s .3s backwards,stt 1.15s .7s infinite alternate ease-in-out}@keyframes tpi{from{opacity:0;translate:-30px 0}}
+#load.out{opacity:0;transition:opacity .45s;pointer-events:none}
 #stage #load{place-content:center start;padding-left:5.5%;font:600 16px/1 var(--b);background:#05040b}#load .bar{width:300px;margin-left:8px}
 #prompt u{display:flex;justify-content:center;gap:10px;margin-top:9px;text-decoration:none}#prompt u i{width:13px;height:13px;rotate:45deg;box-shadow:inset 0 0 0 2px #fff,0 0 8px #000}#prompt u i.k{background:#fff;box-shadow:0 0 14px #fff}
 
@@ -1122,7 +1127,7 @@ const KINDS={update:['Update','#8f70ff'],summon:['Summon','#e0701f'],event:['Eve
 // Planned maintenance, or null. Example: {from:Date.UTC(2027,0,12,9),to:Date.UTC(2027,0,12,11),t:'Server move'}. While it is set, the hub and the news page show it
 const CARE=null;
 const NEWS=[
- {id:'n-270-pull',d:'2026-12-23',k:'update',t:'The veil has a voice',go:'summon',b:['Summons have their own music now. It starts with a quiet sea, a drum joins with your first cut, strings with the second, and it all breaks when the veil does. SSR, UR and LR fighters each arrive to their own fanfare. The forge shares it.','The game opens on a title screen. Press start to go in. You can go back to it from the menu.','In the story, new words are explained the first time somebody says them, and the bells Itsuki hears can now be heard and seen.']},
+ {id:'n-270-pull',d:'2026-12-23',k:'update',t:'The veil has a voice',go:'summon',b:['Summons have their own music now, cut from Decree of the Frozen Peak. It climbs with each of your cuts, falls silent for the shadow and comes back in full when the veil breaks. SSR, UR and LR fighters each have an entrance of their own. The forge shares it.','The game opens on a title screen, to the opening of Crown of Cold Iron. Press start to go in. You can go back to it from the menu.','In the story, new words are explained the first time somebody says them, and the bells Itsuki hears can now be heard and seen.']},
  {id:'n-260-boss',d:'2026-12-23',k:'update',t:'Bosses fight back',go:'story',b:['Story bosses, tower guardians and the weekly raid boss now change how they fight at 60% and 30% health. In fights with a round limit they also change as the rounds go by.','There are seven changes: a hidden seam, thorns, a new element, frenzy, stone skin, blood hunger and calling the fallen. A card tells you what is different and how to answer it.','The first boss changes only once. A Broken boss waits until it is up again, so a Break is never wasted.']},
  {id:'n-250-map',d:'2026-12-23',k:'update',t:'The road opens',go:'story',b:['Every chapter is now a map you walk. Tap a place to go there. Side paths hold coins, supplies, guards, a trader and sometimes gems, and fill up again every day.','Ten new meetings wait on the roads, one in each chapter. Your answer changes the gift.','A patrol walks one place when you walk one place. Beat it for a lot of coins, or keep away.','Coins are new. Won fights pay them too. Spend them on a fighter’s Skills page to raise strikes, skills and ultimates up to level 10.']},
  {id:'n-240-seams',d:'2026-12-23',k:'update',t:'Seam Sight',go:'stages',b:['Every enemy now shows a seam. Cut it with the right card for 50% more damage, a spark and a softer blow in return. Other attacks lose 30%.','Soldiers have jobs: some cover their allies, some rally, some set spears. Hold an enemy to read its job, and look for the small face to see whom it will go for.','Story scenes begin by saying where you are, show how a line is said, and pause between sentences.','Battles last a little longer, and all of them are balanced again.']},
@@ -1902,55 +1907,61 @@ const A={ctx:null,on:true,music:true,
  // Browsers keep sound off until the first touch. Everything is loaded before that, so the first touch starts it
  mode:null,bufs:{},cur:null,
  play(m){if(this.mode===m)return;this.mode=m;this.turnOver()},
- fetch(m){return this.bufs[m]||=(async()=>{await RAW('m-'+m);const d=ART.m;ART.m=null;const x=atob(d.d),u=new Uint8Array(x.length);for(let i=0;i<u.length;i++)u[i]=x.charCodeAt(i);return{b:await this.ctx.decodeAudioData(u.buffer),a:d.pad,z:d.pad+d.len}})().catch(e=>{delete this.bufs[m];console.warn('music '+e.message)})},
+ // a song with an opening (from) plays that once and then goes round. ready() fetches one ahead of time, sting() ends the song on a piece of its own
+ ready(m){return this.q=(this.q||Promise.resolve()).then(()=>this.fetch(m))},
+ async sting(m,k){const c=this.ctx,o=this.cur,b=this.bufs[m];this.mode=null;this.cur=null;if(!c)return;if(o){const t=c.currentTime;o.g.gain.cancelScheduledValues(t);o.g.gain.setTargetAtTime(0,t,.03);o.s.stop(t+.3)}const q=this.on&&await b;if(!q)return;const t=c.currentTime;const s=c.createBufferSource(),[a,l]=q.at[k];s.buffer=q.b;s.connect(this.m);s.start(t,a,l)},
+ fetch(m){return this.bufs[m]||=(async()=>{await RAW('m-'+m);const d=ART.m;ART.m=null;const x=atob(d.d),u=new Uint8Array(x.length);for(let i=0;i<u.length;i++)u[i]=x.charCodeAt(i);return{b:await this.ctx.decodeAudioData(u.buffer),a:d.pad,z:d.pad+d.len,from:d.from,at:d.at}})().catch(e=>{delete this.bufs[m];console.warn('music '+e.message)})},
  async turnOver(){const c=this.ctx,m=this.mode;if(!c||!this.on||this.cur?.m===m)return;const old=this.cur;this.cur=null;if(old){const t=c.currentTime;old.g.gain.cancelScheduledValues(t);old.g.gain.setTargetAtTime(0,t,m?.25:.12);old.s.stop(t+1.6)}if(!m)return;const q=await(this.q=(this.q||Promise.resolve()).then(()=>this.fetch(m)));if(!q||this.mode!==m||this.cur)return;
-  const s=c.createBufferSource(),g=c.createGain(),t=c.currentTime;s.buffer=q.b;s.loop=true;s.loopStart=q.a;s.loopEnd=q.z;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+(LOUD.includes(m)?.25:1.2));s.connect(g);g.connect(this.m);s.start(t,q.a);this.cur={m,s,g};
+  const s=c.createBufferSource(),g=c.createGain(),t=c.currentTime;s.buffer=q.b;s.loop=true;s.loopStart=q.a;s.loopEnd=q.z;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+(q.from?.004:LOUD.includes(m)?.25:1.2));s.connect(g);g.connect(this.m);s.start(t,q.from??q.a);this.cur={m,s,g,t};
   // a song is about 35 MB once it is unpacked, so only this one and the one before it stay
   this.last=[m,...(this.last||[]).filter(k=>k!==m)].slice(0,2);for(const k in this.bufs)if(!this.last.includes(k))delete this.bufs[k]}};
 
 const Snd={g(fn){if(A.on&&A.ctx)try{fn()}catch{}},
- pad(ns,d,g=.05,at=0){ns.forEach(n=>{const f=55*2**(n/12);[-3,4].forEach(c=>{const x=A.ctx,t=x.currentTime+at,o=x.createOscillator(),a=x.createGain(),b=x.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=c*2.5;b.type='lowpass';b.frequency.setValueAtTime(300,t);b.frequency.linearRampToValueAtTime(1900,t+d*.6);b.frequency.linearRampToValueAtTime(400,t+d);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+d*.45);a.gain.linearRampToValueAtTime(.0001,t+d);o.connect(b);b.connect(a);a.connect(A.s);o.start(t);o.stop(t+d+.05)})})},
+ // chords made on the spot stay out of the way while a real song plays under a summon
+ pad(ns,d,g=.05,at=0){if(Score.on)return;ns.forEach(n=>{const f=55*2**(n/12);[-3,4].forEach(c=>{const x=A.ctx,t=x.currentTime+at,o=x.createOscillator(),a=x.createGain(),b=x.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=c*2.5;b.type='lowpass';b.frequency.setValueAtTime(300,t);b.frequency.linearRampToValueAtTime(1900,t+d*.6);b.frequency.linearRampToValueAtTime(400,t+d);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+d*.45);a.gain.linearRampToValueAtTime(.0001,t+d);o.connect(b);b.connect(a);a.connect(A.s);o.start(t);o.stop(t+d+.05)})})},
  charge(d=.8){this.g(()=>{A.rise(d);A.o(40,130,d,'sine',.5)})},tear(){this.g(()=>{A.boom();for(let i=0;i<12;i++)A.n(.12,3000+Math.random()*6000,.18,'bandpass',Math.random()*.6,null,9)})},hush(){this.g(()=>A.o(49,48,2.4,'sine',.4))},rise(){this.g(()=>this.pad([0,12,19,24,27],3.1,.045))},
  heart(b){this.g(()=>{A.o(b?70:84,b?38:42,.2,'sine',b?.55:.8);A.o(b?150:180,60,.07,'triangle',b?.12:.2)})},
  // a temple bell: a deep strike, partials that don’t quite agree, a long tail
  bell(){this.g(()=>{for(const[r,g,d]of[[.5,.16,4.2],[1,.2,3.6],[1.19,.09,2.8],[1.5,.07,2.4],[2,.09,2.1],[2.74,.05,1.4],[4.07,.03,.8]])A.o(392*r,null,d,'sine',g);A.n(.04,2600,.1)})},
  glint(){this.g(()=>{A.o(2637,2637,.9,'sine',.13);A.o(3951,3951,.7,'sine',.08,.03)})},slash(){this.g(()=>{A.n(.4,8000,.35,'bandpass',0,700,1.2);A.o(3200,420,.4,'sawtooth',.05)})},strike(){this.g(()=>{A.n(.4,8000,.35,'bandpass',0,700,1.2);A.clash()})},
  omen(e){this.g(()=>({fire:()=>A.n(1,500,.5,'lowpass',0,1500),water:()=>A.n(1,300,.5,'lowpass',0,2600),grass:()=>[784,988,1319].forEach((f,i)=>A.o(f,null,.8,'triangle',.1,i*.09)),storm:()=>{A.n(.12,4000,.5,'highpass');A.n(.9,300,.6,'lowpass',.08,60)},void:()=>{A.o(98,46,1,'sawtooth',.2);A.o(104,49,1,'sawtooth',.15)}})[e]())},
- veil(l){this.g(()=>{this.pad([[0,7,12],[0,12,16,24],[-5,7,14,19],[0,12,19,24,28,31]][l],1.2,.06);A.B()})},boom(){this.g(()=>{A.boom();A.o(60,22,1.8,'sine',.9)})},theme(){this.g(()=>{this.pad([0,12,19,24,28,31],3.6,.05);[24,31,36,40,43,48].forEach((n,i)=>A.o(55*2**(n/12),null,1.2,'triangle',.1,.2+i*.13))})},
+ veil(l){this.g(()=>{this.pad([[0,7,12],[0,12,16,24],[-5,7,14,19],[0,12,19,24,28,31]][l],1.2,.06);A.B()})},boom(){this.g(()=>{A.boom();A.o(60,22,1.8,'sine',.9)})},theme(){if(Score.on)return;this.g(()=>{this.pad([0,12,19,24,28,31],3.6,.05);[24,31,36,40,43,48].forEach((n,i)=>A.o(55*2**(n/12),null,1.2,'triangle',.1,.2+i*.13))})},
  card(r){this.g(()=>r>=3?this.theme():A.chime(['spark','blaze','eclipse'][r]))},fall(){this.g(()=>{A.o(900,60,1.25,'sawtooth',.07);A.n(1.25,400,.3,'lowpass',0,2600)})}};
 
-// The music of a summon. It follows the player: a quiet sea at first, a drum with the first cut, strings with the second, silence for the shadow,
-// then the break, the dive, and a fanfare as big as whoever arrives. The parts are made by tools/sounds/pull.py and all fit each other bar for bar.
-// Two sets of loops: the way in (bed, pulse, climb) and the arrival (calm, full). The ones not wanted yet play along silently, so each enters in time
-const ROADIN=['bed','pulse','climb'],ARRIVE=['calm','full'];
-const Score={got:null,on:0,run:null,hits:[],want:{},
+// The music of a summon, cut from Rafael's songs by tools/sounds/cues.py. Every piece begins on a downbeat, so the song's own hit lands on the player's cut:
+// a hush while the gate waits, a step up with the first cut and another with the second, the last chord dying away behind the shadow,
+// then the top of the song as the veil breaks. SSR, UR and LR fighters each have an entrance of their own
+const BEAT={lr:60/130},SAME={calm:'one'};
+const Score={got:null,on:0,run:null,hits:[],
  load(){return this.job||=(async()=>{A.unlock();if(!A.ctx)return null;const d=await(A.q=(A.q||Promise.resolve()).then(async()=>{await RAW('m-pull');const d=ART.m;ART.m=null;return d}));const x=atob(d.d),u=new Uint8Array(x.length);for(let i=0;i<u.length;i++)u[i]=x.charCodeAt(i);return this.got={b:await A.ctx.decodeAudioData(u.buffer),at:d.at}})().catch(e=>{this.job=null;console.warn('score '+e.message)})},
- // unpacked it is about 45 MB, so it goes when the player leaves the veil
+ // unpacked it is about 50 MB, so it goes when the player leaves the veil
  drop(){if(!this.on){this.got=this.job=null}},
- src(k,loop){const c=A.ctx,s=c.createBufferSource(),g=c.createGain(),[a,l]=this.got.at[k];s.buffer=this.got.b;if(loop){s.loop=true;s.loopStart=a;s.loopEnd=a+l}s.connect(g);g.connect(A.m);return{s,g,a,l}},
- // start a set of loops together. A late download joins in with whatever is wanted by then
- async set(keys,want,fade=.8,wait=0){const id=++this.on;this.want=want;this.stop(this.run,.35);this.run=null;if(!this.got)await this.load();if(!this.got||this.on!==id)return;const t=A.ctx.currentTime+.03+wait;this.t0=t;this.run=keys.map(k=>{const o=this.src(k,1);o.k=k;o.g.gain.setValueAtTime(0,t);o.g.gain.linearRampToValueAtTime(this.want[k]||0,t+fade);o.s.start(t,o.a);return o})},
- mix(want,slow=.25){this.want=want;for(const o of this.run||[]){const g=o.g.gain,t=A.ctx.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(want[o.k]||0,t,slow)}},
- stop(l,fade=.3){if(l)for(const o of l){const t=A.ctx.currentTime;o.g.gain.cancelScheduledValues(t);o.g.gain.setTargetAtTime(0,t,fade/3);try{o.s.stop(t+fade*1.6)}catch{}}},
- hit(k,v=1){if(!this.got||!this.on)return;const o=this.src(k),t=A.ctx.currentTime;o.g.gain.value=v;o.s.start(t,o.a,o.l);o.k=k;this.hits=this.hits.filter(h=>h.end>t);o.end=t+o.l;this.hits.push(o)},
+ src(k,loop){const c=A.ctx,s=c.createBufferSource(),g=c.createGain(),[a,l]=this.got.at[SAME[k]||k];s.buffer=this.got.b;if(loop){s.loop=true;s.loopStart=a;s.loopEnd=a+l}s.connect(g);g.connect(A.m);return{s,g,a,l,k}},
+ // go over to another part of the song, at once and from its first beat. A late download starts with whatever is wanted by then
+ async go(k,v=1,fade=.004){const id=++this.on;this.part=k;this.v=v;this.stop(this.run,.07);this.run=null;if(!this.got)await this.load();if(!this.got||this.on!==id)return;const o=this.src(k,1),t=A.ctx.currentTime+.005;o.g.gain.setValueAtTime(0,t);o.g.gain.linearRampToValueAtTime(this.v,t+fade);o.s.start(t,o.a);this.t0=t;this.run=o},
+ mix(v,slow=.2){this.v=v;if(this.run){const g=this.run.g.gain,t=A.ctx.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(v,t,slow)}},
+ stop(o,fade=.3){if(!o)return;const t=A.ctx.currentTime;o.g.gain.cancelScheduledValues(t);o.g.gain.setTargetAtTime(0,t,fade/3);try{o.s.stop(t+fade*1.6)}catch{}},
+ // silence, but the film still owns the music
+ quiet(fade=.07){this.on++;this.part='';this.stop(this.run,fade);this.run=null},
+ hit(k,v=1){if(!this.got||!this.on)return;const o=this.src(k),t=A.ctx.currentTime;o.g.gain.value=v;o.s.start(t,o.a,o.l);this.hits=this.hits.filter(h=>h.end>t);o.end=t+o.l;this.hits.push(o)},
  // a tap can hurry the film along: what was still ringing makes way
- clear(fade=.25){this.stop(this.hits,fade);this.hits=[]},
- end(fade=.8){if(!this.on)return;this.on=0;this.want={};this.stop(this.run,fade);this.clear(fade);this.run=null},
- begin(){this.set(ROADIN,{bed:1});this.arr=0},
- cut(n){this.hit('cut'+n,.9);this.mix(n<2?{bed:1,pulse:.95}:n<3?{bed:1,pulse:1,climb:.9}:{bed:.5},n<3?.12:.08)},
- lead(){this.mix({},.2);this.hit('lead',.7)},
- crack(){this.clear(.05);this.mix({},.03);this.hit('break')},
- // whoever comes: r is 0 R to 4 LR. The full band only plays for SSR and better, and its first bar lands on the last chord of the fanfare
- arrive(r){this.arr=1;this.clear(.2);this.hit(['ssr','ssr','ssr','ur','lr'][r],[.3,.45,.85,.95,1][r]);this.set(ARRIVE,r>=2?{calm:.75,full:.8}:{calm:.9},.15,[0,0,0,1.6,2.3][r])},
+ clear(fade=.25){for(const o of this.hits)this.stop(o,fade);this.hits=[]},
+ end(fade=.8){if(!this.on)return;this.on=0;this.part='';this.stop(this.run,fade);this.clear(fade);this.run=null},
+ begin(){this.arr=0;this.go('bed',1,.5)},
+ cut(n){if(n<3)this.go(n<2?'one':'two');else{this.quiet();this.hit('stop')}},
+ lead(){this.quiet(.2);this.clear(.3);this.hit('lead')},
+ crack(){this.clear(.05);this.go('full')},
+ // whoever comes: r is 0 R to 4 LR. The same entrance never starts twice in a row, it only comes back up
+ arrive(r){this.arr=1;this.clear(.2);const k=['calm','calm','ssr','ur','lr'][r];if(this.part===k)this.mix(1,.06);else this.go(k)},
  // 1 on the beat, falling to 0 before the next: the gate breathes with it. Without music it is always 0
- beat(){if(!this.run||!this.on||!A.vol())return 0;const q=A.ctx.currentTime-this.t0;return q<0?0:Math.exp(-(q%(120/104))*5)},
- // the film of the next fighter: the band steps back and lets the picture speak
- hush(){if(this.arr)this.mix({calm:.6,full:.12},.18)},
- moon(){this.clear(.2);this.mix({},.15);this.hit('moon')},
+ beat(){if(!this.run||!A.vol())return 0;const q=A.ctx.currentTime-this.t0;return q<0?0:Math.exp(-(q%(BEAT[this.part]||.483))*5)},
+ // the film of the next fighter: the music steps back and lets the picture speak
+ hush(){if(this.arr)this.mix(.35,.18)},
+ moon(){this.quiet(.15);this.clear(.2);this.hit('moon')},
  // the results screen keeps the tune, softly
- rest(r){if(!this.on)return;this.clear(.6);if(!this.arr)this.arrive(r);else this.mix(r>=2?{calm:.8,full:.3}:{calm:.85},.7)},
- // the stars of the dive climb a scale, rarer ones higher and longer
- star(i,r){Snd.g(()=>{const f=293.66*2**([0,2,4,7,9,12,14,16,19,21][i%10]/12);A.o(f*(r>2?2:1),null,.5+r*.2,'triangle',.07+r*.025);A.o(f*3.01,null,.35+r*.15,'sine',.02+r*.012);if(r>1)A.o(f/2,null,.9,'sine',.12)})}};
+ rest(r){if(!this.on)return;this.clear(.6);if(!this.arr)this.arrive(r);this.mix(r>=2?.6:.8,.7)},
+ // the stars of the dive climb a scale that belongs to the song, rarer ones higher and longer
+ star(i,r){Snd.g(()=>{const f=329.63*2**([0,3,5,7,10,12,15,17,19,22][i%10]/12);A.o(f*(r>2?2:1),null,.5+r*.2,'triangle',.05+r*.02);if(r>1)A.o(f/2,null,.9,'sine',.1)})}};
 // any song that starts takes over from the score
 {const play=A.play.bind(A);A.play=m=>{Score.end();play(m)}}
 
@@ -2796,19 +2807,31 @@ const Banner={id:null,ph:0,t:0,on:false,
 // The way in: the moon over the sea, the name of the game, and Press start. The first touch also lets the browser play sound.
 // Pressing start cuts the moon in two and dives through it to the hub. A second press skips the dive
 const LOGO='<div class="lgo" role="img" aria-label="Veilforge"><b data-t="Veilforge">Veilforge</b><i></i><p>Congratulations. You are the pull.</p></div>';
-const Title={on:0,t:0,go:0,see:0,END:1.35,
- open(){this.on=1;this.t=this.go=this.see=0;V.clear();Banner.stop();document.body.dataset.m='title';this.art=0;need(['nyxara']).then(()=>this.art=1);
-  const b=SCENES[Math.min(S.story.at,STORY_LEN-1)],n=Object.keys(S.units).length,old=S.story.at>0||S.cleared>0||!!S.name;$('title').innerHTML=`${LOGO}<button data-a="start">Press start</button><p>${old?`${S.name?`Welcome back, ${esc(S.name.g)}. `:''}Chapter ${b.ch}, part ${b.j+1}. ${n} fighter${n>1?'s':''}`:'A new story'}</p>`;$('title').className='';$('title').hidden=false;A.play('shrine')},
- press(){if(!this.on)return;if(this.go)return this.enter();this.go=.001;A.unlock();buzz(20);$('title').className='go';A.play(songOf('home',wearing(S,'song')));Snd.slash();Snd.theme();V.stop=.12;V.shake=14},
- enter(){if(!this.on)return;this.on=0;$('title').hidden=true;$('title').innerHTML='';V.clear();UI.tab='home';UI.det=null;Hub.reset();document.body.dataset.m='menu';UI.render();UI.swing();Office.greet()},
- frame(dt){this.t+=dt;const W=G.W,k=this.go?(this.go+=dt):0,q=clamp(k/this.END,0,1),i=ease.out(clamp(this.t/1.6,0,1)),x=W*.7,y=mix(620,400,i),r=300,sky={x,y,r,glow:.55+.45*i,hz:760/900,cloud:1,c1:[.025,.02,.09],c2:[.24,.17,.52]};
+// how far into the title song its three slow hits fall, and then the whole orchestra (tools/sounds/cues.py)
+const HITS=[3.7,7.39,14.78],TBEAT=60/130;
+const Title={on:0,t:0,go:0,see:0,n:0,gate:0,hold:0,END:1.35,
+ // browsers keep the sound off until the first touch, so the way in waits behind a closed veil for one. Where sound may play already, or is switched off, it opens by itself
+ open(){this.on=1;this.t=this.go=this.see=this.n=0;this.hit=0;V.clear();Banner.stop();document.body.dataset.m='title';this.art=0;need(['nyxara']).then(()=>this.art=1);
+  const b=SCENES[Math.min(S.story.at,STORY_LEN-1)],n=Object.keys(S.units).length,old=S.story.at>0||S.cleared>0||!!S.name;$('title').innerHTML=`<i class="vl"></i><i class="vl b"></i><button class="tap" data-a="start"><span>Tap to begin</span></button>${LOGO}<button class="st" data-a="start">Press start</button><p>${old?`${S.name?`Welcome back, ${esc(S.name.g)}. `:''}Chapter ${b.ch}, part ${b.j+1}. ${n} fighter${n>1?'s':''}`:'A new story'}</p>`;$('title').className='gate';$('title').hidden=false;this.gate=1;if(!A.vol()||A.ctx?.state==='running')this.begin()},
+ // the song and the picture start together. If the song is late the picture waits a moment for it
+ begin(){this.gate=0;this.t=0;this.hold=A.vol()?1.5:0;$('title').querySelector('.tap').remove();A.unlock();A.mode=null;A.play('title')},
+ // the name of the game strikes with the second hit
+ name(){if(this.n)return;this.n=1;$('title').classList.add('on');V.shake=12;V.f(K.ring,G.W*.7,400,760,760,0,BLUE,.7,{al:.22})},
+ press(){if(!this.on)return;if(this.gate)return this.begin();if(this.go)return this.enter();if(!this.n)return this.name();this.go=.001;A.unlock();buzz(20);$('title').classList.add('go');A.sting('title','end');Snd.slash();V.stop=.12;V.shake=14},
+ enter(){if(!this.on)return;this.on=0;$('title').hidden=true;$('title').innerHTML='';V.clear();UI.tab='home';UI.det=null;Hub.reset();document.body.dataset.m='menu';A.play(songOf('home',wearing(S,'song')));UI.render();UI.swing();Office.greet()},
+ // keeps the picture on the song's own clock, unless the two are far apart
+ clock(dt){const c=A.cur;if(this.hold>0){if(c?.m==='title'&&A.ctx.state==='running')this.hold=0;else{this.hold-=dt;return}}this.t+=dt;if(c?.m==='title'&&!window.__manual){const q=A.ctx.currentTime-c.t;if(Math.abs(q-this.t)<.6)this.t=q}},
+ frame(dt){if(this.gate)return{};this.clock(dt);const T=this.t,W=G.W,k=this.go?(this.go+=dt):0;if(T>0&&!$('title').classList.contains('open'))$('title').classList.add('open');
+  const q=clamp(k/this.END,0,1),i=ease.io(clamp(T/HITS[0],0,1)),x=W*.7,y=mix(800,400,i),r=300,all=T>HITS[2],p=all?Math.exp(-((T-HITS[2])%TBEAT)*5):0,since=T-(HITS[(all?3:T>HITS[1]?2:T>HITS[0]?1:0)-1]??-9),sky={x,y,r,glow:.4+.6*i+p*.12,hz:760/900,cloud:1,c1:[.025,.02,.09],c2:[.24,.17,.52]};
   if(k>=this.END){this.enter();return menu(dt)}
-  V.cz=1.03+Math.sin(this.t*.13)*.015+ease.in(q)*.9;V.cx=0;V.cy=Math.sin(this.t*.21)*5;V.cam();G.sky(sky);
+  // the hits of the song: the name, the light on the hunter, and the whole orchestra
+  if(T>=HITS[0])this.name();if(this.n===1&&T>=HITS[1]){this.n=2;V.shake=8;V.f(K.ring,x,y,760,760,0,BLUE,.7,{al:.22})}if(this.n===2&&all){this.n=3;V.shake=20;V.parts(80,x,y,PALE,{v:1100,s:10,d:1.6,g:40});V.f(K.ring,x,y,1100,1100,0,BLUE,1,{al:.3})}
+  V.cz=1.03+(1-i)*.07+Math.sin(T*.13)*.015+p*.004+ease.in(q)*.9;V.cx=0;V.cy=Math.sin(this.t*.21)*5;V.cam();G.sky(sky);
   if(k>.1)halves(x,y,r,4+ease.in(q)*330,{ga:1.5});else G.chunk(MOON.full[0],{x,y,r,ga:1.15});G.sky({...sky,water:1});G.q(K.glow,x,y,560,560,0,BLUE,.2);V.draw(0);
   // the hunter waits on the water. The light finds her a moment after the moon does
-  if(this.art){this.see=Math.min(1,this.see+dt*.9);const a=ease.out(this.see),l=clamp((this.t-1)/1.6,0,1);pic('nyxara',{raw:0,x:x+(1-a)*60,y:1010+Math.sin(this.t*.8)*4,w:610,alpha:a,tint:[.35+.6*l,.35+.6*l,.5+.5*l],rim:[.4,.46,.8],flash:k?Math.max(0,.5-k*2):0});if(k&&k<.5)eyes('nyxara',{x,y:1010,w:610},Math.sin(k/.5*3.14)*1.4)}
+  if(this.art&&T>1){this.see=Math.min(1,this.see+dt*.9);const a=ease.out(this.see),l=clamp((T-HITS[0])/.5,0,1)*.35+clamp((T-HITS[1])/.4,0,1)*.65;pic('nyxara',{raw:0,x:x+(1-a)*60,y:1010+Math.sin(this.t*.8)*4,w:610,alpha:a,tint:[.35+.6*l,.35+.6*l,.5+.5*l],rim:[.4,.46,.8],flash:k?Math.max(0,.5-k*2):0});const g=k?k/.5:(T-HITS[1])/.8;if(g>0&&g<1)eyes('nyxara',{x,y:1010,w:610},Math.sin(g*3.14)*1.4)}
   motes(.5,PALE,50);if(k&&k<.45){const c=clamp(k/.4,0,1);G.q(K.glow,x,y,W*1.2,12*(1-c)+2,CUT,[1,1,1],1);G.q(K.glow,x,y,W,70*(1-c),CUT,BLUE,.9)}if(k){if(!this.hit){this.hit=1;Snd.boom();V.parts(80,x,y,PALE,{v:1300,s:11,d:1.4,g:60})}}else this.hit=0;V.draw(1);
-  return{bloom:.5+q*.4,vig:1,flash:Math.max(this.t<.6?1-this.t/.6:0,clamp((q-.72)*3.6,0,1)),fc:this.t<.6?[.02,.016,.05]:[1,1,1],blur:ease.in(q)*.3,chroma:q*.014,c:[.7,.45]}}};
+  return{bloom:.5+q*.4,vig:1,flash:Math.max(T<.5?1-T/.5:0,k?0:Math.max(0,(all?.55:.28)-since*1.4),clamp((q-.72)*3.6,0,1)),fc:T<.5?[.02,.016,.05]:[1,1,1],blur:ease.in(q)*.3,chroma:q*.014,c:[.7,.45]}}};
 
 // Screens, buttons, saving and the frame loop.
 const store=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch{const m={};return{getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=v}}}})();
@@ -2977,7 +3000,7 @@ document.addEventListener('visibilitychange',()=>{document.hidden?(Profile.save(
 $('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();G.lost=1});$('gl').addEventListener('webglcontextrestored',()=>location.reload());
 
 (async()=>{if(!G.init($('gl'))){$('load').textContent='This game needs WebGL. Try another browser.';return}G.init2();Veil.init();Gate.init();const J=[['altar',ART.altar],...Object.entries(PARTS)];await Promise.all(J.map(async j=>{await G.load(...j);$('load').querySelector('i').style.width='50%'}));
- const nx=CUT+Math.PI/2,sd=makeRng(7);MOON.full=fracture([]);MOON.half=fracture([[nx,0]]);MOON.bits=fracture([[nx,0],...Array.from({length:7},(_,i)=>[i*.83+sd()*.7,(sd()-.5)*1.15])]);const h=/^#seed-([\w-]{1,40})$/.exec(location.hash);if(h&&S.seed!==h[1])useSeed(h[1]);G.dpr0=G.dpr;useOpt();fit();UI.want=S.squad[0];await Promise.all([need([S.squad[0],HERO]),needP('city'),RAW('scene').then(()=>G.load('hub.bg',ART.scene)).catch(()=>{})]);ART.scene=null;UI.hero=UI.want;UI.t=9;$('load').remove();UI.render();document.body.dataset.flow='Idle';document.body.dataset.ready=1;keep(startPatrol(S,Date.now()));keep(settle(giveBack(S),Date.now()));A.unlock();Title.open();requestAnimationFrame(loop)})().catch(e=>{$('load').textContent='Could not start: '+e.message;console.error(e)});
+ const nx=CUT+Math.PI/2,sd=makeRng(7);MOON.full=fracture([]);MOON.half=fracture([[nx,0]]);MOON.bits=fracture([[nx,0],...Array.from({length:7},(_,i)=>[i*.83+sd()*.7,(sd()-.5)*1.15])]);const h=/^#seed-([\w-]{1,40})$/.exec(location.hash);if(h&&S.seed!==h[1])useSeed(h[1]);G.dpr0=G.dpr;useOpt();fit();UI.want=S.squad[0];await Promise.all([need([S.squad[0],HERO]),needP('city'),A.vol()&&(A.unlock(),Promise.race([A.ready('title'),new Promise(r=>setTimeout(r,5000))])),RAW('scene').then(()=>G.load('hub.bg',ART.scene)).catch(()=>{})]);ART.scene=null;UI.hero=UI.want;UI.t=9;$('load').classList.add('out');setTimeout(()=>$('load').remove(),500);UI.render();document.body.dataset.flow='Idle';document.body.dataset.ready=1;keep(startPatrol(S,Date.now()));keep(settle(giveBack(S),Date.now()));A.unlock();Title.open();requestAnimationFrame(loop)})().catch(e=>{$('load').textContent='Could not start: '+e.message;console.error(e)});
 window.__vf={A,Score,Title,Press,Party,Show,CARDS,makeUlt,needS,needX,need,cardById,sigOf_,costOf,Back,PL:HORIZ,needP,stagePlace,Office,goTo,staminaAt,SX,AIR,floorOf,XF,Banner,Veil,need,needS,VN,Arms,Hub,SCENES,SYN,activeSyn,held,WEAPONS,byId,makeUlt,UNITS,UI,Shop,Gears,Profile,Trail,trailOf,trailAt,Clip,CLIPS,F,G,V,ACT,flow,Show,loop,get S(){return S},set S(v){keep(clean(v))}};
 
 }
