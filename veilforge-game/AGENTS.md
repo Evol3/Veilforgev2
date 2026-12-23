@@ -253,7 +253,8 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 - **Small sheets are soft:** under about 2600 pixels wide, redraw it larger first with `tools/motion/upscale.py` and save it as `<id>-big.jpg`, which `cut.py` prefers.
 - **Second sheet, `<id>-fall`:** same layout: light hurt 6, knockback 7, launch 8, fallen 8, getting up 8. `pack.py` picks it up by itself. Without it, the older sprite does the lying down. `heavy` plays on a critical, an ultimate or a hit over 30% of health, `ko` is the launch, `up` is for being raised and `win` is the last of it.
 - **In battle:** `ROW2`, `TIME2` and `HIT2` say which frames play and when they land. `F.combo` is the two light cuts, which do no damage. `F.slam` is the crater, also for perfect or critical strikes by fighters with heavy weapons. `aura` is for skills that help.
-- **Rule for Saeka:** the X slash belongs to her ultimate only, so frame 7 of the combo is left out.
+- **Drawn and animated on the owner's PC (best, and the plan from now on):** large pictures from ComfyUI (MOSS key poses, then a short clip per move between them), on flat green. They are in the owner's Google Drive, folder "Saeka sprite sources". `tools/motion/look.py` shows a clip cut out at game size, `art/motion/<id>-film.json` says which frames each move uses, `tools/motion/film.py` makes the sheet (384 x 288 frames) and the line in `src/view/films.js`. `tools/motion/claws.py` draws the claw trails, which are never in the character pictures.
+- **Rule for Saeka:** the X slash belongs to her ultimate only. Claws only, no swords.
 - **Don't run** `tools/cast/cast.py` on a fighter in `MOTION`: it writes the old sprite over the new one.
 
 ## Rift Runs and the leaderboard (0.29)
