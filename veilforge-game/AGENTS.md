@@ -247,6 +247,13 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 - **Event (`fair.js` in core and view):** the dates are in `FAIR`. `FNODES` is the road, `FTALK` the scenes, `FSHOP` the shop. `windFair()` runs once a day and turns left-over embers into coins after the end. For the next event, change `FAIR.id`: progress starts again, and the title is kept.
 - **Test by hand:** `node e2e/fair.mjs [w h]`.
 
+## Motion sheets (next version, in the preview)
+- **What:** one concept picture per fighter with a dash, a three-hit combo, a spin and slam, and a special. The owner wants every fighter at this level. Saeka (`ginka`) is the first. Her sheet is `art/motion/ginka.jpg`.
+- **Add one:** save it as `art/motion/<id>.png` or `.jpg`, run `python3 tools/motion/pack.py <id>` (add `w` for warm light), look at `/tmp/motion.png`, add the id to `MOTION` in `src/view/sprite.js`, build, then `node e2e/motion.mjs <id>` and look at `shots/motion-<id>-*.jpg`. Best on plain dark slate `#2E4256` with no lines or words. Ruled sheets like the first two also work.
+- **In battle:** `ROW2`, `TIME2` and `HIT2` say which frames play and when they land. `F.combo` is the two light cuts, which do no damage. `F.slam` is the crater, also for perfect or critical strikes by fighters with heavy weapons. `aura` is for skills that help.
+- **Rule for Saeka:** the X slash belongs to her ultimate only, so frame 7 of the combo is left out.
+- **Don't run** `tools/cast/cast.py` on a fighter in `MOTION`: it writes the old sprite over the new one.
+
 ## Rift Runs and the leaderboard (0.29)
 - **Rules:** `core/run.js`. The run in progress is `S.run` (null when there is none), what is kept between runs is `S.rift`. The road follows from the seed (`roadOf`), so never store it.
 - **Blessings:** `BLESS`. Most are passives in the words of `kits.js`; `runMods()` adds them up and `Battle.bless()` applies them. A new blessing goes in `BLESS` and at the end of `BLESS_LATER`. Small events are in `CHANCE`.

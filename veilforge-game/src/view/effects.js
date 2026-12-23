@@ -2,7 +2,7 @@
 // V.x puts one on the stage: its anchor sits on x,y, and s is stage units per sheet pixel
 const XF={};
 const loadX=f=>once(f,async()=>{await RAW(f);const d=ART.x;ART.x=null;await Promise.all(Object.entries(d).map(async([k,j])=>{await G.load('x.'+k,j.src,true);FXI[k]={src:j.src,n:j.n,w:j.w,h:j.h,peak:j.peak};delete j.src;XF[k]=j}))});
-const needX=ids=>Promise.all([loadX('x'),loadX('x-wp'),...[...new Set(ids)].filter(id=>KITFX[id]).map(id=>loadX('x-'+id))]);
+const needX=ids=>Promise.all([loadX('x'),loadX('x-wp'),loadX('x-mo'),...[...new Set(ids)].filter(id=>KITFX[id]||MOTION.includes(id)).map(id=>loadX('x-'+id))]);
 function dropX(keep){for(const id in KITFX)if(WAIT['x-'+id]&&!keep.includes(id)&&Object.values(KITFX[id]).every(k=>G.tex['x.'+k])){for(const k of Object.values(KITFX[id])){G.gl.deleteTexture(G.tex['x.'+k].t);delete G.tex['x.'+k];delete XF[k]}delete WAIT['x-'+id]}}
 const SPELL={fire:'fire-burst',water:'ice-shard-burst',grass:'nature-thorn-bloom',storm:'lightning-strike',void:'void-rift'},SWING={heavy:'heavy-crescent-slash',blade:'sword-slash-arc',spear:'sword-slash-arc',dagger:'double-x-slash',chain:'double-x-slash',ranged:'hit-spark',focus:'hit-spark'};
 const spell=id=>SPELL[byId[id].el],swing=id=>SWING[byId[id].npc?{foot:'blade',pike:'spear',wall:'heavy',bolt:'ranged',skulk:'dagger',acol:'focus',serg:'blade',brute:'heavy'}[byId[id].job]||'blade':TYPE_OF[id]];
