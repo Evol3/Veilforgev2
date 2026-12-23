@@ -4,6 +4,7 @@
  "light":1.22,
  "sat":1.3,
  "size":1.1,
+ "sharp":1.5,
  "hit":{"atk": 0.63, "cast": 0.4, "cast2": 0.33},
  "combo":[0.1, 0.15, 0.36],
  "moves":{

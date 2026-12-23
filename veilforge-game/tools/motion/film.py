@@ -1,14 +1,15 @@
 """Animated pictures to a sprite sheet.   Run: python3 tools/motion/film.py <id> <folder with the clips> [quality], then python3 build.py
 Reads art/motion/<id>-film.json: {"scale": size of a drawn pixel in the sheet, "feet": [x, y on the drawing], "lift": how high the leap goes, "light" and "sat": brighter and more colourful than drawn, "size": how large she stands in battle, "hit": {move: seconds}, "combo": [seconds, three],
  "moves": {name: {"from": clip.mp4 or a folder of pictures, "pick": [frame numbers, or [clip, number, {"sq":,"rot":,"dx":,"dy":,"scale":,"feet":,"cut":}]], "t": seconds each or a list, "feet": [x,y], "scale": n}}}. "same": name uses another move's frames.
-Writes dist/art/s-<id>.js (frames of 384 x 288, feet at 158,261, eight across, idle first) and the fighter's line in src/view/films.js. The clips are too large for the repo, they are in the owner's Google Drive."""
+"sharp": finer frames for battle.
+Writes dist/art/s-<id>.js (frames of 384 x 288 times sharp, feet at 158,261, trimmed and packed; and a small strip for the pages) and the fighter's line in src/view/films.js. The clips are too large for the repo, they are in the owner's Google Drive."""
 import sys,os,json,io,base64,re,cv2,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from key import key,fit,rgba
 from look import frames
-W,H,FX,FY,C=384,288,158,261,10
+W,H,FX,FY,C=384,288,158,261,10;PAGE=['idle','walk','cast2']
 def read(x): # "cut": everything right of this column of the drawing is painted over with the backdrop
   p=cv2.imread(x[0])
   if 'cut' in x[1]:p[:,x[1]['cut']:]=p[2,2]
@@ -21,17 +22,29 @@ def main(id,src,q=84):
     v=J['moves'][m];t=v['t'] if isinstance(v['t'],list) else [v['t']]*len(v['pick']);assert len(t)==len(v['pick']),m
     if m=='idle' and len(t)>C: # the pages play the first row with css, so it holds every second frame. The third entry gives battle the true order
       assert len(t)==2*C,'the stance is up to one row, or exactly two';v['pick']=v['pick'][::2]+v['pick'][1::2]
-    if m in('walk','cast2') or len(an)==1:S+=[None]*(-len(S)%C) # the pages play these too, so they start a row
     an[m]=[len(S),t]+([[i//2+i%2*C for i in range(2*C)]] if m=='idle' and len(t)>C else []);full=[(p if isinstance(p,list) else [v['from'],p])+[{}] for p in v['pick']];S+=[(get(p[0])[p[1]],{'scale':J['scale'],'feet':J['feet'],**{k:v[k] for k in('scale','feet') if k in v},**p[2]}) for p in full]
   for m,v in J['moves'].items():
     if 'same' in v:an[m]=[an[v['same']][0],v.get('t',an[v['same']][1])]
-  rows=-(-len(S)//C);assert rows*H<=4096,'too many frames'
-  one=lambda x:None if x is None else Image.fromarray(rgba(fit(key(read(x)),x[1]['scale'],*x[1]['feet'],W,H,FX,FY,**{k:x[1][k] for k in('sq','rot','dx','dy') if k in x[1]}),J.get('light',1),J.get('sat',1)))
-  O=Image.new('RGBA',(W*C,H*rows))
-  with ThreadPoolExecutor(4) as P:
-    for i,z in enumerate(P.map(one,S)):
-      if z:O.paste(z,(i%C*W,i//C*H))
-  b=io.BytesIO();O.save(b,'WEBP',quality=q,method=4);open(f'dist/art/s-{id}.js','w').write(f'ART.s.{id}='+json.dumps('data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()))
-  F=open('src/view/films.js').read();D=json.loads(re.search(r'FILMS=(.*);',F).group(1));D[id]=dict(c=C,r=rows,an=an,hit=J['hit'],combo=J['combo'],lift=J.get('lift',0),z=J.get('size',1))
-  open('src/view/films.js','w').write(re.sub(r'FILMS=.*;',lambda _:'FILMS='+json.dumps(D,separators=(',',':'))+';',F));O.save(f'/tmp/film-{id}.png');print(len(S),'frames',O.size,len(b.getvalue())//1024,'KB')
+  # sharp: how much finer the battle frames are than 384 x 288. Each frame is trimmed and packed, so that costs no more memory
+  k=J.get('sharp',1);w,h=round(W*k),round(H*k)
+  one=lambda x:None if x is None else rgba(fit(key(read(x)),x[1]['scale']*k,*x[1]['feet'],w,h,FX*k,FY*k,**{q:x[1][q]*(k if q in('dx','dy') else 1) for q in('sq','rot','dx','dy') if q in x[1]}),J.get('light',1),J.get('sat',1))
+  with ThreadPoolExecutor(4) as P:Z=list(P.map(one,S))
+  cut=[]
+  for z in Z:
+    if z is None:cut.append(None);continue
+    a=z[...,3]>6;ys,xs=np.where(a.any(1))[0],np.where(a.any(0))[0];cut.append((max(0,xs[0]-2),max(0,ys[0]-2),min(w,xs[-1]+3),min(h,ys[-1]+3)))
+  O=np.zeros((4096,4096,4),np.uint8);at=[[0,0,1,1,0,0] for _ in S];x=y=tall=0
+  for i in sorted((i for i in range(len(S)) if cut[i]),key=lambda i:cut[i][1]-cut[i][3]): # tallest first, in shelves
+    a,b,c,d=map(int,cut[i])
+    if x+c-a>4096:x=0;y+=tall+2;tall=0
+    assert y+d-b<=4096,'too many frames, lower "sharp"'
+    O[y:y+d-b,x:x+c-a]=Z[i][b:d,a:c];at[i]=[x,y,c-a,d-b,a,b];x+=c-a+2;tall=max(tall,d-b)
+  high=y+tall;webp=lambda p:(lambda b:(p.save(b,'WEBP',quality=q,method=4),'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode())[1])(io.BytesIO())
+  # the pages play a strip with css: idle, walk and cast2, ten frames each
+  L=Image.new('RGBA',(256*C,192*3))
+  for r,m in enumerate(PAGE):
+    for n in range(min(C,len(an[m][1]))):L.paste(Image.fromarray(Z[an[m][0]+n]).resize((256,192),Image.LANCZOS),(n*256,r*192))
+  O=Image.fromarray(O[:high]);a,b=webp(O),webp(L);open(f'dist/art/s-{id}.js','w').write(f'ART.s.{id}={json.dumps(a)};(ART.l=ART.l||{{}}).{id}={json.dumps(b)}')
+  F=open('src/view/films.js').read();D=json.loads(re.search(r'FILMS=(.*);',F).group(1));D[id]=dict(w=4096,h=high,k=k,at=at,an=an,hit=J['hit'],combo=J['combo'],lift=J.get('lift',0),z=J.get('size',1))
+  open('src/view/films.js','w').write(re.sub(r'FILMS=.*;',lambda _:'FILMS='+json.dumps(D,separators=(',',':'))+';',F));O.save(f'/tmp/film-{id}.png');print(len(S),'frames',O.size,len(a)//1024,'+',len(b)//1024,'KB')
 if __name__=='__main__':main(sys.argv[1],sys.argv[2],*map(int,sys.argv[3:4]))

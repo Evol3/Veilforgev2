@@ -1,7 +1,7 @@
 // Small WebGL renderer: warped character cut-outs, backdrops and batched effects.
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255);
 const K={glow:0,slash:1,ring:2,lines:3,streak:4,bolt:5,pillar:6,beam:7,rift:8,spark:9,petal:10,mist:11,burst:12,crack:13,fill:14,warn:15,ink:16,wave:17,orb:18};
-const G={dpr:2,
+const G={dpr:2.5,
  init(cv){this.cv=cv;const gl=this.gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return false;
   const VC=`attribute vec2 a;uniform vec2 R;uniform vec4 P;uniform vec4 D;uniform vec4 C;uniform vec2 F;uniform float T,Z;varying vec2 v;
   void main(){v=a;vec2 f=a-F;float d=length(f*vec2(1.,1.3));float sw=smoothstep(.12,.5,d)*(1.-a.y*.75);
@@ -58,7 +58,7 @@ const G={dpr:2,
   this.max=700;this.arr=new Float32Array(this.max*6*12);this.n=0;this.qb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,this.qb);gl.bufferData(gl.ARRAY_BUFFER,this.arr.byteLength,gl.DYNAMIC_DRAW);
   gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);this.tex={};this.cam=[0,0,1,0];this.T=0;return true},
  load(name,src,near){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const gl=this.gl,t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,near?gl.NEAREST:gl.LINEAR],[gl.TEXTURE_MAG_FILTER,near?gl.NEAREST:gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);this.tex[name]={t,a:im.width/im.height};ok()};im.onerror=()=>no(Error('art '+name));im.src=src})},
- size(){const c=this.cv,d=Math.min(this.dpr,devicePixelRatio||1)*(this.z||1),w=c.clientWidth||1,h=c.clientHeight||1;let pw=Math.round(w*d),ph=Math.round(h*d);const m=Math.min(1,1700/pw);pw=Math.round(pw*m);ph=Math.round(ph*m);if(c.width!==pw||c.height!==ph||!this.fb){c.width=pw;c.height=ph;this.targets(pw,ph)}this.H=900;this.W=900*w/h},
+ size(){const c=this.cv,d=Math.min(this.dpr,devicePixelRatio||1)*(this.z||1),w=c.clientWidth||1,h=c.clientHeight||1;let pw=Math.round(w*d),ph=Math.round(h*d);const m=Math.min(1,(this.dpr>2?2200:1700)/pw);pw=Math.round(pw*m);ph=Math.round(ph*m);if(c.width!==pw||c.height!==ph||!this.fb){c.width=pw;c.height=ph;this.targets(pw,ph)}this.H=900;this.W=900*w/h},
  bg(name,o={}){this.flush();const gl=this.gl,t=this.tex[name];gl.useProgram(this.pb.p);const u=this.pb.u;const ca=this.W/this.H,z=o.zoom||1.15;let sx=1/z,sy=1/z;if(ca<t.a)sx*=ca/t.a;else sy*=t.a/ca;gl.uniform4f(u.O,sx,sy,o.x||0,o.y||0);gl.uniform4f(u.M,...(o.tint||[1,1,1]),o.sat??1);gl.uniform4f(u.E,...(o.over||[0,0,0,0]));const c=o.calm;gl.uniform4f(u.F,.0017,.0017*t.a,c?c[3]:0,c?c[4]:0);gl.uniform3f(u.H,...(c?c.slice(0,3):[0,0,0]));gl.bindTexture(gl.TEXTURE_2D,t.t);this.at([[0,2,0,0]],this.bb);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)},
  at(l,b){const gl=this.gl;gl.bindBuffer(gl.ARRAY_BUFFER,b);for(let i=0;i<4;i++){if(l[i]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,l[i][1],gl.FLOAT,false,l[i][2],l[i][3])}else gl.disableVertexAttribArray(i)}},
  ch(id,o){this.flush();const gl=this.gl,t=this.tex[id];if(!t)return;gl.useProgram(this.pc.p);const u=this.pc.u,f=o.face||[44,21];gl.uniform2f(u.R,this.W,this.H);gl.uniform4f(u.P,o.x,o.y,o.w,0);gl.uniform4f(u.D,o.lean||0,o.sq||0,0,o.flip?-1:1);gl.uniform4f(u.C,...(o.fixed?[0,0,1,0]:this.cam));gl.uniform2f(u.F,f[0]/100,f[1]/100);gl.uniform1f(u.T,(o.still?0:this.T)+(o.ph||0));
