@@ -8,7 +8,7 @@ export const WORDS=[
 ['Mender',/\bMender/,'A healer of Ash Academy.'],
 ['Oath',/\b[Oo]aths?\b/,'The promise that ties a person from another world to a Binder.'],
 ['Seamlands',/Seamlands?\b/,'The land itself, sewn together from pieces of worlds that ended.'],
-['Tear',/\bTear\b|\btear opens/,'A rip where two pieces of the land are sewn together. Things come through.'],
+['Tear',/\bTear\b|\btear opens|\btear in mid-air/,'A rip where two pieces of the land are sewn together. Things come through.'],
 ['Moonwell',/Moonwell/,'A still lake in the north. It shows a moon that isn’t in the sky.'],
 ['Name Shard',/Name Shards?/,'A piece of somebody’s name. Whoever loses one forgets that part of themselves.'],
 ['Raikō',/Raikō/,'A city of storms. Only its broken gate is left.'],
