@@ -2,7 +2,7 @@
   "id": "58f12172-9b73-4d58-aedf-f5e481cad101",
   "revision": 0,
   "last_node_id": 218,
-  "last_link_id": 412,
+  "last_link_id": 415,
   "nodes": [
     {
       "id": 1,
@@ -4029,7 +4029,7 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            412
+            415
           ]
         }
       ],
@@ -4263,7 +4263,7 @@
           "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 412
+          "link": 415
         },
         {
           "localized_name": "latent",
@@ -5602,7 +5602,7 @@
       ],
       "flags": {},
       "order": 115,
-      "mode": 0,
+      "mode": 2,
       "properties": {
         "Node name for S&R": "CFGGuider",
         "cnr_id": "comfy-core"
@@ -5931,7 +5931,7 @@
       ],
       "flags": {},
       "order": 132,
-      "mode": 0,
+      "mode": 2,
       "properties": {
         "Node name for S&R": "ImageScale",
         "cnr_id": "comfy-core"
@@ -9433,7 +9433,7 @@
           "type": "AUDIO",
           "links": [
             221,
-            410
+            413
           ]
         }
       ],
@@ -9525,7 +9525,7 @@
           "localized_name": "audio1",
           "name": "audio1",
           "type": "AUDIO",
-          "link": 410
+          "link": 413
         },
         {
           "localized_name": "audio2",
@@ -9702,7 +9702,7 @@
           "localized_name": "audio1",
           "name": "audio1",
           "type": "AUDIO",
-          "link": 411
+          "link": 414
         },
         {
           "localized_name": "audio2",
@@ -11448,7 +11448,7 @@
       ],
       "flags": {},
       "order": 124,
-      "mode": 0,
+      "mode": 2,
       "properties": {
         "Node name for S&R": "ImageFromBatch"
       },
@@ -14141,7 +14141,7 @@
           "links": [
             361,
             362,
-            411
+            414
           ]
         }
       ],
@@ -18406,7 +18406,7 @@
       "VIDEO"
     ],
     [
-      410,
+      413,
       123,
       0,
       125,
@@ -18414,7 +18414,7 @@
       "AUDIO"
     ],
     [
-      411,
+      414,
       195,
       0,
       128,
@@ -18422,7 +18422,7 @@
       "AUDIO"
     ],
     [
-      412,
+      415,
       46,
       0,
       50,
