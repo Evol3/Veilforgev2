@@ -15,9 +15,10 @@ def main(id,src,q=84):
   get=lambda f:clips[f] if f in clips else clips.setdefault(f,frames(os.path.join(src,f)))
   for m in names:
     v=J['moves'][m];t=v['t'] if isinstance(v['t'],list) else [v['t']]*len(v['pick']);assert len(t)==len(v['pick']),m
-    if m=='idle':assert len(t)<=C,'the stance has to fit on the first row, the pages play it with css'
-    if S and m!='idle' and len(an)==1:S+=[None]*(-len(S)%C)
-    an[m]=[len(S),t];full=[(p if isinstance(p,list) else [v['from'],p])+[{}] for p in v['pick']];S+=[(get(p[0])[p[1]],{'scale':J['scale'],'feet':J['feet'],**{k:v[k] for k in('scale','feet') if k in v},**p[2]}) for p in full]
+    if m=='idle' and len(t)>C: # the pages play the first row with css, so it holds every second frame. The third entry gives battle the true order
+      assert len(t)==2*C,'the stance is up to one row, or exactly two';v['pick']=v['pick'][::2]+v['pick'][1::2]
+    if m in('walk','cast2') or len(an)==1:S+=[None]*(-len(S)%C) # the pages play these too, so they start a row
+    an[m]=[len(S),t]+([[i//2+i%2*C for i in range(2*C)]] if m=='idle' and len(t)>C else []);full=[(p if isinstance(p,list) else [v['from'],p])+[{}] for p in v['pick']];S+=[(get(p[0])[p[1]],{'scale':J['scale'],'feet':J['feet'],**{k:v[k] for k in('scale','feet') if k in v},**p[2]}) for p in full]
   for m,v in J['moves'].items():
     if 'same' in v:an[m]=[an[v['same']][0],v.get('t',an[v['same']][1])]
   rows=-(-len(S)//C);assert rows*H<=4096,'too many frames'
