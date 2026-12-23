@@ -1,5 +1,5 @@
 """Cut a motion sheet ("Sprite animation sheet: fluidity and impact") into frames without its dark, ruled background.
-Sheets: art/motion/<id>.jpg, five rows: idle 6, dash 7, combo 9, spin and slam 8, special 8. Sheets on flat magenta cut cleaner, see docs/SPRITE-SHEETS.md
+Sheets: art/motion/<id>.jpg, five rows: idle 6, dash 7, combo 9, spin and slam 8, special 8. And <id>-fall.jpg: light hurt 6, knockback 7, launch 8, fallen 8, getting up 8. Sheets on flat magenta cut cleaner, see docs/SPRITE-SHEETS.md
 cells(id) gives {(row,column):(premultiplied RGBA, x of the middle, y of the ground)} at the size of the picture times UP."""
 import cv2,numpy as np,os
 H=os.path.dirname(os.path.abspath(__file__))+'/../../';W0,H0=1344,756
@@ -17,7 +17,7 @@ def matte(z,bg,ground,k,ox,oy):
   if WARM:ex=np.where((r-b>55)&(r>120),lum*1.15,0);ex=np.maximum(ex,(np.minimum(g,b)-r-(np.minimum(bg[...,1],bg[...,0])-bg[...,2]))*(lum>6))
   else:ex=(np.minimum(g,b)-r-(np.minimum(bg[...,1],bg[...,0])-bg[...,2]))*(lum>4)
   # light thins out into the backdrop: how much of it there is, from its colour and brightness
-  glow=cv2.GaussianBlur(ex,(0,0),.5*k)>13;ga=np.clip(np.maximum(ex/95,(lum-20)/120),0,1)
+  glow=cv2.GaussianBlur(ex,(0,0),.5*k)>13;ga=np.clip(np.maximum(ex/40,(lum-4)/45) if SOLID else np.maximum(ex/95,(lum-20)/120),0,1)
   yy,xx=np.mgrid[0:h,0:w];fx,fy=(xx+ox)/k,(yy+oy)/k;line=(X0<1e6)&(np.abs((fx-X0+21)%42-21)<2.1)|np.any([np.abs(fy-q)<2.1 for q in LY],0)
   flat=np.abs(d-lum[...,None]).max(2)<13;near=(mx<14)|(line&flat&(lum>-5)&(lum<60))
   q=z/np.maximum(bg,1);shade=(yy>ground-8*k)&(lum<-3)&(lum>-42)&(np.abs(q-q.mean(2,keepdims=True)).max(2)<.13);shade=cv2.morphologyEx(shade.astype(np.uint8),cv2.MORPH_OPEN,np.ones((int(k*1.5),int(k*4)),np.uint8))>0
@@ -36,18 +36,19 @@ def matte(z,bg,ground,k,ox,oy):
     q=lab==i
     if st[i,4]<4*k*k or not glow[q].any() and (st[i,4]<34*k*k or st[i,4]<.2*st[i,2]*st[i,3] or min(st[i,2],st[i,3])<2.8*k):a[q]=0
   a=cv2.GaussianBlur(np.where(a<.05,0,a),(0,0),.36*k);c=np.clip((z-bg*(1-a[...,None]))/np.maximum(a[...,None],.2),0,255);return np.dstack([c*a[...,None],a*255]).astype(np.float32)
+FALL=[6,7,8,8,8];FROWS=[(84,209,188),(211,335,314),(338,465,443),(468,608,586),(611,735,715)];SOLID=False # art/motion/<id>-fall: light hurt, knockback, launch, fallen, getting up
 LY=[125.3,167.5,189,209.5,251.3,293.5,314.5,336,378.5,419.8,441.5,466,504.5,546.5,588.5,609,631.5,673.5,715.5,736]
 WARM=False;LINE=62
 def cells(id,warm=False,up=2):
-  global WARM;WARM=warm;p=[H+f'art/motion/{id}.{e}' for e in('png','jpg')];a=cv2.imread(next(q for q in p if os.path.exists(q)));e=np.median(a[:6].reshape(-1,3),0)
-  if a[:40].reshape(-1,3).std(0).max()<9:return flat(cv2.resize(a,None,fx=W0*up/a.shape[1],fy=W0*up/a.shape[1],interpolation=cv2.INTER_CUBIC),float(up)) # nothing is written along the top
+  global WARM,SOLID;WARM=warm;fall=id.endswith('-fall');SOLID=fall;N=FALL if fall else [6,7,9,8,8];rows=FROWS if fall else ROWS;p=[H+f'art/motion/{id}.{e}' for e in('png','jpg')];a=cv2.imread(next(q for q in p if os.path.exists(q)));e=np.median(a[:6].reshape(-1,3),0)
+  if a[:40].reshape(-1,3).std(0).max()<9:return flat(cv2.resize(a,None,fx=W0*up/a.shape[1],fy=W0*up/a.shape[1],interpolation=cv2.INTER_CUBIC),float(up),N) # nothing is written along the top
   a=cv2.fastNlMeansDenoisingColored(a,None,2.2,2.2,5,11);bg=backdrop(a);f=a.shape[1]/W0;s=up/f*1.0
   a=cv2.resize(a,None,fx=s,fy=s,interpolation=cv2.INTER_CUBIC if s>1 else cv2.INTER_AREA).astype(np.float32);bg=cv2.resize(bg,(a.shape[1],a.shape[0]));k=float(up);o={}
-  for r,(t,b,gr) in enumerate(ROWS):
+  for r,(t,b,gr) in enumerate(rows):
     for c in range(N[r]):
       x0=X0+PX*c;x1=min(1322,x0+PX+(22 if c==8 else 0));X=[int(round(q*k)) for q in(x0+1,x1-1,t,b)];ln=max(1,int(k));z=a[X[2]:X[3],X[0]:X[1]];o[r,c]=(matte(z,bg[X[2]:X[3],X[0]:X[1]],(gr-t)*k,k,X[0],X[2]),(PX/2-1)*k,(gr-t)*k)
   return o
-def flat(a,k):
+def flat(a,k,N):
   """a sheet with no lines and no words on it: 9 across and 5 down, on plain dark slate (best, light keeps its colour) or plain magenta"""
   global LY,X0
   h,w=a.shape[:2];f=a.astype(np.float32);bg=np.median(np.concatenate([f[:6].reshape(-1,3),f[-6:].reshape(-1,3)]),0)
