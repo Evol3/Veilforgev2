@@ -52,11 +52,11 @@ sora(t,k,u){const W=G.W,c=[.5,.7,1];night(c,{c1:[.01,.02,.07],c2:[.1,.2,.46],clo
 // howl, three passes with the claws, arms crossed, then the X that belongs to this scene only
 ginka(t,k,u){const W=G.W,c=[.35,1,.88],n=u.len;scene('aurora',{z:1.14+k*.1,at:.46,dim:.5,tint:[.75,.95,1.05]});G.q(K.streak,W/2,450,W,620,-.15,c,.08,0,2);softAir('snow',40);
  const P=[.26,.36,.46],X=.7,on=k>P[0]&&k<.56;u.foes(.7,800,6.4,k>P[0]+.03?'hurt':'idle',1,{dx:on||k>X&&k<X+.12?Math.sin(t*46)*7:0,over:k>.56&&k<X?[0,.05,.08,.55]:null});
- if(k<P[0]){G.q(K.glow,W*.27,560,300+k*900,420,0,c,.35+k);if(Math.random()<.8)V.parts(2,W*.27+rnd(-170,170),800,c,{k:K.spark,a:-1.57,sp:.2,v:700,g:-300,d:.7,s:9});spr(u.id,'aura',frameAt('aura',t,1,u.id),W*.27,800,8.2)}
+ if(k<P[0]){G.q(K.glow,W*.27,560,300+k*900,420,0,c,.35+k);if(Math.random()<.8)V.parts(2,W*.27+rnd(-170,170),800,c,{k:K.spark,a:-1.57,sp:.2,v:700,g:-300,d:.7,s:9});spr(u.id,'aura',Math.min(7,frameAt('aura',.11+k/P[0]*.6,0,u.id)),W*.27,800,8.2)}
  else if(on)for(let i=0;i<3;i++){const q=(k-P[i])/.1;if(q<0||q>=1)continue;const s=i%2?-1:1,e=ease.io(q);for(let j=3;j>=0;j--)spr(u.id,q<.3?'walk':'atk',q<.3?1:[5,9,5][i],W*(.7-s*.42+s*.8*clamp(e-j*.07,0,1)),800,7.4,{flip:s<0,alpha:j?.22:1,over:j?[...c,.85]:null})}
  else if(k>=.56){const q=clamp((k-.56)/.05,0,1);if(k<X)G.q(K.glow,W*.33,560,260,300,0,c,(k-.56)*5);spr(u.id,'ult',k<X-.04?1:k<X?3:k<X+.05?4:5,W*.33+(k>X?22:-(1-q)*60),800,8.4)}
  P.forEach((p,i)=>u.at(n*(p+.045),'p'+i,()=>{const s=i%2?-1:1;V.x('ginka-claw',W*(.7+.02*s),560-i*24,4.4,{flip:s<0,rot:[.2,.35,-.4][i],sp:.8,front:1});Snd.slash();A.whoosh();V.shake=14+i*5;V.parts(16,W*.7,600,c,{v:900,s:9,d:.6})}));
- u.at(n*.27,'h',()=>{A.whoosh()});u.at(n*.57,'g',()=>Snd.glint());
+ u.at(n*.13,'h',()=>{Snd.rise();V.shake=10;V.f(K.ring,W*.3,520,520,520,0,c,.45,{grow:1})});u.at(n*.57,'g',()=>Snd.glint());
  u.at(n*X,'x',()=>{V.stop=.16;V.shake=40;Snd.boom();Snd.tear();V.x('ginka-cross',W*.7,470,4,{sp:.7,front:1});V.x('ginka-slam',W*.7,815,5.6,{delay:.12,sp:.8});V.f(K.ring,W*.7,800,900,240,0,c,.6);V.parts(60,W*.7,560,c,{v:1500,s:12,d:1})});
  return{bloom:.5,vig:.6,flash:k>X&&V.stop<=0?Math.max(0,.6-(k-X)*22):0,chroma:k>X&&k<X+.12?.008:0}},
 shizuku(t,k,u){const W=G.W,c=[.6,.85,1];night(c,{x:.3,y:230,r:130,glow:.9,c1:[.02,.05,.12],c2:[.24,.42,.7]});G.chunk(MOON.full[0],{x:W*.3,y:230,r:130});ground(c,760);motes(.9,[.9,.97,1],-60);const f=clamp((k-.6)*4,0,1);u.foes(.68,800,6.4,'idle',1,{over:[.6,.85,1,f*.8]});spr('shizuku','ult',k<.25?1:5,W*.2,800,7.6);for(let i=0;i<5;i++)u.at(u.len*(.22+i*.09),'i'+i,()=>{V.x('ice-shard-burst',W*(.34+i*.13),810,3.6+i*.7,{sp:.8});A.clash();V.shake=12+i*6});u.at(u.len*.85,'z',()=>{Snd.tear();V.shake=30});return{bloom:.46}},
