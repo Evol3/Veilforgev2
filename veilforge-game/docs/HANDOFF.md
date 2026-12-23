@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.25.0 |
+| Version | 0.26.0 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -80,6 +80,7 @@ An original sideways gacha RPG for phones. It runs in a browser with nothing to 
 ## What works today
 | Part | State |
 |---|---|
+| Bosses that change (0.26.0) | Story bosses, tower guardians and the raid boss take up a new rule at 60% and 30% health. Seven rules |
 | Story map (0.25.0) | Every chapter is a road with 15 story nodes and 10 side nodes that fill up daily, a patrol, a trader and one meeting. Coins raise skills |
 | Seam Sight (0.24.0) | Every enemy shows a seam to cut, soldiers have jobs, and enemies show whom they will go for |
 | Ultimate clips (0.24.0) | The player and the build tool are ready. No finished clip exists yet, so the drawn films still play |
@@ -330,6 +331,14 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.26.0, 23 December 2026, Claude: bosses that change mid-fight
+- **Why:** the assessment found that no boss ever changed how it fought. Private preview until Rafael says otherwise.
+- **Files:** `src/core/turns.js` (rules, numbers, and which boss has which), `change()` in `src/core/battle.js`, `turned()` in `src/view/fight.js`, `test/turns.test.js`, `e2e/turns.mjs W H tag` (pictures of all seven).
+- **Rules:** one at a time, the new one replaces the old. A Broken boss waits. With a round limit the change also comes after 40% and 70% of the rounds, because the raid boss never gets down to 60%.
+- **A fighter's element is now `u.el`** in a battle, not `byId[u.id].el`, because a boss can change it.
+- **Balance:** plain squads win story boss fights a little less often than before. `tuning.js` was not touched. The raid boss takes between 6% less and 9% more damage.
+- **Not done:** the sixteen road battles have no changes yet.
 
 ### 0.25.0, 23 December 2026, Claude: the story map, coins and skill levels
 - **Asked for by Rafael:** visual novel scenes in places on a map, like the board maps of older fighting and card games, with items, a cash currency and sometimes gems on the nodes, so that there is more to do with stamina.

@@ -220,3 +220,7 @@ Characters, names and art must be original. Other games are references for feel 
 - `src/core/trail.js` holds the roads and numbers. The story must always be walkable without a side node (there is a test).
 - Stamina must stay worth more than it buys: never put Veil Tea or Star Brew on a node.
 - A meeting in `src/core/meets.js` opens with narration, has one choice with two answers, and gives nothing of the story away.
+
+## Bosses that change (0.26.0)
+- Rules live in `src/core/turns.js`. Every rule needs an answer the player already holds, and its text must say exactly what it does.
+- In battle code read a fighter's element from `u.el`, never from `byId`.
