@@ -5,7 +5,7 @@ const airOf=id=>['ylva','shizuku'].includes(id)?'snow':{fire:'ember',water:'rain
 const hsh=n=>{const v=Math.sin(n*127.1)*43758.5453;return v-Math.floor(v)},wrap=(v,m)=>((v%m)+m)%m,calm=()=>S.opt.gfx==='save'||reduced;
 // front is the thin layer in front of the fighters
 function air(k,front){const a=AIR[k],j=XF[a?.[0]],W=G.W;if(!j||front&&calm())return;const s=front?3.6:2.3,w=j.w*s,h=j.h*s,off=front?wrap(G.T*-14,w):0;
- for(let x=-off+w/2;x<W+w/2;x+=w)for(let y=h/2;y<900+h/2;y+=h)drawX(a[0],G.T+(front?1.3:0),x,y,s,{alpha:front?.4:.85});
+ for(let x=-off+w/2;x<W+w/2;x+=w)for(let y=h/2;y<900+h/2;y+=h)drawX(a[0],G.T+(front?1.3:0),x,y,s,{alpha:front?.14:.5});
  // a few bigger pieces drift through, placed by the clock so nothing has to be remembered
  const p=a[1],up=k==='ember'||k==='void'||k==='ash';if(p&&!front)for(let i=0;i<9;i++){const v=18+hsh(i)*26,y=wrap(hsh(i+9)*960+(up?-1:1)*G.T*v,960)-30,x=wrap(hsh(i+20)*W+Math.sin(G.T*.5+i)*40+G.T*(k==='petal'?16:5),W);drawX(p,G.T+i*.37,x,y,1.5+hsh(i+3)*1.1,{alpha:.8})}}
 const HAZE={ash:{c:[.75,.7,.78],v:38,s:4,sw:26,al:.4},snow:{c:[.85,.94,1],v:52,s:5.5,sw:34,al:.6},rain:{c:[.6,.78,1],v:900,s:2,l:30,al:.22},ember:{c:[1,.6,.25],v:-46,s:5.5,sw:24,al:.8},void:{c:[.72,.5,1],v:-26,s:6.5,sw:40,al:.7},petal:{c:[1,.66,.8],v:44,s:7,sw:60,al:.6,petal:1}};

@@ -341,6 +341,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Second sheet (18:00):** a flinch, a knockback slide, a launch and fall, getting back up, and a win pose, from the owner's sheet of fallen poses.
 - **Known limits:** her sheets are small copies, so both were redrawn four times larger by an upscaler (`tools/motion/upscale.py`) after the owner found the sprite poor. A few specks of backdrop remain by the arcs of light. Single large poses drawn on the owner's PC (MOSS, 1024 x 1024) are the likely next step.
 - **Third version of Saeka (19:55):** drawn and animated on the owner's PC, much better than the Gemini sheets. The combo is a real clip, the other moves are single drawn poses until their clips arrive.
+- **Fighters stand out from the place (20:15), asked for by the owner:** in a fight the place is softened, paler in the middle and darker at the edges (`calm` in `G.bg`, `CALM` in places.js), every fighter has a thin light along the top edge (`rim` in `spr`), and the falling specks are fainter. Same for all stages. Menus and story pictures are unchanged. Preview, not live.
 - **Next:** the rest of her clips, then the other fighters. Sheets from Gemini only for the moves. Prompt and moves: https://claude.ai/artifact/HrvwfJrspSijusKbXmevv2
 
 ### 0.29.0, 23 December 2026, Claude: Rift Runs and the leaderboard
