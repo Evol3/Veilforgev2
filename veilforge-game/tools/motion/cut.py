@@ -53,6 +53,12 @@ def cells(id,warm=False,up=2):
   for r,(t,b,gr) in enumerate(rows):
     for c in range(N[r]):
       x0=X0+PX*c;x1=min(1322,x0+PX+(22 if c==8 else 0));X=[int(round(q*k)) for q in(x0+1,x1-1,t,b)];ln=max(1,int(k));z=a[X[2]:X[3],X[0]:X[1]];o[r,c]=(matte(z,bg[X[2]:X[3],X[0]:X[1]],(gr-t)*k,k,X[0],X[2]),(PX/2-1)*k,(gr-t)*k)
+  if BIG: # dark scraps of backdrop, away from the figure. Row 4 keeps its flying stones
+    for(r,c),(z,_,_) in o.items():
+      n,lab,st,_=cv2.connectedComponentsWithStats((z[...,3]>40).astype(np.uint8))
+      for i in range(1,n):
+        q=lab==i
+        if(fall or r!=3) and st[i,4]<110*k*k and z[q][:,:3].mean()<95:z[cv2.dilate(q.astype(np.uint8),np.ones((5,5),np.uint8))>0]=0
   return o
 def flat(a,k,N):
   """a sheet with no lines and no words on it: 9 across and 5 down, on plain dark slate (best, light keeps its colour) or plain magenta"""

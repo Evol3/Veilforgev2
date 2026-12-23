@@ -33,9 +33,9 @@ def fighter(id,warm):
     hurt=[p(2,0,lean=-.55,dx=-5),p(2,0,lean=-.8,dx=-10,sq=.03),p(2,0,lean=-.25,dx=-4)];ko=[p(2,0,lean=-.7,dx=-6),p(2,0,rot=-.5,dx=4,dy=-6),p(2,0,rot=-.95,dx=34,dy=-14),lie(3),lie(4)]+[lie(5)]*4
     heavy=[hurt[1],hurt[1],hurt[0],p(4,7),p(4,7),hurt[2]];rise=[lie(5),lie(4),lie(3),p(4,7),p(4,7),p(4,7),p(2,0),p(4,0),p(4,1)]
   idle=[f(0,i) for i in(5,5,4,3,3,4)] if any(down) and id in STANCE else [p(0,i) for i in range(6)]
-  R=[idle,[p(1,i) for i in range(7)],[p(2,i) for i in(0,1,2,3,4,5,7,8,8)], # frame 7 of the sheet is a cross, and that is for the ultimate alone
+  R=[idle,[p(1,i) for i in range(7)],[p(2,i) for i in(0,1,2,3,4,5,8,8,8)], # frames 7 and 8 of the sheet are crosses, and those are for the ultimate alone
     
-     [p(3,0),p(3,1),p(3,2),p(3,3),p(4,7),p(2,0)],[p(4,1),p(4,2),p(4,3),p(2,7),p(4,7),p(2,0)],[p(4,0),p(4,1),p(4,2),p(4,3),p(4,4),p(2,7),p(4,7),p(2,0)],
+     [p(3,0),p(3,1),p(3,2),p(3,3),p(4,7),p(2,0)],[p(4,1),p(4,2),p(4,3),p(2,8),p(4,7),p(2,0)],[p(4,0),p(4,1),p(4,2),p(4,3),p(4,4),p(2,7),p(4,7),p(2,0)],
      hurt+[p(4,0),p(4,1),p(4,0,dy=-3,sq=-.03),p(4,1,dy=-2)],ko,heavy,rise]
   S=Image.new('RGBA',(W_*9,H_*10))
   for r,l in enumerate(R):
