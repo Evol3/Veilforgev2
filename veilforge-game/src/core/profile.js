@@ -8,8 +8,9 @@ import {CARDS} from './cards.js';
 import {playerLv} from './life.js';
 import {starsOf,STAR_MAXES} from './marks.js';
 import {RELICS} from './gear.js';
+import {bondLv} from './bond.js';
 export const FAVS=3,IDLE=300;
-export const FIGHTK={story:'Story',stage:'Roads',tower:'Rift Tower',trial:'Trials',raid:'Raids',relic:'Reliquary'};
+export const FIGHTK={story:'Story',stage:'Roads',tower:'Rift Tower',trial:'Trials',raid:'Raids',relic:'Reliquary',map:'Story roads',fair:'Events'};
 const SUMS=['sec','days','streak','top','last','since','perfect','parry','breaks','dmg','best'];
 // since and last are day numbers. fav: up to three, the first is the main one. hub: the main favourite stands on the hub instead of the squad's leader
 export const freshMe=()=>({me:{sec:0,days:0,streak:0,top:0,last:0,since:0,perfect:0,parry:0,breaks:0,dmg:0,best:0,k:{},who:{},fav:[],hub:false,title:'new'}});
@@ -31,7 +32,7 @@ export const playTime=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/6
 const own=s=>Object.keys(s.units).length,ch=(s,n)=>+(s.story.at>=CHAPTERS[n-1].from+CHAPTERS[n-1].size);
 // titles are earned by playing. t: how, n: how much, f: how far
 const T=(id,n,t,max,f)=>({id,n,t,max,f});
-export const TITLES=[T('new','New Binder','Yours from the start',1,()=>1),T('school','Academy Graduate','Finish the first chapter',1,s=>ch(s,1)),T('bell','Keeper of the Fortieth Bell','Finish the story',STORY_LEN,s=>s.story.at),T('climb','Rift Climber','Reach tower floor 25',25,s=>s.tower),T('peak','Top of the Tower','Clear the whole tower',TOWER_LEN,s=>s.tower),T('stars','Stargazer','Earn every battle star',STAR_MAXES,starsOf),T('many','Collector','Own 24 fighters',24,own),T('hand','Perfect Hand','Land 300 perfect taps',300,s=>s.me.perfect),T('wall','Unbroken','Parry 100 blows',100,s=>s.me.parry),T('break','Guardbreaker','Break 200 enemies',200,s=>s.me.breaks),T('hundred','Hundred Battles','Win 100 battles',100,s=>fights(s).win),T('bond','Inseparable','Fight 100 battles with one fighter',100,s=>mostUsed(s)[0]?.n||0),T('week','Every Single Day','Play 7 days in a row',7,s=>s.me.top),T('hours','Night Watch','Play for 20 hours',20,s=>Math.floor(s.me.sec/3600))];
+export const TITLES=[T('new','New Binder','Yours from the start',1,()=>1),T('school','Academy Graduate','Finish the first chapter',1,s=>ch(s,1)),T('bell','Keeper of the Fortieth Bell','Finish the story',STORY_LEN,s=>s.story.at),T('climb','Rift Climber','Reach tower floor 25',25,s=>s.tower),T('peak','Top of the Tower','Clear the whole tower',TOWER_LEN,s=>s.tower),T('stars','Stargazer','Earn every battle star',STAR_MAXES,starsOf),T('many','Collector','Own 24 fighters',24,own),T('hand','Perfect Hand','Land 300 perfect taps',300,s=>s.me.perfect),T('wall','Unbroken','Parry 100 blows',100,s=>s.me.parry),T('break','Guardbreaker','Break 200 enemies',200,s=>s.me.breaks),T('hundred','Hundred Battles','Win 100 battles',100,s=>fights(s).win),T('bond','Inseparable','Fight 100 battles with one fighter',100,s=>mostUsed(s)[0]?.n||0),T('heart','True Friend','Reach friendship 5 with a fighter',5,s=>Math.max(0,...Object.keys(s.units).map(id=>bondLv(s,id)))),T('lamps','Lamplighter','From the Longest Night event',1,s=>+!!s.fair.title),T('week','Every Single Day','Play 7 days in a row',7,s=>s.me.top),T('hours','Night Watch','Play for 20 hours',20,s=>Math.floor(s.me.sec/3600))];
 export const hasTitle=(s,id)=>{const t=TITLES.find(x=>x.id===id);return!!t&&t.f(s)>=t.max};
 export const titleOf=s=>TITLES.find(t=>t.id===s.me.title)||TITLES[0];
 export const setTitle=(s,id)=>hasTitle(s,id)?{...s,me:{...s.me,title:id}}:null;

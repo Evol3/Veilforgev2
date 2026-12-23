@@ -130,10 +130,10 @@ Keep the fifteen parts and their titles. The fights are listed because the game 
 - Always write `{binder}`, never Itsuki. Players choose their own name.
 
 ## 8. Friendship scenes
-The game is getting friendship levels. Each fighter has **three short scenes**. Start with Toma, Tsubame, Akari, Kairi, Aoi, Kohaku, Vorr, Homura, Seraphine and Nyxara.
+The game is getting friendship levels. Each fighter has **three short scenes**. Claude has written the first one for ten fighters (`veilforge-game/src/core/bondtalk.js`). Please write scenes 2 and 3 for those ten: Toma, Tsubame, Akari, Kairi, Aoi, Kohaku, Vorr, Homura, Seraphine and Nyxara.
 - Two people, one place, 10 to 16 boxes, one choice, no fight, nothing that changes the main story.
-- Scene 1: something they like. Scene 2: something they hide. Scene 3: they ask {binder} for something small.
-- One file for each fighter, `bond-kairi.md`, with headings `### kairi-1 · Title`. Same format as above, with keys like `kairi1`.
+- Scene 1 (done): something they like. Scene 2: something they hide. Scene 3: they ask {binder} for something small.
+- One file for each fighter, `bond-kairi.md`, with headings `### kairi-2 · Title` and `### kairi-3 · Title`. Same format as above, with keys like `kairi2`.
 
 ## 9. Check before you hand it in
 - Read every part aloud. Does it sound like people?

@@ -15,7 +15,9 @@ export const ST_MIN=5,ST_OVER=999,WIN_COIN=6,TEA=40,BUYS=6,BUY_PRICE=[50,50,100,
 export const COST_ST=5,TRIAL_ST=25,FREE_CH=2;
 export const lvNeed=lv=>50+lv*15;
 export function playerLv(x){let lv=1;while(lv<99&&x>=lvNeed(lv)){x-=lvNeed(lv);lv++}return{lv,x,need:lvNeed(lv)}}
-export const stMax=s=>Math.min(200,98+2*playerLv(s.pxp).lv);
+export const CAMP_ST=6;
+// the camp kitchen adds to it, see CAMP in trail.js
+export const stMax=s=>Math.min(200,98+2*playerLv(s.pxp).lv)+(s.camp?.cook||0)*CAMP_ST;
 export function staminaAt(s,now){const m=stMax(s);if(s.st>=m||!s.stAt)return{n:s.st,next:0};const t=ST_MIN*6e4,k=Math.max(0,Math.floor((now-s.stAt)/t)),n=Math.min(m,s.st+k);return{n,next:n>=m?0:Math.max(0,Math.min(t,s.stAt+(k+1)*t-now))}}
 // writes the regrown points down, so the clock starts from here
 export function settle(s,now){const a=staminaAt(s,now),t=ST_MIN*6e4;return{...s,st:a.n,stAt:s.stAt>now||!s.stAt||!a.next?now:now-(t-a.next)}}

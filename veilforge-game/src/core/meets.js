@@ -1,7 +1,7 @@
 // The meetings on the story map: one short scene for each chapter, played in the same style as the story, with one choice in it.
 // They stand beside the story and give nothing away. Rules for writing them: say who and where first, let each line answer the one before, and narrate whatever a line depends on.
 // n is narration, b is the player's hero, anything else is a fighter's id. ask is the choice; lines with 0 or 1 in front only play after that answer.
-const meetOf_=(at,t,l,a,b,x,y,end)=>({at,t,l,ask:[a,b],x,y,end});
+export const meetOf_=(at,t,l,a,b,x,y,end)=>({at,t,l,ask:[a,b],x,y,end});
 export const MEETS=[
 meetOf_('academy','The Map of Nowhere',[['','Toma is sitting on the Academy steps with a huge sheet of paper over his knees. He has drawn the same corridor four times.'],['toma','Itsuki! Good. Quick question. How many staircases does this building have?'],['b','Two? I’ve only used two.'],['toma','That’s what I thought. I counted five this morning, and one of them went to a cupboard.'],['','He turns the paper around. In the middle of the map there is a neat blank circle.'],['b','What’s in the circle?'],['toma','I don’t know. That’s why it’s a circle. I walk towards it and end up in the kitchen.','sheepish']],
  'Let’s walk it together','Draw us in the kitchen',
@@ -54,5 +54,6 @@ meetOf_('hollow','Two Kinds of Quiet',[['','Nyxara is sitting at the edge of a b
  [['b','There’s a moon where I come from. I hardly ever looked at it. I was always looking at a screen.'],['nyxara','Then when you see it again, look for both of us.'],['','For a moment she is almost smiling. It takes him a second to be sure.']],
  [['nyxara','Come. The others will think I have finally killed you.']])];
 // a meeting as a scene that the story player can show
-export function meetScene(ch){const m=MEETS[ch-1],L=([w,t,how],x)=>({text:t.replace(/Itsuki/g,'{binder}').replace(/Mr\. Hayase/g,'Mr. {binderFamily}'),...(w==='b'?{n:'binder'}:w?{who:w}:{}),...(how?{how}:{}),...(x!=null?{if:['meet',x]}:{})});
+export const meetScene=ch=>sceneFrom(MEETS[ch-1],ch);
+export function sceneFrom(m,ch=1){const L=([w,t,how],x)=>({text:t.replace(/Itsuki/g,'{binder}').replace(/Mr\. Hayase/g,'Mr. {binderFamily}'),...(w==='b'?{n:'binder'}:w?{who:w}:{}),...(how?{how}:{}),...(x!=null?{if:['meet',x]}:{})});
   return{i:-1,ch,j:0,tag:m.t,title:m.t,place:m.at,stage:m.at,boss:false,pre:[...m.l.map(l=>L(l)),{ask:'meet',opts:m.ask.map((t,i)=>[String(i),t])},...m.x.map(l=>L(l,'0')),...m.y.map(l=>L(l,'1')),...m.end.map(l=>L(l))],post:[],text:''}}

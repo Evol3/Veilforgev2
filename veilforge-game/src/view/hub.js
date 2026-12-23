@@ -1,7 +1,7 @@
 // The hub: the fighter who leads your squad, the sky behind them, and five words. Small icons hold gifts, missions and news. Everything else waits behind the menu button.
 // Modelled on how the big gacha games do it: one picture, one next step, a few quiet shortcuts
 const DOORS=[['story','Story'],['stages','Battle'],['party','Party'],['summon','Summon'],['events','Events'],['roster','Fighters']],ICONS=[['news','News'],['mail','Gifts'],['miss','Missions'],['pass','Daily gift and pass'],['shop','Shop']];
-const hot=k=>k==='events'?missDot()||festReady(S)||patrolHours(S,Date.now())>=4:k==='news'?newsDot():k==='mail'?mails(S,dayNow()).length>0:k==='miss'?missDot():k==='pass'?giftReady(S,today())||passReady(S,dayNow()):k==='shop'?roadReady(S,dayNow()):k==='weapons'?S.tok>=SPARK:false;
+const hot=k=>k==='events'?missDot()||fairOn(dayNow())&&S.fair.out.length>0||festReady(S)||patrolHours(S,Date.now())>=4:k==='news'?newsDot():k==='mail'?mails(S,dayNow()).length>0:k==='miss'?missDot():k==='pass'?giftReady(S,today())||passReady(S,dayNow()):k==='shop'?roadReady(S,dayNow()):k==='weapons'?S.tok>=SPARK:false;
 const icon=k=>`<svg viewBox="0 0 24 24"><path d="${RI[k]}"/></svg>`;
 const Hub={t:0,go:null,k:0,
  open(k){if(this.go)return;if(!isOpen(S,k)){A.no();return UI.toast(`Finish 1-${OPENS[k]} in the story to open this.`)}this.go=k;this.k=0;A.whoosh();document.querySelector(`.hub [data-v=${k}]`)?.classList.add('on');say('wipe')},
