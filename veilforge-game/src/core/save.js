@@ -11,12 +11,13 @@ import {cleanHabits,freshOpt} from './habits.js';
 import {freshGear,cleanGear} from './gear.js';
 import {freshMarks,cleanMarks} from './marks.js';
 import {freshShop,cleanShop} from './shop.js';
+import {freshMe,cleanMe} from './profile.js';
 import {BANNERS,COST,DUPE,PRICE,HEAD,LIMITED,isLive,freshPity,pull,hints,makeRng} from './gacha.js';
 export const KEY='veilforge.v4',OLD_KEY='veilforge.v3',LOG_MAX=200,LV_MAX=40,STAR_MAX=5;
 // letters, spaces, hyphens and apostrophes of any language, up to 14 each. null means the player hasn't chosen yet
 const nm_=(x,d)=>(typeof x==='string'?x:'').replace(/[^\p{L}\p{M}\p{N} .’'-]/gu,'').trim().slice(0,14)||d;
 export const cleanName=n=>n&&typeof n==='object'?{g:nm_(n.g,NAME.g),f:nm_(n.f,NAME.f)}:null;
-export const fresh=()=>({v:4,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,cards:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}])),deck:{},gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),gear:freshGear(),relic:0,...freshMarks(),...freshShop(),...freshLife(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
+export const fresh=()=>({v:4,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,cards:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}])),deck:{},gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),gear:freshGear(),relic:0,...freshMarks(),...freshShop(),...freshLife(),...freshMe(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});
 // v3 saves keep everything. Weapons, synergies and the story start fresh on top of them
 export const migrate=o=>o&&typeof o==='object'&&o.v===3?{...o,v:4}:o;
 const int=(v,d,a=0,b=1e9)=>Number.isFinite(v)?Math.min(b,Math.max(a,Math.floor(v))):d;
@@ -31,7 +32,7 @@ export function clean(o){o=migrate(o);const s=fresh();if(!o||typeof o!=='object'
   // A rewritten story gets a new STORY_V. Players start reading it from the beginning and keep everything they own
   if(o.story&&int(o.story.v,1)===STORY_V){s.story.at=int(o.story.at,0,0,STORY_LEN);s.story.seen=int(o.story.seen,s.story.at,s.story.at,STORY_LEN);if(Number.isInteger(o.story.due)&&o.story.due>=0&&o.story.due<s.story.at)s.story.due=o.story.due;for(const k of['gift'])if(typeof o.story.pick?.[k]==='string')s.story.pick[k]=o.story.pick[k].slice(0,12)}else if(o.story?.pick?.gift)s.story.pick.gift='1';
   s.name=cleanName(o.name)
-  cleanLife(s,o);cleanCards(s,o);cleanGear(s,o);cleanMarks(s,o);cleanShop(s,o);
+  cleanLife(s,o);cleanCards(s,o);cleanGear(s,o);cleanMarks(s,o);cleanShop(s,o);cleanMe(s,o);
   if(typeof o.seed==='string'&&o.seed){s.seed=o.seed.slice(0,40);s.rng=int(o.rng,0,0,4294967295)}return s}
 // The old save is read once and left where it is, so nothing is lost if something goes wrong
 export function load(store){const read=k=>{try{return JSON.parse(store.getItem(k)||'null')}catch{return null}};return clean(read(KEY)||read(OLD_KEY))}

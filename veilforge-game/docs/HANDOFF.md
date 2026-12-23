@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.22.0 |
+| Version | 0.23.0 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -86,6 +86,7 @@ An original sideways gacha RPG for phones. It runs in a browser with nothing to 
 | Battles | Turn based, manual only. Timing rings, charged ultimates, status effects, turn order |
 | Fighters | 33, two of them raid rewards. Levels, stars, skills, passives |
 | Gear | Four pieces a fighter, six sets, from the Reliquary (new daily dungeon) |
+| Profile | Time played, wins, days in a row, progress, three favourites, most used fighters, records, 14 titles |
 | Shop | Test shop, no real money: offers, gems, season road, supplies, looks, recruits, purchase list, monthly limit |
 | Stars | Three on each of the 16 road battles, with gifts |
 | Weapons | 7 types, 54 weapons, own banner and pity, tokens, drops, levels |
@@ -326,6 +327,14 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.23.0, 23 December 2026, Claude: the player's profile
+- **Asked for by Rafael:** a profile with progress, favourites that can be changed, the most played fighter, hours in the game and the usual rest.
+- **Files:** `src/core/profile.js` (rules), `src/view/profile.js` (screen), `test/profile.test.js`, `e2e/profile.mjs` (pictures), part 8 of `e2e/run.mjs`.
+- **Where it opens:** the level badge on the hub, and Profile in the menu. It is not one of the nine swipe screens.
+- **Save:** new field `S.me`. Older saves start at zero, because earlier fights and hours were never written down.
+- **Time played** counts only while the game is on screen and somebody has touched it in the last five minutes.
+- **A raid** counts as a battle fought but not as a win or a loss. A battle that is left isn't counted.
 
 ### 0.22.0, 23 December 2026, Claude: a shop, gear, stars and Rafael's music
 - **Asked for:** "flesh out the games ui, the game engine and begin to flesh out adding things that can be monetised a shop and so on", with the new music in Drive.

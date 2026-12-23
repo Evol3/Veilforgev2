@@ -160,6 +160,9 @@ Boxes come from `tools/frames.py`: `--f-` for panels and cards, `--s-` for butto
 ## Places
 `node tools/places/places.mjs [names]` paints them from `paint.js` and writes `art/places/<name>.jpg` and `dist/art/p-<name>.js`. A new place also needs its horizon in `HORIZ`. Battle places have their vanishing point at 70% of the width: near on the left, far on the right. After a change to kits or battle rules run `node test/encounters.mjs`, which re-tunes every story fight and battle and writes `src/core/tuning.js` (never edit that file by hand). No place may show a character.
 
+## Profile (0.23.0)
+`src/core/profile.js` holds the counts, favourites and titles in `S.me`; `src/view/profile.js` draws it. `noteFight()` runs once per finished fight in `UI.result`, `visit()` once a day in `sync()`, and `Profile.tick()` counts time in the frame loop (not in tests, where `__manual` is set). To add a title, add a line to `TITLES`: it must be earned from what the save already holds. Use `hubWho(s)` for who stands on the hub, not `squad[0]`.
+
 ## Shop, gear and stars (0.22.0)
 **Shop.** `src/core/shop.js` holds every price and rule, `src/view/shop.js` draws it. It is a **test shop**: `order()` gives the goods, writes the purchase down with `test:1` and takes no money. Before real money: accounts, a server that owns the balances, and store receipts, see `docs/SERVER.md`. House rules, checked in `test/shop.test.js`: nothing bought with money is random, fighters and gear are never sold for money, every offer lists exactly what is in it, looks never add strength, and a monthly limit stops a purchase before it happens. Prices are Claude's suggestion until Rafael confirms them (R6).
 

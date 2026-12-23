@@ -44,7 +44,7 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 5. Pull before you start, and push when you finish a piece, not at the end of the day.
 
 ## What's being worked on (19 Dec)
-Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.22.0** (shop, gear, stars, new music) since 23 Dec.
+Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.22.0** (shop, gear, stars, new music) since 23 Dec. 0.23.0 (player profile) is on `claude/0.23-profile`, waiting for Rafael.
 
 | Who | Working on | Where it's tracked | Status |
 |---|---|---|---|
