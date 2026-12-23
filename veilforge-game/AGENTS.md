@@ -232,11 +232,11 @@ Characters, names and art must be original. Other games are references for feel 
 - Rules live in `src/core/turns.js`. Every rule needs an answer the player already holds, and its text must say exactly what it does.
 - In battle code read a fighter's element from `u.el`, never from `byId`.
 
-## Story cues and opening menus (0.28)
+## Story cues and opening menus (0.27.1)
 Chapter files can use these cues on their own line. `tools/story/import.py` turns them into `book.js`:
 - `[SHOW: KAIRI]` puts a fighter on stage while the narration describes them.
 - `[CHOICE: c1a | first answer | second answer]` shows two buttons. The key is `c`, the chapter number and a letter. The answer is saved in `S.story.pick`.
 - `[IF c1a=0]` ... `[IF c1a=1]` ... `[END]` holds the lines for each answer. They can be in a later part. A test fails if an answer has no reply in the same part.
 - Academy and dock scenes use night paintings when the `[BG]` says night, midnight or pre-dawn. Rooms (`office`, `hall`, `moonlake`) are painted in `tools/places/rooms.js`.
 
-`OPENS` in `save.js` says after which story part each menu opens for a new player. `isOpen(S, screen)` is the only check. Saves from before 0.28 have no `gate`, so they keep every menu. `e2e/open.mjs` opens all menus unless its fourth argument is true.
+`OPENS` in `save.js` says after which story part each menu opens for a new player. `isOpen(S, screen)` is the only check. Saves from before 0.27.1 have no `gate`, so they keep every menu. `e2e/open.mjs` opens all menus unless its fourth argument is true.

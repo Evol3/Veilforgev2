@@ -18,7 +18,7 @@ export const KEY='veilforge.v4',OLD_KEY='veilforge.v3',LOG_MAX=200,LV_MAX=40,STA
 // letters, spaces, hyphens and apostrophes of any language, up to 14 each. null means the player hasn't chosen yet
 const nm_=(x,d)=>(typeof x==='string'?x:'').replace(/[^\p{L}\p{M}\p{N} .’'-]/gu,'').trim().slice(0,14)||d;
 export const cleanName=n=>n&&typeof n==='object'?{g:nm_(n.g,NAME.g),f:nm_(n.f,NAME.f)}:null;
-// A new player meets the menus one at a time. The number is how many story parts have to be finished first. Saves from before 0.28 have no gate, so nothing closes on them
+// A new player meets the menus one at a time. The number is how many story parts have to be finished first. Saves from before 0.27.1 have no gate, so nothing closes on them
 export const OPENS={party:3,roster:3,shop:3,summon:4,stages:7,events:8,weapons:10};
 export const isOpen=(s,k)=>!s.gate||!(k in OPENS)||s.story.at>=OPENS[k];
 export const fresh=()=>({v:4,gate:true,gems:2000,shards:0,dust:0,ev:freshEv(),units:{[HERO]:{lv:1,xp:0,star:0,n:1}},squad:[HERO],pity:{limited:freshPity(),standard:freshPity()},log:[],pulls:0,cleared:0,daily:0,seed:null,rng:null,sound:true,ore:0,w:{},eq:{},wp:freshW(),tok:0,wlog:[],wild:null,name:null,tower:0,cards:Object.fromEntries(STARTER.map(id=>[id,{lv:1,n:1}])),deck:{},gifts:0,patrol:0,team:0,teams:[[],[],[]],opt:freshOpt(),gear:freshGear(),relic:0,...freshMarks(),...freshShop(),...freshLife(),...freshMe(),...freshTrail(),story:{v:STORY_V,at:0,seen:0,due:null,pick:{}}});

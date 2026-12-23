@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.27.0 |
+| Version | 0.27.1 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -335,12 +335,12 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
-### 0.28 (preview, not live), 23 December 2026, Claude: chapter 1 staged, menus one at a time
+### 0.27.1, 23 December 2026, Claude: chapter 1 staged, menus one at a time
 - **Asked for:** an honest view of the new chapter 1, and improvements to the game.
 - **Changed:** chapter 1 has its three choices, with replies, and Kairi remembers one of them in 1-13. Five new places: Tokyo office, bell hall, moon under the lake, and night versions of the Academy and dock. Fighters appear when the narration describes them. New players start with Story only; Party, Fighters and Shop open after 1-3, Summon after 1-4, Battle after 1-7, Events after 1-8, Weapons after 1-10. Old saves are not affected.
 - **Files:** `tools/story/import.py`, `tools/places/rooms.js`, `story.js`, `save.js`, `vn.js`, `hub.js`, `app.js`, `places.js`, `c01.md`.
 - **Checked:** 190 rule tests, all browser tests, a robot new player to part 18, pictures at 844 and 700 wide.
-- **Before release:** version number, news entry, and whether to raise `STORY_V` (it restarts everyone's reading).
+- **Released:** on Rafael's word. `STORY_V` was not raised, so nobody's reading restarts.
 
 ### 0.27.0, 23 December 2026, Claude: music for summons, a title screen, story words and bells
 - **Why it was silent:** `UI.pull` and `Arms.pull` stopped the hub song and started nothing. They now start `Score`.
