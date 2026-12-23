@@ -6,7 +6,7 @@ const Living={m:0,to:0,bolt:9,next:3,
  begin(k){this.m=this.to=0;this.bolt=9;this.next=2+Math.random()*3;if(BOSSP.includes(k))needP(k+'_boss')},
  rouse(){this.to=1},
  // colours the picture before anything else is drawn
- back(k,dt,o){this.m+=(this.to-this.m)*Math.min(1,dt*.9);const p=k+'_boss',m=this.m,red=BOSSP.includes(k)?0:m,f=this.flash();o.tint=[1+f*1.1-red*.04,1+f*1.15-red*.2,1+f*1.3-red*.16];scene(k,o);if(m>.01&&BOSSP.includes(k)&&G.tex['p.'+p])scene(p,{...o,alpha:Math.min(1,m*1.05)})},
+ back(k,dt,o){this.m+=(this.to-this.m)*Math.min(1,dt*.9);const p=k+'_boss',m=this.m,red=BOSSP.includes(k)?0:m,f=this.flash();o.tint=[1+f*.5-red*.04,1+f*.54-red*.2,1+f*.66-red*.16];scene(k,o);if(m>.01&&BOSSP.includes(k)&&G.tex['p.'+p])scene(p,{...o,alpha:Math.min(1,m*1.05)})},
  flash(){const t=this.bolt;return calm()?0:t<.07?.8:t<.13?.15:t<.2?.55:t<.7?.55*(1-(t-.2)/.5):0},
  draw(k,dt){const W=G.W,T=G.T,m=this.m,Y=306,low=calm();this.bolt+=dt;
   const fog=(c,a,n=4,y=Y+26)=>{for(let i=0;i<(low?n>>1:n);i++){const w=W*(.3+hsh(i+7)*.22);G.q(K.glow,wrap(hsh(i)*W*1.8+T*(9+i*5),W+w*2)-w,y+hsh(i+3)*70-20+Math.sin(T*.3+i)*8,w,34+hsh(i+5)*30,0,c,a*(.7+.3*Math.sin(T*.4+i*2)),0,0,0)}},
