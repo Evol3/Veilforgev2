@@ -206,3 +206,12 @@ Characters, names and art must be original. Other games are references for feel 
 
 ## Characters (since 0.20.0)
 `python3 tools/cast/cast.py <copy of the Veilforgev2 repo> [ids]` builds all pictures of a fighter from Grok's `design.png` and sprite sheet. To add one: a line in `CAST` there (folder, eyes in %, home place), a line in `src/core/data.js` and a kit, then take the id out of `HOLD`. Draw fighters with `paint(id,{x,fy,w})` (eyes at x,fy), `person()` in menus and story, `pic()` in film scenes. The older tools in `tools/portraits` and `tools/sheets` are kept for the soldiers and for history.
+
+## Seam Sight (0.24.0)
+- Numbers and words live in `src/core/seams.js`. `u.seam` is what cuts an enemy, `u.aim` whom it goes for, `u.loose` that its next attack is softer. Both signs must stay true: what the screen shows is what happens.
+- A new soldier job needs a line in `SJOBS` with plain words. Jobs stop while the soldier is Broken or stunned.
+- After changing any of it, run `node test/encounters.mjs`, then `test/climb.mjs` and `test/rarity.mjs`.
+
+## Ultimate clips (0.24.0)
+- `art/cinematics/<fighter>/ult.mp4` in the repo, then `python3 tools/clips.py` and `python3 build.py`. A folder may use a long name: add it to `ALIAS` in the tool. Never rename a fighter id.
+- A clip shows the attack. The blow, the damage and the hit effects are still drawn by the game after it.

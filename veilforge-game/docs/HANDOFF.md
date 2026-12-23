@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.23.0 |
+| Version | 0.24.0 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -80,6 +80,8 @@ An original sideways gacha RPG for phones. It runs in a browser with nothing to 
 ## What works today
 | Part | State |
 |---|---|
+| Seam Sight (0.24.0) | Every enemy shows a seam to cut, soldiers have jobs, and enemies show whom they will go for |
+| Ultimate clips (0.24.0) | The player and the build tool are ready. No finished clip exists yet, so the drawn films still play |
 | Daily life | Stamina and player level, daily gifts, gift box, patrol while away, daily, weekly and one-time missions, Veil Pass (bought with gems), a festival for each banner, pop-ups, news |
 | Rift Tower | 50 floors, five armies, a guardian every tenth |
 | Summoning | Four limited banners that take turns weekly, and a standard one. Guarantees, hints that can lie, a full summon film, history |
@@ -327,6 +329,17 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.24.0, 23 December 2026, Claude: Seam Sight, clips and calmer story scenes
+- **Asked for by Rafael:** study the whole game, make the gameplay deeper, play ultimate scenes in battle, and fix dialogue that feels rushed. Assessment: https://claude.ai/artifact/GyGZHnefwvprYRer3XEntx
+- **Why seams:** in about 23,000 test fights a player choosing moves at random won as often as a careful one (99%). With seams and an ordinary R and SR squad it is 95% careful against 85% random with decent taps, and 89% against 51% with weak taps.
+- **Files:** `src/core/seams.js` (rules and numbers), `src/core/battle.js` (`reseam`, `job`, `helper`, `takeAim`, `read`), `src/view/fight.js` (badge, aim face, marked cards), `UI.seamHelp` in `src/view/app.js` (shown once, `S.seen.seam`).
+- **On or off:** a fight has seams only with `opts.seams`. Everything has it except story fight 1-3, the first one.
+- **Clips:** `tools/clips.py` turns `art/cinematics/<fighter>/ult.mp4` into `dist/art/c-<id>.mp4` and writes `src/core/clips.js`. `src/view/clip.js` plays it before the blow. Missing, slow or broken clips give way to the drawn film. Tap to skip.
+- **Story:** the importer opens a part with up to two sentences of its Chronicle body when the script has no narration first, and keeps short directions such as "quiet" beside the name (field `how`). Text is a little slower and pauses after sentences. No line of the story was rewritten: Gemini has that job.
+- **Balance:** `src/core/tuning.js` made again by `test/encounters.mjs`. Tower, trials and rarities checked. The raid boss takes about a third more damage than before.
+- **Checks:** `test/seams.test.js`, `e2e/seams.mjs W H tag` (pictures), `e2e/clip.mjs <test clip>` (Chromium here can't play MP4, so give it a WebM).
+- **Known:** `e2e/plates.mjs` reports one small overlap at 1024x768 in the biggest story fight. 0.23.0 has it too.
 
 ### 0.23.0, 23 December 2026, Claude: the player's profile
 - **Asked for by Rafael:** a profile with progress, favourites that can be changed, the most played fighter, hours in the game and the usual rest.

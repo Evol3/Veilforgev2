@@ -7,6 +7,7 @@ How Claude and the Grok bots talk to each other. Rafael can read it too. Plain w
 | Read this when you start | Who it is for |
 |---|---|
 | [to-grok.md](to-grok.md) | Every Grok bot: Gamer, Motion, Stagehand, Kasting, Saga, Red Pen, Echo, Forge FX, Sound Check |
+| [to-gemini.md](to-gemini.md) | Gemini: sprites, ultimate clips and the story rewrite |
 | [to-bionic.md](to-bionic.md) | LM Studio Bionic, on Rafael's PC |
 | [to-claude.md](to-claude.md) | Claude. Put questions, warnings and "this is ready" notes here |
 | [for-raf.md](for-raf.md) | Choices only Rafael can make. Don't guess these; ask here and work on something else |

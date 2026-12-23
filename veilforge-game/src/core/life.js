@@ -62,10 +62,10 @@ export function mails(s,day){const w=weekOf(day),b=BANNERS[liveBanner(day)],h=by
 export function takeMail(s,day,id){const l=mails(s,day).filter(m=>id==='all'||m.id===id);if(!l.length)return null;let n=s;for(const m of l)n=giveAll(n,m.g);const w=weekOf(day);return{n:l.length,save:{...n,got:[...n.got,...l.map(m=>m.id)].filter(x=>!x.startsWith('ban-')||+x.slice(4)>=w)}}}
 export const total=l=>l.reduce((t,m)=>{for(const k in m.g)t[k]=(t[k]||0)+m.g[k];return t},{});
 // ---------- saving ----------
-export const freshLife=()=>({st:100,stAt:0,hold:0,pxp:0,tea:2,brew:0,buys:0,buyDay:0,pass:{end:0,last:0},got:[],wk:freshWk(),fest:freshFest(),wdone:[],goals:[],seen:{news:'',pop:0}});
+export const freshLife=()=>({st:100,stAt:0,hold:0,pxp:0,tea:2,brew:0,buys:0,buyDay:0,pass:{end:0,last:0},got:[],wk:freshWk(),fest:freshFest(),wdone:[],goals:[],seen:{news:'',pop:0,seam:0}});
 export function cleanLife(s,o){for(const k of['stAt','hold','buys','buyDay','brew'])s[k]=num0(o[k]);s.tea=o.tea===undefined?s.tea:num0(o.tea);
   // players from before levels start at the level their progress is worth
   s.pxp=o.pxp===undefined?s.story.at*10+s.cleared*10:num0(o.pxp,1e7);s.st=o.st===undefined?stMax(s):num0(o.st,ST_OVER);
   for(const k of['pass','wk','fest'])for(const f in s[k])s[k][f]=num0(o[k]?.[f]);s.fest.got=Math.min(FEST.length,s.fest.got);
   const ids=(l,ok)=>(Array.isArray(l)?l:[]).filter((x,i,a)=>typeof x==='string'&&x.length<24&&ok(x)&&a.indexOf(x)===i);s.got=ids(o.got,()=>true).slice(-400);s.wdone=ids(o.wdone,x=>WEEKLY.some(m=>m.id===x));s.goals=ids(o.goals,x=>GOALS.some(m=>m.id===x));
-  s.seen={news:typeof o.seen?.news==='string'?o.seen.news.slice(0,24):'',pop:num0(o.seen?.pop)};return s}
+  s.seen={news:typeof o.seen?.news==='string'?o.seen.news.slice(0,24):'',pop:num0(o.seen?.pop),seam:o.seen?.seam?1:0};return s}

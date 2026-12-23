@@ -16,6 +16,10 @@ def clean(t):
   t=re.sub(r'(^|[\s(—])"',r'\1“',t).replace('"','”')
   return re.sub(r'\s+',' ',t).strip()
 JARGON=re.compile(r'vfx|sfx|overlay|cut-?in|sprite|chibi|camera|frame|\bui\b|\bcue|\bpan\b|zoom|insert|veil window|particle|slow-mo|split.?screen|montage|text|caption|letterbox|title card|same as|effect|beat|silhouette|shot|parallax|anime|screen|animation|fade|cinematic|\bult\b|placeholder|glitch|reveal|close-up|\bcg\b|\(|\[|:|;|→',re.I)
+# how a line is said, from the brackets after the name: shown small beside the name. Notes for the stage are left out
+def how(m):
+  p=[x.strip() for x in re.split(r'[()]',m)if x.strip()];p=[re.sub(r'(^|, *)(inner|off|cameo|silent|grey|unvoiced)(?=,|$)','',x).strip(' ,;') for x in p]
+  t=clean(', '.join(x for x in p if x and not JARGON.search(x)));return t[0].lower()+t[1:] if 2<len(t)<44 and not re.match(r'(?:[A-Z]+|I)\b',t) else t if 2<len(t)<44 else ''
 def split(t,n=175):
   if len(t)<=n:return[t]
   out=[];cur=''
@@ -96,15 +100,21 @@ for n in range(1,11):
         cs=who(m[1]);hold=False
         mood=(m[2]or'')+(m[3]or'');raw=m[4].strip();t=clean(raw);t=re.sub(r'\s*\([^A-Z)][^)]*\)(?=[\s.,—–]|$)','',t).strip() or t
         inner='inner'in mood or re.fullmatch(r'\*[^*].*\*',raw) is not None
-        for x in split(t):add(*((who(m[1]),x,2) if 'silent' in mood else (who(m[1]),x,1) if inner else (who(m[1]),x)))
+        h=how(mood)
+        for i,x in enumerate(split(t)):
+          q=2 if 'silent' in mood else 1 if inner else 0;add(*((who(m[1]),x,q,h) if h and not i else (who(m[1]),x,q) if q else (who(m[1]),x)))
         continue
       if re.match(r'[A-Za-z“"*{]',l):
         for x in split(re.sub(r'\s*\([^)]*\)','',clean(l)).strip()):add(cs or '',x)
       else:skipped['?? '+l[:60]]+=1
     # a fight that starts at once still needs a lead-in: the first two sentences of the summary above the part
-    if lv['b'] and not any(x[0]!='@' for x in lv['a']):
+    # every part opens by saying where we are and what is going on, unless the script already does
+    sp=[x for x in lv['a'] if x[0]!='@']
+    if not sp or sp[0][0]!='':
       c=re.search(r'\*\*Chronicle body:\*\* *(.+)',body)
-      if c:lv['a']+=[['',x] for t in re.findall(r'.+?[.!?…][”"]?(?=\s|$)',clean(c[1]))[:2] for x in split(t.strip())]
+      if c:
+        # only the opening sentences: the rest of the paragraph gives the scene away
+        two=[['',x] for t in re.findall(r'.+?[.!?…][”"]?(?=\s|$)',clean(c[1]))[:2] for x in split(t.strip())];k=next((i for i,x in enumerate(lv['a']) if x[0]!='@'),len(lv['a']));lv['a'][k:k]=two
     for k in'ab':
       o=[]
       for x in lv[k]:
