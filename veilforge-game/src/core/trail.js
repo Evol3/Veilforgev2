@@ -56,10 +56,14 @@ export const winPatrol=(s,ch)=>({...giveAll(s,patrolPay(ch)),trail:{...s.trail,r
 // ---------- the patrol: one enemy band that takes a step whenever you do ----------
 // it comes out once there is some road to walk on, and goes home for the day when beaten
 export function roamAt(s,ch){const r=s.trail.roam[ch],c=CHAPTERS[ch-1];if(r==='x'||s.story.at<c.from+5)return null;if(trailOf(ch)[r])return r;const top=Math.min(c.size-1,s.story.at-c.from-1),mid='s'+Math.floor(top/2);return trailAt(s,ch)===mid?'s'+top:mid}
+// Writes down where the patrol stands. Until then its place depends on where you are, so pin it before anything moves
+export function pinRoam(s,ch){const r=roamAt(s,ch);return!r||s.trail.roam[ch]===r?s:{...s,trail:{...s.trail,roam:{...s.trail.roam,[ch]:r}}}}
 export function roamStep(s,ch,rng){const at=roamAt(s,ch);if(!at)return s;const l=trailOf(ch)[at].to.filter(b=>passed(s,ch,b));if(!l.length)return s;return{...s,trail:{...s.trail,roam:{...s.trail.roam,[ch]:l[Math.floor(rng()*l.length)]}}}}
 // slipping past costs a few coins, and sends them to the far end of the road
 export const slipCost=s=>Math.min(100,Math.floor(s.coins*.1));
-export function slip(s,ch){const me=trailOf(ch)[trailAt(s,ch)].k,c=CHAPTERS[ch-1],top=Math.min(c.size-1,s.story.at-c.from-1);return{...s,coins:s.coins-slipCost(s),trail:{...s.trail,roam:{...s.trail.roam,[ch]:'s'+(me>top/2?0:top)}}}}
+// After you slip past, the patrol walks on for up to three places, never through you
+export function awayPath(s,ch){const N=trailOf(ch),me=trailAt(s,ch),out=[];let at=roamAt(s,ch);const seen=new Set([me,at]);while(at&&out.length<3){const l=N[at].to.filter(b=>passed(s,ch,b)&&!seen.has(b));if(!l.length)break;const far=b=>Math.abs(N[b].x-N[me].x);at=l.reduce((a,b)=>far(b)>far(a)?b:a);seen.add(at);out.push(at)}return out}
+export function slip(s,ch){const l=awayPath(s,ch);return{...s,coins:s.coins-slipCost(s),trail:{...s.trail,roam:{...s.trail.roam,[ch]:l.length?l[l.length-1]:roamAt(s,ch)}}}}
 // ---------- the trader ----------
 export const WARES=[{id:'tea',g:{tea:1},p:900,one:1},{id:'dust',g:{dust:150},p:300},{id:'ore',g:{ore:50},p:300},{id:'shards',g:{shards:20},p:700}];
 export function buyWare(s,id){const w=WARES.find(x=>x.id===id);if(!w||s.coins<w.p||w.one&&s.trail.tea)return null;const o=giveAll({...s,coins:s.coins-w.p},w.g);return w.one?{...o,trail:{...o.trail,tea:1}}:o}

@@ -338,6 +338,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Costs:** 3 stamina for a cache, 5 for a fight, nothing in chapter 1. A whole road is about 31 stamina and pays about 1,100 coins in chapter 2 and 2,400 in chapter 10.
 - **Coins:** `S.coins`. Any won fight also pays 6 for each stamina. They buy skill levels (3% more for each, up to level 10, one level for every 4 fighter levels) and the trader's goods, with one Veil Tea a day in all.
 - **Save:** `S.trail` (places, what is done today, once-only gifts), `S.sk` (skill levels), `S.seen.map`.
+- **The patrol** (found by Rafael in the preview): its first place was worked out from where you stand, so it leapt across the map at your first step, and it slid in its standing pose. `pinRoam` now writes its place down before anything moves, it walks and faces its way, and slipping past sends it walking off (`awayPath`). `e2e/road.mjs` films it.
 - **The old list** of parts is behind the List button.
 - **For the writers:** meetings are the one place where Claude wrote dialogue. Gemini may rewrite them in `src/core/meets.js`.
 
