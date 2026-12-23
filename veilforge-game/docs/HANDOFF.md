@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.26.0 |
+| Version | 0.27.0 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -81,6 +81,9 @@ An original sideways gacha RPG for phones. It runs in a browser with nothing to 
 | Part | State |
 |---|---|
 | Bosses that change (0.26.0) | Story bosses, tower guardians and the raid boss take up a new rule at 60% and 30% health. Seven rules |
+| Music for summons (0.27.0) | A score in fourteen parts that follows the player's cuts, with a fanfare for SSR, UR and LR. `src/view/score.js`, made by `tools/sounds/pull.py` |
+| Title screen (0.27.0) | Moon, logo, Press start. `src/view/title.js`. Also in the menu |
+| Story words and bells (0.27.0) | Fourteen words explained beside their first line (`src/core/words.js`). `[SFX: a bell]` cues in the chapters now ring and glow |
 | Story map (0.25.0) | Every chapter is a road with 15 story nodes and 10 side nodes that fill up daily, a patrol, a trader and one meeting. Coins raise skills |
 | Seam Sight (0.24.0) | Every enemy shows a seam to cut, soldiers have jobs, and enemies show whom they will go for |
 | Ultimate clips (0.24.0) | The player and the build tool are ready. No finished clip exists yet, so the drawn films still play |
@@ -331,6 +334,14 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.27.0, 23 December 2026, Claude: music for summons, a title screen, story words and bells
+- **Why it was silent:** `UI.pull` and `Arms.pull` stopped the hub song and started nothing. They now start `Score`.
+- **The score** (`tools/sounds/pull.c`, `pull.py`, about 1.6 MB in `dist/art/m-pull.js`): five loops of eight bars at 104 beats a minute that fit each other, and nine single pieces. All original, made with the instruments of `music.c`. `Score` starts the loops together and only changes their loudness, so a part always enters in time. It loads on the summon and weapon screens and is dropped on leaving. The Music switch and Sound switch both apply.
+- **The film:** the gate breathes on the beat, the prompt counts the three cuts, a heart beats under the shadow, stars climb a scale, and the results play as notes. Odds and length did not change.
+- **Title screen:** the first touch unlocks sound in browsers. Pressing twice skips the dive. Tests go through it in `e2e/open.mjs`; pass a third argument to stay on it.
+- **Story:** `import.py` now carries bell cues as `['*','bell']`, or `felt` for a silent one. Status windows about killing, a refused oath or a sealed name have a red edge. No story text changed, so `STORY_V` stays.
+- **Checked:** `e2e/title.mjs`, `e2e/storycues.mjs`, `test/words.test.js`. The music was checked by measuring it (pitch, loudness, clipping), not by ear.
 
 ### 0.26.0, 23 December 2026, Claude: bosses that change mid-fight
 - **Why:** the assessment found that no boss ever changed how it fought. Live since 23 December on Rafael’s word.

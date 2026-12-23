@@ -7,5 +7,5 @@
     "e2e": "node e2e/all.mjs",
     "build": "python3 build.py"
   },
-  "version": "0.26.0"
+  "version": "0.27.0"
 }

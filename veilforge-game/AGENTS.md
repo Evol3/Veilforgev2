@@ -221,6 +221,12 @@ Characters, names and art must be original. Other games are references for feel 
 - Stamina must stay worth more than it buys: never put Veil Tea or Star Brew on a node.
 - A meeting in `src/core/meets.js` opens with narration, has one choice with two answers, and gives nothing of the story away.
 
+## Summon music, title screen, story words (0.27.0)
+- `Score` (`src/view/score.js`) owns the music of the summon film and the forge. Any `A.play()` ends it. Don't start a hub song inside the film.
+- To change the music, edit `tools/sounds/pull.c` and run `python3 tools/sounds/pull.py`. Loops must stay eight bars long.
+- A new story word goes in `src/core/words.js`: one plain sentence, and nothing the story hasn't told yet.
+- Write `[SFX: a bell]` in a chapter and the game rings it with the next line. Use it only for the Forty Bells.
+
 ## Bosses that change (0.26.0)
 - Rules live in `src/core/turns.js`. Every rule needs an answer the player already holds, and its text must say exactly what it does.
 - In battle code read a fighter's element from `u.el`, never from `byId`.

@@ -25,4 +25,4 @@ const castS=id=>SX.play(SEL[byId[id].el]+'-cast'),hitS=id=>SX.play(SEL[byId[id].
 // Where the game asked for a built-in sound, play the new one that means the same thing
 {const swap=(o,k,f)=>{const was=o[k].bind(o);o[k]=(...a)=>{const n=SX.on&&f(...a);if(n&&SX.play(...[].concat(n)))return;was(...a)}};
  swap(Snd,'charge',()=>['charge-up',.8]);swap(Snd,'slash',()=>'heavy-crescent-slash');swap(Snd,'strike',()=>'critical-hit-flash');swap(Snd,'tear',()=>'void-rift');swap(Snd,'boom',()=>'heavy-impact-burst');swap(Snd,'veil',()=>'summon-portal');swap(Snd,'omen',e=>SEL[e]+'-cast');
- swap(Snd,'card',r=>{if(r>=2)SX.duck(r>2?2.6:1.4);return['reveal-spark','reveal-blaze','reveal-nova','reveal-eclipse'][Math.min(3,r)]});swap(A,'whoosh',(q=0)=>['arrow-whoosh',.7,0,q]);swap(A,'S',()=>'hit-spark');swap(A,'B',()=>'heavy-impact-burst')}
+ swap(Snd,'card',r=>{if(r>=2&&!Score.on)SX.duck(r>2?2.6:1.4);return['reveal-spark','reveal-blaze','reveal-nova','reveal-eclipse'][Math.min(3,r)]});swap(A,'whoosh',(q=0)=>['arrow-whoosh',.7,0,q]);swap(A,'S',()=>'hit-spark');swap(A,'B',()=>'heavy-impact-burst')}

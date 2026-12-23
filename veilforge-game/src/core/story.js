@@ -4,6 +4,7 @@ import {STORY_TURNS} from './turns.js';
 import {byId,ARMIES,HOLD} from './data.js';
 import {TUNE} from './tuning.js';
 import {BOOK} from './book.js';
+import {noteWords} from './words.js';
 // Raise this when the story is replaced by a different one. Small edits don't need it
 export const STORY_V=2;
 // chapter-part: [army, enemies, options, stand-ins]. foot pike wall bolt skulk acol serg brute are that army's soldiers, and a ! names somebody exactly.
@@ -29,14 +30,17 @@ export const tokens=(t,n)=>{const g=n?.g||NAME.g,f=n?.f||NAME.f;return t.replace
 export const CHAPTERS=[],SCENES=[];
 const PLAIN=['foot,pike,acol','bolt,skulk,foot','wall,foot,bolt','serg,foot,pike'];
 {let place='city',k=0;for(const c of BOOK){CHAPTERS.push({n:c.n,title:c.t,place:c.p,about:c.s,from:SCENES.length,size:c.l.length});let m=0;const nf=c.l.filter(l=>l.b).length;for(const[j,l]of c.l.entries()){const i=SCENES.length,id=c.n+'-'+(j+1),b={i,ch:c.n,j,title:l.t,read:!l.b,pre:[],post:[],boss:false,foes:[],opts:{}};
-  const at=place;for(const[side,raw]of[['pre',l.a],['post',l.b||[]]]){for(const[w,t,q,how]of raw){if(w==='@'){place=t;if(b[side].length||side==='post')b[side].push({at:t});else b.place=t;continue}
-    const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(w.includes(':'))[o.who,o.n]=w.split(':');else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(q===1)o.in=1;if(q===2)o.hush=1;if(how)o.how=how;b[side].push(o)}
+  const at=place;for(const[side,raw]of[['pre',l.a],['post',l.b||[]]]){let bell=0;for(const[w,t,q,how]of raw){if(w==='*'){bell=t==='felt'?2:1;continue}if(w==='@'){place=t;if(b[side].length||side==='post')b[side].push({at:t});else b.place=t;continue}
+    const o={text:t};if(w==='#')o.win=1;else if(w==='~')o.hush=1;else if(w.includes(':'))[o.who,o.n]=w.split(':');else if(byId[w]&&!HOLD.includes(w))o.who=w;else if(w)o.n=w;if(q===1)o.in=1;if(q===2)o.hush=1;if(how)o.how=how;if(bell){o.bell=bell;bell=0}b[side].push(o)}
+    // a bell at the very end rings with the last line
+    if(bell){const z=b[side].findLast(x=>x.text);if(z)z.bell=bell}
     if(side==='pre'){b.place??=at;b.stage=place}}
   if(l.b){const F=FIGHTS[id]||[l.e||CH_ARMY[c.n][0],PLAIN[k%4]],[army,foes,o='',as={}]=F,A=ARMIES.find(a=>a.id===army),num=x=>+(o.match(new RegExp(x+'([\\d.]+)'))?.[1]||0),boss=/boss/.test(o),sur=/survive/.test(o),lv=Math.round(c.n===1?1+m/nf*6:c.n===10?35+m/nf*5:5+(c.n-2)*3.6+m/nf*4.2);
     b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,...(k?{seams:1}:{}),...(boss&&c.n>2?{ward:1}:{}),hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};if(TUNE.story[id])[b.opts.hp,b.opts.atk]=TUNE.story[id];if(STORY_TURNS[id])b.opts.turns=STORY_TURNS[id];b.gems=boss?200:100;b.xp=56+k*3;m++;k++}
   else{b.gems=25;b.xp=8+Math.round(i*.3)}
   b.air=AIRS[b.stage];SCENES.push(b)}}}
 export const STORY_LEN=SCENES.length;
+noteWords(SCENES);
 // the lines of a scene for this player, given the choices they made
 export const linesFor=(lines,pick)=>lines.filter(l=>!l.if||pick[l.if[0]]===l.if[1]);
 // people and places in a scene, so their pictures can load before it starts

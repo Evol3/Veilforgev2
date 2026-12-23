@@ -64,6 +64,9 @@ for n in range(1,11):
         continue
       if win is not None:win.append(raw);continue
       if not l and not hold:cs=None
+      # the Forty Bells: the story counts them for ten chapters, so the player has to hear them. ('*','bell') rings with the next line, 'felt' only glows
+      m=re.match(r'\[SFX: *([^\]]*)',l)
+      if m and re.search(r'\ba (?:single |second )?bell\b(?!-)',m[1].replace('*','')) and not re.search('tower|echo',m[1]):add('*','felt' if '(silent)' in m[1] else 'bell')
       l=re.sub(r'^\[(?:CHAR|SFX|VFX)[^\]]*\] *(?=\*\*)','',l)
       if l=='---' or l.startswith('[BG:') or l[:1]=='>' and not(hold and re.match(r'> *\*',l)):cs=None;hold=False
       if not l or l=='---' or l.startswith('**Chronicle body') or re.match(r'\*\*[^*]+:\*\*',l):continue
