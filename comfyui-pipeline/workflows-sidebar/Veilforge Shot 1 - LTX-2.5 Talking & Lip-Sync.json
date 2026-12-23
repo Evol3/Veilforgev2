@@ -177,7 +177,7 @@
           "type": "VAE",
           "links": [
             20,
-            37
+            38
           ]
         }
       ],
@@ -221,7 +221,7 @@
           "type": "VAE",
           "links": [
             7,
-            24
+            25
           ]
         }
       ],
@@ -315,8 +315,7 @@
           "type": "AUDIO",
           "links": [
             6,
-            23,
-            38
+            23
           ]
         }
       ],
@@ -684,7 +683,7 @@
           "name": "MODEL",
           "type": "MODEL",
           "links": [
-            27
+            28
           ]
         },
         {
@@ -1056,7 +1055,7 @@
           "name": "positive",
           "type": "CONDITIONING",
           "links": [
-            28
+            29
           ]
         },
         {
@@ -1064,7 +1063,7 @@
           "name": "negative",
           "type": "CONDITIONING",
           "links": [
-            29
+            30
           ]
         },
         {
@@ -1072,7 +1071,7 @@
           "name": "latent",
           "type": "LATENT",
           "links": [
-            25
+            26
           ]
         }
       ],
@@ -1087,6 +1086,66 @@
     },
     {
       "id": 20,
+      "type": "TrimAudioDuration",
+      "pos": [
+        1280,
+        440
+      ],
+      "size": [
+        220,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "localized_name": "audio",
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 23
+        },
+        {
+          "localized_name": "start_index",
+          "name": "start_index",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "start_index"
+          }
+        },
+        {
+          "localized_name": "duration",
+          "name": "duration",
+          "type": "FLOAT",
+          "link": null,
+          "widget": {
+            "name": "duration"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "localized_name": "AUDIO",
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "links": [
+            24,
+            40
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TrimAudioDuration"
+      },
+      "widgets_values": [
+        0.0,
+        4.0417
+      ],
+      "title": "Lock Clean Voice to 97f (4.04s)"
+    },
+    {
+      "id": 21,
       "type": "LTXVAudioVAEEncode",
       "pos": [
         1560,
@@ -1104,13 +1163,13 @@
           "localized_name": "audio",
           "name": "audio",
           "type": "AUDIO",
-          "link": 23
+          "link": 24
         },
         {
           "localized_name": "audio_vae",
           "name": "audio_vae",
           "type": "VAE",
-          "link": 24
+          "link": 25
         }
       ],
       "outputs": [
@@ -1119,7 +1178,7 @@
           "name": "Audio Latent",
           "type": "LATENT",
           "links": [
-            26
+            27
           ]
         }
       ],
@@ -1130,7 +1189,7 @@
       "title": "Encode Voice Audio -> LTX Latent"
     },
     {
-      "id": 21,
+      "id": 22,
       "type": "LTXVConcatAVLatent",
       "pos": [
         1560,
@@ -1148,13 +1207,13 @@
           "localized_name": "video_latent",
           "name": "video_latent",
           "type": "LATENT",
-          "link": 25
+          "link": 26
         },
         {
           "localized_name": "audio_latent",
           "name": "audio_latent",
           "type": "LATENT",
-          "link": 26
+          "link": 27
         }
       ],
       "outputs": [
@@ -1163,7 +1222,7 @@
           "name": "latent",
           "type": "LATENT",
           "links": [
-            34
+            35
           ]
         }
       ],
@@ -1173,7 +1232,7 @@
       "widgets_values": []
     },
     {
-      "id": 22,
+      "id": 23,
       "type": "CFGGuider",
       "pos": [
         1850,
@@ -1191,19 +1250,19 @@
           "localized_name": "model",
           "name": "model",
           "type": "MODEL",
-          "link": 27
+          "link": 28
         },
         {
           "localized_name": "positive",
           "name": "positive",
           "type": "CONDITIONING",
-          "link": 28
+          "link": 29
         },
         {
           "localized_name": "negative",
           "name": "negative",
           "type": "CONDITIONING",
-          "link": 29
+          "link": 30
         },
         {
           "localized_name": "cfg",
@@ -1221,7 +1280,7 @@
           "name": "GUIDER",
           "type": "GUIDER",
           "links": [
-            31
+            32
           ]
         }
       ],
@@ -1233,7 +1292,7 @@
       ]
     },
     {
-      "id": 23,
+      "id": 24,
       "type": "RandomNoise",
       "pos": [
         1850,
@@ -1263,7 +1322,7 @@
           "name": "NOISE",
           "type": "NOISE",
           "links": [
-            30
+            31
           ]
         }
       ],
@@ -1276,7 +1335,7 @@
       ]
     },
     {
-      "id": 24,
+      "id": 25,
       "type": "KSamplerSelect",
       "pos": [
         1850,
@@ -1306,7 +1365,7 @@
           "name": "SAMPLER",
           "type": "SAMPLER",
           "links": [
-            32
+            33
           ]
         }
       ],
@@ -1318,7 +1377,7 @@
       ]
     },
     {
-      "id": 25,
+      "id": 26,
       "type": "ManualSigmas",
       "pos": [
         1850,
@@ -1348,7 +1407,7 @@
           "name": "SIGMAS",
           "type": "SIGMAS",
           "links": [
-            33
+            34
           ]
         }
       ],
@@ -1360,7 +1419,7 @@
       ]
     },
     {
-      "id": 26,
+      "id": 27,
       "type": "SamplerCustomAdvanced",
       "pos": [
         2130,
@@ -1378,31 +1437,31 @@
           "localized_name": "noise",
           "name": "noise",
           "type": "NOISE",
-          "link": 30
+          "link": 31
         },
         {
           "localized_name": "guider",
           "name": "guider",
           "type": "GUIDER",
-          "link": 31
+          "link": 32
         },
         {
           "localized_name": "sampler",
           "name": "sampler",
           "type": "SAMPLER",
-          "link": 32
+          "link": 33
         },
         {
           "localized_name": "sigmas",
           "name": "sigmas",
           "type": "SIGMAS",
-          "link": 33
+          "link": 34
         },
         {
           "localized_name": "latent_image",
           "name": "latent_image",
           "type": "LATENT",
-          "link": 34
+          "link": 35
         }
       ],
       "outputs": [
@@ -1411,7 +1470,7 @@
           "name": "output",
           "type": "LATENT",
           "links": [
-            35
+            36
           ]
         },
         {
@@ -1427,7 +1486,7 @@
       "widgets_values": []
     },
     {
-      "id": 27,
+      "id": 28,
       "type": "LTXVSeparateAVLatent",
       "pos": [
         2130,
@@ -1445,7 +1504,7 @@
           "localized_name": "av_latent",
           "name": "av_latent",
           "type": "LATENT",
-          "link": 35
+          "link": 36
         }
       ],
       "outputs": [
@@ -1454,7 +1513,7 @@
           "name": "video_latent",
           "type": "LATENT",
           "links": [
-            36
+            37
           ]
         },
         {
@@ -1470,7 +1529,7 @@
       "widgets_values": []
     },
     {
-      "id": 28,
+      "id": 29,
       "type": "VAEDecodeTiled",
       "pos": [
         2130,
@@ -1488,13 +1547,13 @@
           "localized_name": "samples",
           "name": "samples",
           "type": "LATENT",
-          "link": 36
+          "link": 37
         },
         {
           "localized_name": "vae",
           "name": "vae",
           "type": "VAE",
-          "link": 37
+          "link": 38
         },
         {
           "localized_name": "tile_size",
@@ -1552,65 +1611,6 @@
         64,
         8
       ]
-    },
-    {
-      "id": 29,
-      "type": "TrimAudioDuration",
-      "pos": [
-        2130,
-        540
-      ],
-      "size": [
-        220,
-        82
-      ],
-      "flags": {},
-      "order": 0,
-      "mode": 0,
-      "inputs": [
-        {
-          "localized_name": "audio",
-          "name": "audio",
-          "type": "AUDIO",
-          "link": 38
-        },
-        {
-          "localized_name": "start_index",
-          "name": "start_index",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "start_index"
-          }
-        },
-        {
-          "localized_name": "duration",
-          "name": "duration",
-          "type": "FLOAT",
-          "link": null,
-          "widget": {
-            "name": "duration"
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "localized_name": "AUDIO",
-          "name": "AUDIO",
-          "type": "AUDIO",
-          "links": [
-            40
-          ]
-        }
-      ],
-      "properties": {
-        "Node name for S&R": "TrimAudioDuration"
-      },
-      "widgets_values": [
-        0.0,
-        4.0417
-      ],
-      "title": "Lock Clean Voice to 97f (4.04s)"
     },
     {
       "id": 30,
@@ -1954,98 +1954,98 @@
     ],
     [
       24,
+      20,
+      0,
+      21,
+      0,
+      "AUDIO"
+    ],
+    [
+      25,
       5,
       0,
-      20,
+      21,
       1,
       "VAE"
     ],
     [
-      25,
+      26,
       19,
       2,
-      21,
+      22,
       0,
-      "LATENT"
-    ],
-    [
-      26,
-      20,
-      0,
-      21,
-      1,
       "LATENT"
     ],
     [
       27,
-      14,
+      21,
       0,
       22,
+      1,
+      "LATENT"
+    ],
+    [
+      28,
+      14,
+      0,
+      23,
       0,
       "MODEL"
     ],
     [
-      28,
-      19,
-      0,
-      22,
-      1,
-      "CONDITIONING"
-    ],
-    [
       29,
       19,
+      0,
+      23,
       1,
-      22,
-      2,
       "CONDITIONING"
     ],
     [
       30,
+      19,
+      1,
       23,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      31,
+      24,
       0,
-      26,
+      27,
       0,
       "NOISE"
     ],
     [
-      31,
-      22,
+      32,
+      23,
       0,
-      26,
+      27,
       1,
       "GUIDER"
-    ],
-    [
-      32,
-      24,
-      0,
-      26,
-      2,
-      "SAMPLER"
     ],
     [
       33,
       25,
       0,
+      27,
+      2,
+      "SAMPLER"
+    ],
+    [
+      34,
       26,
+      0,
+      27,
       3,
       "SIGMAS"
     ],
     [
-      34,
-      21,
-      0,
-      26,
-      4,
-      "LATENT"
-    ],
-    [
       35,
-      26,
+      22,
       0,
       27,
-      0,
+      4,
       "LATENT"
     ],
     [
@@ -2058,23 +2058,23 @@
     ],
     [
       37,
+      28,
+      0,
+      29,
+      0,
+      "LATENT"
+    ],
+    [
+      38,
       4,
       0,
-      28,
+      29,
       1,
       "VAE"
     ],
     [
-      38,
-      7,
-      0,
-      29,
-      0,
-      "AUDIO"
-    ],
-    [
       39,
-      28,
+      29,
       0,
       30,
       0,
@@ -2082,7 +2082,7 @@
     ],
     [
       40,
-      29,
+      20,
       0,
       30,
       2,
