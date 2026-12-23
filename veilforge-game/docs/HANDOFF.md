@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.24.0 |
+| Version | 0.25.0 |
 | Last updated | 23 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -80,6 +80,7 @@ An original sideways gacha RPG for phones. It runs in a browser with nothing to 
 ## What works today
 | Part | State |
 |---|---|
+| Story map (0.25.0) | Every chapter is a road with 15 story nodes and 10 side nodes that fill up daily, a patrol, a trader and one meeting. Coins raise skills |
 | Seam Sight (0.24.0) | Every enemy shows a seam to cut, soldiers have jobs, and enemies show whom they will go for |
 | Ultimate clips (0.24.0) | The player and the build tool are ready. No finished clip exists yet, so the drawn films still play |
 | Daily life | Stamina and player level, daily gifts, gift box, patrol while away, daily, weekly and one-time missions, Veil Pass (bought with gems), a festival for each banner, pop-ups, news |
@@ -329,6 +330,16 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.25.0, 23 December 2026, Claude: the story map, coins and skill levels
+- **Asked for by Rafael:** visual novel scenes in places on a map, like the board maps of older fighting and card games, with items, a cash currency and sometimes gems on the nodes, so that there is more to do with stamina.
+- **Files:** `src/core/trail.js` (rules and every number), `src/core/meets.js` (the ten meetings), `src/view/trail.js` (screen), `test/trail.test.js`, `e2e/trail.mjs W H tag` (pictures), `e2e/road.mjs` (a hand on the map).
+- **The road:** story nodes are passed once, in order, and never need a side node. A side node must be cleared to walk over it, except the trader. The hoard is only reached past a guard.
+- **Costs:** 3 stamina for a cache, 5 for a fight, nothing in chapter 1. A whole road is about 31 stamina and pays about 1,100 coins in chapter 2 and 2,400 in chapter 10.
+- **Coins:** `S.coins`. Any won fight also pays 6 for each stamina. They buy skill levels (3% more for each, up to level 10, one level for every 4 fighter levels) and the trader's goods, with one Veil Tea a day in all.
+- **Save:** `S.trail` (places, what is done today, once-only gifts), `S.sk` (skill levels), `S.seen.map`.
+- **The old list** of parts is behind the List button.
+- **For the writers:** meetings are the one place where Claude wrote dialogue. Gemini may rewrite them in `src/core/meets.js`.
 
 ### 0.24.0, 23 December 2026, Claude: Seam Sight, clips and calmer story scenes
 - **Asked for by Rafael:** study the whole game, make the gameplay deeper, play ultimate scenes in battle, and fix dialogue that feels rushed. Assessment: https://claude.ai/artifact/GyGZHnefwvprYRer3XEntx

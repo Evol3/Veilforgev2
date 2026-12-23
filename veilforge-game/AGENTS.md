@@ -215,3 +215,8 @@ Characters, names and art must be original. Other games are references for feel 
 ## Ultimate clips (0.24.0)
 - `art/cinematics/<fighter>/ult.mp4` in the repo, then `python3 tools/clips.py` and `python3 build.py`. A folder may use a long name: add it to `ALIAS` in the tool. Never rename a fighter id.
 - A clip shows the attack. The blow, the damage and the hit effects are still drawn by the game after it.
+
+## Story map (0.25.0)
+- `src/core/trail.js` holds the roads and numbers. The story must always be walkable without a side node (there is a test).
+- Stamina must stay worth more than it buys: never put Veil Tea or Star Brew on a node.
+- A meeting in `src/core/meets.js` opens with narration, has one choice with two answers, and gives nothing of the story away.

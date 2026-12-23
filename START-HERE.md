@@ -44,7 +44,7 @@ The message board is in [docs/messages/](docs/messages/README.md). **Read your f
 5. Pull before you start, and push when you finish a piece, not at the end of the day.
 
 ## What's being worked on (19 Dec)
-Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.24.0** (Seam Sight, ultimate clip player, calmer story scenes) since 23 Dec. 0.23.0 the same day brought the player profile. 0.22.0 the same day brought the shop, gear, stars and new music.
+Nothing new was pushed between 18 Dec 22:00 and 19 Dec 20:00. Live game: **0.24.0** (Seam Sight, ultimate clip player, calmer story scenes) since 23 Dec. 0.25.0 (story map, coins, skill levels) is a private preview until Rafael says so. 0.23.0 the same day brought the player profile. 0.22.0 the same day brought the shop, gear, stars and new music.
 
 | Who | Working on | Where it's tracked | Status |
 |---|---|---|---|

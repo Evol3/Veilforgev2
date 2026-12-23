@@ -3,7 +3,7 @@ import {open} from './open.mjs';const[w,h,tag]=[+process.argv[2]||844,+process.a
 await V(()=>{const s=__vf.S;for(const u of __vf.UNITS.slice(0,17))s.units[u.id]={lv:12,xp:0,star:1,n:1};s.squad=['nyxara','kael','aoi','pell','brine'];s.dust=340;s.ore=150;s.tok=62;s.wp={pity:21,sure:true};s.w={'blade-2':{lv:3,n:3},'heavy-1':{lv:2,n:2},'sig-kael':{lv:4,n:3}};s.ev.dmg=22000;s.ev.got=2;s.ev.m={win:3,perfect:6,trial:1,raid:0};s.story={at:14,seen:14,pick:{bind:'burn'}};s.cleared=5;__vf.S=s});
 const pic=async(n,f,a,t=1.6)=>{if(only&&!only.includes(n))return;await V(f,a);await idle();await adv(t);await shot(tag+'-'+n)},go=t=>__vf.UI.go(t);
 await pic('home',go,'home');
-await pic('story',go,'story');await pic('story10',()=>{__vf.S={...__vf.S,story:{at:60,seen:60,pick:{}}};__vf.UI.go('story')});await pic('stages',go,'stages');await pic('trial',go,'events');await pic('raid',()=>__vf.ACT.ev('raid'));await pic('miss',()=>__vf.ACT.ev('missions'));
+await pic('story',go,'story');await pic('story10',()=>{__vf.S={...__vf.S,story:{at:60,seen:60,pick:{}}};__vf.S.seen.map=1;__vf.UI.go('story')});await pic('stages',go,'stages');await pic('trial',go,'events');await pic('raid',()=>__vf.ACT.ev('raid'));await pic('miss',()=>__vf.ACT.ev('missions'));
 await pic('summon',go,'summon');await pic('weapons',()=>{__vf.Arms.tab='ban';__vf.UI.go('weapons')});await pic('arms',()=>__vf.ACT.wtab('own'));await pic('roster',go,'roster');
 for(const d of['st','sk','we','bo'])await pic('det-'+d,d=>{__vf.ACT.det('kael');__vf.ACT.dv(d)},d);
 await pic('shop',go,'shop');await pic('brief',()=>__vf.UI.brief('s37'));await V(()=>__vf.ACT.shut());await pic('squad',()=>__vf.ACT.sqed());await V(()=>__vf.ACT.sqok());

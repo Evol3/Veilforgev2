@@ -7,11 +7,11 @@ import {CHAPTERS,STORY_V} from './story.js';
 import {RELIC_ST} from './gear.js';
 const num0=(v,b=1e15)=>Number.isFinite(v)?Math.min(b,Math.max(0,Math.floor(v))):0;
 // hands over any mix of rewards
-export const GOODS=['gems','dust','ore','shards','tok','tea','brew'];
+export const GOODS=['gems','dust','ore','shards','tok','tea','brew','coins'];
 export const giveAll=(s,g)=>{const n={...s};for(const k of GOODS)if(g[k])n[k]=(n[k]||0)+g[k];return n};
 // ---------- stamina ----------
 // One point every five minutes. Every fight takes five when it starts, and gives them back if you don't win. The first two story chapters are free, so a new player can settle in
-export const ST_MIN=5,ST_OVER=999,TEA=40,BUYS=6,BUY_PRICE=[50,50,100,100,150,150];
+export const ST_MIN=5,ST_OVER=999,WIN_COIN=6,TEA=40,BUYS=6,BUY_PRICE=[50,50,100,100,150,150];
 export const COST_ST=5,TRIAL_ST=25,FREE_CH=2;
 export const lvNeed=lv=>50+lv*15;
 export function playerLv(x){let lv=1;while(lv<99&&x>=lvNeed(lv)){x-=lvNeed(lv);lv++}return{lv,x,need:lvNeed(lv)}}
@@ -19,12 +19,12 @@ export const stMax=s=>Math.min(200,98+2*playerLv(s.pxp).lv);
 export function staminaAt(s,now){const m=stMax(s);if(s.st>=m||!s.stAt)return{n:s.st,next:0};const t=ST_MIN*6e4,k=Math.max(0,Math.floor((now-s.stAt)/t)),n=Math.min(m,s.st+k);return{n,next:n>=m?0:Math.max(0,Math.min(t,s.stAt+(k+1)*t-now))}}
 // writes the regrown points down, so the clock starts from here
 export function settle(s,now){const a=staminaAt(s,now),t=ST_MIN*6e4;return{...s,st:a.n,stAt:s.stAt>now||!s.stAt||!a.next?now:now-(t-a.next)}}
-export const costOf=g=>g.read?0:g.kind==='story'&&CHAPTERS[FREE_CH]&&g.i<CHAPTERS[FREE_CH].from?0:g.kind==='trial'?g.paid?0:TRIAL_ST:g.kind==='relic'?RELIC_ST:COST_ST;
+export const costOf=g=>g.read?0:g.kind==='story'&&CHAPTERS[FREE_CH]&&g.i<CHAPTERS[FREE_CH].from?0:g.kind==='map'?g.cost:g.kind==='trial'?g.paid?0:TRIAL_ST:g.kind==='relic'?RELIC_ST:COST_ST;
 // hold remembers what the fight in progress took, so a closed app gives it back too
 export function payIn(s,c,now){const n=settle(s,now);return n.st<c?null:{...n,st:n.st-c,hold:c,stAt:n.st>=stMax(n)?now:n.stAt}}
 export const giveBack=s=>s.hold?{...s,st:Math.min(ST_OVER,s.st+s.hold),hold:0}:s;
 // A finished fight: keeps the stamina if it was won, earns player experience and festival points. A new level fills the bar
-export function played(s,cost,win,now,day){let n=rollWeek(settle(win?{...s,hold:0}:giveBack(s),now),day);const before=playerLv(n.pxp).lv;n={...n,pxp:n.pxp+(win?10:2),wk:{...n.wk,win:n.wk.win+(win?1:0),st:n.wk.st+cost},fest:{...n.fest,p:n.fest.p+cost}};const lv=playerLv(n.pxp).lv;if(lv>before)n={...n,st:Math.min(ST_OVER,n.st+stMax(n)),stAt:now};return{save:n,up:lv>before?lv:0}}
+export function played(s,cost,win,now,day){let n=rollWeek(settle(win?{...s,hold:0}:giveBack(s),now),day);const before=playerLv(n.pxp).lv;n={...n,coins:n.coins+(win?cost*WIN_COIN:0),pxp:n.pxp+(win?10:2),wk:{...n.wk,win:n.wk.win+(win?1:0),st:n.wk.st+cost},fest:{...n.fest,p:n.fest.p+cost}};const lv=playerLv(n.pxp).lv;if(lv>before)n={...n,st:Math.min(ST_OVER,n.st+stMax(n)),stAt:now};return{save:n,up:lv>before?lv:0}}
 export function drink(s,k,now){if(!s[k]||!['tea','brew'].includes(k))return null;const n=settle(s,now);return{...n,[k]:n[k]-1,st:Math.min(ST_OVER,n.st+(k==='tea'?TEA:stMax(n)))}}
 export const buysLeft=(s,day)=>BUYS-(s.buyDay===day?s.buys:0);
 export const buyPrice=(s,day)=>BUY_PRICE[BUYS-buysLeft(s,day)];
@@ -62,10 +62,10 @@ export function mails(s,day){const w=weekOf(day),b=BANNERS[liveBanner(day)],h=by
 export function takeMail(s,day,id){const l=mails(s,day).filter(m=>id==='all'||m.id===id);if(!l.length)return null;let n=s;for(const m of l)n=giveAll(n,m.g);const w=weekOf(day);return{n:l.length,save:{...n,got:[...n.got,...l.map(m=>m.id)].filter(x=>!x.startsWith('ban-')||+x.slice(4)>=w)}}}
 export const total=l=>l.reduce((t,m)=>{for(const k in m.g)t[k]=(t[k]||0)+m.g[k];return t},{});
 // ---------- saving ----------
-export const freshLife=()=>({st:100,stAt:0,hold:0,pxp:0,tea:2,brew:0,buys:0,buyDay:0,pass:{end:0,last:0},got:[],wk:freshWk(),fest:freshFest(),wdone:[],goals:[],seen:{news:'',pop:0,seam:0}});
+export const freshLife=()=>({st:100,stAt:0,hold:0,pxp:0,tea:2,brew:0,buys:0,buyDay:0,pass:{end:0,last:0},got:[],wk:freshWk(),fest:freshFest(),wdone:[],goals:[],seen:{news:'',pop:0,seam:0,map:0}});
 export function cleanLife(s,o){for(const k of['stAt','hold','buys','buyDay','brew'])s[k]=num0(o[k]);s.tea=o.tea===undefined?s.tea:num0(o.tea);
   // players from before levels start at the level their progress is worth
   s.pxp=o.pxp===undefined?s.story.at*10+s.cleared*10:num0(o.pxp,1e7);s.st=o.st===undefined?stMax(s):num0(o.st,ST_OVER);
   for(const k of['pass','wk','fest'])for(const f in s[k])s[k][f]=num0(o[k]?.[f]);s.fest.got=Math.min(FEST.length,s.fest.got);
   const ids=(l,ok)=>(Array.isArray(l)?l:[]).filter((x,i,a)=>typeof x==='string'&&x.length<24&&ok(x)&&a.indexOf(x)===i);s.got=ids(o.got,()=>true).slice(-400);s.wdone=ids(o.wdone,x=>WEEKLY.some(m=>m.id===x));s.goals=ids(o.goals,x=>GOALS.some(m=>m.id===x));
-  s.seen={news:typeof o.seen?.news==='string'?o.seen.news.slice(0,24):'',pop:num0(o.seen?.pop),seam:o.seen?.seam?1:0};return s}
+  s.seen={news:typeof o.seen?.news==='string'?o.seen.news.slice(0,24):'',pop:num0(o.seen?.pop),seam:o.seen?.seam?1:0,map:o.seen?.map?1:0};return s}

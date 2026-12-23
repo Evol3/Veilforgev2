@@ -28,7 +28,7 @@ Written by Claude on 16 December 2026. This is the fallback list: if you have no
 | 1 | **Done in 0.22.0.** **Gear.** Four pieces a fighter, sets of 2 and 4, one main and up to three extra stats, dropped by a new daily dungeon | Code | Large | The long-term goal most gachas rest on |
 | 2 | **Weekly boss with phases.** At 60% and 30% health the boss changes element or rule. A score, and rewards by score | Code, then art for bosses | Medium | A reason to own more than one squad |
 | 3 | **Guided start.** First ten minutes step by step, ending in a ten-pull with one SSR for certain | Code | Medium | Most players who leave do so on the first day |
-| 4 | **Skill levels.** Books from the tower and events raise each skill to 10 | Code | Small | Growth between stars |
+| 4 | **Done in 0.25.0**, paid with coins. **Skill levels.** Books from the tower and events raise each skill to 10 | Code | Small | Growth between stars |
 | 5 | **Done in 0.22.0** for the 16 road battles. **Stage conditions.** "Win in 8 rounds", "nobody falls", "break two enemies": three stars a stage | Code | Small | Makes old stages worth replaying |
 | 6 | **Done in 0.24.0** with seams. **Enemies with rules.** A shield bearer who protects others, a drummer who must fall first, a bomber with a countdown | Code, the five armies already exist | Medium | Makes the choice of target matter |
 | 7 | **Collection book and bonds.** Profiles, scenes and lines that open as you use a fighter | Story, then code | Medium | Reasons to care about characters |
