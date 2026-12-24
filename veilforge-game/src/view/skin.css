@@ -333,3 +333,5 @@ p,.dimp,.miss small,.list small{color:#e6e2f8}.dimp,.miss small,.list small,.ft 
 #stage .wbig{display:block;height:min(31%,170px);flex:none;margin:-4px 0 2px;background:50%/contain no-repeat;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--r) 75%,transparent)) brightness(1.12)}
 #stage .wi.pw{background-color:#1d1733!important;background-image:none;filter:brightness(1.15)}
 #stage .fc .wi.pw{width:24px;height:24px}
+
+.glare{position:absolute;inset:0;background:#fff;pointer-events:none;animation:glare .8s linear both}@keyframes glare{0%,14%{opacity:1}100%{opacity:0}}
