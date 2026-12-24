@@ -20,9 +20,9 @@ def main(id,src,q=84):
   get=lambda f:clips[f] if f in clips else clips.setdefault(f,frames(os.path.join(src,f)))
   for m in names:
     v=J['moves'][m];t=v['t'] if isinstance(v['t'],list) else [v['t']]*len(v['pick']);assert len(t)==len(v['pick']),m
-    if m=='idle' and len(t)>C: # the pages play the first row with css, so it holds every second frame. The third entry gives battle the true order
-      assert len(t)==2*C,'the stance is up to one row, or exactly two';v['pick']=v['pick'][::2]+v['pick'][1::2]
-    an[m]=[len(S),t]+([[i//2+i%2*C for i in range(2*C)]] if m=='idle' and len(t)>C else []);full=[(p if isinstance(p,list) else [v['from'],p])+[{}] for p in v['pick']];S+=[(get(p[0])[p[1]],{'scale':J['scale'],'feet':J['feet'],**{k:v[k] for k in('scale','feet') if k in v},**p[2]}) for p in full]
+    if m=='idle' and len(t)==2*C: # the pages play the first row with css, so it holds every second frame. The third entry gives battle the true order
+      v['pick']=v['pick'][::2]+v['pick'][1::2]
+    an[m]=[len(S),t]+([[i//2+i%2*C for i in range(2*C)]] if m=='idle' and len(t)==2*C else []);full=[(p if isinstance(p,list) else [v['from'],p])+[{}] for p in v['pick']];S+=[(get(p[0])[p[1]],{'scale':J['scale'],'feet':J['feet'],**{k:v[k] for k in('scale','feet') if k in v},**p[2]}) for p in full]
   for m,v in J['moves'].items():
     if 'same' in v:an[m]=[an[v['same']][0],v.get('t',an[v['same']][1])]
   # sharp: how much finer the battle frames are than 384 x 288. Each frame is trimmed and packed, so that costs no more memory
@@ -44,7 +44,8 @@ def main(id,src,q=84):
   # the pages play a strip with css: idle, walk and cast2, ten frames each
   L=Image.new('RGBA',(256*C,192*3))
   for r,m in enumerate(PAGE):
-    for n in range(min(C,len(an[m][1]))):L.paste(Image.fromarray(Z[an[m][0]+n]).resize((256,192),Image.LANCZOS),(n*256,r*192))
+    q=len(an[m][1]) # a stance of 11 to 19 frames is thinned out to ten
+    for n in range(min(C,q)):L.paste(Image.fromarray(Z[an[m][0]+(n*q//C if C<q<2*C else n)]).resize((256,192),Image.LANCZOS),(n*256,r*192))
   O=Image.fromarray(O[:high]);a,b=webp(O),webp(L);open(f'dist/art/s-{id}.js','w').write(f'ART.s.{id}={json.dumps(a)};(ART.l=ART.l||{{}}).{id}={json.dumps(b)}')
   F=open('src/view/films.js').read();D=json.loads(re.search(r'FILMS=(.*);',F).group(1));D[id]=dict(w=4096,h=high,k=k,at=at,an=an,hit=J['hit'],combo=J['combo'],lift=J.get('lift',0),z=J.get('size',1),**{q:J[q] for q in('gap','reach','set','tall','raw') if q in J})
   open('src/view/films.js','w').write(re.sub(r'FILMS=.*;',lambda _:'FILMS='+json.dumps(D,separators=(',',':'))+';',F));O.save(f'/tmp/film-{id}.png');print(len(S),'frames',O.size,len(a)//1024,'+',len(b)//1024,'KB')
