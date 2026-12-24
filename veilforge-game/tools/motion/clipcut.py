@@ -13,7 +13,13 @@ CUTS={'ginka':('saeka-de-colmillo',[['1',0,17,-1,1],['2',0,26,-1,1],['3',0,20,-1
   [2.2,'kit:whooshes/whoosh-medium-hard',0.94,.95],[2.75,'kit:impacts/impact-heavy-firm',1.19,1],[2.75,'kit:booms-and-bass/boom-hit-soft',1.19,1],[3.0,'claw-hit-1',0.59,.9],[3.4,'claw-hit-6',.8,.85],[3.4,'kit:impacts/impact-medium-soft',.7,1],[3.68,'claw-hit-3',1.02,.85],[3.68,'kit:impacts/impact-medium-firm',0.77,.9],[3.75,'aura-flame-1',0.59,1],[4.3,'claw-hit-5',1.1,.8],[4.3,'kit:impacts/impact-heavy-soft',0.85,1],[4.45,'kit:whooshes/whoosh-fast-medium',0.68,1],
   [4.85,'kit:cinematic-hits/cinematic-drum-big',.55,1],[4.85,'kit:risers-and-fallers/riser-1s-strong',.4,1],[5.5,'kit:whooshes/whoosh-fast-hard',.7,.9],
   [5.77,'kit:cinematic-hits/cinematic-slam-massive',1,1],[5.78,'ginka-claw-1',.8,.85],[5.79,'heavy-impact-burst-1',.9,.95],[5.82,'fire-burst-2',.8,.9],[6.0,'aura-flame-1',.8,1],[6.12,'fire-burst-1',.4,1.1],[6.3,'fire-burst-3',.45,1.05],
-  [6.8,'ginka-rip-1',1.1,.9],[6.88,'ult-release-2',.9,1],[6.88,'kit:booms-and-bass/bass-sub-drop-medium',.9,1],[7.3,'fire-burst-2',.7,.8]])}
+  [6.8,'ginka-rip-1',1.1,.9],[6.88,'ult-release-2',.9,1],[6.88,'kit:booms-and-bass/bass-sub-drop-medium',.9,1],[7.3,'fire-burst-2',.7,.8]]),
+ # Homura's ultimate as one shot: arm alight 0.5, dive 1.4, eye 1.8, back out 2.4, spiral of fire 2.6, claw up 4.4, slam 4.95, blast 5.17, dragon 5.4, wings 6.2, white from 7.0
+ 'homura':('homura-one-shot',[['1',0,400,-1,1]],lambda h:[[0,'kit:booms-and-bass/bass-rumble-long',.5,1],[0,'aura-flame-1',.35,.8],[.5,'fire-cast-1',.8,.85],[.62,'aura-flame-1',.75,1],[.95,'fire-burst-3',.45,.9],
+  [1.32,'kit:whooshes/whoosh-fast-hard',.8,.9],[1.72,'kit:cinematic-hits/cinematic-drum-big',.95,1],[1.72,'fire-burst-1',.35,.8],[2.3,'kit:whooshes/whoosh-medium-hard',.95,.95],[2.55,'fire-burst-2',.6,.85],[2.7,'aura-flame-1',.8,.9],[2.75,'kit:whooshes/whoosh-slow-medium',.8,.9],[3.4,'kit:whooshes/whoosh-slow-hard',.7,.85],[3.5,'kit:cinematic-hits/cinematic-drum-big',.4,.9],
+  [3.95,'kit:risers-and-fallers/riser-1s-strong',.4,.9],[4.35,'fire-cast-2',.6,.8],[4.68,'kit:whooshes/whoosh-fast-hard',1,.9],[4.95,'kit:cinematic-hits/cinematic-metal-big',.55,.85],[4.95,'kit:impacts/impact-heavy-hard',1.1,.9],[4.95,'heavy-impact-burst-1',.9,.9],
+  [5.15,'kit:cinematic-hits/cinematic-slam-massive',1,1],[5.17,'fire-burst-2',.9,.8],[5.2,'kit:booms-and-bass/bass-sub-drop-medium',.8,1],[5.45,'aura-flame-1',1,.75],[5.75,'kit:whooshes/whoosh-slow-hard',1,.7],[6.1,'kit:cinematic-hits/cinematic-drum-massive',.8,.9],[6.15,'fire-burst-3',.7,.7],
+  [6.6,'ult-release-2',.7,.9],[6.85,'fire-burst-2',.8,.7]])}
 def shots(name):
   d,cuts,snd=CUTS[name];out=[];hits=[]
   for f,a,n,hit,tint in cuts:
