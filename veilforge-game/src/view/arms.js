@@ -1,6 +1,6 @@
 // The weapons screen, the pre-battle squad panel and everything that shows a synergy.
 const WIC={blade:'M20 2c-7 3-12 8-14 13l-3 1 1 2-2 3 1 1 3-2 2 1 1-3C14 16 19 11 20 2z',spear:'M22 2l-8 4 1.500 1.500L2 21l1 1L16.500 8.500 18 10z',chain:'M5 14a4 4 0 1 1 5 5l-1-2a2 2 0 1 0-2-2zM11 9l5-5 4 4-5 5-1.500-1.500L17 8l-1-1-3.500 3.500zM8 16l6-6 1 1-6 6z',heavy:'M13 2l9 9-4 4-3-3L5 22l-3-3L12 9 9 6z',ranged:'M2 9h15V7h3v2h2v3h-9l-2 2H9l-2 6H3l2-6H2z',dagger:'M21 3l-9 5-4 5 3 3 5-4zM7 12l5 5-2 1-2-2-4 5-1-1 4-5-2-2z',focus:'M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM5 16l1 3 3 1-3 1-1 3-1-3-3-1 3-1z'};
-const wicon=(w,c='')=>`<span class="wi ${c}" style="--r:${RCOL[wById[w].rarity]}"><svg viewBox="0 0 24 24"><path d="${WIC[wById[w].type]}"/></svg></span>`;
+const wicon=(w,c='')=>pic1('w',w)?`<span class="wi pw ${c}" ${pic1('w',w)} style="--r:${RCOL[wById[w].rarity]}"></span>`:`<span class="wi ${c}" style="--r:${RCOL[wById[w].rarity]}"><svg viewBox="0 0 24 24"><path d="${WIC[wById[w].type]}"/></svg></span>`;
 const ORE='<svg class="g" viewBox="0 0 24 24"><path d="M2 15l4-9 7-4 8 6 1 9-8 5-9-1z"/></svg>',TOK='<svg class="g" viewBox="0 0 24 24"><path d="M12 1l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1z"/></svg>';
 const atkPct=(w,lv,h)=>`+${Math.round(wAtk(w,lv,h)*100)}% attack`,synWho=y=>y.who.map(short).join(', ');
 const lootLine=l=>`<p>+${l.ore} ${ORE} ore${l.got?`, and a weapon drop: <b style="color:${RCOL[wById[l.got.id].rarity]}">${wById[l.got.id].name}</b>${l.got.isNew?' (new)':l.got.ore?` (full, became ${l.got.ore} ore)`:`, now level ${l.got.lv}`}`:''}.</p>`;
