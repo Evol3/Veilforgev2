@@ -28,6 +28,8 @@ G=dict(
  click=L+'kenney_interfacesounds/Audio/click_00[1-5]*',switch=L+'kenney_interfacesounds/Audio/switch_00[1-6]*',card=L+'kenney_casinoaudio/Audio/cardPlace*',slide=L+'kenney_casinoaudio/Audio/cardSlide[1-8]*',fan=L+'kenney_casinoaudio/Audio/cardFan*',shuffle=L+'kenney_casinoaudio/Audio/cardShuffle*',flip=L+'kenney_rpgaudio/Audio/bookFlip*',page='soundkit/sfx/book-page-flip*',tear='soundkit/sfx/paper-rip*',coin=L+'kenney_rpgaudio/Audio/handleCoins*',latch=L+'kenney_rpgaudio/Audio/metalLatch*',arrow='soundkit/sfx/fast-metal-whoosh*',string='soundkit/sfx/pizzicato-jingle-6*',
  glow='sfx-kit/shimmers/shimmer-medium-soft*',glows='sfx-kit/shimmers/shimmer-short-soft*',hard='sfx-kit/impacts/impact-heavy-hard*',firm='sfx-kit/impacts/impact-medium-firm*',boomh='sfx-kit/booms-and-bass/boom-hit-strong*',dropb='sfx-kit/booms-and-bass/bass-sub-drop-short*',
  touch='sfx-kit/foley/foley-wood-touch*',latchs='sfx-kit/interface/click-latch-soft*',latchh='sfx-kit/mechanical/mechanical-latch-heavy*',lock='sfx-kit/mechanical/mechanical-lock-heavy*',swit='sfx-kit/mechanical/mechanical-switch-heavy*',cslide='sfx-kit/foley/foley-card-slide*',swipe='sfx-kit/swipes/swipe-fast-soft*',swishs='sfx-kit/swishes-and-zips/swish-*',
+ # chosen by the owner on 24 December 2026
+ mbtn=L+'metal_interactions/metal_button_press*',latchl='sfx-kit/mechanical/mechanical-latch-light*',ml=L+'kenney_impactsounds/Audio/impactMetal_light_*',mh=L+'kenney_impactsounds/Audio/impactMetal_heavy_*',conc=L+'kenney_impactsounds/Audio/footstep_concrete_*',tapc='sfx-kit/interface/click-tap-soft*',snapc='sfx-kit/interface/click-snap-soft*',snapf='sfx-kit/interface/click-snap-firm*',hover='sfx-kit/interface/click-hover-soft*',kopen=L+'kenney_interfacesounds/Audio/open_00*',lits='sfx-kit/impacts/impact-light-soft*',boomm='sfx-kit/booms-and-bass/boom-hit-medium*',bdrop='sfx-kit/booms-and-bass/boom-drop-strong*',swh='sfx-kit/swishes-and-zips/swish-hard*',sws='sfx-kit/swishes-and-zips/swish-soft*',swm='sfx-kit/swishes-and-zips/swish-medium*',ftouch='sfx-kit/foley/foley-card-touch*',stone=L+'80-CC0-RPG-SFX/stones_0*',istone=L+'80-CC0-RPG-SFX/item_stone_0*',bspl=L+'40-cc0-water-splash-slime-sfx/splash_*',spl2=L+'100-CC0-SFX/splash_*',metbig='sfx-kit/cinematic-hits/cinematic-metal-big*',rvi='soundkit/sfx/reverse-impact-riser*',gun='soundkit/sfx/explosive-impact-whoosh*',
  stack='sfx-kit/money/money-coin-stack*',pour='sfx-kit/money/money-coins-pour*',drop='sfx-kit/money/money-coin-drop*',leather=L+'kenney_rpgaudio/Audio/handleSmallLeather*',belt=L+'kenney_rpgaudio/Audio/beltHandle*',setdown=L+'kenney_rpgaudio/Audio/dropLeather*',gem=L+'80-CC0-RPG-SFX/item_gem_0*')
 @lru_cache(None)
 def files(g):
@@ -96,9 +98,9 @@ def cut(a=0,db=0):return[('slice',a,db-2,dict(pk=1,hp=900)),('blade',a,db-3,dict
 def big(a=0,db=0):return[('crack',a,db-2,dict(d=.5)),('boomh',a,db-1),('crunch',a,db-6,dict(d=.9)),('rubble',a+.12,db-16,dict(p=.85))]
 RECIPE={
 # taps and small things
-'ui-tap':S([('touch',0,0,dict(hp=250)),('latchs',0,-6)],3,lv=-28,drive=1),
+'ui-tap':S([('tapc',0,0),('hover',0,-5),('snapc',0,-6)],1,lv=-28,drive=1),
 'ui-no':S([('firm',0,0,dict(p=.8,lp=1800)),('firm',.1,-3,dict(p=.68,lp=1500))],2,lv=-24,len=.35),
-'ui-step':S([('card',0,0,dict(hp=300)),('woodl',0,-8)],4,lv=-28,drive=1),
+'ui-step':S([('conc',0,0,dict(hp=150)),('istone',0,-9,dict(hp=900,d=.15))],3,lv=-24,drive=1,len=.3),
 'ui-page':S([('flip',0,0,dict(hp=400,d=.35)),('slide',.02,-8)],3,lv=-26,drive=1),
 'ui-aim':S([('switch',0,0),('latch',0,-8,dict(hp=900))],4,lv=-28,drive=1),
 'perfect':S([('hammer',0,-4,dict(p=1.25,hp=900,d=.5)),('hard',0,-3),tone(0,-10,1976,.6)],2,room=.7,lv=-18,len=.9,hit=1),
@@ -116,27 +118,27 @@ RECIPE={
 'thunder-far':S([('thunder',0,0,dict(lp=1400)),('thun',.1,-8,dict(lp=900,d=3.5))],2,lv=-26,len=4.5,room=1.5),
 'armour-break':S([('plate',0,-3),('glass',.0,-6,dict(p=.75)),('sheet',.02,-4,dict(p=.8)),('chain',.12,-9),('rubble',.1,-10,dict(hp=900))],3,room=.6,lv=-15,len=1,hit=1),
 # what the menus do, each with a sound of the thing itself: coins for money, a buckle for gear, a hammer for the forge
-'ui-back':S([('swipe',0,0,dict(hp=300)),('touch',.02,-3,dict(p=.8))],3,lv=-28,drive=1,len=.25),
-'ui-open':S([('cslide',0,0,dict(hp=250)),('latchs',.12,-3),('touch',.12,-6)],2,lv=-27,drive=1,len=.4),
-'ui-toggle':S([('swit',0,0),('touch',0,-6)],2,lv=-27,drive=1),
-'ui-card':S([('slide',0,-2,dict(d=.16)),('card',.03,0)],4,lv=-25,drive=1,len=.25),
+'ui-back':S([('latchl',0,0,dict(p=.8,hp=250)),('ml',0,-10,dict(p=.8,d=.12,hp=900))],1,lv=-27,drive=1,len=.22),
+'ui-open':S([('sws',.1,-1,dict(pk=1)),('kopen',.03,-3,dict(i=0)),('lits',.12,-6)],1,lv=-26,drive=1,len=.4),
+'ui-toggle':S([('swit',0,0,dict(hp=300)),('mbtn',0,-5,dict(hp=900,d=.1))],1,lv=-25,drive=1,len=.25),
+'ui-card':S([('snapf',0,0),('sws',.06,-3,dict(pk=1)),('lits',0,-5)],2,lv=-24,len=.28,drive=1),
 'ui-equip':S([('belt',0,-4,dict(d=.3)),('latchh',.12,0),('ring',.13,-14,dict(d=.25,hp=2000))],3,lv=-23,len=.5,room=.2),
-'ui-place':S([('leather',0,-6,dict(d=.2)),('setdown',.05,0),('firm',.06,-3,dict(p=.8))],3,lv=-23,len=.4),
-'ui-choose':S([('card',0,0),('drumb',0,-6,dict(d=.7)),tone(.02,-14,659)],2,room=.8,lv=-23,len=.9),
+'ui-place':S([('swm',.07,-3,dict(pk=1)),('firm',.08,0),('snapf',.08,-7)],2,lv=-20,len=.4,hit=1),
+'ui-choose':S([('drumb',0,0,dict(d=.7)),('istone',0,-7,dict(d=.2)),('ml',0,-14,dict(hp=1500))],1,lv=-20,len=.9,room=.7),
 'claim':S([('coin',0,0,dict(d=.45,lp=8000)),('leather',0,-5,dict(d=.25)),tone(.08,-9,1319),tone(.17,-10,1976)],3,room=.6,lv=-22,len=.9),
 'buy':S([('stack',0,0),('touch',0,-3),('latchh',.3,-4),tone(.31,-14,988)],2,room=.4,lv=-21,len=.9),
 'level':S([('whf',.12,-6,dict(pk=1)),('firm',.13,0),('fire',.12,-13,dict(d=.4)),('glows',.14,-10),tone(.14,-12,1319)],3,room=.6,lv=-20,len=.9),
-'rank-up':S([('rev',.32,-6,dict(pk=1)),('drumb',.34,0),('hard',.34,-3),('glow',.36,-9),tone(.36,-12,659,1),tone(.36,-13,988,1)],2,room=1.2,lv=-18,len=1.8,hit=1),
+'rank-up':S([('drumb',0,-5,dict(d=.3)),('drumb',.22,-3,dict(d=.3)),('rev',.46,-7,dict(pk=1)),('drum',.48,0,dict(d=1.4)),('hammer',.48,-6,dict(p=.75,d=1)),('boomh',.48,-3),('metbig',.48,-12)],1,lv=-15,len=2,room=1.2,hit=1),
 'forge':S([('hammer',0,0,dict(p=.9,d=.45)),('punch',0,-3),('hammer',.24,-1,dict(p=1,d=.6)),('punch',.24,-2),('fire',.25,-12,dict(d=.5))],3,room=.5,lv=-19,len=1),
-'melt':S([('fire',0,0,dict(p=.8,d=.9)),('pour',.12,-6),('clank',.05,-9,dict(p=.8))],2,room=.4,lv=-21,len=1.1),
+'melt':S([('hammer',0,-2,dict(p=.8,d=.4)),('plate',0,-2),('fire',.1,-1,dict(d=.8)),('chain',.2,-8,dict(d=.4))],1,lv=-17,len=1.1,room=.4,hit=1),
 'unlock':S([('lock',0,0),('drumb',.3,-3,dict(d=1)),('glow',.32,-11)],2,room=1,lv=-20,len=1.5),
 'drink':S([('bubble',0,-2),('water',.05,-8,dict(p=1.3,d=.3)),('glows',.12,-9)],2,lv=-23,len=.8),
 'set-out':S([('draw',0,-5),('drumb',.14,0),('cloth',.02,-8)],2,room=.9,lv=-19,len=1.2),
 # in a fight: an ability card thrown down, the charge reaching its top, a fighter awakening
-'card-throw':S([('swishs',.06,-4,dict(pk=1)),('card',.08,0),('hard',.08,-4)],3,room=.3,lv=-20,len=.4,hit=1),
+'card-throw':S([('whf',.08,-2,dict(pk=1)),('ftouch',.1,-6),('boomm',.1,0,dict(d=.4)),('snapf',.1,-4)],3,lv=-17,len=.5,hit=1),
 'card-slam':S([('whf',.09,-5,dict(pk=1)),('card',.1,-3),('drumb',.1,0,dict(d=.8)),('ring',.1,-13,dict(p=.8,d=.4))],2,room=.7,lv=-17,len=1,hit=1),
 'charge-full':S([('draw',0,-6),('hard',.04,0),('drumb',.04,-2,dict(d=.8)),('fire',.04,-7,dict(d=.7))],2,room=.7,lv=-17,len=1.1,hit=1),
-'awaken':S([('revl',.5,-6,dict(pk=1)),('boomh',.52,0),('drum',.52,-3),('fire',.52,-6,dict(p=.75)),('metb',.52,-14)],1,room=1.5,lv=-15,len=2.6,hit=1),
+'awaken':S([('drumb',0,-7,dict(d=.25)),('drumb',.22,-5,dict(d=.25)),('drumb',.4,-3,dict(d=.25)),('rev',.6,-6,dict(pk=1)),('boomh',.62,0),('slamb',.62,-3),('drum',.62,-2),('metb',.62,-12)],1,lv=-14,len=2.6,room=1.4,hit=1),
 # blades and blows
 'arrow-whoosh':S([('whf',.1,0,dict(pk=1)),('swish',.1,-3,dict(pk=1))],5,lv=-22,len=.45),
 'sword-slash-arc':S([('swish',.07,-2,dict(pk=1)),*cut(.09)],6,lv=-17,len=.6,room=.35),
@@ -156,8 +158,8 @@ RECIPE={
 'fire-cast':S([('fire',0,0,dict(p=.85)),('whm',.15,-7,dict(pk=1)),('flame',0,-10,dict(d=.9,x=.1))],3,lv=-18,len=1.1),'fire-hit':S([('fire',0,-1),('crunch',0,-5,dict(d=.7)),*body(0,-2),('flame',.05,-13,dict(d=.7))],5,lv=-15,len=.95,hit=1),
 'fire-burst':S([('fire',0,0,dict(p=.75,i=2)),*big(0,-2),('flame',.1,-10,dict(d=1.3))],3,room=1,lv=-13,len=1.7,hit=1),
 'ice-cast':S([('shard',0,0,dict(p=1.1)),('snow',0,-4,dict(p=.8)),('whm',.1,-8,dict(pk=1,hp=900)),('crys',.05,-11,dict(d=.8))],3,room=.9,lv=-19,len=1.1),'ice-hit':S([('glass',0,-1,dict(p=.9)),('rock',0,-6,dict(p=1.2)),*body(0,-3),('shard',.08,-9)],5,room=.6,lv=-15,len=.95,hit=1),'ice-shard-burst':S([('glass',0,0,dict(p=.7)),('glass',.05,-3,dict(p=1.1)),('rock',0,-4),('lowex',0,-4,dict(d=.8)),('shard',.15,-7)],3,room=1.1,lv=-14,len=1.5),
-'tide-cast':S([('water',0,0,dict(p=.8)),('bubble',.02,-7),('whm',.12,-8,dict(pk=1,lp=2500))],3,room=.5,lv=-19,len=1.1),'tide-hit':S([('water',0,0),*body(0,-2),('water',.06,-7,dict(p=.7))],5,room=.4,lv=-15,len=1,hit=1),
-'nature-cast':S([('grass',0,-2,dict(p=.8)),('leaf',0,-6,dict(d=.6)),('creak',.05,-5,dict(d=.6)),('swish',.1,-4,dict(pk=1))],3,room=.5,lv=-20,len=1),'nature-hit':S([('woodb',0,-1,dict(d=.7)),*body(0,-1),('grass',.02,-6)],5,lv=-15,len=.85,hit=1),'nature-thorn-bloom':S([('creak',0,-4),('woodb',.12,0),('rubble',.1,-6),('leaf',.1,-9,dict(d=.8)),*body(.12,-3)],3,room=.7,lv=-15,len=1.3),
+'tide-cast':S([('water',0,0,dict(p=.8)),('bubble',.02,-7),('whm',.12,-8,dict(pk=1,lp=2500))],3,room=.5,lv=-19,len=1.1),'tide-hit':S([('bspl',0,0,dict(i=2)),('spl2',0,-3,dict(i=0)),('crack',0,-9,dict(d=.12,hp=1200)),('bspl',.12,-6,dict(p=1.25,i=6))],3,lv=-15,len=.8,room=.2),
+'nature-cast':S([('grass',0,-2,dict(p=.8)),('leaf',0,-6,dict(d=.6)),('creak',.05,-5,dict(d=.6)),('swish',.1,-4,dict(pk=1))],3,room=.5,lv=-20,len=1),'nature-hit':S([('rock',0,0,dict(d=.6)),('woodb',.02,-1,dict(p=.8)),('boomm',0,-4,dict(d=.5)),('creak',.1,-6,dict(d=.5)),('stone',.15,-8,dict(d=.5))],3,lv=-15,len=1.1,room=.4),'nature-thorn-bloom':S([('creak',0,-4),('woodb',.12,0),('rubble',.1,-6),('leaf',.1,-9,dict(d=.8)),*body(.12,-3)],3,room=.7,lv=-15,len=1.3),
 'lightning-cast':S([('elec',0,-9,dict(d=.6,hp=700)),('crack',.02,-3,dict(hp=1200,d=.3,p=1.4)),('whf',.1,-5,dict(pk=1))],3,lv=-18,len=.8),'lightning-hit':S([('crack',0,0,dict(p=1.35,hp=500,d=.5)),('sheet',0,-10,dict(p=1.5,hp=2500,d=.2)),*body(0,-3),('thunder',.03,-9,dict(s=.7,d=.9))],5,lv=-14,len=1,hit=1),'lightning-strike':S([('crack',0,0,dict(p=1.2)),('crack',.07,-5,dict(p=1.5,hp=900)),('thunder',.02,-2,dict(s=.7,d=2)),('lowex',0,-3)],3,room=1.6,lv=-13,len=2.2),
 'light-cast':S([('glows',.0,-3),('whs',.22,-9,dict(pk=1,hp=700)),tone(.04,-11)],2,room=.9,lv=-25,len=.9),'light-hit':S([('bell',0,-7,dict(p=.8)),*body(0,-1),('crys',0,-9,dict(d=.7)),('cymshort',0,-13,dict(d=.7))],4,room=.9,lv=-16,len=1,hit=1),'holy-pillar':S([('cym',0,-9,dict(d=1.3)),('glow',0,-9),*big(0,-2)],2,room=1.3,lv=-15,len=1.8),
 'void-cast':S([('revl',.75,-3,dict(pk=1,p=.8)),('growl',.1,-7,dict(p=.6,d=1)),('gong',0,-9,dict(p=.4,i=0,rv=1))],3,room=1.2,lv=-19,len=1.2),'void-hit':S([('crunch',0,0,dict(p=.7,d=1)),*body(0,-1),('gong',0,-8,dict(p=.45,i=1)),('rev',.0,-14)],5,room=1,lv=-15,len=1.2,hit=1),'void-rift':S([('tear',0,-4,dict(p=.7)),('sheet',0,-5,dict(p=.55)),*big(.05,-2),('growl',.1,-9,dict(p=.5,d=1.4)),('glass',.08,-10,dict(p=.6))],3,room=1.8,lv=-14,len=2.2),
@@ -169,7 +171,7 @@ RECIPE={
 'beam-charge':S([('rise1',1.2,0,dict(pk=1)),('elec',0,-12,dict(d=1.3,hp=400,x=.5))],1,lv=-19,len=1.4),'beam-sustain':S([('flame',0,0,dict(p=1.4,d=2.2,x=.1)),('lowex',0,-3,dict(d=2)),('whs',.4,-6,dict(pk=1))],1,lv=-18,len=2),'beam-end':S([('fall1',0,-4,dict(d=.9)),('crunch',0,0,dict(d=.8))],1,room=.8,lv=-18,len=1.1),'radiant-beam':S([('cannon',0,-2),('fire',0,-4,dict(p=.8)),('cymshort',0,-11),*body(0,-4)],2,room=1.1,lv=-15,len=1.4),
 # summons
 'reveal-spark':S([('swishs',.05,-6,dict(pk=1)),('card',.06,0),('thud',.06,-9)],3,room=.4,lv=-22,len=.5),'reveal-blaze':S([('swishs',.06,-5,dict(pk=1)),('card',.08,-2),('firm',.08,-2),('glows',.09,-10),tone(.09,-13)],2,room=.9,lv=-20,len=1.1),
-'reveal-nova':S([('drumb',0,0),('hard',0,-5),('shard',.03,-11),('cym',0,-14,dict(d=1.4)),('glow',.05,-12),tone(.03,-14,659,1),tone(.03,-15,988,1)],2,room=1.4,lv=-17,len=2),'reveal-eclipse':S([('drum',0,0),('slamb',0,-4),('boomh',0,-3),('dropb',.03,-5),('metb',0,-13),('cym',0,-13,dict(d=2.4)),('gong',.02,-13,dict(p=.5,i=0))],1,room=2,lv=-15,len=3.2,hit=1),
+'reveal-nova':S([('rvi',.35,-5,dict(pk=1)),('bdrop',.37,0),('slamb',.37,-3),('gun',.37,-7,dict(d=1))],1,lv=-16,len=2.1,room=1,hit=1),'reveal-eclipse':S([('drum',0,0),('slamb',0,-4),('boomh',0,-3),('dropb',.03,-5),('metb',0,-13),('cym',0,-13,dict(d=2.4)),('gong',.02,-13,dict(p=.5,i=0))],1,room=2,lv=-15,len=3.2,hit=1),
 'summon-portal':S([('drum',0,-1),('whs',.4,-4,dict(pk=1)),('wind',.1,-9,dict(d=2.2)),('dropb',.05,-8)],1,room=1.8,lv=-19,len=2.4),
 # ultimates
 'ult-cutin-sting':S([('rev',.4,-7,dict(pk=1)),('drum',.42,0,dict(d=1)),('hard',.42,-3),('draw',.44,-9)],2,room=.9,lv=-17,len=1.4),
@@ -185,17 +187,17 @@ RECIPE={
 'big-boom':S([('boomh',0,0),('slamb',0,-4),('crack',0,-4,dict(d=.5)),('rubble',.12,-15)],3,room=1.4,lv=-13,len=1.9,hit=1),
 # Saeka: claws, wind and wolf. Aoi: one katana and fire
 'ginka-claw':S([('slice',.03,0,dict(pk=1)),('slice',.075,-2,dict(pk=1,p=1.25)),('slice',.12,-3,dict(pk=1,p=1.1)),('serr',.03,-10,dict(pk=1,p=1.3,hp=1500,d=.5)),('swish',.05,-5,dict(pk=1)),*body(.04,-2)],5,room=.3,lv=-15,len=.65,hit=1),
-'ginka-rip':S([('serr',.05,-2,dict(pk=1,p=.95,hp=700)),('serr',.12,-3,dict(pk=1,p=1.2,hp=900,i=2)),('tear',.03,-4,dict(p=.8)),('sheet',.02,-7,dict(p=.7)),('growl',0,-9,dict(p=.95,d=.9)),*body(.05,-2)],3,room=.9,lv=-13.5,len=1.5,hit=1),
+'ginka-rip':S([('swh',.05,-3,dict(pk=1)),('slice',.06,0,dict(pk=1)),('slice',.1,-2,dict(pk=1,p=1.2)),('slice',.14,-3,dict(pk=1,p=1.1)),('whm',.3,-3,dict(pk=1)),('slice',.32,1,dict(pk=1,p=.9)),('slice',.36,-1,dict(pk=1,p=1.1)),('slice',.4,-2,dict(pk=1)),('boomh',.34,0),('hard',.34,0),('crack',.34,-5,dict(d=.4))],3,lv=-13,len=1.5,room=.8,hit=1),
 'wolf-growl':S([('growl',0,0,dict(p=.85,d=1.4)),('wind',0,-12,dict(d=1.6))],2,room=1.2,lv=-19,len=1.8),
 'aoi-claw':S([('fire',0,-3,dict(p=1.15,d=.7)),*cut(.03,0),('swish',.05,-4,dict(pk=1)),*body(.04,-4)],5,room=.4,lv=-15,len=.85,hit=1),
 'aoi-rip':S([('draw',0,-7),*cut(.04,0),('whm',.12,-3,dict(pk=1)),('fire',.05,-3,dict(p=.8)),('scrape',.1,-11,dict(p=.75))],2,room=1.1,lv=-13.5,len=1.6,hit=1),
 # the sealed card before a reveal: it lands, its seal beats (each beat fuller than the last), it breaks
 'seal-land':S([('slam',0,-4),('drumb',0,-2),('card',0,-6,dict(p=.7)),('sheet',.02,-12,dict(p=.7))],1,room=1.3,lv=-17,len=1.4),
-'seal-beat-a':S([('drumb',0,0,dict(p=.8)),('drumb',.17,-6,dict(p=.75)),('crys',.02,-16,dict(d=.6))],1,room=1.2,lv=-19,len=1),
-'seal-beat-b':S([('drumb',0,0,dict(p=.9)),('drumb',.17,-5,dict(p=.84)),('shard',.02,-12),('strings',.75,-14,dict(pk=1,d=.8))],1,room=1.3,lv=-17,len=1.1),
+'seal-beat-a':S([('drum',0,0,dict(d=.8,p=.85)),('drumb',.17,-3,dict(d=.5))],1,lv=-19,len=1.1,room=1.4),
+'seal-beat-b':S([('drum',0,0,dict(d=1)),('drumb',.17,-2,dict(d=.6)),('rock',.03,-9,dict(d=.6)),('rise1',.8,-13,dict(pk=1))],1,lv=-17,len=1.15,room=1.4),
 'seal-beat-c':S([('drum',0,0),('drumb',.17,-3),('glass',.02,-11),('rise1',.8,-8,dict(pk=1))],1,room=1.5,lv=-15,len=1.2),
 'seal-break':S([('glass',0,-2),('shard',.05,-7),('hard',0,0),('boomh',0,-6)],2,room=1,lv=-15,len=1.3,hit=1),
-'seal-shatter':S([('slamb',0,-2),('glass',0,-3),('shard',.1,-8),('boomh',0,0),('cym',0,-14,dict(d=1.6))],2,room=1.7,lv=-13,len=2.3,hit=1),
+'seal-shatter':S([('glass',0,-1),('shard',.06,-6),('hard',0,0),('boomh',0,-1),('drum',0,-3),('mh',0,-9)],1,lv=-13,len=2.1,room=1.3,hit=1),
 # under the blow of a UR or LR ultimate
 'ult-quake':S([('drum',0,0),('dropb',0,-1),('lowex',0,-4,dict(d=1.6)),('thunder',.08,-13,dict(p=.8,d=1.8,lp=2500))],2,room=2,lv=-13,len=2.4),
 'aoi-blast':S([('fire',0,-1,dict(p=.65,i=2)),*big(0,0),('cannon',.02,-3),('flame',.1,-9,dict(d=1.7))],2,room=1.7,lv=-12,len=2.3,hit=1),
