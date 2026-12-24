@@ -14,6 +14,7 @@ function aoiFace(t,u,hot){const W=G.W,j=XF['aoi-eyes'],[f,a]=AFACE.findLast(x=>t
  if(Math.random()<.25+t*.5)V.parts(f>2?3:1,rnd(0,W),920,hot,{k:K.spark,a:-1.57,sp:.4,v:500+t*500,g:-200,d:.9,s:8});G.q(K.glow,W/2,930,W*.7,200+t*60,0,[1,.4,.1],.12+t*.2*(1+.3*Math.sin(t*40)));
  return{bloom:.3+t*.12,vig:.95,flash:Math.max(0,1-t*7,f===3?.55-e*6:0,(t-1.57)*13),chroma:e<.08?.006:.0015,inv:0}}
 const SET={
+// the row 'cross' is his whole ultimate, one drawing after the other: charge 0 to 8, sword up 9 to 12, cut 13 to 15, on one knee 16 to 28
 // crouched and burning, six cuts from both sides, each faster, then one that goes through everything. The fire comes when it is already over
 aoi(t0,k0,u){const W=G.W,c=[1,.34,.06],hot=[1,.72,.3],w1=[1,.96,.86],F=1.65;if(t0<F)return aoiFace(t0,u,hot);
  const t=t0-F,n=u.len-F,k=t/n,at=(a,i,f)=>u.at(a+F,i,f),A0=.15,E=.445,B=.53,X=.6,Z=.71,cx=W*.44,q=(k-X)*n,z=(k-Z)*n,dark=q>=0&&z<0?1:0;
@@ -24,10 +25,10 @@ aoi(t0,k0,u){const W=G.W,c=[1,.34,.06],hot=[1,.72,.3],w1=[1,.96,.86],F=1.65;if(t
  scene('academyn',{z:1.2+k*.16,at:.46,dim:.5*(1-dark*.72),tint:z>0?[1.5,.8,.5]:[1.05,.74,.66]});G.q(K.streak,W/2,450,W,640,-.1,c,z>0?.3:.1+k*.12,0,3);
  for(let i=0;i<7;i++)G.q(K.pillar,W*(.05+i*.15),660,110,z>0?460:150+k*170,0,c,(z>0?.62:.24+k*.3)*(1-dark*.8),(t*1.1+i*.23)%1,i);
  u.foes(.44,800,6.4,k>A0+.03?'hurt':'idle',1,{dx:k>A0&&k<E||z>0&&z<.5?Math.sin(t*52)*11:0,over:dark?[.02,0,0,.92*dark]:null});
- if(k<A0){const g=clamp(k/A0*1.6,0,1);G.q(K.glow,W*.17,600,300+g*260,480,0,c,g*.6);for(let i=0;i<3;i++)G.q(K.pillar,W*(.1+i*.07),640,90,220+g*180,0,hot,.75*g,(t*1.6+i*.37)%1,i+9);if(Math.random()<.95)V.parts(3,W*.17+rnd(-190,190),805,hot,{k:K.spark,a:-1.57,sp:.25,v:950,g:-420,d:.7,s:9});drawX('aoi-aura',t,W*.17,812,5.4*Math.min(1,g*1.6),{alpha:.95});spr(u.id,'cross',Math.min(7,Math.floor(g*8)),W*.17+rnd(-3,3)*g,800,8.4)}
+ if(k<A0){const g=clamp(k/A0*1.6,0,1);G.q(K.glow,W*.17,600,300+g*260,480,0,c,g*.6);for(let i=0;i<3;i++)G.q(K.pillar,W*(.1+i*.07),640,90,220+g*180,0,hot,.75*g,(t*1.6+i*.37)%1,i+9);if(Math.random()<.95)V.parts(3,W*.17+rnd(-190,190),805,hot,{k:K.spark,a:-1.57,sp:.25,v:950,g:-420,d:.7,s:9});drawX('aoi-aura',t,W*.17,812,5.4*Math.min(1,g*1.6),{alpha:.95});spr(u.id,'cross',Math.min(8,Math.floor(g*9)),W*.17+rnd(-3,3)*g,800,8.4)}
  else if(k<E){for(const[p,s,f]of P){const e=(k-p)/.052;if(e<0||e>1)continue;const y=ease.io(e);for(let j=4;j>=0;j--)spr(u.id,'atk',f,cx+s*W*(-.32+.64*clamp(y-j*.06,0,1)),800,7.9,{flip:s<0,alpha:j?.3-j*.05:1,over:j?[...c,.9]:null})}}
- else if(k<X){const e=clamp((k-B)/.05,0,1);G.q(K.glow,W*.14,560,340*e,420,0,c,.6);if(Math.random()<.9)V.parts(2,W*.2+rnd(-120,120),700,hot,{k:K.spark,a:-1.57,sp:.3,v:700,g:-300,d:.6,s:8});drawX('aoi-aura',t,W*.14,812,5.6,{alpha:.95});spr(u.id,"cross",e<.45?8:9,W*.14+rnd(-3,3),800,8.8+e*.4)}
- else{const e=ease.out(clamp(q/.12,0,1)),x=mix(W*.14,W*.7,e);if(q<.16)for(let j=5;j>0;j--)spr(u.id,'cross',10,x-j*90,806,8.6,{alpha:.3,over:[...hot,.95]});spr(u.id,'cross',z<0?q<.1?10:11:z<.1?12:z<.22?13:14,x,806,8.8,z<0?{over:[.05,.01,0,.35]}:{});
+ else if(k<X){const e=clamp((k-B)/.05,0,1);G.q(K.glow,W*.14,560,340*e,420,0,c,.6);if(Math.random()<.9)V.parts(2,W*.2+rnd(-120,120),700,hot,{k:K.spark,a:-1.57,sp:.3,v:700,g:-300,d:.6,s:8});drawX('aoi-aura',t,W*.14,812,5.6,{alpha:.95});spr(u.id,'cross',9+Math.min(3,Math.floor((k-B)/(X-B)*4)),W*.14+rnd(-3,3),800,8.8+e*.4)}
+ else{const e=ease.out(clamp(q/.12,0,1)),x=mix(W*.14,W*.7,e);if(q<.16)for(let j=5;j>0;j--)spr(u.id,'cross',13,x-j*90,806,8.6,{alpha:.3,over:[...hot,.95]});spr(u.id,'cross',z<0?13+Math.min(5,Math.floor(q*22)):18+Math.min(9,Math.floor(z*13)),x,806,8.8,z<0?{over:[.05,.01,0,.35]}:{});
   if(z<0){const h=clamp(q/.05,0,1);G.q(K.fill,W/2,560,W*h,5+3*Math.sin(t*60),-.07,w1,1,0,0,0);G.q(K.glow,W/2,560,W*h,60,-.07,c,1)}
   drawX('aoi-rip',0,W/2,560,W/1008*1.12,{f:z<0?Math.min(3,Math.floor(q*26))-(q>.2&&Math.floor(t*22)%2):4+Math.floor(z*11),rot:-.07})}
  P.forEach(([p,s,,r],i)=>at(n*(p+.025),'c'+i,()=>{Snd.slash();A.whoosh();V.shake=16+i*3;V.stop=.03;V.f(K.slash,cx,560,560,360,r,c,.42);V.f(K.slash,cx,560,540,330,r,w1,.16);V.f(K.burst,cx+s*40,560,260,260,r,hot,.14);V.x('aoi-claw',cx+s*30,560,3.1+i*.2,{sp:1.1,front:1,flip:s<0,rot:r*.7*s});V.x('aoi-spark',cx+rnd(-60,60),540+rnd(-60,60),2.2,{front:1,rot:i});V.parts(18,cx,580,hot,{v:1300,s:10,d:.6})}));
