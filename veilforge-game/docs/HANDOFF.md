@@ -336,6 +336,7 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
 ### After 0.30.0 (preview, not live), 24 December 2026, Claude
+- Aoi's ultimate opens with a drawn face build-up (`aoiFace` in ult.js, seven pictures in `aoi-eyes`): calm, eyes open, narrow, clenched teeth, then a dive into the eye until it burns. All MOSS drawings, no H3. `set` is now 4.95 s and the film's own times start after 1.65 s.
 
 - **New sound effects (24 Dec).** 93 sounds in 264 versions, built from 208 public domain recordings (`tools/sounds/real.py`, list in `art/sounds/SOURCES.md`), replace every beep made in code and the old 71 sounds. All fighters' own effects now have a sound; before, most basic attacks and skills had none. Chosen by measurement, so Rafael's ear decides.
 - **Licence of the moves (open).** Saeka's and Aoi's film frames were made with MiniMax H3, whose licence does not allow using or showing its results in the UK, EU, USA or South Korea. Rafael decided on 24 Dec that they stay in for now. Make nothing new with H3: new clips use Wan 2.2 I2V 14B (Apache 2.0, already on his PC), and the H3 moves are to be replaced one by one if the tests are good.
