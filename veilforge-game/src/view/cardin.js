@@ -22,10 +22,10 @@ const CardIn={
  draw(S,c,lv,T){const W=G.W,t=S.t,q=t/T,cx=W/2,cy=440,beats=CBEAT[lv],fall=lv>=2?.62:.42,out=T-(lv>=2?.75:.42),el=elc(c.id),gap=beats?(out-fall-.16)/beats:0,n=beats?clamp(Math.floor((t-fall-.16)/gap)+1,0,beats):0;
   // how far the light has climbed: rare cards start blue
   const step=beats?Math.min(lv,n+(lv-beats)):lv,rc=RC[CLIMB[Math.max(0,step)]],since=beats&&n?t-(fall+.16+(n-1)*gap):9,k=ease.out(clamp(t/fall,0,1)),o=clamp((t-out)/(T-out),0,1),land=clamp((t-fall)/.3,0,1);
-  S.at(0,'h',()=>{this.begin();Score.hush();if(SX.on)SX.play('fall',.7);else A.whoosh()});
-  S.at(fall,'i1',()=>{V.shake=10+lv*5;V.stop=.05;if(!(SX.on&&SX.play('seal-land',.8)))A.B();V.f(K.ring,cx,cy,640,640,0,rc,.6,{al:.35,front:0});V.parts(16+lv*10,cx,cy+CARDH*.4,rc,{v:760,s:9,d:.9,g:300,r:120})});
-  for(let i=0;i<beats;i++)S.at(fall+.16+i*gap,'b'+i,()=>{SX.on?SX.play('seal-beat-'+'abc'[3-beats+i],1):Snd.heart(i%2);V.shake=12+i*8;buzz(14+i*8);const r2=RC[CLIMB[Math.min(lv,i+1+lv-beats)]];V.f(K.ring,cx,cy,560+i*150,560+i*150,0,r2,.5,{al:.6,front:0});V.parts(18+i*12,cx,cy,r2,{k:K.shard,v:700+i*160,s:11,d:.8,g:900,r:90});V.parts(14,cx,cy,r2,{v:900,s:8,d:.6,g:60})});
-  S.at(out,'i2',()=>{SX.on?SX.play(lv>=2?'seal-shatter':'seal-break',1):Snd.glint();V.shake=lv>=2?34:14;V.stop=lv>=3?.09:.03;V.f(K.ring,cx,cy,1100,1100,0,rc,.5);V.parts(26+lv*16,cx,cy,rc,{k:K.shard,v:1500,s:20,d:.9,g:500,r:130});for(const k of[-1,1])blast(byId[c.id].el,cx+k*(330+lv*30),cy+150,{pw:.8+lv*.3,gy:cy+360,dir:k})});
+  S.at(0,'h',()=>{this.begin();Score.hush();cue('fall',.7)});
+  S.at(fall,'i1',()=>{V.shake=10+lv*5;V.stop=.05;cue('seal-land',.8);V.f(K.ring,cx,cy,640,640,0,rc,.6,{al:.35,front:0});V.parts(16+lv*10,cx,cy+CARDH*.4,rc,{v:760,s:9,d:.9,g:300,r:120})});
+  for(let i=0;i<beats;i++)S.at(fall+.16+i*gap,'b'+i,()=>{cue('seal-beat-'+'abc'[3-beats+i]);V.shake=12+i*8;buzz(14+i*8);const r2=RC[CLIMB[Math.min(lv,i+1+lv-beats)]];V.f(K.ring,cx,cy,560+i*150,560+i*150,0,r2,.5,{al:.6,front:0});V.parts(18+i*12,cx,cy,r2,{k:K.shard,v:700+i*160,s:11,d:.8,g:900,r:90});V.parts(14,cx,cy,r2,{v:900,s:8,d:.6,g:60})});
+  S.at(out,'i2',()=>{cue(lv>=2?'seal-shatter':'seal-break');V.shake=lv>=2?34:14;V.stop=lv>=3?.09:.03;V.f(K.ring,cx,cy,1100,1100,0,rc,.5);V.parts(26+lv*16,cx,cy,rc,{k:K.shard,v:1500,s:20,d:.9,g:500,r:130});for(const k of[-1,1])blast(byId[c.id].el,cx+k*(330+lv*30),cy+150,{pw:.8+lv*.3,gy:cy+360,dir:k})});
   V.cz=1.1-k*.1+Math.max(0,.06-since*.18)+o*.12;V.cr=(1-k)*.12*(c.id.length%2?1:-1);V.cam();Veil.flight(rc.map(v=>v*(.55+.45*q)),.25+(1-k)*.9,.3+q*.45);
   // the light behind the card
   G.q(K.glow,cx,cy,480+step*70,560+step*50,0,rc,.28+.3*q+Math.max(0,.4-since));if(lv>=2)G.q(K.lines,cx,cy,W,W,0,rc,.1+.14*q);

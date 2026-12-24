@@ -197,7 +197,7 @@ art/      (paintings)         ->  tools/    (cut, shrink, animate)          ->  
 | `sprite.js`, `art.js` | Battle sprites, and loading paintings when needed |
 | `effects.js` | Draws the pixel effects. `V.x` puts one on the stage |
 | `gl.js`, `v.js`, `fx.js`, `scenery.js` | Drawing, camera, effects, backdrops |
-| `audio.js`, `sound.js` | Music and the classic sounds, made in code. `SX` swaps in the new ones |
+| `audio.js`, `sound.js` | The music player, and which sound goes with which moment |
 
 ### Things that catch people out
 - All files share one space after the build, so two files can't use the same top-level name. `export` must start its line.
@@ -215,7 +215,7 @@ art/      (paintings)         ->  tools/    (cut, shrink, animate)          ->  
 | `x.js`, `x-<id>.js`, `x-air.js` | Shared pixel effects, one fighter's own, and weather | as drawn |
 | `p-<place>.js` | Places | 1280x672 |
 | `t-army<letter>.js` | Portraits of one army, eight together | 320x480 |
-| `sfx.js` | The new sounds, AAC | 1.9 MB, loads after the first touch |
+| `sfx.js` | The sound effects, AAC | 3.1 MB, loads after the first touch |
 | `scene.js` | The old sky, still used in some ultimates | 806x1200 |
 
 Sprite rows: idle 6, walk 8, attack 7, first skill 6, other skills 6, ultimate 8, hurt 3, knocked down 6. All face right, with the feet at 105,173 (46,76 in the small ones).
@@ -338,6 +338,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 ### Next (not released), 24 December 2026, Claude: particles, card intro
 - **Saeka's clip, the owner's verdict (24 Dec 08:52):** likes the animation, but not "the random attacks", and it is "not one full motion". It is being redone as a single take without cuts and with one attack only, the X. Show it to him before it goes in. At 09:00 he called her face animation "cinema level": that shot stays unchanged. At 09:04 he asked for attacks like in her in-game ultimate (three connected claw swings, then the X), more attack effects, and an X that goes into white so it runs on into the fight.
 - **Clips end in white (24 Dec):** after a clip there is no `blow` shot any more. `Clip.white()` lays the same white over the fight and lifts it, the fighter already stands at the enemy in the last pose of the ultimate, the hit lands in it, and `F.slate()` shows the name. A tapped-away clip still gives the full drawn scene. So every clip must end in pure white. Test: `e2e/clip.mjs`.
+- **Sounds, second overhaul (24 Dec, 10:08: "the ta daaa sound is so jarring I want to rip my ears out").** Causes: a brass fanfare on wins and top reveals; one reveal sound for about 30 menu moments; chords still made in code while the recordings loaded. Now there is no brass, harp or jingle, and no sound made in code at all (the "Classic" setting is gone). `src/view/sound.js` lists which sound goes with which moment; add a new moment there, never reuse `Snd.reveal`, which is for summons only. Soft notes are only E and B (`tone` in `real.py`), so menus don't clash with the music. Hits have a sharper start and a shorter tail (`shape`), and deep tones are turned into overtones a phone can play (`bass`). When big sounds land together, the first keeps the room (`SX.play`). `node e2e/heard.mjs` lists every sound the menus, a fight and an ultimate ask for. He judges them by ear on a page of their own (source not in the repo).
 - **Look of the clips (24 Dec, 09:12, from a reference clip of the owner's):** "less cgi looking". Hand-drawn 2D anime: flat hard-edged shading, bold line art, teal and pale yellow fire as drawn shapes, one or two frames in flipped colours on a hit, held poses with fast snaps. Her approved outfit and the face shot stay, and it remains one motion without cuts.
 - **Toma, the fourth drawn fighter (24 Dec):** `art/motion/toma-film.json`; frames in the owner's Drive as `toma_<move>_frames*.zip`, same way as Tsubame, his skill folder is `ink`. The run in battle comes from the skill's sprint. His ultimate (`SET.toma`): the map he throws swallows the screen, he draws a line through the enemies' ink shapes, stamps a red X on them and walks off while it goes up. His painted effects (`toma-map`, `toma-line`, `toma-x`, `toma-slam`, made by glow.py) are in; `<id>-line` is laid on the floor during a first skill if a fighter has one. Not yet judged by the owner.
 - **Tsubame (`pell`), the third drawn fighter (24 Dec):** all eleven moves drawn on the owner's PC (`art/motion/pell-film.json`, frames in his Drive folder as `pell_<move>_frames*.zip`; unpack each move to a folder named idle, dash, combo, talon, power, ult, flinch, slide, launch, rise, win, then `film.py pell <folder> 82`). `combo` in a film json may hold more than three times: the first is skipped, each later one is a light cut. `film.py` takes a stance of 11 to 19 frames. Her ultimate shows her throwing both blades into the storm; they come back as a hawk of wind (`SET.pell`, no clip, she is an R). Checked frame by frame, not yet judged by the owner.
