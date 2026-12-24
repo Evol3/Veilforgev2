@@ -156,7 +156,7 @@ function fit(){const w=innerWidth,h=innerHeight,up=h>w,s=st.style;let a=up?h:w,b
 // One fighter and their backdrop. off slides them, as a share of the screen
 function stand(id,off,rot,o={}){const W=G.W,e=1-Math.abs(off)*.9;V.cr=rot*.35;V.cz=1.02;V.cam();person(id,{x:W*(['roster','profile'].includes(UI.tab)&&!UI.det?.83:.78)+off*W*.7,dy:Math.sin(G.T*.5)*4,fy:270,w:W*.34,alpha:e,flash:(o.flash||0)*.6})}
 // the screens that are about a person. Everywhere else the place is enough
-const withPerson=()=>UI.det||UI.tab==='roster'||UI.tab==='profile'||UI.tab==='events'&&['raid','fest'].includes(UI.ev);
+const withPerson=()=>UI.det||UI.tab==='roster'||UI.tab==='profile'||UI.tab==='weapons'&&Arms.tab==='ban'||UI.tab==='events'&&['raid','fest'].includes(UI.ev);
 const SW=.62;
 function menu(dt){if(UI.tab==='summon'&&!UI.det)return Banner.frame(dt);if(Banner.on)Banner.stop();if(UI.tab==='home'&&!UI.det)return Hub.frame(dt);UI.t+=dt;UI.rest+=dt;V.cam();Back.draw(dt);softAir({city:'petal',academy:'petal',market:'ember',festival:'ember',forge:'ember',ashen:'ember',tower:'void',road:'petal',snow:'snow',harbour:'petal',moonwell:'void',hollow:'void',forest:'petal',storm:'rain'}[Back.k]||'petal',30);V.draw(0);const still=()=>{V.draw(1);return{bloom:.24,vig:.3}};if(!UI.hero||!withPerson())return still();const d=UI.dir,p=UI.prev&&!reduced?clamp(UI.t/SW,0,1):1,id=UI.hero;
  if(UI.prev&&p<.36&&has(UI.prev.id)){const q=ease.in(p/.36);stand(UI.prev.id,-d*q,-d*q*.5)}else{const q=UI.prev&&!reduced?clamp((p-.36)/.64,0,1):1,e=ease.out(q),r=clamp((UI.t-SW*.36)/1.1,0,1),sway=UI.prev&&!reduced?Math.cos(r*9)*(1-r)*(1-r):0;stand(id,d*(1-e),d*sway*.32,{flash:Math.max(0,.45-UI.t*(UI.prev?.7:2))})}
