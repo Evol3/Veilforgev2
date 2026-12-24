@@ -516,7 +516,7 @@ u('asahi','Amane Kiyomiya','The Last Morning','SR','grass','Warden',936,116,76,1
 {...u('reika','Ruri Caelestis','The Winter Regent','UR','water','Warden',1501,202,106,96,'Coronation of Frost','waves',[51,23.5]),foe:'rime'},
 {...u('iori','Wakaba Espina','Debt Collector of the Thornwild','SSR','grass','Marksman',904,158,71,116,'The Forest Is Owed','petals',[55,24.5]),foe:'thorn'},
 {...u('akemi','Tsubaki Catenata','The Red Chain','UR','void','Skirmisher',1387,224,90,122,'Red Thread, Cut','crescent',[52,23]),foe:'oni'},
-u('ginka','Saeka de Colmillo','Howl Under the Aurora','SSR','water','Vanguard',1068,174,79,118,'Aurora Hunt','waves',[38,28]),
+u('ginka','Saeka de Colmillo','Howl Under the Aurora','UR','water','Vanguard',1290,204,96,118,'Aurora Hunt','waves',[38,28]),
 u('tsurara','Raika de Ventisca','Icicle of the Upper Library','SR','storm','Duelist',799,102,81,98,'Quiet, Please','bolts',[51,26.5]),
 u('suzuha','Rin Campana','Bell of Midnight','SSR','storm','Warden',1060,156,84,106,'Twelve Strokes','bolts',[53,26.5]),
 u('mikan','Tamao Zarpa','Two Knives, No Manners','SR','fire','Skirmisher',890,139,63,126,'Nine Lives Left','pillar',[53,28.5]),
@@ -605,7 +605,7 @@ kagari:{s:[mv('Read Aloud',{m:1.5,fx:[['burn',3,1]]}),mv('Choir of Cinders',{on:
 reika:{s:[mv('Cold Decree',{m:1.65,fx:[['slow',2,1],['crack',2,.6]]}),mv('Frozen Court',{on:'none',sqShield:.18,sq:[['guard',2]],cd:4})],p:[{n:'Crown of Rime',on:'start',sqShield:.12},{n:'Nobody Leaves',on:'vs',st:'slow',up:.35}],u:{on:'all',m:2.6,sqShield:.22,fx:[['slow',3,1],['stun',1,.4]]}},
 iori:{s:[mv('Marked Tree',{m:1.45,pierce:.4,fx:[['mark',3,1]]}),mv('Bramble Rain',{on:'rand',m:.42,hits:5,fx:[['poison',2,.6]],cd:4})],p:[{n:'Debt With Interest',on:'vs',st:'poison',up:.3}],u:{on:'rand',m:.8,hits:6,fx:[['poison',3,1]]}},
 akemi:{s:[mv('Thread and Pull',{m:.85,hits:2,fx:[['slow',2,.6]]}),mv('Red Crossing',{on:'all',m:.85,drain:.25,fx:[['mark',2,.7]],cd:4})],p:[{n:'On a Short Chain',on:'hit',fx:['slow',1],chance:.3},{n:'Loose End',on:'crit',up:.16}],u:{on:'all',m:2.6,drain:.2,fx:[['weak',2,1],['mute',1,.4]]}},
-ginka:{s:[mv('Iron Claws',{m:.55,hits:3}),mv('Call the Pack',{on:'none',sq:[['haste',2],['power',2]],cd:4})],p:[{n:'Scent of Blood',on:'execute',up:.4}],u:{on:'rand',m:.8,hits:6,fx:[['slow',2,.5]]}},
+ginka:{s:[mv('Iron Claws',{m:.62,hits:3}),mv('Call the Pack',{on:'none',sq:[['haste',2],['power',2]],cd:4})],p:[{n:'Scent of Blood',on:'execute',up:.4},{n:'Second Claw',on:'echo',m:.5}],u:{on:'rand',m:1.5,hits:6,fx:[['slow',2,.5]]}},
 tsurara:{s:[mv('Hush Now',{m:1.5,fx:[['mute',2,.6]]})],p:[{n:'Library Rules',on:'crit',up:.12}],u:{on:'all',m:1.9,fx:[['stun',1,.3]]}},
 suzuha:{s:[mv('One Bell',{on:'none',heal:.18,sq:[['haste',1]],cd:3}),mv('Late Bell',{on:'all',m:.75,fx:[['stun',1,.2]],cd:4})],p:[{n:'Always On Time',on:'start',en:25}],u:{on:'all',m:1.8,heal:.22,fx:[['stun',1,.4]]}},
 mikan:{s:[mv('Scratch, Scratch',{m:.6,hits:3})],p:[{n:'Lands on Her Feet',on:'last',hp:.2}],u:{on:'all',m:1.8,fx:[['burn',2,1]]}},
@@ -1768,7 +1768,8 @@ const CARDL=[
 ['my-own-name','ult','UR','My Own Name','star-chain',{own:'vorr',mod:{m:.36,fx:[['mark',2,1]],sq:[['guard',2]]},twist:{bite:6}}],
 ['thousand-petals','ult','UR','Thousand Petals','crimson-requiem',{own:'shirase',mod:{m:.3},twist:{cull:.2}}],
 ['last-parade','ult','UR','The Last Parade','ruby-lotus-severance',{own:'renka',mod:{m:.3,hits:2},twist:{encore:50}}],
-['the-gate-closes','ult','UR','The Gate Closes','mute-hook',{own:'sable',mod:{m:.18,fx:[['mute',2,1]]},twist:{sparks:3}}]];
+['the-gate-closes','ult','UR','The Gate Closes','mute-hook',{own:'sable',mod:{m:.18,fx:[['mute',2,1]]},twist:{sparks:3}}],
+['off-the-leash','ult','UR','Off the Leash','double-x-slash',{own:'ginka',mod:{m:.2,fx:[['crack',2,1]]},twist:{again:.3}}]];
 // twist: the rule a card adds to its move, on top of numbers. Each one is played out in twist() and act() in battle.js, and WHOLE ones don't grow with the card's level
 const WHOLE=['sparks','bite','tip','spread'],TWIST={again:v=>`then falls again for ${pct(v)} of its strength, and 30% harder on Marked enemies`,detonate:v=>`every Burn explodes for ${pct(v)} of attack`,revive:v=>`fallen allies stand up with ${pct(v)} health`,bite:v=>`takes ${v} more off the break bar`,cull:v=>`finishes anyone left under ${pct(v)} health. Bosses lose half of that`,encore:v=>`every enemy it fells gives ${v} energy back`,sparks:v=>`the squad gains ${v} sparks`,
  tip:v=>`a perfect tap gives ${v} spark back`,ace:v=>`a perfect tap adds one more hit for ${pct(v)} of its strength`,allin:v=>`burns every spark you have left, for ${pct(v)} more damage each`,rage:v=>`${pct(v)} more damage while below half health`,leap:v=>`then jumps to two more enemies for ${pct(v)} of its strength`,spread:v=>`every bad effect on the target spreads to all other enemies for ${v} turns`,sap:v=>`steals ${v} energy from every enemy it hits`,cheer:v=>`every other ally gains ${v} energy`,tend:v=>`the weakest ally is healed ${pct(v)} more`,raise:v=>`once a battle, a fallen ally stands up with ${pct(v)} health`};

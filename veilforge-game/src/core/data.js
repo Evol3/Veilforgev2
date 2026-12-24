@@ -51,7 +51,7 @@ u('asahi','Amane Kiyomiya','The Last Morning','SR','grass','Warden',936,116,76,1
 {...u('reika','Ruri Caelestis','The Winter Regent','UR','water','Warden',1501,202,106,96,'Coronation of Frost','waves',[51,23.5]),foe:'rime'},
 {...u('iori','Wakaba Espina','Debt Collector of the Thornwild','SSR','grass','Marksman',904,158,71,116,'The Forest Is Owed','petals',[55,24.5]),foe:'thorn'},
 {...u('akemi','Tsubaki Catenata','The Red Chain','UR','void','Skirmisher',1387,224,90,122,'Red Thread, Cut','crescent',[52,23]),foe:'oni'},
-u('ginka','Saeka de Colmillo','Howl Under the Aurora','SSR','water','Vanguard',1068,174,79,118,'Aurora Hunt','waves',[38,28]),
+u('ginka','Saeka de Colmillo','Howl Under the Aurora','UR','water','Vanguard',1290,204,96,118,'Aurora Hunt','waves',[38,28]),
 u('tsurara','Raika de Ventisca','Icicle of the Upper Library','SR','storm','Duelist',799,102,81,98,'Quiet, Please','bolts',[51,26.5]),
 u('suzuha','Rin Campana','Bell of Midnight','SSR','storm','Warden',1060,156,84,106,'Twelve Strokes','bolts',[53,26.5]),
 u('mikan','Tamao Zarpa','Two Knives, No Manners','SR','fire','Skirmisher',890,139,63,126,'Nine Lives Left','pillar',[53,28.5]),
