@@ -25,8 +25,13 @@ const ROADS=['academy','market','dock','aurora','market','road','ashen','moonwel
 const chPlace=n=>CHP[n]||'city';
 const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'?wayPlace(g.army,g.i%10===9?0:g.i):g.kind==='relic'||g.kind==='run'?wayPlace(g.army,g.i??(parseInt(String(g.node).replace(/\D/g,''))||0)):g.kind==='stage'?HORIZ[ROADS[g.i]]?ROADS[g.i]:'ashen':g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
+// places with a small silent film of themselves (tools/motion/loop.py). It is poured over the still picture frame by frame, so if it can't play the picture just stays
+const LOOPS=['alley'],Loop={k:null,v:null,at:-1,off:0,
+ pour(k){if(!LOOPS.includes(k)||calm())return;if(k!==this.k){this.v?.pause();const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('playsinline','');v.src=`art/l-${k}.mp4`;this.k=k;this.v=v;this.at=-1}
+  const v=this.v,g=G.gl;if(v.paused&&!v.error)v.play().catch(()=>{});clearTimeout(this.off);this.off=setTimeout(()=>v.pause(),400);
+  if(v.readyState<2||v.currentTime===this.at)return;this.at=v.currentTime;g.bindTexture(g.TEXTURE_2D,G.tex['p.'+k].t);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);try{g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,v)}catch{}}};
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
- useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k.replace('_boss','')],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);const st=calm()?null:STIR[k.replace('_boss','')];G.bg('p.'+k,{live:st&&[...st,hz],zoom:z,x:o.x||0,y:top+vis/2-.5,sat:o.sat,calm:o.calm,alpha:o.alpha,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
+ useP(k);Loop.pour(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k.replace('_boss','')],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);const st=calm()?null:STIR[k.replace('_boss','')];G.bg('p.'+k,{live:st&&[...st,hz],zoom:z,x:o.x||0,y:top+vis/2-.5,sat:o.sat,calm:o.calm,alpha:o.alpha,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
 // behind the menus: drifts slowly, and swings in when the place changes
 const Back={k:null,was:null,t:9,dir:1,
  of(){const t=UI.tab;return t==='home'?'city':UI.det||t==='roster'||t==='party'?'academy':t==='story'?Trail.list?chPlace(UI.ch):Trail.place():t==='stages'?UI.sp===2?'tower':UI.sp===1?'ashen':'road':t==='events'?UI.ev==='raid'?ELP[byId[raidBoss(dayNow())].el]:UI.ev==='trial'?ELP[trialEl(dayNow())]:UI.ev==='relic'?'moonwell':'festival':t==='rift'?S.run?'hollow':'moonwell':t==='fair'?'snow':t==='shop'?'market':t==='weapons'?'forge':t==='history'?'moonwell':'city'},
