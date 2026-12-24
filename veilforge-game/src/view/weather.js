@@ -15,7 +15,7 @@ function softAir(k,n=34){const o=HAZE[k],W=G.W,t=G.T;if(!o)return;if(calm())n>>=
 const buzz=p=>{if(S.opt.buzz)try{navigator.vibrate?.(p)}catch{}};
 // The sound effects: real recordings, laid over each other by tools/sounds/real.py. They unpack before the first touch where the browser allows it
 const SX={on:false,soon:[],n:{},last:{},live:[],
- async use(){A.unlock();if(!A.ctx)return;if(!this.got&&!this.busy){this.busy=1;try{await once('sfx',()=>RAW('sfx'));const d=ART.x;if(d?.['hit-spark']){ART.x=null;this.got=1;this.n=d;
+ async use(){A.unlock();if(!A.ctx)return;if(!this.got&&!this.busy){this.busy=1;try{const d={};for(let i=1;i<9;i++){await RAW('sfx-'+i);Object.assign(d,ART.x);ART.x=null}if(d?.['hit-spark']){ART.x=null;this.got=1;this.n=d;
   // the small sounds first: they are the ones wanted straight away
   const l=Object.keys(d).sort((a,b)=>d[a].l[0].length-d[b].l[0].length);for(const k of l)d[k].b=[];this.on=true;for(let i=0;i<l.length;i+=6)await Promise.all(l.slice(i,i+6).map(async k=>{for(const u of d[k].l)try{d[k].b.push(await A.ctx.decodeAudioData(Uint8Array.from(atob(u.split(',')[1]),c=>c.charCodeAt(0)).buffer))}catch{}d[k].l=0}))}}finally{this.busy=0}}this.on=!!this.got},
  // plays one of a sound's versions, never the same twice running. When a lot lands in the same instant the first big sound keeps the room and the rest step back, so a hit stays clear

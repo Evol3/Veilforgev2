@@ -202,6 +202,15 @@ RECIPE={
 'ult-quake':S([('drum',0,0),('dropb',0,-1),('lowex',0,-4,dict(d=1.6)),('thunder',.08,-13,dict(p=.8,d=1.8,lp=2500))],2,room=2,lv=-13,len=2.4),
 'aoi-blast':S([('fire',0,-1,dict(p=.65,i=2)),*big(0,0),('cannon',.02,-3),('flame',.1,-9,dict(d=1.7))],2,room=1.7,lv=-12,len=2.3,hit=1),
 }
+# The sounds are spread over several files: a page with hundreds of data: addresses in one file can't be opened by people outside the owner's organization
+PARTS=8
+def pack(N):
+  k=sorted(N,key=lambda q:-sum(map(len,N[q]['l'])));P=[{} for _ in range(PARTS)]
+  for q in k:min(P,key=lambda d:sum(len(x)for v in d.values()for x in v['l']))[q]=N[q]
+  t=0
+  for i,d in enumerate(P):
+    f=O+f'sfx-{i+1}.js';open(f,'w').write('ART.x='+json.dumps(d));t+=os.path.getsize(f)
+  return t
 if __name__=='__main__':
   os.makedirs(A,exist_ok=True);todo=[(k,i) for k in RECIPE if not ONLY or k in ONLY for i in range(RECIPE[k]['n'])]
   def one(q):
@@ -214,5 +223,5 @@ if __name__=='__main__':
   with ThreadPoolExecutor(4) as ex:
     for k,i,u,d,l,p in ex.map(one,todo):N.setdefault(k,dict(l=[],cd=40 if RECIPE[k]['n']>3 else 60,big=int(RECIPE[k].get('lv',-15)>=-14)))['l'].append(u);print(f'{k}-{i+1} {d:.2f}s {l:.1f} dB peak {p:.1f}')
   if not ONLY:
-    open(O+'sfx.js','w').write('ART.x='+json.dumps(N));print(len(N),'sounds',len(todo),'versions',os.path.getsize(O+'sfx.js')//1024,'KB')
+    print(len(N),'sounds',len(todo),'versions',pack(N)//1024,'KB')
     src=''.join(f'- `{f}`\n' for f in sorted(USED));open(A+'SOURCES.md','w').write('# Where the sounds come from\n\nEvery sound effect is built by `tools/sounds/real.py` from these recordings. All of them are CC0 (public domain): free to use, change and sell, no credit needed. They were taken from github.com/Robj1925/free-sfx-library, which keeps each licence text in `licenses/`. Thanks to Kenney (kenney.nl), rubberduck (OpenGameArt), Ben Burnes, Wyzowl, Soundza, NazdyNate and garsipal.\n\n'+src)

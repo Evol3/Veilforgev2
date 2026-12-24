@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.31.0 |
+| Version | 0.32.0 |
 | Last updated | 24 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -361,6 +361,11 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Attacks with weight** (`dash` and `heft` in `fight.js`): every fighter sinks back, leans into the run, kicks up dust, draws back and throws the whole body into the blow. Fighters with drawn moves only get the dust. A ring no longer starts as a white disc, so a blow doesn't hide who it hits.
 - **Voices** (`src/view/voice.js`, `tools/sounds/voices.py`): a fighter can speak on the reveal and on the ultimate. Put `<id>-ult.wav` and `<id>-reveal.wav` in `art/voices/`, their words in `lines.json`, run the tool and the build. The words on screen follow the voice. Each fighter is a small file of their own (about 70 KB), loaded when needed. Settings has a Voices switch. Only invented voices or Rafael's own. Saeka's first takes are in as a placeholder until he picks.
 - Rafael asked (24 Dec, 01:58 and 02:02) for: new places for all of chapter 1, more sounds, animated summon scenes for the most important cards, better animated attacks, moving places, voices on ultimates and reveals, painted pictures for every weapon, and a complete overhaul of the ability cards.
+### 0.32.0, 24 December 2026, Claude: Saeka's cutscene
+- **Live** on Rafael's word, 24 December 14:41 ("Actually put it live"). Only the cutscene and what it needs: the rest of branch `claude/0.30-motion-sheets` (redrawn Tsubame, Toma and Jin, his 19 sounds, new card rules, voices, painted cards, chapter 1 places, Saeka as UR) is still a preview.
+- `dist/art/c-ginka.mp4`, 8 s, one unbroken shot made with MiniMax H3 from his four pictures, source in `art/cinematics/saeka-de-colmillo/ult.mp4`. A clip ends in pure white, `Clip.white()` carries it into the fight and the hit lands in it. A tap skips it: the fighters then act the ultimate out, now over the same burning city (`moonroof`).
+- The sounds are now in eight files, `sfx-1.js` to `sfx-8.js`: a public page with hundreds of data: addresses in one file can't be reviewed, and then nobody outside the owner's account can open that version. Keep that in mind for every file, and read the warnings of a publish.
+- Music stays low for the whole clip, and the general sting is left out when there is a clip.
 
 ### 0.31.0, 24 December 2026, Claude: Aoi's ultimate, new sounds, credits
 - **Live** on Rafael's word, 24 December 01:30.
