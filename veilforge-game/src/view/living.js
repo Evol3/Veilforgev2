@@ -15,7 +15,7 @@ const Living={m:0,to:0,hit:0,bolt:9,next:3,
    fall=(n,c,v=40,s=8)=>{for(let i=0;i<(low?n>>1:n);i++){const d=.6+hsh(i+40)*.8;G.q(K.petal,wrap(hsh(i+60)*W+T*26*d+Math.sin(T*.8+i*2)*50,W+40)-20,wrap(hsh(i)*960+T*v*d,960)-30,s*d,s*1.5*d,T*.9*d+i,c,.75,.2,0,0)}},
    glint=(n,c,y,h)=>{for(let i=0;i<n;i++){const p=.5+.5*Math.sin(T*(1.3+hsh(i)*2)+i*4);G.q(K.glow,hsh(i+30)*W,y+hsh(i+13)*h,18+hsh(i)*46,2,0,c,.55*p*p)}},
    heat=(c,a)=>G.q(K.glow,W/2,Y+10,W*.62,110+14*Math.sin(T*1.1),0,c,a*(.8+.2*Math.sin(T*2.3)));
-  ({storm(){Living.next-=dt*(1+m*1.6);if(Living.next<0){Living.next=3.2+Math.random()*4.5;Living.bolt=0;Living.x=W*rnd(.12,.88);if(Math.random()<.6){A.o(58,26,1.5,'sine',.22);A.n(1.3,260,.1,'lowpass',.05,50)}}if(Living.bolt<.2)for(let i=0;i<2;i++)G.q(K.bolt,Living.x+i*60,130,130,200,(i-.5)*.3,[.82,.9,1],1,Living.bolt*4,i+Living.x);fog([.34,.38,.5],.3);glint(12,[.7,.8,1],Y+80,240)},
+  ({storm(){Living.next-=dt*(1+m*1.6);if(Living.next<0){Living.next=3.2+Math.random()*4.5;Living.bolt=0;Living.x=W*rnd(.12,.88);if(Math.random()<.6){A.far()}}if(Living.bolt<.2)for(let i=0;i<2;i++)G.q(K.bolt,Living.x+i*60,130,130,200,(i-.5)*.3,[.82,.9,1],1,Living.bolt*4,i+Living.x);fog([.34,.38,.5],.3);glint(12,[.7,.8,1],Y+80,240)},
    tower(){fog([.4,.44,.62],.2,3);for(let i=0;i<3;i++)G.q(K.glow,W*(.25+i*.26),240,60,420,.24,[.62,.72,1],.07+.03*Math.sin(T*.5+i*2));rise(14,[.75,.82,1],16,3)},
    ashen(){heat([1,.32,.08],.32+m*.3);rise(26+m*22|0,[1,.5,.16],90+m*60)},
    festival(){lamps(12,[1,.62,.26],90,300)},market(){lamps(10,[1,.68,.3],110,300)},

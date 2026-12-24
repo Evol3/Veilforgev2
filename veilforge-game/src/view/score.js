@@ -31,6 +31,6 @@ const Score={got:null,on:0,run:null,hits:[],
  // the results screen keeps the tune, softly
  rest(r){if(!this.on)return;this.clear(.6);if(!this.arr)this.arrive(r);this.mix(r>=2?.6:.8,.7)},
  // the stars of the dive climb a scale that belongs to the song, rarer ones higher and longer
- star(i,r){Snd.g(()=>{const f=329.63*2**([0,3,5,7,10,12,15,17,19,22][i%10]/12);A.o(f*(r>2?2:1),null,.5+r*.2,'triangle',.05+r*.02);if(r>1)A.o(f/2,null,.9,'sine',.1)})}};
+ star(i,r){Snd.g(()=>{const f=329.63*2**([0,3,5,7,10,12,15,17,19,22][i%10]/12);A.star(f,r)})}};
 // any song that starts takes over from the score
 {const play=A.play.bind(A);A.play=m=>{Score.end();play(m)}}
