@@ -183,6 +183,8 @@ Rafael found the sounds made in code "like a Sega" (24 Dec 2026): never add beep
 
 Music: Rafael's own songs. `python tools/sounds/tracks.py <folder of songs> [ids]` cuts each into a loop of 75 to 110 seconds and packs it as `dist/art/m-<id>.js`. `src/core/music.js` lists them and says which plays where: `songOf(screen)` and `songOfFight(fight)`. `A.play(id|null)` changes it. Only two songs stay unpacked in memory. "Classic" is the last song made by `music.py`. A swoosh plays with a movement, never when a picture arrives.
 
+Voices: see `tools/sounds/voices.py`. `Voice.say(id,'ult'|'reveal')` returns 0 when there is no voice, so callers never check. Never use the voice of a real person other than Rafael, or of a character from another work.
+
 ## Touch
 Cards and bench fighters can be tapped or carried. Anything that can be held must explain itself (`Press`). Run `e2e/touch.mjs` and `e2e/finger.mjs` after touching input, `e2e/plates.mjs` after moving anything in battle.
 

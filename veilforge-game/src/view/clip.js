@@ -5,6 +5,6 @@ const Clip={on:null,ready:{},
  load(id){if(!CLIPS[id]||this.ready[id])return;const v=document.createElement('video');v.src=`art/c-${id}.mp4`;v.preload='auto';v.playsInline=true;v.setAttribute('playsinline','');v.className='clip';v.onerror=()=>{v.bad=1};this.ready[id]=v},
  // resolves true when the clip has been seen, 'cut' when a tap skipped it (the fighters then act it out themselves), false when it could not play
  play(id){this.load(id);const v=this.ready[id];if(!v||v.bad)return Promise.resolve(false);return new Promise(done=>{let over=false;const end=ok=>{if(over)return;over=true;clearTimeout(late);v.pause();v.onended=v.onplaying=null;v.classList.remove('see');v.remove();this.on=null;done(ok)};
-  const late=setTimeout(()=>end(false),1800);v.onended=()=>end(true);v.onplaying=()=>{clearTimeout(late);v.classList.add('see')};v.muted=!S.sound;v.playbackRate=1;try{v.currentTime=0}catch{}$('gl').after(v);this.on=end;
+  const late=setTimeout(()=>end(false),1800);v.onended=()=>end(true);v.onplaying=()=>{clearTimeout(late);Voice.say(id,'ult',.35);v.classList.add('see')};v.muted=!S.sound;v.playbackRate=1;try{v.currentTime=0}catch{}$('gl').after(v);this.on=end;
   v.play().catch(()=>{v.muted=true;v.play().catch(()=>end(false))})})},
  skip(){if(!this.on)return false;this.on('cut');return true}};
