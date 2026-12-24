@@ -10,7 +10,7 @@ for e in j['events']:
   l=[]
   for i,f in enumerate(e['files']):
     d=f"{k}-{i+1}.ogg";shutil.copy(os.path.join(R,f['file']),A+d)
-    b=subprocess.run(['ffmpeg','-v','error','-i',A+d,'-ac','1','-c:a','aac','-b:a','72k','-f','mp4','-movflags','frag_keyframe+empty_moov','pipe:1'],capture_output=True,check=True).stdout
-    l.append('data:audio/mp4;base64,'+base64.b64encode(b).decode())
+    b=subprocess.run(['ffmpeg','-v','error','-i',A+d,'-ac','1','-c:a','libmp3lame','-b:a','72k','-f','mp3','pipe:1'],capture_output=True,check=True).stdout
+    l.append('data:audio/mpeg;base64,'+base64.b64encode(b).decode())
   N[k]=dict(l=l,g=e.get('gain_db',0),cd=e['cooldown_ms'],at=e.get('start_offset_s',0))
 open(O+'sfx.js','w').write('ART.x='+json.dumps(N));print(len(N),'sounds',os.path.getsize(O+'sfx.js')//1024,'KB')

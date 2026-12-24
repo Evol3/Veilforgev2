@@ -204,6 +204,7 @@ RECIPE={
 }
 # The sounds are spread over several files: a page with hundreds of data: addresses in one file can't be opened by people outside the owner's organization
 PARTS=8
+# MP3, never M4A: the public page is reviewed file by file, and M4A can't be reviewed, which locks everyone else out
 def pack(N):
   k=sorted(N,key=lambda q:-sum(map(len,N[q]['l'])));P=[{} for _ in range(PARTS)]
   for q in k:min(P,key=lambda d:sum(len(x)for v in d.values()for x in v['l']))[q]=N[q]
@@ -216,9 +217,9 @@ if __name__=='__main__':
   def one(q):
     k,i=q;x=make(k,i);b=x.tobytes();o=A+f'{k}-{i+1}.ogg';I=['-f','f32le','-ar',str(SR),'-ac','1','-i','-']
     subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','libvorbis','-q:a','4',o],input=b,check=True)
-    with tempfile.NamedTemporaryFile(suffix='.m4a') as t:
-      subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','aac','-b:a','56k','-movflags','+faststart',t.name],input=b,check=True);d=open(t.name,'rb').read()
-    return k,i,'data:audio/mp4;base64,'+base64.b64encode(d).decode(),len(x)/SR,loud(x),20*np.log10(np.abs(x).max())
+    with tempfile.NamedTemporaryFile(suffix='.mp3') as t:
+      subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','libmp3lame','-b:a','64k',t.name],input=b,check=True);d=open(t.name,'rb').read()
+    return k,i,'data:audio/mpeg;base64,'+base64.b64encode(d).decode(),len(x)/SR,loud(x),20*np.log10(np.abs(x).max())
   N={}
   with ThreadPoolExecutor(4) as ex:
     for k,i,u,d,l,p in ex.map(one,todo):N.setdefault(k,dict(l=[],cd=40 if RECIPE[k]['n']>3 else 60,big=int(RECIPE[k].get('lv',-15)>=-14)))['l'].append(u);print(f'{k}-{i+1} {d:.2f}s {l:.1f} dB peak {p:.1f}')

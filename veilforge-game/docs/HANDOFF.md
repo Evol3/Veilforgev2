@@ -338,6 +338,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 ### 0.33.0, 24 December 2026, Claude: Saeka UR, the picked sounds
 - **Saeka is UR** (owner's word, 24 Dec): stats, second passive `Second Claw`, ultimate multiplier 1.5, signature card `off-the-leash`. She stays in the standard pool until the owner has decided whether she gets a banner of her own.
 - **Second sound overhaul:** 120 recorded sounds with the 19 the owner picked. `sound.js` names a sound for every moment (`cue`, `Snd.ui`, `Snd.reveal`, `Snd.thrown`), nothing is made in code any more, and the setting New/Classic is gone. Seven sounds are still being chosen (buy, level, unlock, drink, reveal-blaze, charge-full, fire-hit).
+- **Sounds are MP3 now, not M4A.** Files with M4A inside can't be reviewed on the public page, and one such file locks out everybody outside the owner's account (0.31.0 and 0.32.0 had that). Read the warnings after every publish.
 - The other drawn fighters (Tsubame, Toma, Jin), painted effects, card rules, voices and new places are still in the preview branch `claude/0.30-motion-sheets` only.
 
 ### 0.32.0, 24 December 2026, Claude: Saeka's cutscene
