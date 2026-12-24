@@ -76,12 +76,12 @@ lunette(t,k,u){night(u.c,{x:.5,y:330,r:260,glow:.8,c1:[.06,.02,.06],c2:[.5,.22,.
  // the rain stops in the air. He walks through it, a drop cut here and there, then one double cut across everything, and only when the rain falls again does it take
 jin(t,k,u){const W=G.W,c=u.c,red=[1,.1,.12],cold=[.62,.78,.95],w1=[1,1,1],F=.42,S=.55,X=1.92,Y=2.42,fx=W*.72,z=Math.max(W/400,900/267)*1.06,own=!!G.tex['x.jin-rain'],still=t>=F&&t<Y,dark=t>=X&&t<Y?1:0,walk=clamp((t-S)/1.25,0,1);
   scene('storm',{z:1.32+k*.1,at:.44,dim:.5*(1-dark*.3),tint:dark?[1.5,.2,.24]:[.6,.68,.86]});
-  const x0=W*mix(.14,.36,walk),f=t<S?Math.min(3,Math.floor(t/.14)):t<X-.1?4+Math.min(24,Math.floor(walk*25)):t<X?29+(t>X-.05?1:0):t<X+.34?31+Math.min(3,Math.floor((t-X)/.09)):t<Y?35+Math.min(4,Math.floor((t-X-.34)/.04)):40,x=t<X?x0:W*.43-(t>X+.34?W*.015*clamp((t-X-.34)/.12,0,1):0);
+  const x0=W*mix(.14,.36,walk),f=t<S?0:t<X-.2?Math.min(22,Math.floor((t-S)/(X-.2-S)*23)):t<X?23+Math.min(4,Math.floor((t-X+.2)/.04)):t<X+.08?28:t<Y+.06?29+Math.min(4,Math.floor((t-X-.08)/.1)):34+Math.min(5,Math.floor((t-Y-.06)/.07)),x=t<X?x0:W*.43-(t>X+.34?W*.015*clamp((t-X-.34)/.12,0,1):0);
   // rain: far drops behind everyone, near ones in front. They fall, hang, and fall again once the cut has landed
   const rain=(s,v,al,o)=>{if(!own)return;const h=267*z*s,q=t<F?ease.out(t/F)*v*F:t<Y?v*F:v*F+(t-Y)*v*1.5,y=q%h;for(const n of[-1,0,1])drawX('jin-rain',0,W/2+o,450+y+n*h,z*s,{f:t<X?0:t<Y?Math.min(3,1+Math.floor((t-X)/.15)):0,alpha:al*(t<F?.75:1),col:dark?[1,.45,.45]:null})};
   rain(.62,1500,.5,60);
   u.foes(.72,800,7.6,t>Y?'hurt':'idle',1,dark?{over:[.03,0,0,.94]}:{});
-  if(t>=X-.03&&t<X+.12)for(let i=4;i>0;i--)spr(u.id,'cross',31,x-i*W*.035,806,8.2,{alpha:.34-i*.06,over:[...red,.9]});
+  if(t>=X-.03&&t<X+.12)for(let i=4;i>0;i--)spr(u.id,'cross',28,x-i*W*.035,806,8.2,{alpha:.34-i*.06,over:[...red,.9]});
   spr(u.id,'cross',f,x,806,8.2,dark&&t<X+.1?{over:[...w1,.85]}:{});
   rain(1,2300,.9,0);
   // the small cuts on his way: each leaves a red line that stays
