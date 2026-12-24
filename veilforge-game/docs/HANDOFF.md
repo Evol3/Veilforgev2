@@ -336,9 +336,10 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
 ### Next (not released): Homura (`kael`) redrawn, in progress (Claude, 24 Dec 2026)
-- `art/motion/kael-film.json`: stance, walk, strike, Ember Fist, Throne's Decree, ultimate, knocked out and flinch from the pictures drawn on Rafael's PC. Thrown back, getting up, victory and the painted fire (`kael-claw`, `-spark`, `-aura`, `-cross`, `-slam`) are still to come.
-- `SET.kael` in `ult.js`: Dragonwake in the throne hall, which turns to its burning version (`throne_boss`) when his claw hits the floor. It shows `kael-slam` once that sheet exists.
+- `art/motion/kael-film.json`: stance, walk, strike, Ember Fist, Throne's Decree, ultimate, knocked out and flinch from the pictures drawn on Rafael's PC. Thrown back, getting up, victory and the rest of the painted fire (`kael-claw`, `-spark`, `-aura`) are still to come.
+- `SET.kael` in `ult.js`: Dragonwake in the throne hall, which turns to its burning version (`throne_boss`) when his claw hits the floor. His painted dragon (`kael-dragon`) climbs out behind him, roars and burns away, and stone slabs (`kael-slam`) break up under the enemies.
 - `tools/motion/film.py`: 28 more rows above the frame (`HEAD`), so a raised fist or sword is no longer cut off. Feet and size stay the same.
+- `tools/motion/glow.py`: `green` for effects drawn on green, `body` for a solid figure on black.
 
 ### Next (not released), 24 December 2026, Claude: particles, card intro
 - **More fluid moves (24 Dec, owner: "make sure that the sprites match up and the animation works well! Fluid"):** `"flow"` in `art/motion/<id>-film.json` shows every drawn picture between the chosen ones (stance 9 to 23 pictures a second, moves up to about 20), without moving a hit. `"skip"` leaves out wrong drawings. The full row is called `<move>~` and only `fight.js` plays it (`flow_`); the scenes of the ultimate name pictures by number and keep the short row. `python3 tools/motion/check.py [ids] --sheet <folder>` measures every move: jumps, repeats, joins to the stance, ground line, height. Run it on every new fighter. `G.fits` gives phones with little memory the sheets at two thirds. Aoi's and Jin's clips repeat every second picture. Aoi's `ap` (guard) now uses `aoi_power_smooth2_frames` from the owner's Drive; the rest is being drawn again on the owner's PC, without painted sword trails.
