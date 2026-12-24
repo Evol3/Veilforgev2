@@ -29,7 +29,7 @@ const G={dpr:2.5,
   void main(){float id=floor(mod(w.x,100.)+.5),t=w.y,s=w.z,a=0.;vec3 c=k.rgb;float r=length(v),an=atan(v.y,v.x);
   if(id<.5){a=pow(max(0.,1.-r),2.2);c=mix(c,vec3(1.),a*a*.7);}
   else if(id<1.5){float y=v.y*3.2+v.x*v.x*1.1-.5;float pr=mix(-1.3,1.6,min(1.,t*2.2));float th=.34*(1.-v.x*v.x)*(1.-t*.7);float d=abs(y)/max(th,.001);a=(1.-smoothstep(.35,1.,d))*smoothstep(pr,pr-.35,v.x)*smoothstep(1.,.86,abs(v.x))*smoothstep(1.,.45,t);c=mix(c,vec3(1.),smoothstep(.7,.1,d));}
-  else if(id<2.5){float R0=mix(.15,.92,t);float W=mix(.22,.02,t);a=smoothstep(W,0.,abs(r-R0))*(1.-t);c=mix(c,vec3(1.),a*.4);}
+  else if(id<2.5){float R0=mix(.15,.92,t);float W=mix(.16,.02,t);a=smoothstep(W,0.,abs(r-R0))*(1.-t)*(t<=0.?0.:t<.12?.35+t*5.4:1.);c=mix(c,vec3(1.),a*.4);}
   else if(id<3.5){float g=floor((an+3.1416)/6.2832*90.);float h=h2(vec2(g,floor(T*18.)+s));a=step(.55,h)*smoothstep(.25+h*.45,1.05,r)*.85;}
   else if(id<4.5){float g=floor((v.y*.5+.5)*70.);float h=h2(vec2(g,s));float x=fract(v.x*.35*(.5+h)-T*(2.+h*4.)+h*7.);a=step(.5,h)*smoothstep(.0,.5,x)*smoothstep(1.,.95,x)*(.25+.75*h);}
   else if(id<5.5){float x=v.x*2.2;float y=v.y*2.5+s;float j=(no(vec2(y*2.2,floor(T*24.)+s))-.5)*1.5+(no(vec2(y*7.,floor(T*24.)+s*2.))-.5)*.5;float d=abs(x-j*(1.-abs(v.y)*.3));a=smoothstep(.16,.0,d)*smoothstep(1.,.9,abs(v.y));float gl=exp(-d*4.5)*.6;c=mix(c,vec3(1.),a);a=max(a,gl*smoothstep(1.,.5,abs(v.y))*smoothstep(1.,.6,abs(v.x)));a*=smoothstep(1.,.6,t);}
