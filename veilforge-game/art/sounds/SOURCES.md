@@ -192,6 +192,7 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/whooshes/whoosh-slow-hard.wav`
 - `sfx-kit/whooshes/whoosh-slow-medium.wav`
 - `soundkit/sfx/brass-fanfare-stinger.wav`
+- `soundkit/sfx/cinematic-braam.wav`
 - `soundkit/sfx/crystal-shimmer.wav`
 - `soundkit/sfx/cymbal-reverse-riser.wav`
 - `soundkit/sfx/fast-cloth-whoosh.wav`

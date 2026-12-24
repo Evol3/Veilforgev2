@@ -153,6 +153,15 @@ RECIPE={
 'wolf-growl':S([('growl',0,0,dict(p=.85,d=1.4)),('wind',0,-12,dict(d=1.6))],2,room=1.2,lv=-19,len=1.8),
 'aoi-claw':S([('fire',0,-3,dict(p=1.15,d=.7)),*cut(.03,0),('swish',.05,-4,dict(pk=1)),*body(.04,-4)],5,room=.4,lv=-15,len=.85),
 'aoi-rip':S([('draw',0,-7),*cut(.04,0),('whm',.12,-3,dict(pk=1)),('fire',.05,-3,dict(p=.8)),('scrape',.1,-11,dict(p=.75))],2,room=1.1,lv=-13.5,len=1.6),
+# the sealed card before a reveal: it lands, its seal beats (each beat fuller than the last), it breaks
+'seal-land':S([('slam',0,-4),('drumb',0,-2),('card',0,-6,dict(p=.7)),('sheet',.02,-12,dict(p=.7))],1,room=1.3,lv=-17,len=1.4),
+'seal-beat-a':S([('drumb',0,0,dict(p=.8)),('drumb',.17,-6,dict(p=.75)),('crys',.02,-16,dict(d=.6))],1,room=1.2,lv=-19,len=1),
+'seal-beat-b':S([('drumb',0,0,dict(p=.9)),('drumb',.17,-5,dict(p=.84)),('shard',.02,-12),('strings',.75,-14,dict(pk=1,d=.8))],1,room=1.3,lv=-17,len=1.1),
+'seal-beat-c':S([('drum',0,0),('drumb',.17,-3),('glass',.02,-11),('rise1',.8,-8,dict(pk=1))],1,room=1.5,lv=-15,len=1.2),
+'seal-break':S([('glass',0,-2),('shard',.05,-6),('harp',.06,-8),('cym',0,-12,dict(d=1.2)),*body(0,-4)],2,room=1.3,lv=-15,len=1.8),
+'seal-shatter':S([('slamb',0,-2),('glass',0,-2),('glass',.06,-5,dict(p=.8,i=1)),('shard',.12,-7),('drum',0,-3),('cymlong',0,-11,dict(d=2)),('harp',.2,-10)],2,room=2,lv=-12.5,len=2.6),
+# under the blow of a UR or LR ultimate
+'ult-quake':S([('slamb',0,0),('drum',0,-1),('braam',0,-5,dict(d=2)),*big(.02,-2),('thunder',.05,-9,dict(p=.8,d=2))],2,room=2.4,lv=-11.5,len=3),
 'aoi-blast':S([('fire',0,-1,dict(p=.65,i=2)),*big(0,0),('cannon',.02,-3),('flame',.1,-9,dict(d=1.7))],2,room=1.7,lv=-12,len=2.3),
 }
 if __name__=='__main__':
