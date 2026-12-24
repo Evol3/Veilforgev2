@@ -335,6 +335,11 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### Next (not released), 24 December 2026, Claude: party panels, swiping, darker menus
+- **Party screen** (`party.js`, owner: "the new sprites look a bit out of place"): no field and no sprites any more. Five tall slanted panels, three in front and two at the back, each with the fighter's own half-length picture (`hd` in `dist/art/<id>.js`, loaded by `bust()` in `art.js`, `data-bust` in the page). Tap a panel, then a card; dragging still works. The Rift Runs team uses the same panels.
+- **Swiping** (`UI.near`, owner: "every time I swipe it goes to a different page"): a swipe stays in the open menu. Rows of cards roll on after a throw (`glide`). The fighter list is one long row instead of pages. Tested on every screen in `e2e/run.mjs 1`.
+- **Menus**: ink-dark instead of violet, dark slanted buttons, one bright button on a screen, pictures on the hub's tiles (`Hub.art`), locked battles show their enemy in grey. The rules are the last block of `skin.css`.
+
 ### Next (not released), 24 December 2026, Claude: Aoi's moves without doubled drawings
 - Aoi's strike (three cuts), getting up and heavy hit use the redrawn `aoi_combo_redo`, `aoi_rise_redo` and `aoi_slide_redo` frames (Drive, "Saeka sprite sources"), folders `co`, `ri` and `sd`. His ultimate in `ult.js` names three pictures of the strike by number (10, 17, 24): change them with the row.
 - **Homura's cutscene** (`dist/art/c-kael.mp4`, 7.2 s, one shot, ends white): the silent take is `art/cinematics-src/homura-one-shot/1.mp4`, sounds by `clipcut.py homura ../art/cinematics/homura-infernum/ult.mp4`, then `tools/clips.py`. The owner approved the four key pictures, not yet the clip.
