@@ -59,6 +59,8 @@ A star costs `duplicate value x 2 x (current stars + 1)`, up to 5 stars. Each st
 - **Reveal** repeats once per card. **Skip** works in Anticipation, RarityImpact and Reveal, and goes to Summary.
 - An event that isn't allowed in the current state is ignored. A pull without enough gems returns to Idle and costs nothing.
 
+The Reveal opens with `CardIn` (`src/view/cardin.js`): `CardIn.len(tier)` says how long, and a tap jumps past it.
+
 ## Hints can be wrong, on purpose
 Hints are drawn after the cards and never change them. They describe the best card in the pull.
 
@@ -193,6 +195,8 @@ All fighters are cut from generated sheets by `tools/sheets/grid.py`, and the fi
 
 ## Pixel effects
 `python tools/effects/effects.py <Veilforge-Attacks folder>` copies the sheets to `art/effects/` and packs them, one file for each fighter. `KITFX[id]` holds a fighter's own keys: b basic attack, s skill, u ultimate, c charge-up. `V.x(key, x, y, size)` plays one with its anchor on x,y; `F.launch(key, attacker, target, seconds, feet)` times one to land on the tap. `basicX`, `skillX`, `sigX` and `chargeX` fall back to the weapon or the element.
+
+Loose particles are separate from these: `blast(el,x,y,{pw,gy,dir,dirt})` in `src/view/particles.js` throws what an element throws. Use it instead of writing new `V.parts` calls for a hit.
 
 ## Painted art
 `python tools/portraits/women.py` makes the sword women from `art/women/`, or from `art/portraits/<id>.jpg` once a bigger painting exists.

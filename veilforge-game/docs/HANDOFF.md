@@ -335,6 +335,11 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### Next (not released), 24 December 2026, Claude: particles, card intro
+- **Particles** (`src/view/particles.js`): every element throws its own things. Fire leaves flames, embers and smoke, water splashes and falls back, grass throws leaves, storm crackles, void bursts into dark splinters, steel sparks and grit. `blast(el,x,y,{pw,gy,dir,dirt})` is the one call. New shapes `smoke`, `flame`, `shard` in `gl.js`. Battery saver and reduced motion halve the count.
+- **Card intro** (`src/view/cardin.js`): before a fighter's film, a sealed card falls out of the light. SSR takes two heartbeats and UR three, and each one turns the light a colour closer to the true rarity. Then the card breaks and the fighter's shadow steps out. It takes the place of the short silhouette in `Show.Reveal`. LR keeps its own moon film. A tap skips it. Both card pictures are drawn in code, once.
+- Rafael asked (24 Dec, 01:58 and 02:02) for: new places for all of chapter 1, more sounds, animated summon scenes for the most important cards, better animated attacks, moving places, voices on ultimates and reveals, painted pictures for every weapon, and a complete overhaul of the ability cards.
+
 ### 0.31.0, 24 December 2026, Claude: Aoi's ultimate, new sounds, credits
 - **Live** on Rafael's word, 24 December 01:30.
 - Aoi's ultimate opens with a drawn face build-up (`aoiFace` in ult.js, seven pictures in `aoi-eyes`): calm, eyes open, narrow, clenched teeth, then a dive into the eye until it burns. All MOSS drawings, no H3. `set` is now 4.95 s and the film's own times start after 1.65 s.
