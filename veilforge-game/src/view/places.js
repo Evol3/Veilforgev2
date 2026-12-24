@@ -3,12 +3,14 @@ ART.p={};
 const useP=k=>{const i=PUSED.indexOf(k);if(i===PUSED.length-1&&i>=0)return;if(i>=0)PUSED.splice(i,1);PUSED.push(k)};
 const needP=k=>{useP(k);return once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k]);while(PUSED.length>MAXPL){const o=PUSED.shift();if(G.tex['p.'+o]){G.gl.deleteTexture(G.tex['p.'+o].t);delete G.tex['p.'+o]}delete WAIT['p-'+o]}})};
 // hz: where the horizon is in each picture
-const HORIZ={siege:.36,wreck:.36,throne:.37,undercroft:.36,grove:.33,icethrone:.4,city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,aurora:.43,market:.36,moonwell:.35,tower:.34,road:.38,festival:.37,forest:.34,storm:.35,ashen:.36,hollow:.36,forge:.36,academyn:.39,dockn:.36,office:.4,hall:.38,moonlake:.27};
+const HORIZ={siege:.36,wreck:.36,throne:.37,undercroft:.36,grove:.33,icethrone:.4,city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,aurora:.43,market:.36,moonwell:.35,tower:.34,road:.38,festival:.37,forest:.34,storm:.35,ashen:.36,hollow:.36,forge:.36,academyn:.39,dockn:.36,office:.4,hall:.38,moonlake:.27,moonroof:.46};
 // nobody fights on open water or in the hub's skyline
 const ARENA={harbour:'dock',city:'market',office:'market',moonlake:'dockn'};
 // the light of each place falls on the fighters in it, so they belong there
 // bright places are drawn darker in a fight, so that fighters and effects stay readable
 const PDIM={siege:.78,icethrone:.8,snow:.74,aurora:.8,dock:.8,academy:.85,road:.86,forest:.88,tower:.9};
+// how each painting itself moves, see FB in gl.js: [lamps and fires flicker, water on the ground, leaves sway, hot air, clouds pass]
+const STIR={siege:[.5,0,0,.0011,.16],wreck:[.3,.0011,0,0,.1],throne:[.35,0,0,.0004,.06],undercroft:[.45,0,0,0,0],grove:[.3,0,.0012,0,.08],icethrone:[.2,.0004,0,0,.14],city:[.4,0,0,0,.12],academy:[0,0,.0011,0,.1],academyn:[.4,0,.0009,0,.12],harbour:[.15,.0008,0,0,.12],dock:[.15,.0009,0,0,.12],dockn:[.45,.0011,0,0,.14],snow:[.3,0,.0005,0,.1],aurora:[.3,.0004,.0004,0,.2],market:[.45,.0004,.0005,0,.08],moonwell:[.3,.0011,0,0,.14],tower:[.35,0,0,0,.14],road:[0,0,.0012,0,.12],festival:[.5,.0004,.0006,0,.08],forest:[0,0,.0012,0,.1],storm:[.3,.0008,.0006,0,.22],ashen:[.2,0,0,.0014,.16],hollow:[.4,0,0,.0008,.18],forge:[.6,0,0,.0016,.05],office:[.2,0,0,0,0],hall:[.3,0,.0003,0,0],moonlake:[.3,.0012,.0004,0,.12],moonroof:[.6,.0009,0,.0012,.18]};
 const PLIGHT={siege:[1.1,.92,.84],wreck:[1.05,.98,.86],throne:[1.08,.92,.9],undercroft:[1.08,.96,.82],grove:[.86,1.04,.9],icethrone:[.95,1.02,1.1],market:[1.08,.94,.82],festival:[1.06,.96,.9],storm:[.9,.9,.98],ashen:[1.1,.88,.8],snow:[.94,1,1.1],aurora:[.95,1.02,1.1],forest:[.88,1.02,.88],hollow:[.95,.86,1.12],moonwell:[.82,.9,1.14],dock:[1.08,.96,.84],harbour:[1.04,.97,.9],road:[1.05,.97,.88],academy:[.96,1,1.02],tower:[1.04,.98,.9],forge:[1.1,.92,.82],academyn:[.78,.84,1.08],dockn:[.78,.84,1.08],hall:[1.03,.95,.98]};
 // behind a fight every place goes soft, paler in the middle and darker at the edges, so dark and light fighters both stand out
 // painted by hand with a calm floor of their own, so they need less of it
@@ -24,7 +26,7 @@ const chPlace=n=>CHP[n]||'city';
 const stagePlace=g=>g.kind==='story'?SCENES[g.i].stage:g.kind==='map'?g.at:g.kind==='fair'?'snow':g.kind==='tower'?wayPlace(g.army,g.i%10===9?0:g.i):g.kind==='relic'||g.kind==='run'?wayPlace(g.army,g.i??(parseInt(String(g.node).replace(/\D/g,''))||0)):g.kind==='stage'?HORIZ[ROADS[g.i]]?ROADS[g.i]:'ashen':g.kind==='trial'?ELP[trialEl(dayNow())]:ELP[byId[g.boss].el];
 // at: how far down the screen its horizon should be
 function scene(k,o={}){if(!G.tex['p.'+k]){needP(k);const b=o.old||'city';if(G.tex['p.'+b]&&b!==k)return scene(b,{...o,old:b});G.q(K.fill,G.W/2,450,G.W,450,0,[.16,.13,.36],1,0,0,0);return}
- useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k.replace('_boss','')],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);G.bg('p.'+k,{zoom:z,x:o.x||0,y:top+vis/2-.5,sat:o.sat,calm:o.calm,alpha:o.alpha,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
+ useP(k);const z=o.z||1.14,d=o.dim??.94,vis=1/z,hz=HORIZ[k.replace('_boss','')],at=o.at,top=at==null?clamp(.5-vis/2+(o.y||0),0,1-vis):clamp(hz-at*vis,0,1-vis);const st=calm()?null:STIR[k.replace('_boss','')];G.bg('p.'+k,{live:st&&[...st,hz],zoom:z,x:o.x||0,y:top+vis/2-.5,sat:o.sat,calm:o.calm,alpha:o.alpha,tint:(o.tint||[1,1,1]).map(v=>v*d)})}
 // behind the menus: drifts slowly, and swings in when the place changes
 const Back={k:null,was:null,t:9,dir:1,
  of(){const t=UI.tab;return t==='home'?'city':UI.det||t==='roster'||t==='party'?'academy':t==='story'?Trail.list?chPlace(UI.ch):Trail.place():t==='stages'?UI.sp===2?'tower':UI.sp===1?'ashen':'road':t==='events'?UI.ev==='raid'?ELP[byId[raidBoss(dayNow())].el]:UI.ev==='trial'?ELP[trialEl(dayNow())]:UI.ev==='relic'?'moonwell':'festival':t==='rift'?S.run?'hollow':'moonwell':t==='fair'?'snow':t==='shop'?'market':t==='weapons'?'forge':t==='history'?'moonwell':'city'},

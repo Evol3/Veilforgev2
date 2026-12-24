@@ -157,6 +157,8 @@ The words are in `book.js`, made by `tools/story/import.py` from `docs/story/cha
 ## Screens
 Hub, Story, Battles, Events, Summon, Weapons, Fighters, Shop, in that order. The hub shows one fighter, five words, one moving card and a row of small icons; keep it that sparse. The menu button at the top right (`Menu` in `hub.js`) opens every screen from anywhere. The top line holds the name and currencies; page content always starts below it. A sideways swipe changes screen. Any drag over 12 px cancels the tap under it, so a swipe can't spend gems. Long lists go in an element with class `sc`, which scrolls by dragging even on a turned phone.
 Menus stand in a place (`Back` in `places.js`). `person()` shows a fighter's whole painting in a slanted frame in front of a place. The old cut-outs looked badly cropped, so don't go back to them. Real see-through pictures are requested in `docs/ART-REQUESTS.md`.
+A new painted place also needs a line in `STIR`: how much its lamps, water, leaves, air and clouds move.
+
 Boxes come from `tools/frames.py`: `--f-` for panels and cards, `--s-` for buttons and small things. `skin.css` says which element uses which.
 
 ## Places
