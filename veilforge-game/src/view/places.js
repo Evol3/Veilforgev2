@@ -3,7 +3,7 @@ ART.p={};
 const useP=k=>{const i=PUSED.indexOf(k);if(i===PUSED.length-1&&i>=0)return;if(i>=0)PUSED.splice(i,1);PUSED.push(k)};
 const needP=k=>{useP(k);return once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k]);while(PUSED.length>MAXPL){const o=PUSED.shift();if(G.tex['p.'+o]){G.gl.deleteTexture(G.tex['p.'+o].t);delete G.tex['p.'+o]}delete WAIT['p-'+o]}})};
 // hz: where the horizon is in each picture
-const HORIZ={siege:.36,wreck:.36,throne:.37,undercroft:.36,grove:.33,icethrone:.4,city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,aurora:.43,market:.36,moonwell:.35,tower:.34,road:.38,festival:.37,forest:.34,storm:.35,ashen:.36,hollow:.36,forge:.36,academyn:.39,dockn:.36,office:.4,hall:.38,moonlake:.27};
+const HORIZ={moonroof:.46,siege:.36,wreck:.36,throne:.37,undercroft:.36,grove:.33,icethrone:.4,city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,aurora:.43,market:.36,moonwell:.35,tower:.34,road:.38,festival:.37,forest:.34,storm:.35,ashen:.36,hollow:.36,forge:.36,academyn:.39,dockn:.36,office:.4,hall:.38,moonlake:.27};
 // nobody fights on open water or in the hub's skyline
 const ARENA={harbour:'dock',city:'market',office:'market',moonlake:'dockn'};
 // the light of each place falls on the fighters in it, so they belong there

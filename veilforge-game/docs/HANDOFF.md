@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.31.0 |
+| Version | 0.32.0 |
 | Last updated | 24 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -334,6 +334,11 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.32.0, 24 December 2026, Claude: Saeka's cutscene
+- **Live** on Rafael's word, 24 December 14:41 ("Actually put it live"). Only the cutscene and what it needs: the rest of branch `claude/0.30-motion-sheets` (redrawn Tsubame, Toma and Jin, his 19 sounds, new card rules, voices, painted cards, chapter 1 places, Saeka as UR) is still a preview.
+- `dist/art/c-ginka.mp4`, 8 s, one unbroken shot made with MiniMax H3 from his four pictures, source in `art/cinematics/saeka-de-colmillo/ult.mp4`. A clip ends in pure white, `Clip.white()` carries it into the fight and the hit lands in it. A tap skips it: the fighters then act the ultimate out, now over the same burning city (`moonroof`).
+- Music stays low for the whole clip, and the general sting is left out when there is a clip.
 
 ### 0.31.0, 24 December 2026, Claude: Aoi's ultimate, new sounds, credits
 - **Live** on Rafael's word, 24 December 01:30.
