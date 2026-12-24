@@ -338,6 +338,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 ### Next (not released), 24 December 2026, Claude: Aoi's moves without doubled drawings
 - Aoi's strike (three cuts), getting up and heavy hit use the redrawn `aoi_combo_redo`, `aoi_rise_redo` and `aoi_slide_redo` frames (Drive, "Saeka sprite sources"), folders `co`, `ri` and `sd`. His ultimate in `ult.js` names three pictures of the strike by number (10, 17, 24): change them with the row.
 - **Homura's cutscene** (`dist/art/c-kael.mp4`, 7.2 s, one shot, ends white): the silent take is `art/cinematics-src/homura-one-shot/1.mp4`, sounds by `clipcut.py homura ../art/cinematics/homura-infernum/ult.mp4`, then `tools/clips.py`. The owner approved the four key pictures, not yet the clip.
+- First Form is put together: the new wind-up (`fo`, `aoi_form_redo`), his old level cut and lunge (`af`), and the strike's last pictures (`co`) to stand up again. It hits twice, at .46 and .80.
 - Long video takes repeat drawings. Render at about double length and drop the repeats.
 
 ### 0.34.0, 24 December 2026, Claude: Homura and everything from the preview
