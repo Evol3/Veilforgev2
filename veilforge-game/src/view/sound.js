@@ -1,11 +1,16 @@
-const Snd={g(fn){if(A.on&&A.ctx)try{fn()}catch{}},
- // chords made on the spot stay out of the way while a real song plays under a summon
- pad(ns,d,g=.05,at=0){if(Score.on)return;ns.forEach(n=>{const f=55*2**(n/12);[-3,4].forEach(c=>{const x=A.ctx,t=x.currentTime+at,o=x.createOscillator(),a=x.createGain(),b=x.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=c*2.5;b.type='lowpass';b.frequency.setValueAtTime(300,t);b.frequency.linearRampToValueAtTime(1900,t+d*.6);b.frequency.linearRampToValueAtTime(400,t+d);a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+d*.45);a.gain.linearRampToValueAtTime(.0001,t+d);o.connect(b);b.connect(a);a.connect(A.s);o.start(t);o.stop(t+d+.05)})})},
- charge(d=.8){this.g(()=>{A.rise(d);A.o(40,130,d,'sine',.5)})},tear(){this.g(()=>{A.boom();for(let i=0;i<12;i++)A.n(.12,3000+Math.random()*6000,.18,'bandpass',Math.random()*.6,null,9)})},hush(){this.g(()=>A.o(49,48,2.4,'sine',.4))},rise(){this.g(()=>this.pad([0,12,19,24,27],3.1,.045))},
- heart(b){this.g(()=>{A.o(b?70:84,b?38:42,.2,'sine',b?.55:.8);A.o(b?150:180,60,.07,'triangle',b?.12:.2)})},
- // a temple bell: a deep strike, partials that don’t quite agree, a long tail
- bell(){this.g(()=>{for(const[r,g,d]of[[.5,.16,4.2],[1,.2,3.6],[1.19,.09,2.8],[1.5,.07,2.4],[2,.09,2.1],[2.74,.05,1.4],[4.07,.03,.8]])A.o(392*r,null,d,'sine',g);A.n(.04,2600,.1)})},
- glint(){this.g(()=>{A.o(2637,2637,.9,'sine',.13);A.o(3951,3951,.7,'sine',.08,.03)})},slash(){this.g(()=>{A.n(.4,8000,.35,'bandpass',0,700,1.2);A.o(3200,420,.4,'sawtooth',.05)})},strike(){this.g(()=>{A.n(.4,8000,.35,'bandpass',0,700,1.2);A.clash()})},
- omen(e){this.g(()=>({fire:()=>A.n(1,500,.5,'lowpass',0,1500),water:()=>A.n(1,300,.5,'lowpass',0,2600),grass:()=>[784,988,1319].forEach((f,i)=>A.o(f,null,.8,'triangle',.1,i*.09)),storm:()=>{A.n(.12,4000,.5,'highpass');A.n(.9,300,.6,'lowpass',.08,60)},void:()=>{A.o(98,46,1,'sawtooth',.2);A.o(104,49,1,'sawtooth',.15)}})[e]())},
- veil(l){this.g(()=>{this.pad([[0,7,12],[0,12,16,24],[-5,7,14,19],[0,12,19,24,28,31]][l],1.2,.06);A.B()})},boom(){this.g(()=>{A.boom();A.o(60,22,1.8,'sine',.9)})},theme(){if(Score.on)return;this.g(()=>{this.pad([0,12,19,24,28,31],3.6,.05);[24,31,36,40,43,48].forEach((n,i)=>A.o(55*2**(n/12),null,1.2,'triangle',.1,.2+i*.13))})},
- card(r){this.g(()=>r>=3?this.theme():A.chime(['spark','blaze','eclipse'][r]))},fall(){this.g(()=>{A.o(900,60,1.25,'sawtooth',.07);A.n(1.25,400,.3,'lowpass',0,2600)})}};
+// Which recording goes with which moment. Every name on the right is a sound of tools/sounds/real.py. A sound that isn't there yet stays silent: nothing is ever made up in code
+const cue=(k,vol=1,max=0,skip=0,rate=1)=>SX.play(k,vol,max,skip,rate);
+// buttons that close or go back, and buttons that open something: they sound a little different from a plain tap
+const SHUTS=new Set('shut leave back quit'.split(' ')),OPENERS=new Set('rates poprate more credits gift stars menu gems refill bag camp mapkey fhelp fshop rhelp rbook rbl roffer ptitles pfav rkadd ord lka vlog det mail1 maplist'.split(' '));
+Object.assign(A,{btn:'',
+ tap(){cue(OPENERS.has(this.btn)?'ui-open':SHUTS.has(this.btn)?'ui-back':this.btn==='opt'?'ui-toggle':this.btn==='act'?'ui-card':'ui-tap')},
+ no(){cue('ui-no')},S(){cue('hit-spark')},A(){cue('heavy-hit')},B(){cue('heavy-impact-burst')},clash(){cue('clash')},perfect(){cue('perfect')},hurt(){cue('hurt')},boom(){cue('big-boom')},win(){cue('win')},lose(){cue('lose')},step(){cue('ui-step')},aim(){cue('ui-aim')},far(){cue('thunder-far')},
+ whoosh(q=0){cue('arrow-whoosh',1,0,q)},warn(t){cue('warn-'+t)},orb(v){cue('orb',.8,0,0,.8+v*.7)},star(f,r){cue('star-note',.5+r*.17,0,0,f/1318.5)}});
+const Snd={charge(){cue('charge-up',.8)},slash(){cue('heavy-crescent-slash')},strike(){cue('critical-hit-flash')},tear(){cue('void-rift')},boom(){cue('big-boom')},veil(){cue('summon-portal')},hush(){cue('hush')},rise(){cue('rise')},bell(){cue('temple-bell')},glint(){cue('glint')},fall(){cue('fall')},
+ omen(e){cue(SEL[e]+'-cast')},heart(b){cue(b?'heart-b':'heart-a')},
+ // somebody steps out of the veil: r is 0 for R up to 3 for UR and LR. Only for summons
+ reveal(r){if(r>=2&&!Score.on)SX.duck(r>2?2.6:1.4);cue(['reveal-spark','reveal-blaze','reveal-nova','reveal-eclipse'][Math.min(3,r)])},
+ // an ability card thrown into a fight
+ thrown(r){cue(r>=2?'card-slam':'card-throw')},
+ // what the menus do: claim, buy, level, rank-up, forge, melt, unlock, drink, set-out, ui-equip, ui-place, ui-choose, ui-page
+ ui(k){cue(k)}};

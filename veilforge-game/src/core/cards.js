@@ -47,8 +47,9 @@ const CARDL=[
 ['my-own-name','ult','UR','My Own Name','star-chain',{own:'vorr',mod:{m:.36,fx:[['mark',2,1]],sq:[['guard',2]]},twist:{bite:6}}],
 ['thousand-petals','ult','UR','Thousand Petals','crimson-requiem',{own:'shirase',mod:{m:.3},twist:{cull:.2}}],
 ['last-parade','ult','UR','The Last Parade','ruby-lotus-severance',{own:'renka',mod:{m:.3,hits:2},twist:{encore:50}}],
-['the-gate-closes','ult','UR','The Gate Closes','mute-hook',{own:'sable',mod:{m:.18,fx:[['mute',2,1]]},twist:{sparks:3}}]];
-export const TWIST={again:v=>`then the moon falls again for ${Math.round(v*100)}%, and 30% harder on Marked enemies`,detonate:v=>`every Burn explodes for ${Math.round(v*100)}% of attack`,revive:v=>`fallen allies stand up with ${Math.round(v*100)}% health`,bite:v=>`takes ${v} more off every break bar`,cull:v=>`finishes anyone left under ${Math.round(v*100)}% health. Bosses lose half of that`,encore:v=>`every enemy it fells gives ${v} energy back`,sparks:v=>`the squad gains ${v} sparks`};
+['the-gate-closes','ult','UR','The Gate Closes','mute-hook',{own:'sable',mod:{m:.18,fx:[['mute',2,1]]},twist:{sparks:3}}],
+['off-the-leash','ult','UR','Off the Leash','double-x-slash',{own:'ginka',mod:{m:.2,fx:[['crack',2,1]]},twist:{again:.3}}]];
+export const TWIST={again:v=>`then falls again for ${Math.round(v*100)}%, and 30% harder on Marked enemies`,detonate:v=>`every Burn explodes for ${Math.round(v*100)}% of attack`,revive:v=>`fallen allies stand up with ${Math.round(v*100)}% health`,bite:v=>`takes ${v} more off every break bar`,cull:v=>`finishes anyone left under ${Math.round(v*100)}% health. Bosses lose half of that`,encore:v=>`every enemy it fells gives ${v} energy back`,sparks:v=>`the squad gains ${v} sparks`};
 export const CARDS=CARDL.map(([id,k,r,n,x,o])=>({id,k,r,n,x,...o})),cardById=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 // the first four, so that every player can try each slot
 export const STARTER=['quick-draw','kindling','lingering-flame','steady-breath'];

@@ -11,7 +11,7 @@ const VN={on:false,lines:[],i:0,ch:0,slots:[null,null],log:[],auto:false,t:0,hol
  // one of the Forty Bells. Gold runs along the edge of the screen, so it counts with the sound off too
  ring(k){const e=$('vnr');e.className='';void e.offsetWidth;e.className='on';if(k===1)Snd.bell()},
  ask(l){$('vng').className='';this.cur=null;$('vnq').innerHTML=l.opts.map(([v,t])=>`<button class="btn hot" data-a="vpick" data-v="${l.ask}:${v}">${t}</button>`).join('');$('vnq').hidden=false;$('vnx').textContent='What do you do?';$('vnn').textContent='';$('vnb').className='say'},
- pick(v){const[k,x]=v.split(':');keep(pickStory(S,k,x));$('vnq').hidden=true;Snd.card(1);const raw=this.b[this.part],at=raw.findIndex(l=>l.ask===k);this.lines=[...this.lines.slice(0,this.i+1),...linesFor(raw.slice(at+1),S.story.pick)];this.next()},
+ pick(v){const[k,x]=v.split(':');keep(pickStory(S,k,x));$('vnq').hidden=true;Snd.ui('ui-choose');const raw=this.b[this.part],at=raw.findIndex(l=>l.ask===k);this.lines=[...this.lines.slice(0,this.i+1),...linesFor(raw.slice(at+1),S.story.pick)];this.next()},
  tap(){if(!this.on||!this.cur)return;if(this.ch<this.cur.text.length){this.ch=1e4;$('vnx').textContent=this.cur.text;return}A.tap();this.next()},
  skip(){if(!this.can||!this.on||!this.cur)return;const a=this.lines.slice(this.i+1).findIndex(l=>l.ask);if(a>=0){this.i+=a;this.next()}else this.finish()},
  finish(){if(!this.on)return;this.on=false;$('vng').className='';$('vnq').hidden=$('vnw').hidden=true;$('vnb').hidden=false;this.done()},

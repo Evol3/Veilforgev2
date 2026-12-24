@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.32.0 |
+| Version | 0.33.0 |
 | Last updated | 24 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -334,6 +334,11 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
+
+### 0.33.0, 24 December 2026, Claude: Saeka UR, the picked sounds
+- **Saeka is UR** (owner's word, 24 Dec): stats, second passive `Second Claw`, ultimate multiplier 1.5, signature card `off-the-leash`. She stays in the standard pool until the owner has decided whether she gets a banner of her own.
+- **Second sound overhaul:** 120 recorded sounds with the 19 the owner picked. `sound.js` names a sound for every moment (`cue`, `Snd.ui`, `Snd.reveal`, `Snd.thrown`), nothing is made in code any more, and the setting New/Classic is gone. Seven sounds are still being chosen (buy, level, unlock, drink, reveal-blaze, charge-full, fire-hit).
+- The other drawn fighters (Tsubame, Toma, Jin), painted effects, card rules, voices and new places are still in the preview branch `claude/0.30-motion-sheets` only.
 
 ### 0.32.0, 24 December 2026, Claude: Saeka's cutscene
 - **Live** on Rafael's word, 24 December 14:41 ("Actually put it live"). Only the cutscene and what it needs: the rest of branch `claude/0.30-motion-sheets` (redrawn Tsubame, Toma and Jin, his 19 sounds, new card rules, voices, painted cards, chapter 1 places, Saeka as UR) is still a preview.

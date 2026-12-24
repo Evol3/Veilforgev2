@@ -9,8 +9,8 @@ Since 0.12.0 rarities, names and roles of the 16 fighters on hold follow Kasting
 |---|---|---|---|
 | R | 75 to 87 | 83.6 | Toma 87, Tsubame 85, Aoi 84, Koume* 82, Hinata 79 |
 | SR | 84 to 96 | 91.8 | Seiran 99, Raika* 97, Tetsu 95, Himari 95, Amane* 95, Kotone 93, Sora 93, Kozue* 93, Momiji* 93, Yoru 92, Fuyuka 90, Tamao* 90, Kairi 89, Suzume 89, Inaho* 89, Otoha* 89, Akari 87, Shizuku 85 |
-| SSR | 94 to 107 | 100.0 | Miya* 112, Hotaru 106, Wakaba* 106, Kaien 106, Shiden 104, Beniko 102, Hiiro* 102, Kohaku 100, Emiri 100, Mio 97, Saeka* 97, Rin* 97, Urara* 97, Mizuki 95, Jin 95, Mao 93, Garan 90 |
-| UR | 110 to 126 | 116.0 | Homura 120, Seraphine 120, Vorr 118, Shirase 118, Kuroha 118, Tsubaki* 114, Renka 110, Ruri* 110 |
+| SSR | 94 to 107 | 100.0 | Miya* 112, Hotaru 106, Wakaba* 106, Kaien 106, Shiden 104, Beniko 102, Hiiro* 102, Kohaku 100, Emiri 100, Mio 97, Rin* 97, Urara* 97, Mizuki 95, Jin 95, Mao 93, Garan 90 |
+| UR | 110 to 126 | 116.0 | Homura 120, Seraphine 120, Vorr 118, Shirase 118, Kuroha 118, Tsubaki* 114, Renka 110, Saeka 110, Ruri* 110 |
 | LR | 138 to 156 | 154.6 | Nyxara 155 |
 
 The score is for a whole squad with that one fighter in it, so the gaps look smaller than the fighters feel on their own. Robots tap well 60% of the time.
