@@ -3,7 +3,7 @@
 // If a place has a second painting, `<name>_boss`, the first one fades into it as m rises. Without one, the place only gets darker and redder.
 const BOSSP=['tower','storm','ashen','hollow','forest','aurora','throne','alley'];
 const Living={m:0,to:0,hit:0,bolt:9,next:3,
- begin(k){this.m=this.to=this.hit=0;this.bolt=9;this.next=2+Math.random()*3;if(BOSSP.includes(k))needP(k+'_boss')},
+ begin(k){this.hit=0;this.m=this.to=k==='alley'?1:0; /* the alley's fight begins with the tear already open */this.bolt=9;this.next=2+Math.random()*3;if(BOSSP.includes(k))needP(k+'_boss')},
  rouse(){if(!this.to)this.hit=calm()?0:1;this.to=1},
  // colours the picture before anything else is drawn
  back(k,dt,o){this.m+=(this.to-this.m)*Math.min(1,dt*2.4);this.hit=Math.max(0,this.hit-dt*1.5);const p=k+'_boss',m=this.m,red=BOSSP.includes(k)?0:m,f=Math.max(this.flash(),this.hit*1.6); /* a flash hides that the second painting is a little different */o.tint=[1+f*.5-red*.04,1+f*.54-red*.2,1+f*.66-red*.16];scene(k,o);if(m>.01&&BOSSP.includes(k)&&G.tex['p.'+p])scene(p,{...o,alpha:Math.min(1,m*1.05)})},
