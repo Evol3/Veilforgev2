@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Owner | Rafael. He has the final say on look, story and rules |
-| Version | 0.30.0 |
+| Version | 0.31.0 |
 | Last updated | 24 December 2026, by Claude |
 | Main copy | This folder. Work here, not in an old download |
 | State | Playable prototype. All checks pass |
@@ -335,7 +335,8 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
-### After 0.30.0 (preview, not live), 24 December 2026, Claude
+### 0.31.0, 24 December 2026, Claude: Aoi's ultimate, new sounds, credits
+- **Live** on Rafael's word, 24 December 01:30.
 - Aoi's ultimate opens with a drawn face build-up (`aoiFace` in ult.js, seven pictures in `aoi-eyes`): calm, eyes open, narrow, clenched teeth, then a dive into the eye until it burns. All MOSS drawings, no H3. `set` is now 4.95 s and the film's own times start after 1.65 s.
 
 - **New sound effects (24 Dec).** 93 sounds in 264 versions, built from 208 public domain recordings (`tools/sounds/real.py`, list in `art/sounds/SOURCES.md`), replace every beep made in code and the old 71 sounds. All fighters' own effects now have a sound; before, most basic attacks and skills had none. Chosen by measurement, so Rafael's ear decides. The last step of the mix (`unlock` in audio.js) is now a gentle limiter: the browser's own setting flattened every hit.
