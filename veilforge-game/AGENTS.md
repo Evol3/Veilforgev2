@@ -114,7 +114,7 @@ All numbers are at the top of `battle.js`.
 - **Roles:** `ROLES` is the text, the effects are in `battle.js` behind `this.role(a)`. Only the player's side has them.
 
 ## Ability cards
-All in `CARDL` at the top of `cards.js`. A fighting unit's moves are `u.kit`, not `kitOf(u.id)`. Cards are extra on top of a summon: never let one take a fighter's place, and show the odds wherever they are given. `x` must be a shared effect, never a fighter's signature.
+All in `CARDL` at the top of `cards.js`. A fighting unit's moves are `u.kit`, not `kitOf(u.id)`. Cards are extra on top of a summon: never let one take a fighter's place, and show the odds wherever they are given. `x` must be a shared effect, never a fighter's signature. A card's `twist` is a rule of its own, not just a number: words in `TWIST`, play in `act()` and `twist()` in `battle.js`. A new rule needs both and a line in `test/cards.test.js`. Ordinary cards carry one or two, and only the player's side uses them.
 
 ## Rarity
 Read [docs/RARITY.md](docs/RARITY.md) before adding or changing a fighter, and run `node test/rarity.mjs` after.

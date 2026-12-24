@@ -20,3 +20,18 @@ test('every signature does what it says',()=>{
  {const[b,a]=duel('shirase',['serg']);const f=b.side(1)[0];f.max=1e7;f.hp=1e6;b.act('ult','e0','none',.5,a);assert.equal(f.hp,0);const[c,d]=duel('shirase',['serg'],{boss:1});const g=c.side(1)[0];g.max=1e7;g.hp=1.5e6;c.act('ult','e0','none',.5,d);assert.ok(g.hp>0)}
  {const[b,a]=duel('renka',['serg','serg']);const f=b.side(1);f[0].hp=f[1].hp=1;f[1].hp=1;b.act('ult','e0','none',.5,a);assert.ok(a.en>=50&&a.en<=90)}
  {const[b,a]=duel('sable',['serg']);b.side(1)[0].hp=b.side(1)[0].max=1e7;b.sp=0;b.act('ult','e0','none',.5,a);assert.equal(b.sp,3)}});
+
+// the rules of the general cards: [card, who holds it, move, what to check]
+const with1=(id,who,foes=['serg','serg','serg'],mates=[])=>{const b=new Battle([who,...mates].map((x,i)=>({id:x,lv:30,star:0,c:i?[]:[{id,lv:1}]})),foes.map(f=>[f,30]),()=>.5),a=b.all[0];b.actor=a;b.open={};b.round=1;a.en=100;b.sp=5;for(const f of b.side(1)){f.hp=f.max=1e7;f.br=f.brMax=99;f.sh=0}return[b,a]};
+test('every general card changes how its move plays',()=>{
+ const lost=(b,k)=>{const f=b.all.find(u=>u.k===k);return f.max-f.hp};
+ {const[b]=with1('quick-draw','jin');b.act('s2','e0','perfect');const[c]=with1('quick-draw','jin');c.act('s2','e0','good');assert.equal(b.sp,c.sp+1)}
+ {const[b]=with1('field-dressing','jin',['serg'],['aoi','pell']);const[x,y]=[b.all[1],b.all[2]];x.hp=x.max*.5;y.hp=y.max*.2;const u=x.hp/x.max,v=y.hp/y.max;b.act('s2','e0');assert.ok(y.hp/y.max-v>x.hp/x.max-u+.1)}
+ {const[b]=with1('verdict-ray','jin');b.act('s2','e0');assert.equal(b.sp,0);const[c]=with1('verdict-ray','jin');c.sp=2;c.act('s2','e0');assert.ok(lost(b,'e0')>lost(c,'e0')*1.5)}
+ {const[b]=with1('rift-devourer','jin');for(const f of b.side(1))f.en=60;b.act('s2','e0');assert.ok(b.side(1).every(f=>f.en<=50))}
+ {const[b,a]=with1('sanctuary','jin',['serg'],['aoi','pell']);b.all[1].hp=0;b.all[2].hp=0;b.act('s2','e0');assert.equal(b.side(0).length,2);assert.ok(a.used.raise)}
+ {const[b]=with1('thunderclap','jin');b.act('s0','e0');assert.ok(lost(b,'e1')>0&&lost(b,'e2')>0)}
+ {const[b]=with1('thornbound','jin');b.act('s0','e0');assert.ok(b.side(1).every(f=>f.st.poison))}
+ {const[b,a]=with1('thirst','jin');a.hp=a.max*.3;b.act('s0','e0');const[c]=with1('thirst','jin');c.act('s0','e0');assert.ok(lost(b,'e0')>lost(c,'e0')*1.2)}
+ {const[b]=with1('kind-ending','jin',['serg'],['aoi']);const e=b.all[1].en;b.act('ult','e0','none',.5,b.all[0]);assert.equal(b.all[1].en,e+8)}
+ {const[b]=with1('sharp-edge','jin');assert.ok(b.act('s0','e0','perfect').hits.some(h=>h.sig));const[c]=with1('sharp-edge','jin');assert.ok(!c.act('s0','e0','good').hits.some(h=>h.sig))}});

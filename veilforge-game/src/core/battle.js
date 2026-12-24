@@ -97,10 +97,12 @@ export class Battle{
   // skill levels, bought with coins: a little more from every strike, skill or ultimate
   skill(a,type){return 1+SK_STEP*(a.sk[type==='strike'?0:type==='ult'||type[0]==='j'?2:1]-1)}
   // timing is the tap on the ring. charge, 0 to 1, is how full the player pressed an ultimate
-  act(type,target,timing='none',charge=null,who=null){const free=!!who&&!who.side&&(type==='ult'||type[0]==='j'),a=free?who:this.actor;if(!a||a.hp<=0||this.over||!free&&this.open.skip||!this.can(a,type))return null;this.rushed=null;const foes=this.side(1-a.side),t=foes.find(u=>u.k===target)||foes[0],o=this.move(a,type),big=type==='ult'||type[0]==='j',mate=type[0]==='j'?this.partner(a,+type[1]):null,sl=this.skill(a,type),q=(big&&!a.side?.8+.45*(charge??.5):(a.side?BLOCK:HIT)[timing])*sl,hits=[];this.ev=[];if(!a.side&&o.m&&!big)this.chain=timing==='perfect'?this.chain+1:timing==='good'||this.opts.run?.safe?this.chain:0;if(timing==='perfect'){this.st.perfect++;const w=a.side?t:a;w.en=Math.min(100,w.en+(a.side?15:5)+this.sum(w,'perfect','en'));if(!a.side&&a.used.quick!==this.round){const n=(this.pas(a,'quick').length?1:0)+(this.role(a)==='Skirmisher'?1:0);if(n){a.used.quick=this.round;this.spark(n)}}}this.st.turns++;
+  act(type,target,timing='none',charge=null,who=null){const free=!!who&&!who.side&&(type==='ult'||type[0]==='j'),a=free?who:this.actor;if(!a||a.hp<=0||this.over||!free&&this.open.skip||!this.can(a,type))return null;this.rushed=null;const foes=this.side(1-a.side),t=foes.find(u=>u.k===target)||foes[0],o=this.move(a,type),big=type==='ult'||type[0]==='j',mate=type[0]==='j'?this.partner(a,+type[1]):null,sl=this.skill(a,type),q0=(big&&!a.side?.8+.45*(charge??.5):(a.side?BLOCK:HIT)[timing])*sl,hits=[];let q=q0;this.ev=[];if(!a.side&&o.m&&!big)this.chain=timing==='perfect'?this.chain+1:timing==='good'||this.opts.run?.safe?this.chain:0;if(timing==='perfect'){this.st.perfect++;const w=a.side?t:a;w.en=Math.min(100,w.en+(a.side?15:5)+this.sum(w,'perfect','en'));if(!a.side&&a.used.quick!==this.round){const n=(this.pas(a,'quick').length?1:0)+(this.role(a)==='Skirmisher'?1:0);if(n){a.used.quick=this.round;this.spark(n)}}}this.st.turns++;
     // which seams this attack cuts is settled before the first hit
     const cut=new Set(this.opts.seams&&!a.side&&o.m?(o.on==='one'?[t]:foes).filter(f=>cutsSeam(f.seam,type,a.el)).map(f=>f.k):[]);this.cutting=this.opts.seams&&!a.side&&o.m?{set:cut,on:o.on,big}:null;
     if(type==='wind'){a.wind=1;a.en=100;a.br=Math.max(a.br,Math.ceil(a.brMax*.7))}else if(big){a.en=this.sum(a,'keep','en');if(mate)mate.en=this.sum(mate,'keep','en')}else a.en=Math.min(100,a.en+(a.side?type==='strike'?30:20:type==='strike'?18:24));if(type[0]==='c')this.syn[+type[1]].cd=ACTIVE_CD;if(type==='strike')for(const p of this.pas(a,'link'))for(const u of this.side(a.side))if(u!==a)u.en=Math.min(100,u.en+p.en);if(!a.side&&type==='strike')this.spark(1);if(type[0]==='s'&&type!=='strike'&&type!=='wind'){if(a.side)a.cds[+type[1]]=o.cd;else{this.spark(-cost(o));if(this.role(a)==='Warden'){const w=this.side(0).sort((x,y)=>x.hp/x.max-y.hp/y.max)[0];this.heal(w,.06)}}}
+    // what a card's rule adds before the blow: sparks thrown in, or the anger of the wounded
+    const tw=a.side?null:o.twist;if(tw&&o.m&&(tw.allin||tw.rage)){let up=1;if(tw.allin&&this.sp){up+=tw.allin*this.sp;this.spark(-this.sp)}if(tw.rage&&a.hp<a.max/2)up+=tw.rage;q=q0*up}
     if(o.m){if(o.on==='rand')for(let i=0;i<o.hits;i++){const l=this.side(1-a.side);if(l.length)hits.push(this.hit(a,l[Math.floor(this.rng()*l.length)],o.m*q,o.pierce))}
       else for(const f of o.on==='all'?foes:[t])for(let i=0;i<o.hits;i++)if(f.hp>0)hits.push(this.hit(a,f,o.m*q*(o.on==='one'&&this.role(a)==='Duelist'?1.2:1)*(mate?(1+mate.atk/a.atk)/2:1)*(big&&o.on==='all'&&foes.length===1?1.35:1),o.pierce));
       for(const k of new Set(hits.map(h=>h.k)))for(const[s,n,c]of o.fx||[])if(this.rng()<c)this.add(this.all.find(u=>u.k===k),s,n,a);
@@ -110,14 +112,22 @@ export class Battle{
       if(a.side&&timing==='perfect')for(const p of this.pas(t,'counter'))if(t.hp>0&&a.hp>0)hits.push({...this.hit(t,a,p.m),back:1});
       if(a.side&&timing==='perfect'&&t.hp>0){this.st.parry++;this.spark(1);if(a.hp>0){hits.push({...this.hit(t,a,PARRY_M*(this.role(t)==='Duelist'?2:1)),back:1,parry:1});this.chip(a,2,t)}}}
     if(a.side&&a.wind&&type==='ult'){a.wind=0;for(const f of foes)if(f.hp>0){const n=Math.round(f.max*BLOW*BLOWB[timing]*(f.st.guard?.5:1)),r=this.hurt(f,n);hits.push({k:f.k,n,crit:true,e:1,down:f.hp<=0,took:r.real+r.s,extra:1})}}
-    const tw=type==='ult'&&o.twist;if(tw)this.twist(a,tw,foes,hits,q);
+    if(tw)this.twist(a,tw,foes,hits,q,o,t,timing);
     if(!a.side)for(const k of new Set(hits.filter(h=>!h.back).map(h=>h.k)))this.chip(this.all.find(u=>u.k===k),(tw?.bite||0)+bite(type)+(timing==='perfect'?1:0)+(this.role(a)==='Vanguard'?1:0)+(this.opts.run?.bite||0)+(cut.has(k)?SEAM_BITE:0),a);
     this.cutting=null;if(!a.side&&timing==='perfect')for(const h of hits)if(!h.back){const f=this.all.find(u=>u.k===h.k);if(f.hid&&!cut.has(f.k))f.hid=0}let cutN=0;for(const h of hits)if(cut.delete(h.k)){cutN++;const f=this.all.find(u=>u.k===h.k);this.ev.unshift({t:'cut',k:f.k,s:f.seam});if(f.hp>0){f.loose=1;this.reseam(f)}}if(a.side&&o.m)a.loose=0;if(cutN){this.st.cuts+=cutN;if(!big)this.spark(1)}
     const sum=hits.reduce((x,h)=>x+(h.back?0:h.took),0),dr=(o.drain||0)+this.pas(a,'leech').reduce((x,p)=>x+p.up,0);if(dr&&sum&&a.hp>0)this.heal(a,sum*dr/a.max);if(a.turn==='drain'&&sum&&timing!=='perfect'&&a.hp>0)this.heal(a,sum*DRAIN/a.max);
     this.give(a,{heal:o.heal&&o.heal*sl,clean:o.clean,shield:o.shield,sqShield:o.sqShield,self:(o.self||[]).map(([s,n])=>[s,n+1]),sq:o.sq});if(!free)this.close(a);this.end();return{a,type,o,hits,ev:this.ev,target:t.k,timing,mate}}
-  // what a signature card adds to an ultimate, after it has landed
-  twist(a,w,foes,hits,q){const left=()=>foes.filter(f=>f.hp>0);
-    if(w.again)for(const f of left())hits.push({...this.hit(a,f,a.kit.u.m*w.again*q*(f.st.mark?1.3:1),a.kit.u.pierce),sig:1});
+  // what a card's rule adds after the move has landed. o is the move, t its target. The words are in TWIST in cards.js
+  twist(a,w,foes,hits,q,o,t,timing){const left=()=>foes.filter(f=>f.hp>0),struck=new Set(hits.filter(h=>!h.back).map(h=>h.k)),low=l=>l.reduce((x,y)=>y.hp/y.max<x.hp/x.max?y:x);
+    if(w.ace&&timing==='perfect'&&t.hp>0)hits.push({...this.hit(a,t,o.m*w.ace*q,o.pierce),sig:1});
+    if(w.tip&&timing==='perfect')this.spark(w.tip);
+    if(w.spread)for(const s in t.st)if(!STATUS[s].good&&s!=='stun')for(const f of left())if(f!==t)this.add(f,s,w.spread,a);
+    if(w.leap){const l=left().filter(f=>!struck.has(f.k)),go=(l.length?l:left()).slice(0,2);for(const f of go)hits.push({...this.hit(a,f,o.m*w.leap*q,o.pierce),sig:1})}
+    if(w.sap)for(const f of left())if(struck.has(f.k)&&!f.wind){const n=Math.min(f.en,w.sap);f.en-=n;a.en=Math.min(100,a.en+Math.round(n/3))}
+    if(w.cheer)for(const u of this.side(a.side))if(u!==a)u.en=Math.min(100,u.en+w.cheer);
+    if(w.tend)this.heal(low(this.side(a.side)),w.tend);
+    if(w.raise&&!a.used.raise){const u=this.all.find(x=>x.side===a.side&&x.hp<=0);if(u){a.used.raise=1;u.hp=Math.round(u.max*w.raise);u.st={};u.en=0;this.ev.push({t:'heal',k:u.k,n:u.hp},{t:'passive',k:u.k,n:'Stands up'})}}
+    if(w.again)for(const f of left())hits.push({...this.hit(a,f,o.m*w.again*q*(f.st.mark?1.3:1),o.pierce),sig:1});
     if(w.detonate)for(const f of left())if(f.st.burn){hits.push({...this.hit(a,f,w.detonate*q,.3),sig:1})}
     if(w.cull)for(const f of left()){const c=f.max*(this.opts.boss?w.cull/2:w.cull);if(f.hp<=c){if(this.opts.boss)hits.push({...this.hit(a,f,w.cull*4*q,.5),sig:1});else{const n=f.hp;f.sh=0;f.used.last=f.used.save=1;f.hp=0;f.st={};this.st.dmg+=n;hits.push({k:f.k,n,crit:true,e:1,down:true,took:n,sig:1})}}}
     if(w.encore){const n=foes.filter(f=>f.hp<=0).length;if(n)a.en=Math.min(90,a.en+w.encore*n)}
