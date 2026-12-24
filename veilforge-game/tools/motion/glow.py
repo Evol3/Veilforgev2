@@ -1,5 +1,5 @@
 """Glowing effects drawn on black to an effect sheet.   Run after pack.py: python3 tools/motion/glow.py <id> <folder with the pictures>
-Reads "glow" in art/motion/<id>-film.json: {name: {"pick": [[picture, strength, size, sweep]], "fps":, "w": how wide it is drawn, "at": "center" or "ground" (sweep, for a curved cut, is [first angle, from, to] in degrees clockwise: only that part of the curve is drawn), "peak":, "loop":, "foot": how far down it stands}, or with "stand": [cut-out pictures], "pick": [[across, up, strength] of each picture, for each frame]} and writes <id>-<name> into dist/art/x-<id>.js, square frames of 480."""
+Reads "glow" in art/motion/<id>-film.json: {name: {"pick": [[picture, strength, size, sweep]], "fps":, "w": how wide it is drawn, "at": "center" or "ground" (sweep, for a curved cut, is [first angle, from, to] in degrees clockwise: only that part of the curve is drawn), "peak":, "loop":, "foot": how far down it stands}, or with "stand": [cut-out pictures], "pick": [[across, up, strength] of each picture, for each frame]} or "px" for finished stages (see sheet), and writes <id>-<name> into dist/art/x-<id>.js, square frames of 480."""
 import sys,os,json,cv2,numpy as np
 from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -11,6 +11,15 @@ def frame(p,k=1,s=1,sweep=None):
   if sweep:
     b,lo,hi=sweep;Y,X=np.mgrid[:T,:T]-T/2;g=(np.degrees(np.arctan2(Y,X))-b)%360;al=al*np.clip(np.minimum((g-lo)/50+(lo<=0),(hi-g)/14+(hi>=300)),0,1)[...,None]
   return Image.fromarray(np.dstack([c,al*k]).clip(0,255).astype(np.uint8))
+def sheet(id,name,v,src):
+  """finished stages of one effect, all the same shape: "px": [across, up] of a frame, "cols": frames in a row, "solid": the picture is a whole scene and black stays black"""
+  (a,b),n,co=v['px'],len(v['pick']),v.get('cols',4);co=min(co,n);S=Image.new('RGBA',(a*co,b*-(-n//co)))
+  for i,p in enumerate(v['pick']):
+    q=np.asarray(Image.open(os.path.join(src,p)).convert('RGB').resize((a,b),Image.LANCZOS)).astype(np.float32)
+    if v.get('solid'):q=np.dstack([q,np.full((b,a),255,np.float32)])
+    else:q=np.clip((q-10)*255/245,0,255);al=q.max(2,keepdims=True);q=np.dstack([np.where(al>1,q*255/np.maximum(al,1),0),al])
+    S.paste(Image.fromarray(q.clip(0,255).astype(np.uint8)),(i%co*a,i//co*b))
+  w=v['w'];h=w*b/a;e=effect(S,n,w,h,w*v.get('mid',.5),h*v.get('foot',.5),v.get('at','center'),v['fps'],v.get('peak',1),[v.get('peak',1)],name.title(),id);e['cols']=co;e['rows']=-(-n//co);return e
 def cut(p):
   a=np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)
   if a[...,3].min()>250:
@@ -25,8 +34,9 @@ def burst(P,v):
     L=Image.new('RGBA',(T,T));L.paste(Image.fromarray(a.astype(np.uint8)),((T-q.width)//2,g-q.height));O=Image.alpha_composite(O,L)
   return O
 if __name__=='__main__':
-  id,src=sys.argv[1:3];J=json.load(open(f'art/motion/{id}-film.json'))['glow'];f=f'dist/art/x-{id}.js';X=json.loads(open(f).read().split('=',1)[1])
+  id,src=sys.argv[1:3];J=json.load(open(f'art/motion/{id}-film.json'))['glow'];f=f'dist/art/x-{id}.js';X={k:v for k,v in json.loads(open(f).read().split('=',1)[1]).items() if v['role'] or not k.startswith(id+'-') or k[len(id)+1:] in J}
   for name,v in J.items():
+    if 'px' in v:X[f'{id}-{name}']=sheet(id,name,v,src);continue
     n=len(v['pick']);S=Image.new('RGBA',(T*n,T))
     P=[cut(os.path.join(src,p)) for p in v.get('stand',[])]
     for i,p in enumerate(v['pick']):S.paste(burst(P,p) if P else frame(os.path.join(src,p[0]),*p[1:]),(i*T,0))
