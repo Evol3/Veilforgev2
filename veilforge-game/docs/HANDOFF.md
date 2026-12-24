@@ -335,14 +335,16 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
-### Next (not released): Homura (`kael`) redrawn, in progress (Claude, 24 Dec 2026)
+### 0.34.0, 24 December 2026, Claude: Homura and everything from the preview
+- Released on the owner's word (24 Dec 18:29). This and the next section list what came with it. The owner has not judged every part one by one: card rules, voices and the painted weapons are first versions, so expect changes.
+- Homura has all thirteen moves, getting up included (`kael_rise`).
 - `art/motion/kael-film.json`: stance, walk, strike, Ember Fist, Throne's Decree, ultimate, knocked out and flinch from the pictures drawn on Rafael's PC.
 - His painted fire: `kael-claw` (sword arc), `-spark` (Ember Fist, hits), `-lava` (Throne's Decree, one arc to each enemy), `-aura`, `-slam`, `-dragon`. `OWNX` in `effects.js` says which of them stands in for his old pixel effects.
 - `SET.kael` in `ult.js`: Dragonwake in the throne hall, which turns to its burning version (`throne_boss`) when his claw hits the floor. His painted dragon (`kael-dragon`) climbs out behind him, roars and burns away, and stone slabs (`kael-slam`) break up under the enemies.
 - `tools/motion/film.py`: 28 more rows above the frame (`HEAD`), so a raised fist or sword is no longer cut off. Feet and size stay the same.
 - `tools/motion/glow.py`: `green` for effects drawn on green, `body` for a solid figure on black.
 
-### Next (not released), 24 December 2026, Claude: particles, card intro
+### Part of 0.34.0, 24 December 2026, Claude: moves, particles, card intro, voices, card rules
 - **More fluid moves (24 Dec, owner: "make sure that the sprites match up and the animation works well! Fluid"):** `"flow"` in `art/motion/<id>-film.json` shows every drawn picture between the chosen ones (stance 9 to 23 pictures a second, moves up to about 20), without moving a hit. `"skip"` leaves out wrong drawings. The full row is called `<move>~` and only `fight.js` plays it (`flow_`); the scenes of the ultimate name pictures by number and keep the short row. `python3 tools/motion/check.py [ids] --sheet <folder>` measures every move: jumps, repeats, joins to the stance, ground line, height. Run it on every new fighter. `G.fits` gives phones with little memory the sheets at two thirds. Aoi's and Jin's clips repeat every second picture. Aoi's `ap` (guard) now uses `aoi_power_smooth2_frames` from the owner's Drive; the rest is being drawn again on the owner's PC, without painted sword trails.
 - **Saeka's ultimate as one shot (24 Dec 14:28, waiting for the owner's verdict):** `clipcut.py one` lays the sounds under one unbroken 8 s take made from his four pictures. The take is not in the repo yet: it goes in `art/cinematics-src/saeka-one-shot/1.mp4` (draft: project file `saeka-ult/saeka-ult-one-shot.mp4`). A snap at 3.2 s and a jerky X are being fixed. No growl or voice in it.
 - **Saeka is UR (24 Dec, owner's word, 12:28):** `ginka` in `data.js` (1290/204/96/118), a second passive (Second Claw), harder Iron Claws and ultimate, and her own ultimate card `off-the-leash`. She scores 110 in `test/rarity.mjs`' fight, level with Renka. She comes from the Standard Veil, whose UR 1% is now shared by three. A banner of her own is the owner's choice, not decided. Players who own her keep her, with the new rarity. The news entry and the release steps wait for his word to go live.

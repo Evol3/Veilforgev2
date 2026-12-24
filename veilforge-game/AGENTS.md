@@ -255,7 +255,7 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 - **Event (`fair.js` in core and view):** the dates are in `FAIR`. `FNODES` is the road, `FTALK` the scenes, `FSHOP` the shop. `windFair()` runs once a day and turns left-over embers into coins after the end. For the next event, change `FAIR.id`: progress starts again, and the title is kept.
 - **Test by hand:** `node e2e/fair.mjs [w h]`.
 
-## Motion sheets (next version, in the preview)
+## Motion sheets
 - **What:** one concept picture per fighter with a dash, a three-hit combo, a spin and slam, and a special. The owner wants every fighter at this level. Saeka (`ginka`) is the first. Her sheet is `art/motion/ginka.jpg`.
 - **Add one:** save it as `art/motion/<id>.png` or `.jpg`, run `python3 tools/motion/pack.py <id>` (add `w` for warm light), look at `/tmp/motion.png`, add the id to `MOTION` in `src/view/sprite.js`, build, then `node e2e/motion.mjs <id>` and look at `shots/motion-<id>-*.jpg`. Best on plain dark slate `#2E4256` with no lines or words. Ruled sheets like the first two also work.
 - **Small sheets are soft:** under about 2600 pixels wide, redraw it larger first with `tools/motion/upscale.py` and save it as `<id>-big.jpg`, which `cut.py` prefers.
