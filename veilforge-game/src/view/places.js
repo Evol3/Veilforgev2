@@ -3,16 +3,16 @@ ART.p={};
 const useP=k=>{const i=PUSED.indexOf(k);if(i===PUSED.length-1&&i>=0)return;if(i>=0)PUSED.splice(i,1);PUSED.push(k)};
 const needP=k=>{useP(k);return once('p-'+k,async()=>{await RAW('p-'+k);await G.load('p.'+k,ART.p[k]);while(PUSED.length>MAXPL){const o=PUSED.shift();if(G.tex['p.'+o]){G.gl.deleteTexture(G.tex['p.'+o].t);delete G.tex['p.'+o]}delete WAIT['p-'+o]}})};
 // hz: where the horizon is in each picture
-const HORIZ={city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,aurora:.43,market:.38,moonwell:.38,tower:.34,road:.36,festival:.37,forest:.34,storm:.35,ashen:.36,hollow:.36,forge:.36,academyn:.36,dockn:.36,office:.4,hall:.38,moonlake:.27};
+const HORIZ={wreck:.36,throne:.37,undercroft:.36,grove:.33,icethrone:.4,city:.6,academy:.36,harbour:.4,dock:.36,snow:.36,aurora:.43,market:.38,moonwell:.38,tower:.34,road:.36,festival:.37,forest:.34,storm:.35,ashen:.36,hollow:.36,forge:.36,academyn:.36,dockn:.36,office:.4,hall:.38,moonlake:.27};
 // nobody fights on open water or in the hub's skyline
 const ARENA={harbour:'dock',city:'market',office:'market',moonlake:'dockn'};
 // the light of each place falls on the fighters in it, so they belong there
 // bright places are drawn darker in a fight, so that fighters and effects stay readable
-const PDIM={snow:.74,aurora:.8,dock:.8,academy:.84,road:.86,forest:.88,tower:.9};
-const PLIGHT={market:[1.06,.95,.84],festival:[1.06,.96,.9],storm:[.9,.9,.98],ashen:[1.1,.88,.8],snow:[.94,1,1.1],aurora:[.95,1.02,1.1],forest:[.88,1.02,.88],hollow:[.95,.86,1.12],moonwell:[.82,.9,1.14],dock:[1.04,.97,.9],harbour:[1.04,.97,.9],road:[1.05,.97,.88],academy:[.96,1,1.02],tower:[1.04,.98,.9],forge:[1.1,.92,.82],academyn:[.78,.84,1.08],dockn:[.78,.84,1.08],hall:[1.03,.95,.98]};
+const PDIM={icethrone:.8,snow:.74,aurora:.8,dock:.8,academy:.85,road:.86,forest:.88,tower:.9};
+const PLIGHT={wreck:[1.05,.98,.86],throne:[1.08,.92,.9],undercroft:[1.08,.96,.82],grove:[.86,1.04,.9],icethrone:[.95,1.02,1.1],market:[1.06,.95,.84],festival:[1.06,.96,.9],storm:[.9,.9,.98],ashen:[1.1,.88,.8],snow:[.94,1,1.1],aurora:[.95,1.02,1.1],forest:[.88,1.02,.88],hollow:[.95,.86,1.12],moonwell:[.82,.9,1.14],dock:[1.08,.96,.84],harbour:[1.04,.97,.9],road:[1.05,.97,.88],academy:[.96,1,1.02],tower:[1.04,.98,.9],forge:[1.1,.92,.82],academyn:[.78,.84,1.08],dockn:[.78,.84,1.08],hall:[1.03,.95,.98]};
 // behind a fight every place goes soft, paler in the middle and darker at the edges, so dark and light fighters both stand out
 // painted by hand with a calm floor of their own, so they need less of it
-const OILS=['storm','tower','ashen','forest','festival','hollow','forge','wreck','throne','siege','undercroft','grove','icethrone'];
+const OILS=['dock','academy','storm','tower','ashen','forest','festival','hollow','forge','wreck','throne','siege','undercroft','grove','icethrone'];
 const CALM=k=>k==='aurora'?[.5,.68,.78,.16,.16]:[...(PLIGHT[k]||[1,1,1]).map((v,i)=>v**2*[.42,.4,.5][i]),...(OILS.includes(k)?[.2,.3]:[.36,.34])];
 // one place for each chapter, for menus. Scenes carry their own
 const CHP=['','academy','moonwell','festival','tower','snow','ashen','forest','ashen','storm','hollow'],ELP={fire:'ashen',water:'dock',grass:'forest',storm:'storm',void:'hollow'};

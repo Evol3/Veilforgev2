@@ -23,9 +23,9 @@ const FIGHTS={
 '10-3':['ash','serg,!rpike,!ofoot,!tbrute'],'10-6':['ash','brute,acol,serg','boss survive rounds6 hp1.5',{brute:'Ashen Sovereign'}],'10-10':['ash','brute,!vbrute,!oserg,!racol','boss',{brute:'Ashen Sovereign'}]};
 export const CH_ARMY={1:['ash'],2:['rime','oni'],3:['ash','void'],4:['ash','void'],5:['rime'],6:['ash'],7:['thorn'],8:['ash'],9:['oni','void'],10:['ash','rime','thorn','oni','void']};
 // how the air looks in each place
-const AIRS={snow:'snow',dock:'rain',dockn:'rain',storm:'rain',ashen:'ash',forest:'petal',festival:'petal',hollow:'void',moonwell:'void',tower:'void',forge:'ember',city:'ember',road:'ember'};
-// Places painted for one part of the story. The scripts call them by the nearest general place, and this puts the right one there: [chapter, first part, last part, what the script says, the painting]. One without weather in AIRS is not painted yet and is left alone
-export const PAINTINGS=[[4,2,11,'academy','siege'],[5,1,3,'dock','wreck'],[5,9,14,'snow','icethrone'],[6,2,2,'tower','undercroft'],[6,3,3,'tower','undercroft'],[6,5,5,'tower','ashen'],[6,7,7,'city','undercroft'],[6,9,9,'tower','undercroft'],[7,1,1,'forge','undercroft'],[7,7,14,'forest','grove'],[7,15,15,'ashen','throne'],[8,1,1,'ashen','throne'],[8,3,4,'forge','undercroft'],[8,5,5,'forge','ashen'],[8,6,13,'ashen','throne'],[9,1,1,'forge','undercroft']].filter(x=>AIRS[x[4]]);
+const AIRS={wreck:'',throne:'ash',undercroft:'',grove:'petal',icethrone:'snow',snow:'snow',dockn:'rain',storm:'rain',ashen:'ash',forest:'petal',festival:'petal',hollow:'void',moonwell:'void',tower:'void',forge:'ember',city:'ember',road:'ember'};
+// Places painted for one part of the story. The scripts call them by the nearest general place, and this puts the right one there: [chapter, first part, last part, what the script says, the painting]. One that is not in AIRS is not painted yet and is left alone
+export const PAINTINGS=[[4,2,11,'academy','siege'],[5,1,3,'dock','wreck'],[5,9,14,'snow','icethrone'],[6,2,2,'tower','undercroft'],[6,3,3,'tower','undercroft'],[6,5,5,'tower','ashen'],[6,7,7,'city','undercroft'],[6,9,9,'tower','undercroft'],[7,1,1,'forge','undercroft'],[7,7,14,'forest','grove'],[7,15,15,'ashen','throne'],[8,1,1,'ashen','throne'],[8,3,4,'forge','undercroft'],[8,5,5,'forge','ashen'],[8,6,13,'ashen','throne'],[9,1,1,'forge','undercroft']].filter(x=>x[4]in AIRS);
 const spot=(n,j,k)=>PAINTINGS.find(x=>x[0]===n&&j>=x[1]&&j<=x[2]&&x[3]===k)?.[4]||k;
 // the hero's name belongs to the player
 export const NAME={g:'Itsuki',f:'Hayase'};
