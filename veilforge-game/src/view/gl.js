@@ -1,6 +1,6 @@
 // Small WebGL renderer: warped character cut-outs, backdrops and batched effects.
 const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)/255);
-const K={glow:0,slash:1,ring:2,lines:3,streak:4,bolt:5,pillar:6,beam:7,rift:8,spark:9,petal:10,mist:11,burst:12,crack:13,fill:14,warn:15,ink:16,wave:17,orb:18};
+const K={glow:0,slash:1,ring:2,lines:3,streak:4,bolt:5,pillar:6,beam:7,rift:8,spark:9,petal:10,mist:11,burst:12,crack:13,fill:14,warn:15,ink:16,wave:17,orb:18,smoke:19,flame:20,shard:21};
 const G={dpr:2.5,
  init(cv){this.cv=cv;const gl=this.gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance'});if(!gl)return false;
   const VC=`attribute vec2 a;uniform vec2 R;uniform vec4 P;uniform vec4 D;uniform vec4 C;uniform vec2 F;uniform float T,Z;varying vec2 v;
@@ -45,6 +45,9 @@ const G={dpr:2.5,
   else if(id<15.5){float e=mix(1.,.36,t);float d=abs(r-e);float in0=abs(r-.36);a=max(smoothstep(.035,.01,d),smoothstep(.022,.006,in0)*.9);float tick=step(.9,cos(an*4.))*smoothstep(.05,.02,abs(r-.42));a=max(a,tick);a=max(a,smoothstep(.36,.2,r)*0.12);a*=smoothstep(1.,.97,r);}
   else if(id<16.5){float n=fb(v*3.+s);float e=mix(-1.4,1.5,t)+ (n-.5)*.9;a=smoothstep(e+.02,e-.02,v.x*.8+v.y*.25);}
   else if(id<17.5){float h=.15+.45*sin(v.x*7.+T*7.+s)*.3+.1*sin(v.x*17.-T*9.+s)+.25*no(vec2(v.x*4.-T*5.,s));h*=smoothstep(0.,.2,t)*smoothstep(1.,.7,t)*1.8;float y=-v.y*.5+.5;a=step(y,h);c=mix(c,vec3(1.),smoothstep(h-.07,h,y));a*=.92*smoothstep(1.,.8,abs(v.x));}
+  else if(id>20.5){float d=0.,f=1.;for(int i=0;i<5;i++){float h=h2(vec2(float(i)+s,s*3.));float g=float(i)*1.2566+h*.8;float e=dot(v,vec2(cos(g),sin(g)))/(.42+.4*h);if(e>d){d=e;f=.5+.85*h;}}a=smoothstep(1.,.94,d)*smoothstep(1.,.8,t);c*=f;}
+  else if(id>19.5){float n=fb(vec2(v.x*2.+s,v.y*1.5+T*3.4+s*3.));float d=length(vec2(v.x*(1.35+.5*smoothstep(.4,-1.,v.y)),v.y*.86-.1))+(n-.5)*1.05+t*.55;a=smoothstep(.86,.6,d);c=mix(c*.8,vec3(1.,.82,.32),smoothstep(.62,.34,d));c=mix(c,vec3(1.,.98,.86),smoothstep(.34,.08,d));}
+  else if(id>18.5){float n=fb(v*1.5+s*7.+vec2(0.,t*.9)),m=fb(v*3.1-s*5.);float d=r+(n-.5)*1.1+(m-.5)*.4;a=smoothstep(.95,.3,d)*smoothstep(0.,.1,t)*smoothstep(1.,.3,t);c*=.75+.75*m-.3*v.y;}
   else{float l=smoothstep(.2,-1.,v.y+v.x*.4);a=smoothstep(1.,.95,r);c=mix(c*.35,c+.35,l);c+=pow(max(0.,1.-length(v+vec2(.35,.4))*1.6),3.);}
   a*=k.a;gl_FragColor=vec4(c*a,a*(1.-w.w));}`;
   const VB=`attribute vec2 a;varying vec2 v,q;uniform vec4 O;void main(){q=a;v=(a-.5)*O.xy+.5+O.zw;gl_Position=vec4(a*2.-1.,0.,1.)*vec4(1.,-1.,1.,1.);}`;
