@@ -340,6 +340,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Homura's cutscene** (`dist/art/c-kael.mp4`, 7.2 s, one shot, ends white): the silent take is `art/cinematics-src/homura-one-shot/1.mp4`, sounds by `clipcut.py homura ../art/cinematics/homura-infernum/ult.mp4`, then `tools/clips.py`. The owner approved the four key pictures, not yet the clip.
 - First Form is put together: the new wind-up (`fo`, `aoi_form_redo`), his old level cut and lunge (`af`), and the strike's last pictures (`co`) to stand up again. It hits twice, at .46 and .80.
 - Jin's power-up (`pw`, `jin_power_redo`) and fall (`la`, `jin_launch_redo`) are new too.
+- **Nyxara fights with both blades** (owner's choice, 24 Dec 21:59): long sword in the right hand, crescent sword in the left, as in `cast-revamp/nyxara/design.png`. The one-sword text in `MOVES.md` no longer counts for her. Combo: crescent up, long sword level, both down. Crescent Step: hook and draw cut. Veil Cross: arms crossed, opened into an X. Borrowed Moon: blades joined overhead into a ring. Moonfall: rises, both blades as one moon, falls in one arc. Being drawn, not in the game yet.
 - Long video takes repeat drawings. Render at about double length and drop the repeats.
 
 ### 0.34.0, 24 December 2026, Claude: Homura and everything from the preview
