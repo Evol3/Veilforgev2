@@ -1,7 +1,7 @@
 // What moves in a battle place, over its painting: lightning, fog, lanterns, embers, light on water. Only shapes drawn by the machine, so it costs no download.
 // Everything hangs on the clock (G.T), and `m`, 0 to 1, is how serious the fight has become: a boss with a new rule, or at half its health, brings it to 1.
 // If a place has a second painting, `<name>_boss`, the first one fades into it as m rises. Without one, the place only gets darker and redder.
-const BOSSP=['tower','storm','ashen','hollow','forest','aurora','throne'];
+const BOSSP=['tower','storm','ashen','hollow','forest','aurora','throne','alley'];
 const Living={m:0,to:0,hit:0,bolt:9,next:3,
  begin(k){this.m=this.to=this.hit=0;this.bolt=9;this.next=2+Math.random()*3;if(BOSSP.includes(k))needP(k+'_boss')},
  rouse(){if(!this.to)this.hit=calm()?0:1;this.to=1},
@@ -19,6 +19,8 @@ const Living={m:0,to:0,hit:0,bolt:9,next:3,
    tower(){fog([.4,.44,.62],.2,3);for(let i=0;i<3;i++)G.q(K.glow,W*(.25+i*.26),240,60,420,.24,[.62,.72,1],.07+.03*Math.sin(T*.5+i*2));rise(14,[.75,.82,1],16,3)},
    ashen(){heat([1,.32,.08],.32+m*.3);rise(26+m*22|0,[1,.5,.16],90+m*60)},
    festival(){lamps(12,[1,.62,.26],90,300)},market(){lamps(10,[1,.68,.3],110,300)},
+   alley(){heat([1,.42,.1],.26+m*.2);if(m>.4)G.q(K.glow,W*.5,Y-90,W*.13,230,0,[.6,.25,1],m*(.28+.12*Math.sin(T*1.6)));rise(16,[1,.62,.2],110,4);fog([.4,.34,.36],.16,3)},hall(){lamps(8,[1,.66,.3],140,240);fog([.5,.36,.22],.2,3)},office(){lamps(5,[.6,.8,1],60,90,.2)},roof(){fall(9,[1,.7,.45],36,7)},
+   dockship(){glint(18,[1,.74,.4],Y-20,60);fog([.3,.2,.2],.16,3)},raid(){heat([.2,1,.6],.28+m*.24);rise(26+m*18|0,[.4,1,.7],90+m*50,5);fog([.16,.28,.24],.24,4)},moonlake(){glint(20,[.75,.6,1],Y-60,90);fog([.34,.36,.44],.26,4)},
    forge(){heat([1,.42,.1],.42+m*.2);rise(20,[1,.62,.2],120,4)},
    hollow(){const p=.5+.5*Math.sin(T*1.4);G.q(K.glow,W*mix(.535,.505,m),190,W*(.07+m*.1),230+m*70,0,[.6,.25,1],.3+p*.14+m*.1);rise(18,[.72,.42,1],34,5);fog([.2,.1,.34],.3,3)},
    forest(){for(let i=0;i<4;i++)G.q(K.glow,W*(.18+i*.21)+Math.sin(T*.13+i)*24,230,52+i*9,430,.32,m>.5?[1,.6,.3]:[.72,1,.62],.09+.05*Math.sin(T*.45+i*1.9));m>.5?rise(20,[1,.52,.18],80):fall(9,[.45,.72,.34],34,7)},

@@ -7,7 +7,7 @@ const FSPOT={1:[[.74,525]],2:[[.65,498],[.86,520]],3:[[.61,508],[.885,520],[.75,
 // one rule for the whole floor: how big a fighter is at a given depth
 const DEEP=y=>1.22*(2.4+(clamp(y,400,690)-430)*.0066)*clamp(G.W/1700,.74,1);
 // how much each floor mirrors what stands on it
-const MIRR={moonwell:.34,harbour:.34,storm:.24,hollow:.22,market:.13,festival:.15,academy:.1,tower:.14,forge:.1,ashen:.09,dock:.09,academyn:.1,dockn:.09,hall:.1};
+const MIRR={moonwell:.34,harbour:.34,storm:.24,hollow:.22,market:.13,festival:.15,academy:.1,tower:.14,forge:.1,ashen:.09,dock:.09,academyn:.1,dockn:.09,hall:.12,dockship:.08,raid:.12,alley:.14,moonlake:.12,roof:.06,office:.05};
 const IC={burn:'M12 2c4 5 6 8 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 2 3 1z',poison:'M12 2l6 10a6.5 6.5 0 1 1-12 0z',stun:'M13 1 4 14h6l-2 9 11-14h-6z',slow:'M11 2h2v20h-2zM2.800 8l1-1.800 17.400 9.800-1 1.800zM3.800 17.800l-1-1.800L20.200 6.200l1 1.800z',weak:'M9 3h6v9h5l-8 9-8-9h5z',power:'M9 21h6v-9h5l-8-9-8 9h5z',crack:'M12 2l8 3v7c0 5-4 8-8 10l2-7-4-3 3-4z',guard:'M12 2l8 3v7c0 5-4 8-8 10-4-2-8-5-8-10V5z',mark:'M12 2v4a6 6 0 0 1 6 6h4v1h-4a6 6 0 0 1-5.500 5.900V23h-1v-4.100A6 6 0 0 1 6 13H2v-1h4a6 6 0 0 1 6-6zM12 9a3 3 0 1 0 .01 0z',mute:'M3 4h18v12h-9l-5 5v-5H3z',regen:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',haste:'M3 4l8 8-8 8zM12 4l8 8-8 8z'};
 const ELIC={fire:IC.burn,water:IC.poison,grass:'M3 21C3 9 10 3 21 3c0 12-6 17-14 16l8-9-12 11z',storm:IC.stun,void:'M15 2a10 10 0 1 0 7 13A8 8 0 0 1 15 2z'};
 // what an enemy is about to do

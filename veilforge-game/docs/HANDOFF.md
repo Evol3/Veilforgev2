@@ -336,6 +336,7 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
 ### Next (not released), 24 December 2026, Claude: particles, card intro
+- **Chapter 1 has its own places**: new paintings of `office`, `hall` and `moonlake`, and new places `roof` (1-5), `alley` with `alley_boss` (1-6, 1-7), `dockship` (1-9 to 1-12) and `raid` (1-13, 1-14), placed through `PAINTINGS` in `story.js`. They are fought on as they are, so `office` and `moonlake` left `ARENA`. Story scenes show more of the painting now (`vn.js`: horizon at .44, zoom 1.09).
 - **Weapon screens.** The banner tab shows the weapon's owner (`withPerson`), and the pull result has its own layout (`[data-m=wsum]` at the end of `skin.css`): it had lost its styles and the headline sat on the weapons.
 - **Sounds of its own for the sealed card** (`seal-land`, `seal-beat-a/b/c`, `seal-break`, `seal-shatter`) and a deep layer under the blow of UR and LR ultimates (`ult-quake`). All from the same CC0 recordings, in `tools/sounds/real.py`. Raf has not heard them yet.
 - **Saeka's ultimate clip** (not in the game: Raf judges it first). The eight shots are in `art/cinematics-src/saeka-de-colmillo/`; `python3 tools/motion/clipcut.py ginka out.mp4 [voice.wav]` cuts them together (5.3 s) with sounds and a flare on each hit. After his yes: write it to `art/cinematics/saeka-de-colmillo/ult.mp4` without the voice, run `tools/clips.py`, build, and set her ultimate's place to `moonroof`.
