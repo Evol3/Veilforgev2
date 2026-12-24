@@ -335,6 +335,10 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### Next (not released), 24 December 2026, Claude: Aoi's moves without doubled drawings
+- Aoi's strike (three cuts), getting up and heavy hit use the redrawn `aoi_combo_redo`, `aoi_rise_redo` and `aoi_slide_redo` frames (Drive, "Saeka sprite sources"), folders `co`, `ri` and `sd`. His ultimate in `ult.js` names three pictures of the strike by number (10, 17, 24): change them with the row.
+- Long video takes repeat drawings. Render at about double length and drop the repeats.
+
 ### 0.34.0, 24 December 2026, Claude: Homura and everything from the preview
 - Released on the owner's word (24 Dec 18:29). This and the next section list what came with it. The owner has not judged every part one by one: card rules, voices and the painted weapons are first versions, so expect changes.
 - Homura has all thirteen moves, getting up included (`kael_rise`).

@@ -18,7 +18,7 @@ const SET={
 aoi(t0,k0,u){const W=G.W,c=[1,.34,.06],hot=[1,.72,.3],w1=[1,.96,.86],F=1.65;if(t0<F)return aoiFace(t0,u,hot);
  const t=t0-F,n=u.len-F,k=t/n,at=(a,i,f)=>u.at(a+F,i,f),A0=.15,E=.445,B=.53,X=.6,Z=.71,cx=W*.44,q=(k-X)*n,z=(k-Z)*n,dark=q>=0&&z<0?1:0;
  // when each cut starts, its side, its pose, the angle it leaves
- const P=[[.15,1,3,.5],[.215,-1,6,-.55],[.268,1,8,.05],[.31,-1,3,.8],[.342,1,6,-.3],[.372,-1,8,-.05]];
+ const P=[[.15,1,10,.5],[.215,-1,17,-.55],[.268,1,24,.05],[.31,-1,10,.8],[.342,1,17,-.3],[.372,-1,24,-.05]];
  // his burning eye once more, before the last cut
  if(k>=E&&k<B){const e=(k-E)/(B-E),j=XF['aoi-eyes'];at(n*E,'e',()=>{V.clear();Snd.hush();V.stop=.05;V.shake=14});at(n*(E+.1),'g',()=>Snd.glint());if(j&&G.tex['x.aoi-eyes']){drawX('aoi-eyes',0,W/2+(1-ease.out(e))*46,450,Math.max(W/j.w,900/j.h)*(1.05+e*.12),{f:6,fixed:1});if(Math.random()<.9)V.parts(2,rnd(0,W),920,hot,{k:K.spark,a:-1.57,sp:.5,v:900,g:-200,d:.8,s:8});return{bloom:.35,vig:.9,flash:Math.max(0,.9-e*7,(e-.88)*7),chroma:e<.2?.008:.002,inv:0}}}
  scene('academyn',{z:1.2+k*.16,at:.46,dim:.5*(1-dark*.72),tint:z>0?[1.5,.8,.5]:[1.05,.74,.66]});G.q(K.streak,W/2,450,W,640,-.1,c,z>0?.3:.1+k*.12,0,3);
