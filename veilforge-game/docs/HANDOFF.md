@@ -336,6 +336,7 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
 ### Next (not released), 24 December 2026, Claude: particles, card intro
+- **Voices for eleven more fighters** (Nyxara, Homura, Seraphine, Vorr, Shirase, Renka, Ruri, Tsubaki, Kuroha, Jin, Aoi), invented and spoken by Qwen3-TTS on Raf's PC, named in Credits. The takes in `art/voices/` are a first pick by measurement: Raf chooses. Swap the wav, run `tools/sounds/voices.py`, build.
 - **Chapter 1 has its own places**: new paintings of `office`, `hall` and `moonlake`, and new places `roof` (1-5), `alley` with `alley_boss` (1-6, 1-7), `dockship` (1-9 to 1-12) and `raid` (1-13, 1-14), placed through `PAINTINGS` in `story.js`. They are fought on as they are, so `office` and `moonlake` left `ARENA`. Story scenes show more of the painting now (`vn.js`: horizon at .44, zoom 1.09).
 - **Weapon screens.** The banner tab shows the weapon's owner (`withPerson`), and the pull result has its own layout (`[data-m=wsum]` at the end of `skin.css`): it had lost its styles and the headline sat on the weapons.
 - **Sounds of its own for the sealed card** (`seal-land`, `seal-beat-a/b/c`, `seal-break`, `seal-shatter`) and a deep layer under the blow of UR and LR ultimates (`ult-quake`). All from the same CC0 recordings, in `tools/sounds/real.py`. Raf has not heard them yet.
