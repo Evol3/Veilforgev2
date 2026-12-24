@@ -1,7 +1,7 @@
 // What moves in a battle place, over its painting: lightning, fog, lanterns, embers, light on water. Only shapes drawn by the machine, so it costs no download.
 // Everything hangs on the clock (G.T), and `m`, 0 to 1, is how serious the fight has become: a boss with a new rule, or at half its health, brings it to 1.
 // If a place has a second painting, `<name>_boss`, the first one fades into it as m rises. Without one, the place only gets darker and redder.
-const BOSSP=['tower','storm','ashen','hollow','forest','aurora'];
+const BOSSP=['tower','storm','ashen','hollow','forest','aurora','throne'];
 const Living={m:0,to:0,hit:0,bolt:9,next:3,
  begin(k){this.m=this.to=this.hit=0;this.bolt=9;this.next=2+Math.random()*3;if(BOSSP.includes(k))needP(k+'_boss')},
  rouse(){if(!this.to)this.hit=calm()?0:1;this.to=1},

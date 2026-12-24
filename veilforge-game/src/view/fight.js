@@ -3,7 +3,7 @@
 // Where each side stands, by how many there are: across (0 to 1) and feet height out of 900. The first three are the front row
 const ASPOT={1:[[.3,640]],2:[[.38,622],[.19,648]],3:[[.41,620],[.28,585],[.15,645]],4:[[.425,618],[.31,565],[.225,662],[.075,630]],5:[[.43,618],[.335,562],[.175,545],[.24,668],[.08,655]]};
 // rows are far enough apart that the plates over two heads never meet, even on a screen of 16 by 9
-const FSPOT={1:[[.74,525]],2:[[.65,498],[.86,520]],3:[[.61,508],[.885,520],[.75,404]],4:[[.59,506],[.8,526],[.69,398],[.905,404]],5:[[.575,506],[.745,530],[.915,510],[.66,394],[.83,398]]};
+const FSPOT={1:[[.74,525]],2:[[.65,498],[.86,520]],3:[[.61,508],[.885,520],[.75,404]],4:[[.58,508],[.8,526],[.7,396],[.905,404]],5:[[.575,506],[.745,530],[.915,510],[.66,394],[.83,398]]};
 // one rule for the whole floor: how big a fighter is at a given depth
 const DEEP=y=>1.22*(2.4+(clamp(y,400,690)-430)*.0066)*clamp(G.W/1700,.74,1);
 // how much each floor mirrors what stands on it
