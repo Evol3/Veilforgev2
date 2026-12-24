@@ -343,7 +343,10 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - A tap on an ultimate clip skips it, and the fighters then act the move out themselves (`toSet` in ult.js). The owner asked for this. `node e2e/clip.mjs clip.webm` checks it.
 - `place.py` softens the brightest parts of a painting. Places painted with a calm floor are in `OILS` (places.js) and get less softening in a fight. Second paintings for bosses are in `BOSSP` (living.js).
 
-### Next version (preview, not live), 23 December 2026, Claude: motion sheets
+- **Checked:** 222 rule tests, all browser tests at 844, touch, Rift Runs and the two moving fighters' falls at 700 too, and a robot new player to part 18.
+- **Live** on Rafael's word, 24 December 00:40.
+
+### Part of 0.30.0, 23 December 2026, Claude: motion sheets
 - **Asked for:** the movement and impact of the owner's concept sheets, for the fighters we have.
 - **Changed:** Saeka has 38 new frames: dash, three-hit combo, spin and slam, special. Craters, flying stones and dust for heavy blows, and speed lines on every dash. Tools in `tools/motion/`.
 - **Second sheet (18:00):** a flinch, a knockback slide, a launch and fall, getting back up, and a win pose, from the owner's sheet of fallen poses.
