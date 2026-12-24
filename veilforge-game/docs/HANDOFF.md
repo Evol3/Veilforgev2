@@ -337,7 +337,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 
 ### After 0.30.0 (preview, not live), 24 December 2026, Claude
 - Aoi's ultimate has a close-up of the eyes before the last cut, a painted flame that rips across the whole screen, and a blast (`aoi-eyes`, `aoi-rip`, `aoi-blast`). `set` is 3.6 s. `glow` in the film json takes finished stages with `px` (see `sheet` in glow.py). If `film.py` runs again, `set` comes from the json.
-- **Next:** the drawn body clips (coil and full cut, one-knee landing) from the owner's PC.
+- Drawn body clips from the owner's PC are in: fire charge, wind-up, full cut and a one-knee landing (`cross` and `ult`, source folder `nu`).
 
 ### 0.30.0, 24 December 2026, Claude: moving fighters and painted places
 - `PAINTINGS` in `src/core/story.js` swaps a general place for one painted for that part (wreck, throne, siege, undercroft, grove, icethrone). A row only works once the place has weather in `AIRS`; the painting also needs its `HORIZ` line.
