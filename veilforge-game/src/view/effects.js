@@ -7,7 +7,9 @@ function dropX(keep){for(const id in KITFX)if(WAIT['x-'+id]&&!keep.includes(id)&
 const SPELL={fire:'fire-burst',water:'ice-shard-burst',grass:'nature-thorn-bloom',storm:'lightning-strike',void:'void-rift'},SWING={heavy:'heavy-crescent-slash',blade:'sword-slash-arc',spear:'sword-slash-arc',dagger:'double-x-slash',chain:'double-x-slash',ranged:'hit-spark',focus:'hit-spark'};
 const spell=id=>SPELL[byId[id].el],swing=id=>SWING[byId[id].npc?{foot:'blade',pike:'spear',wall:'heavy',bolt:'ranged',skulk:'dagger',acol:'focus',serg:'blade',brute:'heavy'}[byId[id].job]||'blade':TYPE_OF[id]];
 // the effect an ultimate is built around: the fighter's own if they have one, or their element's
-const sigX=id=>KITFX[id]?.u||spell(id),chargeX=id=>KITFX[id]?.c||'charge-up',skillX=id=>KITFX[id]?.s;
+// OWNX: painted ones, from art/motion, for a redrawn fighter. The two skills are named one by one
+const OWNX={kael:{u:'kael-slam',c:'kael-spark',s:['kael-spark','kael-lava']}};
+const sigX=id=>OWNX[id]?.u||KITFX[id]?.u||spell(id),chargeX=id=>OWNX[id]?.c||KITFX[id]?.c||'charge-up',skillX=(id,ty)=>OWNX[id]?.s[ty==='s1'?1:0]||KITFX[id]?.s;
 // the basic attack: the fighter's own, or the one for their weapon
 const JOBX={foot:'broadsword-and-buckler',pike:'spear-thrust',wall:'tower-shield-bash',bolt:'longbow-shot',skulk:'dual-blade-flurry',acol:'staff-cast',serg:'katana-slash',brute:'hammer-smash-steam'},TYPEX={heavy:'greatsword-cleave',blade:'katana-slash',spear:'spear-thrust',dagger:'dual-blade-flurry',chain:'chain-flail-crack',ranged:'longbow-shot',focus:'staff-cast'};
 const basicX=id=>KITFX[id]?.b||(byId[id].npc?JOBX[byId[id].job]:TYPEX[TYPE_OF[id]])||'katana-slash';

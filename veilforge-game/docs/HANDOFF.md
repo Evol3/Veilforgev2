@@ -336,7 +336,8 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
 ### Next (not released): Homura (`kael`) redrawn, in progress (Claude, 24 Dec 2026)
-- `art/motion/kael-film.json`: stance, walk, strike, Ember Fist, Throne's Decree, ultimate, knocked out and flinch from the pictures drawn on Rafael's PC. Thrown back, getting up, victory and the rest of the painted fire (`kael-claw`, `-spark`, `-aura`) are still to come.
+- `art/motion/kael-film.json`: stance, walk, strike, Ember Fist, Throne's Decree, ultimate, knocked out and flinch from the pictures drawn on Rafael's PC. Thrown back, getting up and victory are still to come.
+- His painted fire: `kael-claw` (sword arc), `-spark` (Ember Fist, hits), `-lava` (Throne's Decree, one arc to each enemy), `-aura`, `-slam`, `-dragon`. `OWNX` in `effects.js` says which of them stands in for his old pixel effects.
 - `SET.kael` in `ult.js`: Dragonwake in the throne hall, which turns to its burning version (`throne_boss`) when his claw hits the floor. His painted dragon (`kael-dragon`) climbs out behind him, roars and burns away, and stone slabs (`kael-slam`) break up under the enemies.
 - `tools/motion/film.py`: 28 more rows above the frame (`HEAD`), so a raised fist or sword is no longer cut off. Feet and size stay the same.
 - `tools/motion/glow.py`: `green` for effects drawn on green, `body` for a solid figure on black.

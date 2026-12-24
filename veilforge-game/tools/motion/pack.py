@@ -8,7 +8,7 @@ from PIL import Image
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from cut import cells,H
 W_,H_,FX,FY,UP=256,192,105,173,3
-uri=lambda im,q:'data:image/webp;base64,'+(lambda b:(im.save(b,'WEBP',quality=q,method=6),base64.b64encode(b.getvalue()).decode())[1])(io.BytesIO())
+uri=lambda im,q:'data:image/webp;base64,'+(lambda b:(im.save(b,'WEBP',quality=q,method=6 if q>80 else 4,**({} if q>80 else {'alpha_quality':q})),base64.b64encode(b.getvalue()).decode())[1])(io.BytesIO())
 def un(r):
   a=r[...,3:];r=r.copy();r[...,:3]=np.where(a>1,r[...,:3]*255/np.maximum(a,1),0);return np.clip(r,0,255).astype(np.uint8)[...,[2,1,0,3]]
 def put(cell,s,dx=0,dy=0,lean=0,rot=0,sq=0,w=W_,h=H_,fx=FX,fy=FY):
@@ -19,7 +19,7 @@ def strip(cs,s,w,h,fx,fy):
   S=Image.new('RGBA',(w*len(cs),h))
   for i,c in enumerate(cs):S.paste(Image.fromarray(put(c,s,w=w,h=h,fx=fx,fy=fy)),(i*w,0))
   return S
-def effect(im,n,w,h,ax,ay,at,fps,peak,hits,name,own=''):return dict(src=uri(im,82),own=own,role='',pack=own,name=name,chant=None,n=n,fps=fps,w=w,h=h,ax=ax,ay=ay,at=at,peak=peak,hits=hits,loop=False,cols=n,rows=1)
+def effect(im,n,w,h,ax,ay,at,fps,peak,hits,name,own='',q=82):return dict(src=uri(im,q),own=own,role='',pack=own,name=name,chant=None,n=n,fps=fps,w=w,h=h,ax=ax,ay=ay,at=at,peak=peak,hits=hits,loop=False,cols=n,rows=1)
 STANCE=['ginka'] # whose second sheet ends its first row in a cleaner fighting stance than the first sheet has
 def fighter(id,warm):
   C=cells(id,warm,UP);k=1.62/UP;p=lambda r,c,**o:put(C[r,c],k,**o);down=[os.path.exists(H+f'art/motion/{id}-fall.{e}') for e in('png','jpg')]

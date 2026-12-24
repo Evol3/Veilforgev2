@@ -13,16 +13,16 @@ def frame(p,k=1,s=1,sweep=None):
     b,lo,hi=sweep;Y,X=np.mgrid[:T,:T]-T/2;g=(np.degrees(np.arctan2(Y,X))-b)%360;al=al*np.clip(np.minimum((g-lo)/50+(lo<=0),(hi-g)/14+(hi>=300)),0,1)[...,None]
   return Image.fromarray(np.dstack([c,al*k]).clip(0,255).astype(np.uint8))
 def sheet(id,name,v,src):
-  """finished stages of one effect, all the same shape: "px": [across, up] of a frame, "cols": frames in a row, "solid": the picture is a whole scene and black stays black, "green": drawn on green, "body": how much more solid the dark parts are than their brightness, for a figure on black"""
+  """finished stages of one effect, all the same shape: "px": [across, up] of a frame, "cols": frames in a row, "solid": the picture is a whole scene and black stays black, "green": drawn on green, "fade": how far above its foot it starts to fade, for one cut off straight at the bottom, "q": quality of the file, "body": how much more solid the dark parts are than their brightness, for a figure on black"""
   (a,b),n,co=v['px'],len(v['pick']),v.get('cols',4);co=min(co,n);S=Image.new('RGBA',(a*co,b*-(-n//co)))
   for i,p in enumerate(v['pick']):
     if v.get('green'):
       z=key(cv2.imread(os.path.join(src,p)));z=cv2.resize(z,(a,b),interpolation=cv2.INTER_AREA);S.paste(Image.fromarray(rgba(z)),(i%co*a,i//co*b));continue
     q=np.asarray(Image.open(os.path.join(src,p)).convert('RGB').resize((a,b),Image.LANCZOS)).astype(np.float32)
     if v.get('solid'):q=np.dstack([q,np.full((b,a),255,np.float32)])
-    else:q=np.clip((q-10)*255/245,0,255);al=np.minimum(q.max(2,keepdims=True)*v.get('body',1),255);q=np.dstack([np.where(al>1,q*255/np.maximum(al,1),0),al])
+    else:q=np.clip((q-10)*255/245,0,255);al=np.minimum(q.max(2,keepdims=True)*v.get('body',1),255)*(np.clip((v['foot']-np.arange(b)/b)/v['fade'],0,1)[:,None,None] if 'fade' in v else 1);q=np.dstack([np.where(al>1,q*255/np.maximum(np.maximum(al,q.max(2,keepdims=True)),1),0),al])
     S.paste(Image.fromarray(q.clip(0,255).astype(np.uint8)),(i%co*a,i//co*b))
-  w=v['w'];h=w*b/a;e=effect(S,n,w,h,w*v.get('mid',.5),h*v.get('foot',.5),v.get('at','center'),v['fps'],v.get('peak',1),[v.get('peak',1)],name.title(),id);e['cols']=co;e['rows']=-(-n//co);return e
+  w=v['w'];h=w*b/a;e=effect(S,n,w,h,w*v.get('mid',.5),h*v.get('foot',.5),v.get('at','center'),v['fps'],v.get('peak',1),[v.get('peak',1)],name.title(),id,v.get('q',82));e['cols']=co;e['rows']=-(-n//co);e['loop']=bool(v.get('loop'));return e
 def cut(p):
   a=np.asarray(Image.open(p).convert('RGBA')).astype(np.float32)
   if a[...,3].min()>250:
