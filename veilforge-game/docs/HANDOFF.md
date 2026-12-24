@@ -337,7 +337,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 
 ### After 0.30.0 (preview, not live), 24 December 2026, Claude
 
-- **New sound effects (24 Dec).** 93 sounds in 264 versions, built from about 150 public domain recordings (`tools/sounds/real.py`, list in `art/sounds/SOURCES.md`), replace every beep made in code and the old 71 sounds. All fighters' own effects now have a sound; before, most basic attacks and skills had none. Chosen by measurement, so Rafael's ear decides.
+- **New sound effects (24 Dec).** 93 sounds in 264 versions, built from 208 public domain recordings (`tools/sounds/real.py`, list in `art/sounds/SOURCES.md`), replace every beep made in code and the old 71 sounds. All fighters' own effects now have a sound; before, most basic attacks and skills had none. Chosen by measurement, so Rafael's ear decides.
 - **Licence of the moves (open).** Saeka's and Aoi's film frames were made with MiniMax H3, whose licence does not allow using or showing its results in the UK, EU, USA or South Korea. Rafael has been asked whether to take them out of the live game. Make nothing new with H3 until he has answered.
 - Aoi's ultimate has a close-up of the eyes before the last cut, a painted flame that rips across the whole screen, and a blast (`aoi-eyes`, `aoi-rip`, `aoi-blast`). `set` is 3.6 s. `glow` in the film json takes finished stages with `px` (see `sheet` in glow.py). If `film.py` runs again, `set` comes from the json.
 - Drawn body clips from the owner's PC are in: fire charge, wind-up, full cut and a one-knee landing (`cross` and `ult`, source folder `nu`).
