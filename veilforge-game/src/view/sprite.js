@@ -6,6 +6,8 @@ const MOTION=['ginka','aoi','pell','toma','jin'],ROW2={idle:[0,6],walk:[1,7],atk
  // when the lighter cuts of the combo land, and how high a move leaves the ground
  comboOf=id=>FILMS[id]?.combo||[.1,.27,.44],gridOf=id=>FILMS[id]?[10,3]:MOTION.includes(id)?[9,10]:[8,8],filmOf=(id,an)=>FILMS[id]&&(FILMS[id].an[an]||FILMS[id].an.idle),
  lift=(id,an,t)=>an==='cast'&&MOTION.includes(id)&&t<hitAt(id,an)?Math.sin(Math.PI*Math.min(1,t/hitAt(id,an)))*(FILMS[id]?.lift??34):0,
+ // a drawn fighter's move with every picture in it, for the fight. The scenes of the ultimate name single pictures and keep the shorter row
+ flow_=(id,an)=>FILMS[id]?.an[an+'~']?an+'~':an,
  rowOf=(id,an)=>filmOf(id,an)?[0,filmOf(id,an)[1].length,filmOf(id,an)[0]]:(MOTION.includes(id)?ROW2:ROW)[an]||ROW.cast,timeOf=(id,an)=>filmOf(id,an)?.[1]||(MOTION.includes(id)?TIME2:TIME)[an]||TIME.cast,hitAt=(id,an)=>FILMS[id]?.hit[an]??(MOTION.includes(id)?HIT2:HIT_AT)[an],helpOf=id=>MOTION.includes(id)?'aura':'cast',winOf=id=>MOTION.includes(id)?'win':'cast';
 const RANGED=['asahi','yomi','kagari','reika','tsurara','suzuha','iori','toki','kaede','rook','ylva','seraphine','wynn','halden','dren','lunette','maris','orla','isolde','roll','fever','door','cassian','husk',...NPCS.filter(u=>['bolt','acol'].includes(u.job)).map(u=>u.id)];
 // fighters with a smooth sheet cut by tools/sheets/grid.py and grunts.py, in 256x192 frames. Others are drawn by code in 112x84
