@@ -49,7 +49,9 @@
  },
  "jin": {
   "ult": "The rain has not stopped. Neither have I.",
-  "reveal": "Jin Kurogane. My blades stay drawn until the rain stops."
+  "reveal": "Jin Kurogane. My blades stay drawn until the rain stops.",
+  "at": [1.6],
+  "clip1": "The rain has not stopped. Neither have I."
  },
  "aoi": {
   "ult": "First form, first breath. Watch closely, sensei!",

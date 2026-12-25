@@ -15,6 +15,12 @@ CUTS={'ginka':('saeka-de-colmillo',[['1',0,17,-1,1],['2',0,26,-1,1],['3',0,20,-1
   [5.77,'kit:cinematic-hits/cinematic-slam-massive',1,1],[5.78,'ginka-claw-1',.8,.85],[5.79,'heavy-impact-burst-1',.9,.95],[5.82,'fire-burst-2',.8,.9],[6.0,'aura-flame-1',.8,1],[6.12,'fire-burst-1',.4,1.1],[6.3,'fire-burst-3',.45,1.05],
   [6.8,'ginka-rip-1',1.1,.9],[6.88,'ult-release-2',.9,1],[6.88,'kit:booms-and-bass/bass-sub-drop-medium',.9,1],[7.3,'fire-burst-2',.7,.8]]),
  # Homura's ultimate as one shot: arm alight 0.5, dive 1.4, eye 1.8, back out 2.4, spiral of fire 2.6, claw up 4.4, slam 4.95, blast 5.17, dragon 5.4, wings 6.2, white from 7.0
+ # Jin's ultimate as one shot: eye lit 1.42, drops hang from 1.5 (the rain stops dead), steps from 3.8, crouch 4.8, cut 5.04 to 5.17, sky torn from 5.3, white from 6.0. Blades are air and tearing, never ringing metal
+ 'jin':('jin-one-shot',[['1',0,400,-1,1]],lambda h:[[0,'kit:../lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_rain.ogg',4.5,1],[0,'kit:booms-and-bass/bass-rumble-long',.4,1],[.55,'kit:whooshes/whoosh-slow-medium',.55,.9],
+  [1.38,'kit:cinematic-hits/cinematic-drum-big',.4,.85],[1.42,'kit:booms-and-bass/bass-sub-drop-medium',.6,1],[2.5,'kit:whooshes/whoosh-slow-medium',.7,.8],[3.0,'jin-rain-1',.35,1],[3.35,'jin-rain-2',.3,.95],
+  [3.8,'kit:../lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_footstep_wet_01.ogg',.9,.8],[4.3,'kit:../lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_footstep_wet_02.ogg',.9,.8],[4.6,'kit:whooshes/whoosh-medium-soft',.7,.9],[4.05,'kit:risers-and-fallers/riser-1s-strong',.3,.9],
+  [4.92,'sword-slash-arc-1',1.4,1],[4.96,'jin-cut-1',1.7,.92],[5.05,'heavy-crescent-slash-1',1.6,.9],[5.2,'kit:impacts/impact-heavy-hard',.8,.85],[5.21,'kit:booms-and-bass/bass-sub-drop-medium',.9,1],
+  [5.32,'jin-cut-3',.8,.6],[5.4,'kit:whooshes/whoosh-slow-hard',.9,.7],[5.55,'jin-rain-3',.5,.9],[5.95,'kit:whooshes/whoosh-slow-hard',.9,.6],[6.2,'ult-release-2',.35,.9]]),
  'homura':('homura-one-shot',[['1',0,400,-1,1]],lambda h:[[0,'kit:booms-and-bass/bass-rumble-long',.5,1],[0,'aura-flame-1',.35,.8],[.5,'fire-cast-1',.8,.85],[.62,'aura-flame-1',.75,1],[.95,'fire-burst-3',.45,.9],
   [1.32,'kit:whooshes/whoosh-fast-hard',.8,.9],[1.72,'kit:cinematic-hits/cinematic-drum-big',.95,1],[1.72,'fire-burst-1',.35,.8],[2.3,'kit:whooshes/whoosh-medium-hard',.95,.95],[2.55,'fire-burst-2',.6,.85],[2.7,'aura-flame-1',.8,.9],[2.75,'kit:whooshes/whoosh-slow-medium',.8,.9],[3.4,'kit:whooshes/whoosh-slow-hard',.7,.85],[3.5,'kit:cinematic-hits/cinematic-drum-big',.4,.9],
   [3.95,'kit:risers-and-fallers/riser-1s-strong',.4,.9],[4.35,'fire-cast-2',.6,.8],[4.68,'kit:whooshes/whoosh-fast-hard',1,.9],[4.95,'kit:cinematic-hits/cinematic-metal-big',.55,.85],[4.95,'kit:impacts/impact-heavy-hard',1.1,.9],[4.95,'heavy-impact-burst-1',.9,.9],
@@ -38,13 +44,15 @@ def shots(name):
       out.append(p)
   return out,hits,snd(hits)
 def wav(f,speed=1):
-  if f.startswith('kit:'):f=KIT+f[4:]+'.wav'
+  if f.startswith('kit:'):f=KIT+f[4:]+('' if f.endswith('.ogg') else '.wav')
   elif not os.path.exists(f):f=f'art/sounds/{f}.ogg'
   return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',f,'-af',f'aresample=48000,asetrate={int(48000*speed)},aresample=48000','-f','f32le','-ac','2','-']),np.float32).reshape(-1,2)
+def hold(a,t): # a loop that ends at t with a short fade
+  a=a[:int(t*48000)].copy();n=min(5000,len(a));a[-n:]*=np.linspace(1,0,n)[:,None];return a
 def main(name,out,voice=None):
   fr,hits,snd=shots(name);L=int(len(fr)*2000);tail=0 if not voice else 36000;mix=np.zeros((L+tail,2),np.float32)
   for t,f,v,s in snd:
-    a=wav(f,s)*v;i=max(0,int(t*48000));a=a[:len(mix)-i];mix[i:i+len(a)]+=a
+    a=wav(f,s)*v;a=hold(a,1.5) if f.endswith('/loop_rain.ogg') else a;i=max(0,int(t*48000));a=a[:len(mix)-i];mix[i:i+len(a)]+=a
   if voice:
     a=wav(voice);i=int(.35*48000);a=a[:len(mix)-i];env=np.ones(len(mix),np.float32);env[i:i+len(a)]=.6;mix*=cv2.blur(env.reshape(-1,1),(1,4801));mix[i:i+len(a)]+=a*1.25
   mix=np.tanh(mix*2.1)*.95;n=min(4800,len(mix));mix[-n:]*=np.linspace(1,0,n)[:,None]
