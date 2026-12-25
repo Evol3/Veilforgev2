@@ -256,7 +256,7 @@ The id is used in file names and saves. **Never rename an id**; change only the 
 | Tetsu | `puck` | SR | Fire | Doorstop (heavy) |
 | Akari | `wynn` | SR | Grass | Chapel Lantern (focus) |
 | Aoi Ren | `aoi` | R | Fire | Academy Steel (blade) |
-| Tsubame | `pell` | R | Storm | Errand Spear (spear) |
+| Tsubame | `pell` | R | Storm | Errand Wings (spear type, drawn as two curved blades) |
 | Toma Arata | `toma` | R | Storm | Compass Knife (dagger) |
 | Kaien | `dren` | SSR | Water | Split Chain (chain) |
 | Kuroha | `sable` | UR | Void | Mute Hook (dagger) |
@@ -267,7 +267,7 @@ The id is used in file names and saves. **Never rename an id**; change only the 
 | Hotaru Ame | `hotaru` | SSR | Storm | Lantern Cleaver (heavy) |
 | Mio Aoba | `mio` | SSR | Water | Lakebed Sword (blade) |
 | Beniko Ran | `beniko` | SSR | Fire | Forge Heart (heavy) |
-| Suzume Kogane | `suzume` | SR | Fire | West Road Slab (heavy) |
+| Suzume Kogane | `suzume` | SR | Fire | West Road Pair (heavy type, drawn as two long knives) |
 | Kotone Kin | `kotone` | SR | Storm | Gold Leaf (blade) |
 | Yoru Shiro | `yoru` | SR | Void | Midnight Post (heavy) |
 | Himari Rosa | `himari` | SR | Grass | Briar Cross (heavy) |
@@ -364,6 +364,7 @@ Released on the owner's word (25 Dec, 00:21): everything marked "Part of 0.35.0"
 
 ### Part of 0.35.0, 24 December 2026, Claude: Aoi's moves without doubled drawings
 - Aoi's strike (three cuts), getting up and heavy hit use the redrawn `aoi_combo_redo`, `aoi_rise_redo` and `aoi_slide_redo` frames (Drive, "Saeka sprite sources"), folders `co`, `ri` and `sd`. His ultimate in `ult.js` names three pictures of the strike by number (10, 17, 24): change them with the row.
+- **All 69 weapons have painted pictures (25 Dec, preview only):** `art/items/weapon_<id>.png`, `items.py`. Shown names changed to fit the pictures: West Road Pair (Suzume), Errand Wings (Tsubame); ids and types are the same. The 32 ability cards still without a picture are being painted.
 - **Seraphine, the seventh drawn fighter (25 Dec, preview only, not yet judged):** `art/motion/seraphine-film.json`; frames in the owner's Drive as `seraphine_<move>_frames*.zip`, unpack each to idle, dash, combo, line, mend, power, ult, flinch, slide, launch, rise, win, then `film.py seraphine <folder> 88`; effects `seraphine_fx.zip`, `glow.py`. She steps up to the enemy now (no longer in `RANGED`) and strikes three times with the quill. Heal = `mend` (`helpOf` gives her `cast`), pages (`seraphine-page`) and petals (`seraphine-petal`) on her side; Unwritten Line leaves `seraphine-line`. `OWNX` has a new key `e`: what a fighter's weapon leaves in the air. Her ultimate (`SET.seraphine`, 3.6 s, `moonlake`): pages rise, she writes in the air, one stroke, and while the ink is wet everything is paper and silhouettes; then petals. A new drawn fighter must be added to `MOTION` in `sprite.js`, or they run off the screen. `skip` for `idle` keeps every second drawing so the sheet fits.
 - **Jin's cutscene (25 Dec, preview only, waiting for the owner's verdict):** `dist/art/c-jin.mp4`, 7.2 s, one shot, ends white. Silent take `art/cinematics-src/jin-one-shot/1.mp4`, sounds by `clipcut.py jin ../art/cinematics/jin/ult.mp4` (the rain stops with the drops at 1.5 s; the cut at 5.04 is slashes, no ringing metal), then `tools/clips.py`. His voice is `jin-clip1` at 1.6 s. Known: the picture is soft for a moment in the cut, and the town behind him changes under the white flash.
 - **Homura's cutscene** (`dist/art/c-kael.mp4`, 7.2 s, one shot, ends white): the silent take is `art/cinematics-src/homura-one-shot/1.mp4`, sounds by `clipcut.py homura ../art/cinematics/homura-infernum/ult.mp4`, then `tools/clips.py`. The owner approved the four key pictures, not yet the clip.
