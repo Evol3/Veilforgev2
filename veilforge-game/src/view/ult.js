@@ -78,14 +78,14 @@ seraphine(t,k,u){const W=G.W,gold=[1,.78,.36],rose=[1,.72,.78],w1=[1,1,1],R=1.12
   if(wet){G.full(K.fill,[.96,.92,.82],1,0,0,0);for(let i=0;i<11;i++)G.q(K.fill,W*.5,90+i*76,W*.46,1.6,0,[.45,.38,.36],.28,0,0,0)}
   else scene('moonlake',{z:1.26+k*.1,at:.46,dim:t<X?.8-.25*up:.9,tint:t<X?[.92,.78,.72]:[1.05,.92,.84]});
   // what she writes in the air while the pages rise: rows of short strokes, no real letters
-  if(t<X)for(let r=0;r<5;r++)for(let i=0;i<16;i++){const q=clamp((t-.15-r*.16-i*.022)/.1,0,1);if(q>0)G.q(K.fill,W*(.4+i*.034),190+r*66+((i*37+r*11)%7-3)*3,W*.011*q*(1+((i*5+r)%3)*.25),3,((i*13+r*7)%5-2)*.16,gold,.7*(t>H?1-(t-H)/.24:1),.95)}
+  if(t<X)for(let r=0;r<5;r++)for(let i=0;i<16;i++){const q=clamp((t-.15-r*.16-i*.022)/.1,0,1);if(q>0)for(let s=0;s<2+(i+r)%2;s++)G.q(K.fill,W*(.4+i*.034)+((i*7+s*13+r)%5-2)*4,190+r*66+((i*5+s*17)%7-3)*4,(7+(i*3+s*5+r)%4*4)*q,2.6,[.1,1.35,-.75,.55,1.7,-.2][(i*3+s*2+r)%6],gold,.7*(t>H?1-(t-H)/.24:1),.95)}
   if(!wet&&t<X){G.q(K.glow,W*.27,520,320+up*220,460,0,gold,.4*up);if(own)drawX('seraphine-page',t,W*.27,800,W/400*.62,{f:t<R?Math.min(2,Math.floor(up*3)):3,alpha:t<H?.95:Math.max(0,1-(t-H)/.24)})}
   u.foes(.74,800,7.2,wet||b>=0?'hurt':'idle',1,wet?{over:[...ink,1],dx:Math.sin(t*70)*7*Math.max(0,1-g*3)}:b>=0&&b<.4?{dx:Math.sin(t*52)*9}:{});
+  // the stroke itself: over the enemies, behind her, still burning when the colours come back
+  if(t>=X-.1&&b<.45){const s=W/400*1.08,n=t<X-.05?0:t<X?1:g<.16?2:b<0?3:4,a=b>0?Math.max(0,1-b/.45):1;if(own)drawX('seraphine-stroke',0,W*.52,430,s,{f:n,alpha:a,col:wet?[.95,.6,.16]:null});else G.q(K.streak,W*.52,430,W*.6,130,-.35,gold,a,0,3)}
   const f=t<R?0:t<H?1+Math.min(7,Math.floor((t-R)/(H-R)*8)):t<X-.12?9:t<X?10+Math.min(2,Math.floor((t-X+.12)/.04)):t<X+.12?12+Math.min(2,Math.floor(g/.04)):t<Y?15+Math.min(3,Math.floor((g-.12)/.14)):19+Math.min(8,Math.floor(b/.1)),x=W*(t<H?.27:t<X?mix(.27,.4,ease.io((t-H)/(X-H))):.4);
   if(t<R)spr(u.id,'aura',Math.min(11,Math.floor(up*12)),x,806,8.2);else spr(u.id,'cross',f,x,806,8.2,wet?{over:[...ink,g<.06?1:.94]}:{});
-  // the stroke itself: over everything, still burning when the colours come back
-  if(t>=X-.1&&b<.45){const s=W/400*1.08,n=t<X-.05?0:t<X?1:g<.16?2:b<0?3:4,a=b>0?Math.max(0,1-b/.45):1;if(own)drawX('seraphine-stroke',0,W*.52,430,s,{f:n,alpha:a,col:wet?[.95,.6,.16]:null});else G.q(K.streak,W*.52,430,W*.6,130,-.35,gold,a,0,3)}
-  if(b>=0){if(own)for(const[px,ph,s]of[[.2,0,1.1],[.42,.4,.9],[.8,.2,.8]])drawX('seraphine-petal',b+ph,W*px,(b*260+ph*500)%760+80,W/400*.42*s,{alpha:Math.min(1,b*4)*.95});G.q(K.glow,W*.22,760,520,200,0,rose,.45*Math.min(1,b*3));if(Math.random()<.6)V.parts(1,rnd(0,W),-20,rose,{k:K.spark,a:1.57,sp:.5,v:300,g:60,d:1.6,s:9})}
+  if(b>=0){if(own)for(const[px,ph,s]of[[.2,0,1.1],[.42,.4,.9],[.8,.2,.8]])drawX('seraphine-petal',b+ph,W*px,(b*260+ph*500)%760+80,W/400*.95*s,{alpha:Math.min(1,b*4)*.95});G.q(K.glow,W*.22,760,520,200,0,rose,.45*Math.min(1,b*3));if(Math.random()<.6)V.parts(1,rnd(0,W),-20,rose,{k:K.spark,a:1.57,sp:.5,v:300,g:60,d:1.6,s:9})}
   u.at(.05,'p',()=>SX.play('seraphine-page'));u.at(X-.42,'s',()=>SX.play('seraphine-stroke'));u.at(H,'h',()=>Snd.hush());
   u.at(X,'x',()=>{V.stop=.1;V.shake=22;buzz(30)});u.at(Y,'y',()=>{V.shake=26;buzz(40);SX.play('seraphine-petal');V.f(K.ring,W*.74,560,620,620,0,gold,.55)});
   return{bloom:wet?.05:.3,vig:wet?.25:.7,flash:g>=0&&g<.07?.9-g*9:b>=0&&b<.12?.75-b*6:0,chroma:g>=0&&g<.12?.006:0}},
