@@ -1,6 +1,6 @@
 # Puts the fighters' voices into the game. Needs ffmpeg. Run: python3 tools/sounds/voices.py, then build.py
 # Takes art/voices/<fighter id>-ult.wav and <fighter id>-reveal.wav. The words are in art/voices/lines.json, the same ones are shown on screen.
-# A cutscene can have lines of its own: <fighter id>-clip1.wav, clip2 and so on, with their words in lines.json and "at", the second of the clip at which each one starts.
+# A cutscene can have lines of its own: <fighter id>-clip1.wav, clip2 and so on, with their words in lines.json and "at", the second of the clip at which each one starts. An empty "at" keeps the cutscene without a voice.
 # Only invented voices, or Rafael's own. Never the voice of a real actor or of somebody else's character.
 # Silence at both ends goes, every line gets the same loudness, a little room is added so it sits in the scene.
 import base64,json,os,re,subprocess
