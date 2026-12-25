@@ -8,7 +8,7 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly,fftconvolve
-H=os.path.dirname(os.path.abspath(__file__));R=os.path.join(sys.argv[1],'sounds');ONLY=set(sys.argv[2:]);SR=44100
+H=os.path.dirname(os.path.abspath(__file__));R=os.path.join(sys.argv[1],'sounds');ONLY=set(sys.argv[2:]);SR=44100;sys.path.insert(0,H)
 A=H+'/../../art/sounds/';O=H+'/../../dist/art/';L='lavender-cc0-sounds/';USED={}
 # groups of recordings: a pattern under sounds/, and which of its files to use
 G=dict(
@@ -33,7 +33,7 @@ G=dict(
  stack='sfx-kit/money/money-coin-stack*',pour='sfx-kit/money/money-coins-pour*',drop='sfx-kit/money/money-coin-drop*',leather=L+'kenney_rpgaudio/Audio/handleSmallLeather*',belt=L+'kenney_rpgaudio/Audio/beltHandle*',setdown=L+'kenney_rpgaudio/Audio/dropLeather*',gem=L+'80-CC0-RPG-SFX/item_gem_0*')
 @lru_cache(None)
 def files(g):
-  f=sorted(glob.glob(os.path.join(R,G[g])));assert f,g+' has no files';return f
+  f=sorted(glob.glob(os.path.join(R,G[g]),recursive=True));assert f,g+' has no files';return f
 @lru_cache(None)
 def load(f):
   x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).copy()
@@ -186,7 +186,6 @@ RECIPE={
 'star-note':S([('ding',0,0,dict(tune=2637)),('bell',0,-20,dict(p=1.2,d=.3))],1,room=1.6,wet=.25,lv=-23,len=1.6),
 'big-boom':S([('boomh',0,0),('slamb',0,-4),('crack',0,-4,dict(d=.5)),('rubble',.12,-15)],3,room=1.4,lv=-13,len=1.9,hit=1),
 # Saeka: claws, wind and wolf. Aoi: one katana and fire
-'ginka-claw':S([('slice',.03,0,dict(pk=1)),('slice',.075,-2,dict(pk=1,p=1.25)),('slice',.12,-3,dict(pk=1,p=1.1)),('serr',.03,-10,dict(pk=1,p=1.3,hp=1500,d=.5)),('swish',.05,-5,dict(pk=1)),*body(.04,-2)],5,room=.3,lv=-15,len=.65,hit=1),
 'ginka-rip':S([('swh',.05,-3,dict(pk=1)),('slice',.06,0,dict(pk=1)),('slice',.1,-2,dict(pk=1,p=1.2)),('slice',.14,-3,dict(pk=1,p=1.1)),('whm',.3,-3,dict(pk=1)),('slice',.32,1,dict(pk=1,p=.9)),('slice',.36,-1,dict(pk=1,p=1.1)),('slice',.4,-2,dict(pk=1)),('boomh',.34,0),('hard',.34,0),('crack',.34,-5,dict(d=.4))],3,lv=-13,len=1.5,room=.8,hit=1),
 'wolf-growl':S([('growl',0,0,dict(p=.85,d=1.4)),('wind',0,-12,dict(d=1.6))],2,room=1.2,lv=-19,len=1.8),
 'aoi-claw':S([('fire',0,-3,dict(p=1.15,d=.7)),*cut(.03,0),('swish',.05,-4,dict(pk=1)),*body(.04,-4)],5,room=.4,lv=-15,len=.85,hit=1),
@@ -202,6 +201,35 @@ RECIPE={
 'ult-quake':S([('drum',0,0),('dropb',0,-1),('lowex',0,-4,dict(d=1.6)),('thunder',.08,-13,dict(p=.8,d=1.8,lp=2500))],2,room=2,lv=-13,len=2.4),
 'aoi-blast':S([('fire',0,-1,dict(p=.65,i=2)),*big(0,0),('cannon',.02,-3),('flame',.1,-9,dict(d=1.7))],2,room=1.7,lv=-12,len=2.3,hit=1),
 }
+# ---- made for one fighter, and for moments of a fight (25 December 2026). Stereo: see stereo.py
+D=dict
+# more recordings: a saw's flick and a steel sword for claws, stomps and big drums for weight, a real wolf
+G.update(flick=L+'bb - Japanese Pull Saw (Oct 2021)/Flick 0*',sawsc=L+'bb - Japanese Pull Saw (Oct 2021)/Scrape 0*',cutp=L+'Micro Pack - Paper Cutter/Cut Paper [1-8]*',howl=L+'80-CC0-creature-SFX/howl*',beast=L+'beast_or_animal/Growl*',stomp=L+'80-CC0-creature-sfx-2/stomp_01*',
+ subl='sfx-kit/booms-and-bass/bass-sub-drop-medium*',subL='sfx-kit/booms-and-bass/bass-sub-drop-long*',rumb='sfx-kit/booms-and-bass/bass-rumble-medium*',rumL='sfx-kit/booms-and-bass/bass-rumble-long*',hvs='sfx-kit/impacts/impact-heavy-*',revs='sfx-kit/reverse-whooshes/reverse-whoosh-short-strong*',slowr='soundkit/sfx/reverse-reverbed-breath-whoosh*',subc='soundkit/sfx/cinematic-sub-drop*',anvil='stargate-sample-pack/**/*jewelers_anvil*',mdrum='stargate-sample-pack/**/*medieval_drum_2*',rods='stargate-sample-pack/**/*big_metal_rods*')
+# three claws through the air and through armour: k is how hard. They travel from side a to side b
+def rake(at,k=0,a=-.7,b=.6,p=1):
+  return [('swh',at+.0,-3+k,D(pk=1,pan=a,to=b,p=p)),*[(g,at+.022*i,[-1,-2,-3][i]+k,D(pk=1,p=p*[1,1.17,.88][i],pan=a+(b-a)*i/2,hp=700)) for i,g in enumerate(['slice','flick','slice'])],('cutp',at+.01,-7+k,D(pk=1,p=.8*p,hp=1200,pan=b*.5)),('serr',at+.02,-12+k,D(p=1.2*p,hp=2200,d=.35,pan=a,to=b))]
+# the body of a blow: what cracks, what you feel, what falls
+def blow(at,k=0):return[('punch',at,-1+k),('hvs',at,-3+k,D(i=1)),('mdrum',at,-5+k,D(d=.3,p=.8)),('crack',at,-8+k,D(d=.16,hp=900))]
+RECIPE.update({
+'ginka-claw':S([*rake(.05),('punch',.055,-5),('hvs',.055,-8,D(i=0,d=.25))],6,room=.45,wet=.14,lv=-16,len=.75,hit=1),
+'ginka-spark':S([*blow(0),('subl',0,-9,D(d=.4)),('clank',.004,-13,D(hp=1500,d=.25,pan=.3)),('plate',.01,-13,D(d=.3,pan=-.3))],5,room=.55,wet=.15,lv=-15.5,len=.8,hit=1),
+'ginka-slam':S([('whm',.04,-8,D(pk=1)),('slamb',.05,-1),('stomp',.05,-3,D(p=.7)),('cannon',.05,-4,D(d=.9)),('subL',.05,-7,D(d=1.5)),('crack',.052,-3,D(hp=700,d=.4)),('rock',.06,-3,D(p=.8,pan=-.4)),('rock',.1,-7,D(p=.65,pan=.5)),('rubble',.2,-11,D(p=.8,pan=-.6)),('rubble',.34,-14,D(p=.95,pan=.6)),('shard',.12,-17,D(p=.8))],3,room=1.5,wet=.2,lv=-13,len=2.3,hit=1),
+'ginka-aura':S([('beast',.0,-3,D(p=.62,d=1.6)),('growl',.08,-5,D(p=.7,d=1.5)),('flame',0,-7,D(d=1.8,x=.35,p=.75)),('whs',.55,-6,D(pk=1,pan=-.6,to=.6)),('rumb',.05,-6,D(x=.2)),('mdrum',.5,-6,D(p=.6,d=.8))],2,room=1.3,wet=.2,lv=-18,len=2.1),
+# moments of the new combat. A clash: two beams meet, push for up to 3.4 seconds, one side wins
+'clash-start':S([('revs',.2,-7,D(pk=1)),('boomh',.22,0),('cannon',.22,-3,D(d=.8,pan=-.4)),('crack',.225,-3,D(d=.5,pan=.4)),('rods',.22,-10,D(d=1)),('fire',.24,-6,D(p=.7)),('subL',.22,-5,D(d=1.2))],1,room=1.4,wet=.2,lv=-14,len=1.8,hit=1),
+'clash-strain':S([('flame',0,-1,D(p=1.35,d=9,pan=-.55)),('flame',.05,-1,D(p=1.1,d=9,pan=.55)),('rumL',0,-2),('rumL',1.1,-2),('rumL',2.2,-2),('elec',.1,-11,D(d=1.2,hp=600,pan=-.5)),('elec',1.4,-11,D(d=1.2,hp=600,pan=.5)),('elec',2.6,-11,D(d=1.2,hp=600,pan=-.2))],1,lv=-19,len=9,loop=1),
+'clash-win':S([('revs',.24,-5,D(pk=1)),('slamb',.26,0),('boomh',.26,-1),('cannon',.27,-3,D(d=1.2)),('whs',.42,-4,D(pk=1,pan=-.8,to=.9)),('fire',.28,-4,D(p=.65)),('subL',.26,-3),('rubble',.5,-13,D(pan=.5)),('mdrum',.26,-3,D(p=.7))],1,room=1.7,wet=.22,lv=-12.5,len=2.5,hit=1),
+'clash-lose':S([('sheet',0,-4,D(p=.6)),('crack',0,-2,D(d=.5)),('stomp',.05,-2,D(p=.7)),('whs',.3,-5,D(pk=1,pan=.9,to=-.8,p=.85)),('subL',.05,-3),('drum',.05,-4,D(p=.8)),('rubble',.4,-13,D(pan=-.5))],1,room=1.6,wet=.24,lv=-14,len=2.2,hit=1),
+'ask':S([('snapf',0,-4),('lits',0,0),('sws',.05,-9,D(pk=1))],1,lv=-25,len=.3),
+'launch':S([*blow(.0,-1),('whm',.12,-1,D(pk=1,p=1.1)),('cswish',.16,-6,D(pk=1,p=1.2,pan=-.4,to=.4)),('stone',.05,-11,D(p=1.1)),('subl',0,-8,D(d=.4))],3,room=.7,lv=-15,len=1,hit=1),
+'slam-down':S([('whf',.05,-6,D(pk=1)),('stomp',.06,-1,D(p=.75)),('slamb',.06,-3,D(d=1)),('punch',.06,-2),('rock',.07,-6,D(p=.8,pan=.4)),('subl',.06,-4),('rubble',.18,-13,D(pan=-.5))],3,room=1,lv=-13.5,len=1.6,hit=1),
+'expected':S([('plate',0,-2,D(p=.75,lp=3500)),('thud',0,0),('hvs',0,-3,D(i=2)),('chain',.05,-15,D(d=.3))],3,room=.35,lv=-17,len=.5,hit=1),
+})
+# these go through stereo.py. The menus stay as Rafael picked them
+MONO=re.compile(r'^(ui-|warn-|heart-|orb$|star-note|claim|buy|level|rank-up|forge|melt|unlock|drink|set-out|glint|temple-bell|hush|rise$|fall$|win$|lose$|seal-|reveal-|summon-portal|thunder-far|perfect$)')
+import stereo;stereo.bind(sys.modules[__name__])
+FIGHT={k for k in RECIPE if not MONO.match(k)}
 # The sounds are spread over several files: a page with hundreds of data: addresses in one file can't be opened by people outside the owner's organization
 PARTS=8
 # MP3, never M4A: the public page is reviewed file by file, and M4A can't be reviewed, which locks everyone else out
@@ -215,11 +243,11 @@ def pack(N):
 if __name__=='__main__':
   os.makedirs(A,exist_ok=True);todo=[(k,i) for k in RECIPE if not ONLY or k in ONLY for i in range(RECIPE[k]['n'])]
   def one(q):
-    k,i=q;x=make(k,i);b=x.tobytes();o=A+f'{k}-{i+1}.ogg';I=['-f','f32le','-ar',str(SR),'-ac','1','-i','-']
+    k,i=q;st=k in FIGHT;x=stereo.make(k,i) if st else make(k,i);b=x.tobytes();o=A+f'{k}-{i+1}.ogg';I=['-f','f32le','-ar',str(SR),'-ac','2' if st else '1','-i','-']
     subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','libvorbis','-q:a','4',o],input=b,check=True)
     with tempfile.NamedTemporaryFile(suffix='.mp3') as t:
-      subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','libmp3lame','-b:a','64k',t.name],input=b,check=True);d=open(t.name,'rb').read()
-    return k,i,'data:audio/mpeg;base64,'+base64.b64encode(d).decode(),len(x)/SR,loud(x),20*np.log10(np.abs(x).max())
+      subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','libmp3lame','-b:a','112k' if st else '64k',t.name],input=b,check=True);d=open(t.name,'rb').read()
+    return k,i,'data:audio/mpeg;base64,'+base64.b64encode(d).decode(),len(x)/SR,stereo.loud(x) if st else loud(x),20*np.log10(np.abs(x).max())
   N={}
   with ThreadPoolExecutor(4) as ex:
     for k,i,u,d,l,p in ex.map(one,todo):N.setdefault(k,dict(l=[],cd=40 if RECIPE[k]['n']>3 else 60,big=int(RECIPE[k].get('lv',-15)>=-14)))['l'].append(u);print(f'{k}-{i+1} {d:.2f}s {l:.1f} dB peak {p:.1f}')

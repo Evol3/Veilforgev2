@@ -5,7 +5,7 @@
 import subprocess as sp,base64,pathlib as P,sys
 import numpy as np
 R=P.Path(__file__).resolve().parents[2];SRC=P.Path(sys.argv[1]);SR=44100;HOP=2048
-T={'tracks':'lanterns_by_the_tracks','shrine':'the_lanterns_quiet_path','sunlight':'the_last_hour_of_sunlight','gate':'lanterns_at_the_iron_gate','ironmoon':'iron_moon_rising','arid':'arid_moon_duel','perimeter':'iron_perimeter','pride':'unsheathed_pride','coldiron':'crown_of_cold_iron','frozen':'decree_of_the_frozen_peak'}
+T={'velum':'velum_scinditur','tracks':'lanterns_by_the_tracks','shrine':'the_lanterns_quiet_path','sunlight':'the_last_hour_of_sunlight','gate':'lanterns_at_the_iron_gate','ironmoon':'iron_moon_rising','arid':'arid_moon_duel','perimeter':'iron_perimeter','pride':'unsheathed_pride','coldiron':'crown_of_cold_iron','frozen':'decree_of_the_frozen_peak'}
 def feats(x):
     m=x.mean(1);n=(len(m)-4096)//HOP;f=np.abs(np.fft.rfft(np.stack([m[i*HOP:i*HOP+4096] for i in range(n)])*np.hanning(4096),axis=1))
     hz=np.fft.rfftfreq(4096,1/SR);ok=(hz>60)&(hz<5000);pc=np.round(12*np.log2(hz[ok]/440)).astype(int)
