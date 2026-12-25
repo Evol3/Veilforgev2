@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {BIOS,bioOf,chapterDone} from '../src/core/bios.js';import {UNITS,byId} from '../src/core/data.js';import {CHAPTERS} from '../src/core/story.js';import {fresh} from '../src/core/save.js';
+test('every fighter has an introduction, and nobody else does',()=>{for(const u of UNITS)assert.ok(BIOS[u.id]?.text,u.id);for(const id in BIOS)assert.ok(byId[id]&&!byId[id].npc,id)});
+test('texts fit the page, pages come in story order',()=>{for(const id in BIOS){const b=BIOS[id];assert.ok(b.text.length<=260,`${id} ${b.text.length}`);b.more.forEach(([n,t,x],i)=>{assert.ok(CHAPTERS[n-1]&&t.length<=34&&x.length<=290,`${id} ${n} ${t.length} ${x.length}`);if(i)assert.ok(n>b.more[i-1][0])})}});
+test('a closed page gives away nothing but its chapter, and opens when that chapter is finished',()=>{const s=fresh();for(const id in BIOS)for(const p of bioOf(s,id).more)assert.deepEqual(Object.keys(p),['ch','open']);
+  const c=CHAPTERS[1],at=c.from+c.size,near={...s,story:{...s.story,at:at-1}},done={...s,story:{...s.story,at}};assert.equal(chapterDone(near,2),false);assert.equal(bioOf(near,'nyxara').more[0].open,false);assert.equal(bioOf(done,'nyxara').more[0].open,true);assert.equal(bioOf(done,'nyxara').more[1].open,false)});

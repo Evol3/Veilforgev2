@@ -498,6 +498,9 @@ p,.dimp,.miss small,.list small{color:#e6e2f8}.dimp,.miss small,.list small,.ft 
 .pf.R{--f:var(--pf-R);--w:1.136;--x:6.8cqw;--t:14.4cqw;--b:13.3cqw}.pf.SR{--f:var(--pf-SR);--w:1.163;--x:8.1cqw;--t:19.9cqw;--b:14.2cqw}.pf.SSR{--f:var(--pf-SSR);--w:1.225;--x:11.3cqw;--t:15.6cqw;--b:15.0cqw}.pf.UR{--f:var(--pf-UR);--w:1.305;--x:15.3cqw;--t:27.4cqw;--b:17.2cqw}.pf.LR{--f:var(--pf-LR);--w:1.309;--x:15.4cqw;--t:29.4cqw;--b:15.3cqw}
 .sp:is(.r2,.r3,.r4) em{top:auto;bottom:54px;font-size:24px}.strips{gap:9px}.sp.r3,.sp.r4{margin-left:7px;margin-right:7px}
 #stage #sum h2{left:auto;right:24px;text-align:right}.sp.r3,.sp.r4{margin-top:58px}
+/* the Story page of a fighter */
+.bio .who1{font-size:max(15px,calc(var(--u)*3.9));line-height:1.45;color:#f4f1ea;margin:2px 0 14px;padding-left:12px;border-left:3px solid var(--gold);text-wrap:pretty}.bio h3{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px}.bio h3 small{color:var(--dim)}
+.bio ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}.bio li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:9px 12px 9px 8px;background:linear-gradient(100deg,#ffffff24,#ffffff0d)}.bio li>i{font:italic 900 26px/1 var(--d);text-align:center;color:var(--gold)}.bio li b{font:700 17px/1.1 var(--d)}.bio li p{font-size:13.5px;line-height:1.4;color:#ddd7ea;margin-top:3px;text-wrap:pretty}.bio .shut{opacity:.6;align-items:center}.bio .shut>i{color:var(--dim)}.bio .shut p{margin:0}
 </style>
 <div id="stage"><canvas id="gl" aria-hidden="true"></canvas><div id="load" role="status"><div class="lgo"><b>Veilforge</b><i></i><p>Waking the veil</p></div><div class="bar"><i style="width:3%"></i></div></div>
 <main id="page"></main><section id="title" aria-label="Title screen" hidden></section><div id="top"><div class="nv"><button id="hb" data-a="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 3 5 12l10 9 2-2-7.500-7L17 5z"/></svg></button><b id="tt"></b></div><div class="nv"><div id="cu"></div><button class="mb" data-a="menu" aria-label="Menu"><svg class="m" viewBox="0 0 24 24"><path d="M3 5h18v2H3zM3 11h18v2H3zM9 17h12v2H9z"/></svg></button></div></div>
@@ -1012,6 +1015,143 @@ const linesFor=(lines,pick)=>lines.filter(l=>!l.if||pick[l.if[0]]===l.if[1]);
 // people and places in a scene, so their pictures can load before it starts
 const castOf=b=>[...new Set([...b.pre,...b.post].map(l=>l.who||l.show).filter(w=>w&&byId[w]))];
 const placesOf=b=>[...new Set([b.place,b.stage,...[...b.pre,...b.post].map(l=>l.at)].filter(Boolean))];
+
+// Who each fighter is: a short introduction anybody may read, and for fighters who are in the story, more that opens when a chapter is finished.
+// The introduction must not give away anything a new player hasn't seen. Whatever a chapter reveals goes in a page of its own: [chapter, title, text]. A closed page shows only its chapter, never its title.
+// Facts come from docs/story/bible.md and the chapters. "The Binder" is the player's hero, who can have any name.
+
+const bio=(text,...more)=>({text,more});
+const BIOS={
+nyxara:bio('She walked out of a dead moon carrying a sword that drinks light. She speaks quietly, in few words, and hunts alone. She says it is easier that way.',
+ [2,'A promise at the well','She stepped out of the Moonwell and told the Binder she had come to kill him. Then she looked at him properly and decided to wait.'],
+ [3,'Nobody’s chain','The Binder’s oath slid off her like water. She can’t be bound by anyone. When she fought beside him at the festival, it was because she wanted to.'],
+ [5,'A laugh by the fire','She travels with the company “until the moon is avenged”. On the road north, she was heard laughing. She denies it.'],
+ [8,'The oath she offered','When the Binder had almost lost his name, the woman who could not be bound gave him hers, freely, so that he could find his own.'],
+ [10,'Looking up','She broke the false moon that was built from her dead home. Then she stayed. A moon is only dead if nobody looks up.']),
+kael:bio('The last prince of a kingdom that burned its own crown. His left arm is a dragon that refused to die with it. He is loud, proud and generous, and he always brings food.',
+ [3,'The prince in the parade','Tomoshibi’s nobles dragged him out of the dark to use as a weapon. The Binder walked into his fire and didn’t chain him. So Homura chose the Binder, in front of the whole city.'],
+ [6,'The kind traveller','He learned who had offered his father the dragon’s bargain. It was the Ashen Sovereign. Homura wanted to burn the capital to the ground, and stopped, because there were people in it.'],
+ [8,'The one who stays','With the Binder taken, somebody had to lead. Homura did. He didn’t give a speech about it, which worried everyone.'],
+ [10,'A different throne','He sings his old battle verse with one line changed. There is still no throne beneath him. Now there are people behind him.']),
+seraphine:bio('She keeps a library of endings that have not happened yet, and she would rather like to correct a few. Polite, precise and very well read, she talks in margin notes.',
+ [3,'Page four hundred and two','Her book said the Binder would die at the festival. She fought the whole company to keep him away from it, and crossed out his name when she lost.'],
+ [4,'Ink against silence','When every sound was stolen from the Academy, her ink still worked. A spell that is written down doesn’t need a voice.'],
+ [7,'The edit she didn’t make','Garan asked her not to change his ending. It is the hardest thing anyone has ever asked of her, and she did it.'],
+ [10,'Read, not rewritten','She read the Binder his last page aloud and left every word as it was. How it ended was his to choose.']),
+vorr:bio('A giant oni in broken chains who stands where others would run. He calls himself “this one” and says he is only a wall. Children and small birds don’t believe him.',
+ [2,'The bargain','He gave his name to a storm so that it would stop eating his city. It stopped eating. It never stopped raining. The Binder didn’t bind him. He asked, and Vorr came along until the rain ends.'],
+ [9,'Raigo','At Stormgate, the children he once protected gave him a new name. He accepted it, and for the first time in eleven years he said “I”.'],
+ [10,'Home','The rain stopped. He had promised to go home when it did. He looked at the people around him, and said that he was.']),
+mira:bio('A duelist who fences on the decks of ships that have already sunk. She is playful and theatrical, and she keeps the score out loud. The sea is losing.',
+ [5,'Six years late','She was Kairi’s first mate, left behind on the night of the kraken. They finished their old duel on a sunken deck. She got her apology, and then she got back on board.'],
+ [10,'Captain’s left','In the last battle she guarded the shoulder Kairi always drops. She is still counting points.']),
+rook:bio('A rooftop marksman with a rifle older than the city under it. He only takes shots he can live with. He says the list is short.',
+ [6,'Second company','He used to be a Legion marksman. Then the Sovereign’s tithe took the names and faces of everyone he served with. Now he guards the streets they came from.'],
+ [10,'The shot he could live with','He had the Ashen Sovereign in his sights. He aimed for the crown and left the head.']),
+lunette:bio('A fox with a merchant’s smile and very quick fingers. She will sell you a story, a map or your own left shoe. Everything has a price, she says, and yours has just gone up.',
+ [2,'Finders keepers','She stole the Binder’s name at the Lantern Market, just for fun. She gave it back for a good story and joined the company to see how it goes on.'],
+ [7,'The ninth tail','She once belonged to a forest god, for three hundred years. When it came to collect, she paid with the Binder’s name instead of her own freedom.'],
+ [8,'Stealing it back','She broke into the Sovereign’s own vault to return what she had sold. She asked nobody to forgive her.'],
+ [10,'An ending worth staying for','She has walked out before the end of every deal she ever made. Not this one.']),
+jin:bio('A swordsman in a straw hat who never puts his two blades away. He says he will when the rain stops. It has been raining on his lord’s gate for a long time.',
+ [3,'A hired sword','The nobles of Tomoshibi paid for his blades and got a man who thinks for himself. He walked out on them and promised to come back when the rain called.'],
+ [9,'Eleven years','His lord and every man he served with had been turned into faceless soldiers. He blamed Vorr for it. At Stormgate he freed them, with Vorr standing beside him.'],
+ [10,'Two clicks','The rain stopped. Jin looked up for a while. Then he put his swords away, for the first time in eleven years.']),
+halden:bio('A monk whose skin is temple stone. The beads around his neck are small worlds he has promised to carry until they heal. He makes excellent tea and is never in a hurry.',
+ [2,'The keeper of the well','He looked after the shrine at the Moonwell for longer than anybody can remember. Then he left it to his apprentice and went for a walk with the Binder.'],
+ [7,'A heavy door','He held a falling gate so that everybody else could run. He is still standing there. He gave his beads to the Binder first, and asked him to carry them for a while.'],
+ [10,'One small world','One of his beads finally held a world that had healed. The Binder let it go, and it rose into the sky.']),
+brine:bio('A pirate captain with a hook, a ship called Saltwife and a kraken tattooed on her skin. The tattoo moves. She reads every contract twice and never says thank you. She says “noted”.',
+ [1,'You didn’t ask','Her ship came up through the Academy’s lake in the middle of a storm. The Binder bound her by accident. She has mentioned it several times since.'],
+ [5,'Why she ran','She once had to choose between one friend and her whole crew. She got the tattoo the next morning, so that she would never have to choose again. In the northern sea, the friend was waiting for her.'],
+ [10,'Her own fine print','When every oath was opened, she was free to sail. She was the first to swear again, on her own terms.']),
+ylva:bio('An archer with antlers and a bow that was grown, not built. She says very little, counts the winters, and has a dry sense of humour that takes people by surprise.',
+ [2,'Tracks in the snow','She was hunting frozen soldiers on the northern road when she met the Binder. She took one look at Kairi’s chain and didn’t like him at all.'],
+ [5,'Three days away','She was out hunting when the winter took her people. They never got to rest. She went home, faced her own queen, and said every name.'],
+ [10,'Names on arrows','In the last battle her arrows carried the names of her people back to them.']),
+ivyne:bio('A plague doctor who measures mercy in glass. The serum in her lance will save you. Asking whether you want to be saved is the part she is still working on.',
+ [3,'The other book','She and Seraphine shared a cathedral and an argument that never ended. One wants to cure everything. The other wants to correct it.'],
+ [6,'One letter at a time','In the Sovereign’s capital she runs a hidden clinic for people who are losing their names. Her medicine can bring back one letter. A patient told her no, and she had to learn to listen.'],
+ [9,'Consent: given','A masked soldier asked her for help. It was the first time anyone had asked. She made him say it twice, to be sure.']),
+puck:bio('He keeps a dead workshop district running out of spite and spare parts. He is loud and cheerful, and he can repair almost anything. The hammer is also a wrench. Mostly it’s a hammer.',
+ [1,'Tetsu’s Alley','He once tried to fix a hole in the world by hitting it. The hole won, but only just.'],
+ [4,'Packing light','When the Academy fell, he left his workshop behind and brought the tools. He has been building something with a bell in it ever since.'],
+ [10,'The Bell Engine','His strangest machine had one job: to make sure that a single bell was heard across a whole battlefield. It worked the first time. He’s still surprised.']),
+wynn:bio('A healer who keeps the lantern that closes small tears in the world. She doesn’t trust miracles. She trusts clean bandages, a hot meal, and people who sit down when she tells them to.',
+ [1,'Hoodie','She patched up the Binder on his first night, sewed his sleeve, and told him exactly what she thought of binding people without asking.'],
+ [4,'A step forward','The Academy fell, and its Headmaster with it. The rule had always been to step back. This time she didn’t, and the students followed her out.'],
+ [8,'What she did','Three years ago she was ordered to close a tear while Kaien’s squad was still inside. She closed it. She told him so to his face, and she didn’t ask to be forgiven.'],
+ [10,'Till morning','Her small lantern held the last tear open for exactly as long as a friend needed.']),
+aoi:bio('The best student at Ash Academy, and he will tell you so. He counts every sword stroke and practises long after everybody else has gone to bed. Nothing has frightened him yet.',
+ [1,'Two duels','He challenged the Binder on the very first day. An outsider with a phone was not going to be the special one. Not at his Academy.'],
+ [4,'The day he froze','When it mattered, he couldn’t move, and the Headmaster died protecting him. He joined the company the same night. He didn’t say why.'],
+ [8,'First form','He met Kaien again, with shaking hands. He won by standing in front of a friend instead of going for the kill.'],
+ [10,'A door for two','He and Toma held one door together to the very end. The two lowest ranks in the company. Nobody got past them.']),
+pell:bio('A scout and courier who has never failed to deliver a letter. Her hawk, Kaze, sees trouble a breath before she does. She calls everyone “Sugar” and hardly ever rests.',
+ [1,'Eyes ahead','She was the Binder’s sparring partner on his first day, and went easy on him. She has told everybody how easy.'],
+ [7,'Grounded','Kaze was shot down over the Thornwild. For the first time, Tsubame had to be the one who was looked after. She was terrible at it.'],
+ [10,'Last delivery','She is still doing the rounds. Letters, parcels, and now and then a goat.']),
+toma:bio('A mapmaker who draws a place while he is running through it. He talks fast, jokes when he is scared, and calls himself a background character.',
+ [1,'First friend','He was the first person in this world to be kind to the Binder. He was also completely lost at the time.'],
+ [4,'Writing without a sound','Under a dome where no voice worked, he drew spells on the back of his maps. That is how the Academy got out alive.'],
+ [7,'The book of names','After the forest, he began to write down everybody’s name, so that nobody could be lost like that again. One name took him a long time.'],
+ [10,'Toma Arata, cartographer','He drew the way through the place that eats worlds, and led everyone back along it. Nobody calls him background now.']),
+dren:bio('A swordsman of the tide who fights with a needle on a long chain. He has a dry joke for everything. Under the green coat he still wears the mark of Ash Academy.',
+ [1,'The Tide Marshal','He led the raid on the Academy for the Ashen Sovereign, and he knew every corridor. He used to study there.'],
+ [4,'Nobody steps back','He killed the old Headmaster. The Academy taught him one thing, he says: when it gets bad, they step back.'],
+ [8,'Seven went in','Three years ago the Academy closed a tear with his squad inside. Six died. He crawled out of the sea a week later. When he saw Aoi shield a friend, he put his needle down.'],
+ [9,'A job','He asked the company for work, not for forgiveness. Akari let him in. He makes better breakfasts than anyone expected.'],
+ [10,'By choice','Somebody had to stay behind and close the last tear. He had been trapped once. This time, he chose it.']),
+sable:bio('She moves without a sound and speaks in a whisper, like someone singing a child to sleep. One of her eyes is stitched shut. Her hook drinks the noise out of a room before it cuts.',
+ [3,'The silence at the festival','She came out of the eclipse and took every song in the city with her. She serves the Ashen Sovereign, and she was the last person he ever summoned.'],
+ [9,'Four million voices','She hears every world that was ever swallowed, screaming, all the time. When the Binder and Seraphine read the first names aloud, those voices went quiet. She changed sides that night.'],
+ [10,'The gate opens','Her Quiet Gate had only ever been used to shut people out. She opened it, and let the whole company through.']),
+ginka:bio('A brawler from the far north who fights with iron claws and laughs while she does it. She hunts with a small pack, loves the full moon, and calls people “cariño” just before she hits them.',
+ [5,'The hunt in the north','She hunts with Fuyuka and Raika, whose villages the frozen army marches on in the long winters. She had expected the Binder to be bigger.']),
+tsurara:bio('A spellblade from the northern snow who would much prefer to be reading. Lightning runs down her staff whenever someone raises their voice. She has asked them not to.',
+ [5,'Quiet, please','She fought the frozen army at Fuyuka’s side. When Fuyuka couldn’t bear to shoot, Raika offered to do it for her. It was kindly meant.']),
+sayo:bio('A daughter of a noble house who carries a rapier with a white rose on the hilt. Her manners are perfect. So is her aim. She doesn’t like owing anybody anything.',
+ [3,'My father’s hand','Her father used the Binder to drag a prince into this world. She said so out loud, in front of the whole city.'],
+ [8,'A debt, paid','She brought the plans of the Sovereign’s palace to the people who had to break into it. She wanted to pay before there was interest.']),
+iori:bio('An elf archer whose bow is a living vine. She collects what people owe the forest, down to the last acorn, and is perfectly polite about it. Never break a branch near her.',
+ [7,'It is expensive, stopping','Her people used to hunt for the forest god. Some of them stopped, and she was one. She guards the back trail for anybody who needs a way out.']),
+rin:bio('She runs a knife stall at the Lantern Market by day. At night, her best two knives aren’t on the table. The eldest of the Quiet Knives, she has never needed a second cut.',
+ [2,'Blades from eleven worlds','She was shouting her prices on the day a fox robbed half the market, her stall included. She let the fox run. She was laughing too hard.']),
+asahi:bio('A temple healer who gets up before the sun to ring the morning bell. She is gentle with everyone, sleepy people most of all, and her hands are always warm.',
+ [2,'The apprentice','She learned everything at the Moonwell from Garan, including how to survive his tea. When he left, he gave the shrine to her. He said she had always done the real work.']),
+kagari:bio('A fire mage who carries a burning hymn book and never runs out of pages. She sings softly while she fights. The song is from a country that isn’t there any more.',
+ [3,'My prince?','In the festival crowd, she saw a young man on fire and knew him at once. She is one of the last people from the Ember Throne. So is he.']),
+reika:bio('An elven stargazer in a deep blue robe, with frost on her staff and stars around her head. She counts, plans and rarely raises her voice. She has usually won before the fight begins.',
+ [10,'The moon-singer’s friend','She lived on Nyxara’s moon before it died, and spent two hundred years in the dark. She remembers Nyxara’s mother, who sang very badly. Everybody loved it.']),
+yomi:bio('A witch with a sweet voice and a small crooked hat. She repeats what you say until it stops meaning anything. If you hear someone call you from behind a closed door, don’t answer.',
+ [10,'Thank you for the light','She too was a prisoner from the dead moon. When the doors finally opened she said thank you, complained about the wait, and picked up her staff.']),
+suzume:bio('A swordswoman with a coat like a castle wall and a blade as heavy as a door. She was told to hold the west road until help came. Help is late. The road is still held.',
+ [4,'The first-years','When the Academy fell, she walked at the back of the column with the youngest students in front of her. Every one of them arrived.']),
+shizuku:bio('A knight with ice on her armour and very steady nerves. She says one cold drop, in the right place, stops anything. She has never been seen running.',
+ [4,'The drill line','She is a student at Ash Academy. On the night it fell, her shield was one of those that kept the gate open.']),
+hinata:bio('She grew up in an orchard and guards it like a fortress. She gets up early, shares her apples, and can stand behind a shield all day without complaining once.',
+ [4,'Out of the gate','She left the burning Academy with a shield on one arm and a smaller student on the other.'],
+ [8,'Shields at the front','She was in the line at the Ashen Throne that drew the whole guard to the front door, so that others could use the back.']),
+akemi:bio('She smiles, she speaks softly, and she asks you to come a little closer. That is a mistake, because her chain is exactly that long. Red camellias fall where she has been.'),
+shirase:bio('A swordswoman who treats every duel as a trial. She listens to both sides, thinks about it, and gives her verdict with a blade. A red lotus opens where it falls. There are no appeals.'),
+renka:bio('A colonel whose regiment is gone. She still inspects the ranks each morning, with her boots polished and two swords at her side. She was the last to leave the field, and she remembers every name.'),
+emiri:bio('She learned the sword on a beach, against the waves, and she cuts the way a tide comes in. She is cheerful and direct, and she always goes for the root of a problem. Usually with a greatsword.'),
+mao:bio('She is loud, pink and proud of both. She turns any fight into a concert and always plays an encore. Complaints about the noise only make her turn it up.'),
+hotaru:bio('She walks home through storms with a lantern sewn into her coat and a cleaver across her back. She is warm, patient and slow to anger. You can tell when it happens, because she starts to glow.'),
+mio:bio('She learned to fight at the bottom of a lake, where nobody could hear her practise. She can hold her breath for longer than most people can hold a grudge. She prefers quiet company.'),
+beniko:bio('The daughter of a blacksmith, raised between the anvil and the fire. She made her own armour and will happily mend yours. She judges people by how they treat their tools.'),
+kotone:bio('A huntress who marks each catch with a thin leaf of gold. She likes the last hour of daylight best and won’t be rushed. Her shield is polished well enough to be used as a mirror, and it is.'),
+yoru:bio('She always has the night watch, and she asked for it. She knows every sound a city makes after dark, and the one it makes just before trouble. By sunrise she is asleep on her feet.'),
+himari:bio('She looks after a ruined shrine where only the roses still grow. She sings to them and they have grown very strong. Visitors are welcome. People who pick the flowers find out about the thorns.'),
+sora:bio('A knight in white and gold who goes out when the thunder starts and everyone else comes in. She counts the seconds after each flash. When she stops counting, take a step back.'),
+suzuha:bio('A cat with a golden bell on a very tall staff. She rings the hours of the night and has never once been late. Her friends fight better when they hear it, and so far nobody knows why.'),
+mikan:bio('A cat with two knives, no manners and excellent balance. She steals food off your plate while you are looking at it. She says she has nine lives, and is a little vague about how many are left.'),
+kohana:bio('She is loyal, brave, and always the first one through the hedge. She doesn’t always check what is on the other side. Her shield has a plum blossom on it, and several dents.'),
+mugi:bio('She has sworn two oaths in her life. One was to protect her friends, and the other was never to miss breakfast. She takes both very seriously and has fought a troll over the second.'),
+toki:bio('She waits, like a heron in shallow water, for as long as it takes. Then there is one breath and one shot. The second of the Quiet Knives, she wears the brightest scarf of the three.')};
+// what a player may read about a fighter now: the introduction, the open pages, and the chapters that will open the rest
+const chapterDone=(s,n)=>s.story.at>=CHAPTERS[n-1].from+CHAPTERS[n-1].size;
+const bioOf=(s,id)=>{const b=BIOS[id];return b&&{text:b.text,more:b.more.map(([ch,t,text])=>chapterDone(s,ch)?{ch,open:true,t,text}:{ch,open:false})}};
 
 // What brings a player back: stamina and player level, the gift box, weekly and one-time missions, the Veil Pass and the banner festival.
 // Nothing here takes real money. Every number that shapes the economy is at the top of its part.
@@ -3579,6 +3719,10 @@ const Bond={say:'',
   bondget:v=>{const r=takeBond(S,v);if(!r)return;keep(r.save);Office.got(r.g,2);Bond.show(v)},
   talk:v=>{const[id,k]=v.split(':'),t=talksOf(S,id)[k];if(!t?.open)return;const b=sceneFrom(BONDTALK[id][k]);keep(pickStory(S,'meet',''));UI.sceneOf(b,'pre',()=>{keep(readTalk(S,id,+k));UI.tab='roster';A.play(songOf('roster',wearing(S,'song')));UI.det=id;UI.render();UI.scene();Bond.show(id)})}}};
 
+// The Story page of a fighter: who they are, and what the player has learned about them so far. The words and what is open are in core/bios.js
+const Bio={
+ tab(id){const b=bioOf(S,id),n=b.more.filter(p=>p.open).length;return`<div class="sc bio"><p class="who1">${b.text}</p>${b.more.length?`<h3>Learned in the story <small>${n} of ${b.more.length}</small></h3><ol>${b.more.map(p=>p.open?`<li><i>${p.ch}</i><div><b>${p.t}</b><p>${p.text}</p></div></li>`:`<li class="shut"><i>${p.ch}</i><div><p>Opens after chapter ${p.ch}</p></div></li>`).join('')}</ol>`:''}</div>`}};
+
 // The Longest Night: the event's own road, and its shop. Rules are in core/fair.js. It borrows the looks of the story map.
 const EMBI='<svg class="g emb" viewBox="0 0 24 24"><path d="M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-4 2-6 4-9 0 3 1 4 2.500 4.500C11 8 11 4 13 1z"/></svg>',FICO=()=>({lamp:'M9 1h6v3h2l1 4v9l-2 3H8l-2-3V8l1-4h2zm0 8v7h6V9zm-2 13h10v2H7z',find:TRI().rich,key:TRI().key,gate:TRI().vault,talk:TRI().meet,boss:TRI().boss,done:TRI().done,lock:TRI().lock});
 const Fair={busy:false,face:1,
@@ -3804,7 +3948,7 @@ const UI={tab:'home',det:null,ban:null,fil:{r:'all',e:'all',o:'all'},page:0,lb:'
  tile(id,x=''){const u=byId[id],o=S.units[id];return`<button class="unit ${o?'':'no'}" data-a="${this.tab==='roster'?'sel':'det'}" data-v="${id}" data-th="${id}" style="--r:${RCOL[u.rarity]};${thumb(id)}"><em>${u.rarity}</em><b>${short(id)}</b><small>${o?`Lv ${o.lv}${o.star?` · ${o.star}★`:''}`:'Missing'}</small>${S.squad.includes(id)?'<u>In squad</u>':''}${Frames.cut(u.rarity)}</button>`},
  // how the bars of a fighter's page are filled: against the best of everyone at the same level
  best(k,o){return Math.max(...UNITS.map(x=>statsOf(x.id,o?.lv||1,o?.star||0)[k]))},
- detail(){const id=this.det,u=byId[id],o=S.units[id],w=held(S,id),s=statsOf(id,o?.lv||1,o?.star||0,w,gearFor(S,id)),tc=o&&trainCost(o.lv);const cost=o&&starCost(id,o.star),inS=S.squad.includes(id);return`<div class="left w"><p><b style="color:${ELEMENTS[u.el].c}">${ELEMENTS[u.el].n}</b> ${TYPES[TYPE_OF[id]].toLowerCase()} fighter${o?`, level ${o.lv} <span aria-label="${o.star} of 5 stars">${Hall.stars(o.star)}</span>`:''}${Bond.btn(id)}</p><div class="tabs sm">${[['st','Profile'],['sk','Skills'],['pa','Passives'],['ca','Cards'],['we','Weapon'],['ge','Gear'],['bo','Synergy']].map(([v,n])=>`<button data-a="dv" data-v="${v}" aria-pressed="${(this.dv||'st')===v}">${n}</button>`).join('')}</div>${(this.dv||'st')==='st'?`<div class="sc"><dl>${[['Health','hp'],['Attack','atk'],['Defence','def'],['Speed','spd']].map(([n,k])=>`<div style="--v:${clamp(s[k]/this.best(k,o)*100,6,100)}%;--c:${ELEMENTS[u.el].c}"><dt>${n}</dt><dd>${num(s[k])}</dd></div>`).join('')}</dl><div class="frames"><button data-a="dv" data-v="sk"><span>${live(id,'idle')}</span><small>In battle</small>${Frames.of(u.rarity)}</button><button data-a="film" data-v="${id}"><span>${live(id,byId[id].rarity==='R'||byId[id].rarity==='SR'?'cast':'cast2')}</span><small>${kitOf(id).s.at(-1).n}</small>${Frames.of(u.rarity)}</button><button data-a="dv" data-v="we"><span>${wicon(w.id,'xl')}</span><small>${wById[w.id].name}</small>${Frames.of(wById[w.id].r||wById[w.id].rarity||'R')}</button></div></div>`:this.dv==='ca'?Cards.tab(id):this.dv==='we'?Arms.forUnit(id):this.dv==='ge'?Gears.tab(id):this.dv==='bo'?Arms.bonds(id):`<div class="sc">${this.dv==='pa'?'':Trail.skills(id)}${this.kit(id,this.dv==='pa'?'p':'s')}</div>`}${o?`<div class="row"><button class="btn" data-a="squad" data-v="${id}">${inS?'Leave squad':'Join squad'}</button>${inS&&S.squad[0]!==id?`<button class="btn" data-a="lead" data-v="${id}">Lead squad</button>`:''}<button class="btn" data-a="asc" data-v="${id}" ${o.star>=5||S.shards<cost?'disabled':''}>${o.star>=5?'Max stars':`Add star<em>${cost} ${SH}</em>`}</button><button class="btn hot" data-a="train" data-v="${id}" ${o.lv>=LV_MAX||S.dust<tc?'disabled':''}>${o.lv>=LV_MAX?'Max level':this.five(o)?`Train +5<em>${num(this.five(o))} ${DU}</em>`:`Train<em>${tc} ${DU}</em>`}</button></div>`:u.raid?`<p><b>Weekly raid reward.</b> Reach ${num(MILES.at(-1).at)} damage on ${short(id)} in a week and they join you.</p>`:LIMITED.includes(id)?`<div class="row"><p><b>Limited fighter.</b> ${isLive(bannerOf(id),dayNow())?'On their own banner right now.':`Back on their own banner in ${opensIn(bannerOf(id),dayNow())} days.`}</p><button class="btn hot" data-a="toban" data-v="${bannerOf(id)}">See banner</button></div>`:`<div class="row"><button class="btn" data-a="buy" data-v="${id}" ${S.shards<PRICE[u.rarity]?'disabled':''}>Recruit<em>${num(PRICE[u.rarity])} ${SH}</em></button></div>`}</div><div class="side"><div class="row"><button class="btn hot" data-a="film" data-v="${id}">Watch ultimate</button><button class="btn ar" data-a="step" data-v="-1" aria-label="Previous fighter">‹</button><button class="btn ar" data-a="step" data-v="1" aria-label="Next fighter">›</button></div></div>`},
+ detail(){const id=this.det,u=byId[id],o=S.units[id],w=held(S,id),s=statsOf(id,o?.lv||1,o?.star||0,w,gearFor(S,id)),tc=o&&trainCost(o.lv);const cost=o&&starCost(id,o.star),inS=S.squad.includes(id);return`<div class="left w"><p><b style="color:${ELEMENTS[u.el].c}">${ELEMENTS[u.el].n}</b> ${TYPES[TYPE_OF[id]].toLowerCase()} fighter${o?`, level ${o.lv} <span aria-label="${o.star} of 5 stars">${Hall.stars(o.star)}</span>`:''}${Bond.btn(id)}</p><div class="tabs sm">${[['st','Profile'],['li','Story'],['sk','Skills'],['pa','Passives'],['ca','Cards'],['we','Weapon'],['ge','Gear'],['bo','Synergy']].map(([v,n])=>`<button data-a="dv" data-v="${v}" aria-pressed="${(this.dv||'st')===v}">${n}</button>`).join('')}</div>${(this.dv||'st')==='st'?`<div class="sc"><dl>${[['Health','hp'],['Attack','atk'],['Defence','def'],['Speed','spd']].map(([n,k])=>`<div style="--v:${clamp(s[k]/this.best(k,o)*100,6,100)}%;--c:${ELEMENTS[u.el].c}"><dt>${n}</dt><dd>${num(s[k])}</dd></div>`).join('')}</dl><div class="frames"><button data-a="dv" data-v="sk"><span>${live(id,'idle')}</span><small>In battle</small>${Frames.of(u.rarity)}</button><button data-a="film" data-v="${id}"><span>${live(id,byId[id].rarity==='R'||byId[id].rarity==='SR'?'cast':'cast2')}</span><small>${kitOf(id).s.at(-1).n}</small>${Frames.of(u.rarity)}</button><button data-a="dv" data-v="we"><span>${wicon(w.id,'xl')}</span><small>${wById[w.id].name}</small>${Frames.of(wById[w.id].r||wById[w.id].rarity||'R')}</button></div></div>`:this.dv==='li'?Bio.tab(id):this.dv==='ca'?Cards.tab(id):this.dv==='we'?Arms.forUnit(id):this.dv==='ge'?Gears.tab(id):this.dv==='bo'?Arms.bonds(id):`<div class="sc">${this.dv==='pa'?'':Trail.skills(id)}${this.kit(id,this.dv==='pa'?'p':'s')}</div>`}${o?`<div class="row"><button class="btn" data-a="squad" data-v="${id}">${inS?'Leave squad':'Join squad'}</button>${inS&&S.squad[0]!==id?`<button class="btn" data-a="lead" data-v="${id}">Lead squad</button>`:''}<button class="btn" data-a="asc" data-v="${id}" ${o.star>=5||S.shards<cost?'disabled':''}>${o.star>=5?'Max stars':`Add star<em>${cost} ${SH}</em>`}</button><button class="btn hot" data-a="train" data-v="${id}" ${o.lv>=LV_MAX||S.dust<tc?'disabled':''}>${o.lv>=LV_MAX?'Max level':this.five(o)?`Train +5<em>${num(this.five(o))} ${DU}</em>`:`Train<em>${tc} ${DU}</em>`}</button></div>`:u.raid?`<p><b>Weekly raid reward.</b> Reach ${num(MILES.at(-1).at)} damage on ${short(id)} in a week and they join you.</p>`:LIMITED.includes(id)?`<div class="row"><p><b>Limited fighter.</b> ${isLive(bannerOf(id),dayNow())?'On their own banner right now.':`Back on their own banner in ${opensIn(bannerOf(id),dayNow())} days.`}</p><button class="btn hot" data-a="toban" data-v="${bannerOf(id)}">See banner</button></div>`:`<div class="row"><button class="btn" data-a="buy" data-v="${id}" ${S.shards<PRICE[u.rarity]?'disabled':''}>Recruit<em>${num(PRICE[u.rarity])} ${SH}</em></button></div>`}</div><div class="side"><div class="row"><button class="btn hot" data-a="film" data-v="${id}">Watch ultimate</button><button class="btn ar" data-a="step" data-v="-1" aria-label="Previous fighter">‹</button><button class="btn ar" data-a="step" data-v="1" aria-label="Next fighter">›</button></div></div>`},
  // a soft burst behind the painted fighter. Pixel effects stay in battle
  glow(n){const x=G.W*.79,c=n>1?GOLD:elc(this.det);V.f(K.glow,x,470,420,420,0,c,.6,{al:.28});for(let i=0;i<n;i++)V.f(K.ring,x,470,160,160,0,c,.8,{grow:2.6,delay:i*.14,al:.7});V.parts(26*n,x,820,c,{a:-1.57,sp:.35,v:900,g:-120,r:260,s:9,d:1.2})},
  // the price of five levels, when there is dust for all of them
