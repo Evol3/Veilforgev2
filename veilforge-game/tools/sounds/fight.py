@@ -21,6 +21,8 @@ def rip(t,k=0,pan=0,p=1,f=.16):
   q=D(pan=pan,alt=1,vary=.04)
   return[('rippp',t,k,D(q,p=p,env=(.008,f),sw=(5200*p,3800*p,1500*p))),('ripc',t,-4+k,D(q,p=p,hp=500,env=(.008,f*.9),sw=(2600*p,1900*p,900*p))),('knife',t,-6+k,D(q,p=p,hp=1500,env=(.006,f*.7),sw=(6000*p,5000*p,2600*p)))]
 def claws(t,k=0,a=-.7,b=.7,p=1,gap=.055):return[*slash(t-.03,k-6,a,b,p,.2),*rip(t+.012,k,a*.8,1.15*p,.075),*rip(t+.012+gap,k+1,0,p,.085),*rip(t+.012+2*gap,k+2,b*.8,.85*p,.24)] # three claws: three tears you can count
+# a push felt more than heard, under a cut: only the bottom of a blast, over in a fifth of a second. No note and no skin, so it isn't a drum
+def push(t,k=0):return[('gexp',t,-2+k,D(pk=1,lp=130,d=.22)),('pexp',t,-5+k,D(lp=150,d=.16))]
 # steel through armour: a dry bite, gone in a quarter of a second
 def bite(t,k=0,pan=0,p=1):return[('wcut',t,-2+k,D(pk=1,d=.28,p=p,hp=900,pan=pan)),('hitn',t,-7+k,D(i=0,hp=700,p=p,d=.15))]
 def body(t,k=0,p=1):return[('snap',t,-3+k,D(d=.18,p=p)),('punch',t,-2+k,D(p=p)),('hvs',t,-2+k,D(i=0,p=p)),('pexp',t,-3+k,D(p=p))]
@@ -37,19 +39,22 @@ def el(e,t,k=0,d=.6):
    void=[('laser',t,-4+k,D(p=.6)),('rexp',t,-7+k,D(p=.6,s=.3,d=.9)),('growl',t+.02,-13+k,D(p=.5,d=.8))])[e]
 def build(S):
   H=D(hit=1);R={}
-  def s(name,l,n,lv,ln,room=.5,hit=1,**k):R[name]=S(l,n,lv=lv,len=ln,room=room,wet=k.pop('wet',.15),**({'hit':1} if hit else {}),**k)
+  # Rafael, 25 December: "still feel this is weak". What hits or cuts stands 2 dB further out than the numbers below say
+  def s(name,l,n,lv,ln,room=.5,hit=1,**k):
+    if hit or k.get('cut'):lv+=2
+    R[name]=S(l,n,lv=lv,len=ln,room=room,wet=k.pop('wet',.15),**({'hit':1} if hit else {}),**k)
   # moving
   s('arrow-whoosh',[*slash(.1,0,-.6,.6,.85,.16)],5,-25,.35,0,0,cut=1)
   s('fall',[('fall1',0,0),('whs',.4,-5,D(pk=1,p=.8))],1,-21,1.4,.5,0)
   # blows
   s('hit-spark',[('flesh',0,-1,D(pk=1,d=.2,hp=250)),*bite(0,-3),('hvs',0,-9,D(i=0,p=1.1))],6,-20,.3,.3,0)
-  s('blade-hit',[*slash(.07,-1),*rip(.085,0,.2),*bite(.085,-6),('flesh',.09,-7,D(pk=1,d=.25,hp=250)),('hvs',.085,-12,D(i=0))],6,-15,.5,.35,0,cut=1)
-  s('sword-slash-arc',[*slash(.09,0,-.9,.9,1,.3),*rip(.1,-5,.2,1.1,.14)],6,-15.5,.6,.4,0,cut=1)
-  s('claw-hit',[*claws(.07),('flesh',.1,-8,D(pk=1,d=.25,hp=250)),('hvs',.08,-12,D(i=0))],6,-15,.55,.35,0,cut=1)
+  s('blade-hit',[*push(0.085,-3),*slash(.07,-1),*rip(.085,0,.2),*bite(.085,-6),('flesh',.09,-7,D(pk=1,d=.25,hp=250)),('hvs',.085,-12,D(i=0))],6,-15,.5,.35,0,cut=1,deep=.9)
+  s('sword-slash-arc',[*push(0.1,-6),*slash(.09,0,-.9,.9,1,.3),*rip(.1,-5,.2,1.1,.14)],6,-15.5,.6,.4,0,cut=1,deep=.9)
+  s('claw-hit',[*push(0.12,-3),*claws(.07),('flesh',.1,-8,D(pk=1,d=.25,hp=250)),('hvs',.08,-12,D(i=0))],6,-15,.55,.35,0,cut=1,deep=.9)
   s('heavy-hit',heavy(0),5,-14,.7,.5)
   s('wood-hit',[*body(0),('woodb',0,-7,D(p=.8,d=.3))],4,-16,.5,.35)
-  s('heavy-crescent-slash',[*slash(.16,1,-1,1,.68,.45),*slash(.17,-3,-.7,.9,1,.35),*rip(.18,-2,.3,.8,.28),*heavy(.18,-10)],4,-14.5,.95,.6,0,cut=1)
-  s('double-x-slash',[*slash(.07,-1,-.9,.8,1.12),*rip(.08,-3,-.4,1.1),*slash(.24,1,.9,-.8,.9,.32),*rip(.25,0,.4,.95,.24),*body(.25,-10)],4,-14.5,.85,.45,0,cut=1)
+  s('heavy-crescent-slash',[*push(0.18,1),*slash(.16,1,-1,1,.68,.45),*slash(.17,-3,-.7,.9,1,.35),*rip(.18,-2,.3,.8,.28),*heavy(.18,-10)],4,-14.5,.95,.6,0,cut=1,deep=.9)
+  s('double-x-slash',[*push(0.25,0),*slash(.07,-1,-.9,.8,1.12),*rip(.08,-3,-.4,1.1),*slash(.24,1,.9,-.8,.9,.32),*rip(.25,0,.4,.95,.24),*body(.25,-10)],4,-14.5,.85,.45,0,cut=1,deep=.9)
   s('critical-hit-flash',[('revs',.09,-9,D(pk=1)),*heavy(.1),*bite(.1,-3),('insta',.1,-6,D(hp=300,d=.7)),('expl',.1,-8,D(d=.8))],4,-13,1,.8)
   s('heavy-impact-burst',blast(0),4,-13,1.6,1)
   s('big-boom',blast(0,0,.85),3,-13,1.9,1.3)
@@ -91,19 +96,19 @@ def build(S):
   s('ult-chant-bed',[('thr',0,-2,D(d=2.5,x=.5,p=.6)),('rumL',0,-3),('rise2',2.3,-8,D(pk=1,lp=4000))],1,-23,2.5,.8,0);s('ult-charge',[('rise2',2,-3,D(pk=1,lp=6000)),('thr',0,-3,D(d=2.2,x=.6,p=.8)),('rfly',.4,-7),*[('hit2',t,k,D(p=.8)) for t,k in((0,-6),(.7,-6),(1.25,-5),(1.65,-4))]],1,-17,2.3,.7,0);s('ult-aftermath',[('rubble',0,-4,D(p=.7,lp=5000)),('whs',.4,-3,D(pk=1)),('wind',0,-7,D(d=1.6,x=.3,lp=2500))],2,-23,1.7,.9,0)
   # Saeka. Water lands with most of her hits, so it splashes and doesn't thump
   s('tide-hit',[*body(0,-9),*el('tide',0,0)],5,-17,.8,.6,0)
-  s('ginka-claw',[*claws(.06,0,-.8,.8),('flesh',.1,-3,D(pk=1,hp=180,d=.25))],6,-14.5,.6,.4,0,cut=1)
+  s('ginka-claw',[*push(0.17,-2),*claws(.06,0,-.8,.8),('flesh',.1,-3,D(pk=1,hp=180,d=.25))],6,-14.5,.6,.4,0,cut=1,deep=.9)
   s('ginka-spark',[('flesh',.02,0,D(pk=1,hp=300,d=.25)),*bite(.02,-3),('bspl',.02,-7,D(i=2,hp=500,d=.3)),('hvs',.02,-12,D(i=0))],5,-21,.4,.4,0)
   s('ginka-slam',[*slash(.1,0,-.9,.8,.8,.35),*claws(.1,2,-.8,.8,.9,.05),*blast(.11,-6,.8),('rock',.13,-9,D(p=.7,pan=-.4)),('rock',.17,-11,D(p=.6,pan=.5))],3,-13,1.6,1,0,cut=1,deep=.8)
-  s('ginka-rip',[*claws(.1,-1,-1,.9,1.05),*claws(.36,1,1,-.9,.82,.075),*slash(.37,1,.9,-1,.62,.6),*blast(.4,-9),('insta',.38,-12,D(p=.85))],3,-13,1.6,.9,0,cut=1)
+  s('ginka-rip',[*push(0.4,2),*claws(.1,-1,-1,.9,1.05),*claws(.36,1,1,-.9,.82,.075),*slash(.37,1,.9,-1,.62,.6),*blast(.4,-9),('insta',.38,-12,D(p=.85))],3,-13,1.6,.9,0,cut=1,deep=.9)
   s('ginka-aura',[('beast',0,-2,D(p=.65,d=1.5)),('roar2',.05,-6,D(p=.7,d=1.3)),('thr',0,-6,D(d=1.5,x=.3,pan=-.4)),('whs',.5,-5,D(pk=1,pan=-.6,to=.6)),('jump',.1,-7,D(p=.7))],2,-18,1.8,.9,0)
   # Aoi, Homura, Toma, Jin
-  s('aoi-claw',[*claws(.07,0,-.8,.8,.94),*el('fire',.08,-7,.4)],5,-14.5,.7,.45,0,cut=1);s('aoi-spark',[('flesh',.02,-1,D(pk=1,hp=300,d=.25)),*bite(.02,-4),*el('fire',0,-4,.3),('hvs',.02,-11,D(i=0))],5,-20.5,.55,.45,0)
-  s('aoi-rip',[*slash(.15,1,-1,1,.7,.5),*claws(.16,2,-.9,.9,.88,.07),*heavy(.18,-9),*el('fire',.14,-4,.8)],2,-13.5,1.4,.8,0,cut=1);s('aoi-blast',[*blast(0,0,.85),*el('fire',0,2,1.3),('rfire',0,-5)],2,-12.5,2.1,1.3);s('aoi-eyes',[('revs',.2,-3,D(pk=1)),('hit2',.21,0),('insta',.21,-5,D(d=.5))],1,-19,.8,.6)
+  s('aoi-claw',[*push(0.18,-2),*claws(.07,0,-.8,.8,.94),*el('fire',.08,-7,.4)],5,-14.5,.7,.45,0,cut=1,deep=.9);s('aoi-spark',[('flesh',.02,-1,D(pk=1,hp=300,d=.25)),*bite(.02,-4),*el('fire',0,-4,.3),('hvs',.02,-11,D(i=0))],5,-20.5,.55,.45,0)
+  s('aoi-rip',[*push(0.18,2),*slash(.15,1,-1,1,.7,.5),*claws(.16,2,-.9,.9,.88,.07),*heavy(.18,-9),*el('fire',.14,-4,.8)],2,-13.5,1.4,.8,0,cut=1,deep=.9);s('aoi-blast',[*blast(0,0,.85),*el('fire',0,2,1.3),('rfire',0,-5)],2,-12.5,2.1,1.3);s('aoi-eyes',[('revs',.2,-3,D(pk=1)),('hit2',.21,0),('insta',.21,-5,D(d=.5))],1,-19,.8,.6)
   s('kael-dragon',[('growl',0,0,D(p=.55,d=2)),('roar',.05,-1,D(p=.6,d=2)),('beast',.1,-6,D(p=.5,d=2)),('thr',0,-5,D(d=2.2,x=.2,p=.7)),('fire',.05,-4,D(p=.6)),('rexp',.1,-9,D(p=.6)),('whs',.6,-6,D(pk=1,pan=-.7,to=.7))],1,-14.5,2.5,1.5,0)
-  s('toma-map',[('whm',.2,-2,D(pk=1,pan=-.6,to=.6)),('flip',0,-6,D(pan=-.4,to=.4)),('hit2',.2,-6)],1,-20,.8,.5,0);s('toma-line',[*slash(.09,0,-.9,.9,1.15,.22),('ebolt',.1,-14,D(p=1.4,hp=800,d=.3))],3,-17,.5,.45,0,cut=1);s('toma-x',[*slash(.07,-1,-.9,.8,1.15),*rip(.08,-3,-.4,1.15),*slash(.24,1,.9,-.8,.95,.32),*rip(.25,0,.4,1,.22),*body(.25,-10),*el('storm',.25,-9,.4)],3,-14.5,.95,.6,0,cut=1);s('toma-slam',[*heavy(0,0,.85),*el('storm',0,-1,.8),('rock',.02,-7,D(p=.7,pan=.4))],2,-14,1.4,.9)
-  s('jin-cut',[*slash(.12,1,-1,1,.85,.42),*slash(.13,-3,-.8,.9,1.2,.3),*rip(.14,-4,.2,1,.2),('water',.15,-12,D(p=1.2,d=.35,pan=.4)),('hvs',.14,-12,D(i=0))],4,-14.5,.85,.6,0,cut=1);s('jin-rain',[('water',0,-3,D(p=1.2,d=.5,pan=-.5)),('water',.06,-5,D(p=1.4,d=.5,pan=.5)),('whm',.15,-2,D(pk=1,pan=.6,to=-.6)),('hit2',0,-8)],3,-19,.8,.5,0)
+  s('toma-map',[('whm',.2,-2,D(pk=1,pan=-.6,to=.6)),('flip',0,-6,D(pan=-.4,to=.4)),('hit2',.2,-6)],1,-20,.8,.5,0);s('toma-line',[*slash(.09,0,-.9,.9,1.15,.22),('ebolt',.1,-14,D(p=1.4,hp=800,d=.3))],3,-17,.5,.45,0,cut=1);s('toma-x',[*push(0.25,0),*slash(.07,-1,-.9,.8,1.15),*rip(.08,-3,-.4,1.15),*slash(.24,1,.9,-.8,.95,.32),*rip(.25,0,.4,1,.22),*body(.25,-10),*el('storm',.25,-9,.4)],3,-14.5,.95,.6,0,cut=1,deep=.9);s('toma-slam',[*heavy(0,0,.85),*el('storm',0,-1,.8),('rock',.02,-7,D(p=.7,pan=.4))],2,-14,1.4,.9)
+  s('jin-cut',[*push(0.14,-1),*slash(.12,1,-1,1,.85,.42),*slash(.13,-3,-.8,.9,1.2,.3),*rip(.14,-4,.2,1,.2),('water',.15,-12,D(p=1.2,d=.35,pan=.4)),('hvs',.14,-12,D(i=0))],4,-14.5,.85,.6,0,cut=1,deep=.9);s('jin-rain',[('water',0,-3,D(p=1.2,d=.5,pan=-.5)),('water',.06,-5,D(p=1.4,d=.5,pan=.5)),('whm',.15,-2,D(pk=1,pan=.6,to=-.6)),('hit2',0,-8)],3,-19,.8,.5,0)
   # Seraphine: a brush full of ink, torn pages. Her three strikes come 160 ms and 300 ms apart, so a stroke is short
-  s('seraphine-line',[*slash(.08,0,-.9,.9,.9,.26),*rip(.09,-4,.2,.9,.16),('bspl',.1,-8,D(i=2,hp=500,d=.3,pan=.4))],4,-15.5,.6,.45,0,cut=1)
+  s('seraphine-line',[*push(0.09,-5),*slash(.08,0,-.9,.9,.9,.26),*rip(.09,-4,.2,.9,.16),('bspl',.1,-8,D(i=2,hp=500,d=.3,pan=.4))],4,-15.5,.6,.45,0,cut=1,deep=.9)
   s('seraphine-page',[*[('page',.05+.13*i,-2-i,D(pan=-.7+.45*i,d=.5)) for i in range(4)],*slash(.3,-5,-.9,.9,.7,.5),*rip(.02,-5,-.3,1,.14)],3,-19,1,.6,0)
   s('seraphine-stroke',[*slash(.4,1,-1,1,.6,.7),*slash(.42,0,-.9,1,.95,.5),*rip(.42,0,.2,.8,.45),*heavy(.43,-9,.85),('bspl',.44,-6,D(i=2,hp=300,d=.6,pan=.5)),('water',.5,-9,D(p=.8,pan=-.4))],2,-13,1.7,1.1,0,cut=1,deep=.8)
   s('seraphine-petal',[('whs',.45,0,D(pk=1,p=1.1,lp=5000,pan=-.5,to=.6)),('page',.2,-13,D(p=1.2,lp=6000,pan=.4,d=.5)),('page',.55,-15,D(p=1.3,lp=6000,pan=-.4,d=.5))],2,-25,1.3,.8,0)

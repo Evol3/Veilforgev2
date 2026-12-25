@@ -88,6 +88,9 @@ def make(name,v):
   # the deep end sits in the middle, is kept, and gets overtones so a phone still hints at it
   lo=sosfiltfilt(butter(3,130,'low',fs=SR,output='sos'),m,axis=0);c=lo.mean(1,keepdims=True);k=np.abs(c).max()+1e-9
   q=r.get('deep',.35 if r.get('cut') else 1);m=m-lo+c*.42*q+_f(np.tanh(c/k*4)*k,150,800)*.45*q
+  # drive packs a blow or a slash closer together, so it stands up to the music without being taller. The quiet end stays quiet
+  d=r.get('drive',2.4 if r.get('cut') else 1.7 if r.get('hit') else 0)
+  if d:k=np.abs(m).max()+1e-9;m=np.tanh(m/k*d)*k
   if 'len' in r:
     k=int(r['len']*SR);m=m[:k].copy();z=min(len(m),int(k*.45));m[len(m)-z:]*=(np.cos(np.linspace(0,np.pi/2,z))**1.5)[:,None]
   if r.get('loop'):

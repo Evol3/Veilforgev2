@@ -10,8 +10,8 @@ class Set:
     if (k,i) not in s.b:s.b[k,i]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','-','-ac','2','-ar',str(SR),'-f','f32le','-'],input=base64.b64decode(s.n[k]['l'][i].split(',')[1]),capture_output=True,check=True).stdout,np.float32).reshape(-1,2)
     return s.b[k,i]
 ALIAS=dict(re.findall(r"'?([\w-]+)'?:'([\w-]+)'",re.search(r"FXSND=\{(.*?)\}",open(os.path.dirname(os.path.abspath(__file__))+'/../../src/view/weather.js').read(),re.S).group(1)))
-def mix(S,log,a,z):
-  m=np.zeros((int((z-a)*SR)+SR*3,2));last={};soon=[];was={};miss=set()
+def mix(S,log,a,z,song=None,dip=1):
+  m=np.zeros((int((z-a)*SR)+SR*3,2));hits=[];last={};soon=[];was={};miss=set()
   for e in log['s']:
     if 'duck' in e:continue
     k=e['asked'];k=k if k in S.n else ALIAS.get(k,e['k']);t=(e['t']-log['t0'])/1000
@@ -23,15 +23,25 @@ def mix(S,log,a,z):
     elif any(q[1] for q in soon):vol*=.4 if n['big'] else .6
     elif len(soon)>2:vol*=.6
     soon.append((t,n['big']))
+    if n['big'] and vol>.5:hits.append(t-a)
     if t<a or t>z:continue
     x=S.get(k,i)*vol*1.3*.75;p=int((t-a)*SR);m[p:p+len(x)]+=x[:len(m)-p]
   if miss:print('silent in this set:',*miss)
+  if song:m+=music(song,len(m),hits,dip)
   p=np.abs(m).max(1);w=int(.002*SR);g=np.minimum(1,.94/(p+1e-9));g=np.lib.stride_tricks.sliding_window_view(np.pad(g,(w,w),mode='edge'),2*w+1).min(1);g=np.convolve(np.pad(g,(w,w),mode='edge'),np.ones(2*w+1)/(2*w+1),'valid');m=m*g[:,None]
   m=m[:int((z-a)*SR)];k=int(.12*SR);m[-k:]*=np.linspace(1,0,k)[:,None];return m
+# SONGS='{"saeka-strike":"throne"}' puts the game's music under a move, at the game's level and stepping back under big hits
+SONGS=json.loads(os.environ.get('SONGS','{}'));songs={}
+def music(k,n,hits,dip):
+  if k not in songs:d=json.loads(re.sub(r'(\{|,)(\w+):',r'\1"\2":',open(f'{NEW}/m-{k}.js').read()[6:].split(',d:"')[0]+'}').replace(':.',':0.'));b=base64.b64decode(open(f'{NEW}/m-{k}.js').read().split('d:"')[1].split('"')[0]);songs[k]=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i','-','-ac','2','-ar',str(SR),'-f','f32le','-'],input=b,capture_output=True,check=True).stdout,np.float32).reshape(-1,2)[int(d['pad']*SR):]
+  g=np.full(n,.5);t=np.arange(n)/SR
+  if dip:
+    for h in hits:w=t>=h;g[w]=np.minimum(g[w],.5-.2*np.where(t[w]-h<.14,1-np.exp(-(t[w]-h)/.012),np.exp(-(t[w]-h-.14)/.13)))
+  return songs[k][:n]*g[:,None]
 NAMES=json.loads(os.environ.get('NAMES','{}'));sets=([('BEFORE',Set(OLD))] if OLD!='-' else [])+[('NEW',Set(NEW))];au=[];cuts=[]
 for mv in sys.argv[5:]:
   q=mv.split(':');log=json.load(open(f'{FILM}/{q[0]}/log.json'))[0];a=float(q[1]) if len(q)>1 else 0;z=float(q[2]) if len(q)>2 else log['frames']/FPS
-  for nm,S in sets:au.append(mix(S,log,a,z));cuts.append((q[0],nm,a,z))
+  for nm,S in sets:au.append(mix(S,log,a,z,SONGS.get(q[0]),nm=='NEW'));cuts.append((q[0],nm,a,z))
 with tempfile.TemporaryDirectory() as T:
   np.concatenate(au).astype(np.float32).tofile(T+'/a');I=[];F=''
   for i,(d,nm,a,z) in enumerate(cuts):
