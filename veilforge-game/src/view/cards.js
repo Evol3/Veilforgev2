@@ -1,6 +1,6 @@
 // Ability cards on screen. A card's picture is the brightest moment of the effect it adds, so what you see is what you get
 const FXI={};
-const artX=k=>{const j=FXI[k];return j?`background-image:url(${j.src});background-size:${j.n*100}% 100%;background-position:${Math.min(j.peak+1,j.n-1)/(j.n-1)*100}% 0;aspect-ratio:${j.w}/${j.h}`:''};
+const artX=k=>{const j=FXI[k];return j?`background-image:url(${j.src});background-size:${j.n*100}% 100%;background-position:${j.n>1?Math.min(j.peak+1,j.n-1)/(j.n-1)*100:0}% 0;aspect-ratio:${j.w}/${j.h}`:''};
 // fills pictures in once the effects are loaded
 const artFill=root=>{const l=[...root.querySelectorAll('[data-x]')];if(l.length)needX(CARDS.filter(c=>c.own&&l.some(e=>e.dataset.x===c.x)).map(c=>c.own)).then(()=>{for(const e of l)e.style.cssText+=';'+artX(e.dataset.x)})};
 // painted pictures of weapons (w) and cards (c), if there are any. They come as one small file each, the first time one is shown

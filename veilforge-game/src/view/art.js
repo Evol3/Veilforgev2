@@ -1,7 +1,7 @@
 // Every fighter is one free-standing figure (.cut) and a sharper picture of the same face (.hd), from tools/cast. Art loads when it is needed, so the cast can grow without a longer start.
 // phones close a page that holds too many pictures, so only the last few fighters and places stay in memory
 const MAXART=12,MAXPL=5,PUSED=[];
-const WAIT={},USED=[],RAW=id=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='art/'+id+'.js';s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();no(Error('art '+id))};document.head.append(s)});
+ART.z={};const WAIT={},USED=[],RAW=id=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='art/'+id+'.js';s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();no(Error('art '+id))};document.head.append(s)});
 const once=(k,f)=>WAIT[k]||=f().catch(e=>{delete WAIT[k];console.warn(e.message)});
 // full art, ready to draw. A picture that fails to load leaves a gap but never stops the game
 function need(ids){ids=[...new Set(ids)].filter(id=>!byId[id].npc);for(const id of ids){const i=USED.indexOf(id);if(i>=0)USED.splice(i,1);USED.push(id)}
