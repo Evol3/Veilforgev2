@@ -2,7 +2,14 @@
  "ginka": {
   "ult": "Lunar Fang! Tear them apart!",
   "reveal": "Saeka de Colmillo. Try to keep up, cariño.",
-  "at": []
+  "at": [
+   0.35,
+   4.68,
+   6.72
+  ],
+  "clip1": "Eyes on me, cariño.",
+  "clip2": "Lunar Fang!",
+  "clip3": "Tear them apart!"
  },
  "nyxara": {
   "ult": "Fall, dead moon. Your debt is called.",
