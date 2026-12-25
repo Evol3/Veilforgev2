@@ -66,6 +66,7 @@ skulk:{s:[mv('From the Side',{m:.65,hits:2,fx:[['poison',2,.5]]})],p:[{n:'Light 
 acol:{s:[mv('Red Litany',{on:'none',heal:.12})],p:[{n:'Spare Blood',on:'start',sqShield:.05}],u:{on:'all',m:1.4,fx:[['weak',2,.8]]}},
 serg:{s:[mv('Sound the Horn',{on:'none',sq:[['power',2]],cd:4})],p:[{n:'Officer’s Plate',on:'start',shield:.12}],u:{on:'all',m:1.5}},
 brute:{s:[mv('Flatten',{m:1.6,fx:[['crack',2,.7]]}),mv('Ground Smash',{on:'all',m:.75,fx:[['slow',1,.5]],cd:4})],p:[{n:'Slow and Certain',on:'low',self:[['power',3]]}],u:{on:'all',m:1.8,fx:[['stun',1,.25]]}},
+drake:{s:[mv('Cinder Breath',{m:1.5,fx:[['burn',3,.8]]}),mv('Window Gale',{on:'all',m:.95,fx:[['crack',2,.8]],cd:3})],p:[{n:'Leaded Hide',on:'low',self:[['power',3]]}],u:{on:'all',m:2.4,fx:[['burn',3,1]]}},
 aoi:{s:[mv('First Form',{m:.9,hits:2})],p:[{n:'Top of the Yard',on:'fresh',up:.2}],u:{on:'one',m:3.1}},
 pell:{s:[mv('Talon',{m:1.45,drain:.25})],p:[{n:'Early Bird',on:'start',self:[['haste',2]]}],u:{on:'one',m:2.8,fx:[['mark',2,1]]}},
 toma:{s:[mv('Ink the Edge',{m:1.2,fx:[['crack',2,.6]]})],p:[{n:'Ahead of the Tear',on:'start',en:15}],u:{on:'one',m:2.6,fx:[['slow',2,1],['crack',2,1]]}}};

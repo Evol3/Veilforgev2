@@ -6,8 +6,8 @@ ART.d={};
 const DEEPS=['moonroof'],
 // far: how deep each layer lies (0 the end of the world, 1 the fighters). drop: how far the sky is let down, in heights of the picture, so its moon stands in view. fires: where the city burns, across and up from the horizon
 DLAY={sky:.04,city:.2,towers:.46,ground:.66},DSET={moonroof:{at:384,drop:.085,moon:[.586,.18],fires:[[.05,30],[.17,44],[.3,30],[.43,52],[.66,40],[.78,56],[.9,34],[.97,46]],fire:[1,.46,.12],sm:[.2,.14,.17],haze:[.34,.13,.09],lit:[1.06,.95,.93]}};
-// the showcase fight's boss: Homura stands in until Rafael has chosen the new one
-const DUEL_FOE='kael',DUEL_OPTS={seams:1,mind:3,hp:5,atk:.5,boss:true,ward:1,turns:['shell','frenzy']};
+// the showcase fight
+const DUEL_FOE='drake',DUEL_OPTS={seams:1,mind:3,hp:5,atk:.5,boss:true,ward:1,turns:['shell','frenzy']};
 const Deep={k:null,o:0,v:0,heat:0,surge:0,l:[],b:[],last:0,
  has:k=>DEEPS.includes(k)&&!(S.opt.gfx==='save'),
  on(k){return k===this.k&&this.has(k)},

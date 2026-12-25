@@ -1,0 +1,1 @@
+/*c4f18e581170*/ART.z["drake.1"]={"w":2046,"h":6,"z":"H4sIAAAAAAAC/+3HsQ0AAAQAMP/fTEjE6IR2a1avOOnu7u7u7u7u7u7u7wdMIQ4lUBUAAA=="}

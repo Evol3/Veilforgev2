@@ -340,7 +340,8 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Lighter fighters:** `tools/packed.py` (run by `build.py`) stores the redrawn fighters' sheets as ASTC, in two pages: what a fight needs at once, and the rest, which arrives while it runs. Five redrawn fighters: 1,106 MB of graphics memory before, 295 MB after, on a simulated phone. Never measured on a real one. Browsers without ASTC get the WebP sheets as before.
 - **A place with depth:** `src/view/deep.js`. `tools/motion/deep.py moonroof` splits the painting into sky, city, towers and ground; outlines are in `art/deep/moonroof.json`. The camera swings and pushes in, each layer moves by its depth, and the floor turns row by row, so the fighters never slide. `DEEPS` lists the places, `DSET` their light and fires. Graphics on "save" gets the flat painting.
 - **It answers:** `blast()` calls `Deep.light()`, so every blow lights the stones and the fighters nearby, throws the embers and pushes the camera. `Deep.heat` follows the chain of perfect taps: the fires grow and the sky turns red.
-- **The fight:** Events, tab Showcase (`duel` in `UI.game`). Saeka alone at level 40, free, pays nothing. Homura stands in as the boss (`DUEL_FOE`) until the owner has picked the new one.
+- **The fight:** Events, tab Showcase (`duel` in `UI.game`). Saeka alone at level 40, free, pays nothing.
+- **The boss:** Spire Drake (`drake`), picked by the owner (25 Dec, 20:21) from three pictures. So far one still picture for every move (`art/motion/drake-film.json`), the clips come from the owner's PC. `src/view/drake.js` draws its fire breath (`cast`) and the glass from its wings (`cast2`). The private preview still has Homura as the boss, until the drake can move.
 
 ### Preview after 0.36.0, 25 December 2026, Claude
 - Nyxara's Crescent Step (`cast`) has its own clip, so every move of hers is drawn now. Preview only.

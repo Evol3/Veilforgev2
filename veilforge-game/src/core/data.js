@@ -80,7 +80,9 @@ skulk:['Skulker','Behind you','R','void','Skirmisher',660,104,50,114,'Two Cuts',
 const CALLED={tbolt:'Archer',obolt:'Archer',tacol:'Shaman'},SAID={racol:'Reads the old frost',tacol:'Reads the bones',oacol:'Reads the paper seals',vacol:'Reads what isn’t there'};
 const SOLDIERS=ARMIES.flatMap(a=>Object.entries(JOBS).map(([k,[name,title,r,el,...x]])=>{const cf=x.pop();return{...n(a.p+k,`${a.s} ${CALLED[a.p+k]||name}`,SAID[a.p+k]||title,r,a.el||el,...x),cf,job:k,army:a.id}}));
 export const NPCS=[
-...SOLDIERS];
+...SOLDIERS,
+// one of a kind: the boss of the showcase fight (view/drake.js)
+{...n('drake','Spire Drake','What the cathedral became','UR','fire','Vanguard',1420,190,104,88,'Falling Cathedral','pillar'),cf:[56,30]}];
 export const POOL=UNITS.filter(u=>!u.raid); // raid fighters are earned, never summoned
 export const byId=Object.fromEntries([...ALL,...NPCS].map(x=>[x.id,x]));
 export const HERO='aoi'; // who strikes the veil; every player starts with them

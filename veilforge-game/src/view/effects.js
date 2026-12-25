@@ -3,7 +3,7 @@
 const XF={};
 const XHAS={},loadX=f=>once(f,async()=>{const pk=G.astc&&PACKED.x.includes(f.slice(2));await RAW(pk?'a'+f:f);const d=ART.x;ART.x=null;await Promise.all(Object.entries(d).map(async([k,j])=>{await(j.z?G.pack('x.'+k,j.z,true):G.load('x.'+k,j.src,true));FXI[k]={src:j.src,n:j.z?1:j.n,w:j.w,h:j.h,peak:j.peak};delete j.src;delete j.z;XF[k]=j}));XHAS[f]=Object.keys(d)});
 // all: wait for the fighters' own effects too. A fight starts without them and they come in behind it
-const needX=(ids,all=1)=>{const own=[...new Set(ids)].filter(id=>KITFX[id]||MOTION.includes(id)).map(id=>loadX('x-'+id));return Promise.all([loadX('x'),loadX('x-wp'),loadX('x-mo'),loadX('x-fx'),...(all?own:[])])};
+const needX=(ids,all=1)=>{const own=[...new Set(ids)].filter(id=>KITFX[id]||MOTION.includes(id)&&!byId[id].npc).map(id=>loadX('x-'+id));return Promise.all([loadX('x'),loadX('x-wp'),loadX('x-mo'),loadX('x-fx'),...(all?own:[])])};
 // everything a fighter's file brought goes with them, painted effects too
 function dropX(keep){for(const f in XHAS){const id=f.slice(2);if(!byId[id]||keep.includes(id))continue;for(const k of XHAS[f]){if(G.tex['x.'+k])G.gl.deleteTexture(G.tex['x.'+k].t);delete G.tex['x.'+k];delete XF[k]}delete XHAS[f];delete WAIT[f]}}
 const SPELL={fire:'fire-burst',water:'ice-shard-burst',grass:'nature-thorn-bloom',storm:'lightning-strike',void:'void-rift'},SWING={heavy:'heavy-crescent-slash',blade:'sword-slash-arc',spear:'sword-slash-arc',dagger:'double-x-slash',chain:'double-x-slash',ranged:'hit-spark',focus:'hit-spark'};
