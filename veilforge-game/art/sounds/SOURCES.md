@@ -2,41 +2,26 @@
 
 Every sound effect is built by `tools/sounds/real.py` from these recordings. All of them are CC0 (public domain): free to use, change and sell, no credit needed. They were taken from github.com/Robj1925/free-sfx-library, which keeps each licence text in `licenses/`. Thanks to Kenney (kenney.nl), rubberduck (OpenGameArt), Ben Burnes, Wyzowl, Soundza, NazdyNate and garsipal.
 
-- `lavender-cc0-sounds/100-CC0-SFX/bell_01.ogg`
+- `cc0-motion/cc_chop.wav`
+- `cc0-motion/cc_impact2.wav`
 - `lavender-cc0-sounds/100-CC0-SFX/bell_02.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/bell_03.ogg`
 - `lavender-cc0-sounds/100-CC0-SFX/gong_01.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/gong_02.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/metal_01.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/metal_02.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/metal_11.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/metal_12.ogg`
+- `lavender-cc0-sounds/100-CC0-SFX/hit_01.ogg`
+- `lavender-cc0-sounds/100-CC0-SFX/hit_02.ogg`
+- `lavender-cc0-sounds/100-CC0-SFX/hit_03.ogg`
+- `lavender-cc0-sounds/100-CC0-SFX/hit_04.ogg`
 - `lavender-cc0-sounds/100-CC0-SFX/slam_01.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/slam_04.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/slam_05.ogg`
-- `lavender-cc0-sounds/100-CC0-SFX/slam_07.ogg`
 - `lavender-cc0-sounds/100-CC0-SFX/splash_01.ogg`
 - `lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_02.ogg`
 - `lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_04.ogg`
 - `lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_hit_05.ogg`
-- `lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_sheet_01.ogg`
-- `lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_sheet_02.ogg`
-- `lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_sheet_03.ogg`
 - `lavender-cc0-sounds/100-CC0-wood-metal-SFX/metal_sheet_04.ogg`
-- `lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_01.ogg`
-- `lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_02.ogg`
-- `lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_03.ogg`
-- `lavender-cc0-sounds/100-CC0-wood-metal-SFX/wood_cracking_04.ogg`
 - `lavender-cc0-sounds/100-cc0-sfx-2/sfx100v2_thunder_01.ogg`
 - `lavender-cc0-sounds/25-CC0-bang-sfx/bang_01.ogg`
 - `lavender-cc0-sounds/25-CC0-bang-sfx/bang_04.ogg`
 - `lavender-cc0-sounds/25-CC0-bang-sfx/bang_06.ogg`
 - `lavender-cc0-sounds/25-CC0-bang-sfx/bang_07.ogg`
 - `lavender-cc0-sounds/25-CC0-bang-sfx/bang_09.ogg`
-- `lavender-cc0-sounds/25-CC0-bang-sfx/cannon_01.ogg`
-- `lavender-cc0-sounds/25-CC0-bang-sfx/cannon_02.ogg`
-- `lavender-cc0-sounds/25-CC0-bang-sfx/cannon_04.ogg`
-- `lavender-cc0-sounds/25-CC0-bang-sfx/cannon_05.ogg`
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/bubble_01.ogg`
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/bubble_03.ogg`
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_water_02.ogg`
@@ -45,14 +30,12 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_05.ogg`
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_07.ogg`
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_08.ogg`
+- `lavender-cc0-sounds/50-cc0-sci-fi-sfx/explosion_01.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_02.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_03.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_04.ogg`
-- `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_05.ogg`
-- `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_falling_01.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_falling_02.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_falling_03.ogg`
-- `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_falling_04.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_01.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_02.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_breaking_03.ogg`
@@ -60,15 +43,11 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_03.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_08.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_rock_falling_09.ogg`
+- `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_wood_breaking_01.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_wood_breaking_02.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_wood_breaking_03.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_wood_breaking_04.ogg`
-- `lavender-cc0-sounds/80-CC0-RPG-SFX/blade_01.ogg`
-- `lavender-cc0-sounds/80-CC0-RPG-SFX/blade_02.ogg`
-- `lavender-cc0-sounds/80-CC0-RPG-SFX/blade_03.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/chain_01.ogg`
-- `lavender-cc0-sounds/80-CC0-RPG-SFX/chain_02.ogg`
-- `lavender-cc0-sounds/80-CC0-RPG-SFX/chain_03.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/creature_roar_03.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_02.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_03.ogg`
@@ -85,47 +64,11 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/80-CC0-creature-sfx-2/roar_04.ogg`
 - `lavender-cc0-sounds/80-CC0-creature-sfx-2/roar_05.ogg`
 - `lavender-cc0-sounds/80-CC0-creature-sfx-2/roar_06.ogg`
-- `lavender-cc0-sounds/80-CC0-creature-sfx-2/stomp_01.ogg`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 4.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 6.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 7.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 8.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Tap 1.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Tap 2.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Serrated Knife - Scrape 1.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Serrated Knife - Scrape 3.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Serrated Knife - Scrape 4.wav`
-- `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Serrated Knife - Scrape 5.wav`
 - `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Small Knife - Unsheath 1.wav`
 - `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Small Knife - Unsheath 2.wav`
-- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Cell Phone 1.wav`
-- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Cell Phone 2.wav`
-- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Cell Phone 3.wav`
-- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Computer Monitor 3.wav`
-- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - EM Room Noise 1.wav`
-- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - EM Room Noise 2.wav`
-- `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Classic Swish 1.wav`
-- `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Classic Swish 2.wav`
-- `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Classic Swish 3.wav`
-- `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Swish 1.wav`
-- `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Swish 2.wav`
-- `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Swish 3.wav`
-- `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Swish 6.wav`
-- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 1.wav`
-- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 2.wav`
-- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 5.wav`
-- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 6.wav`
-- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 7.wav`
-- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 8.wav`
-- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 01.wav`
-- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 02.wav`
-- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 03.wav`
-- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 04.wav`
-- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 05.wav`
 - `lavender-cc0-sounds/beast_or_animal/Growl 1.wav`
 - `lavender-cc0-sounds/beast_or_animal/Growl 2.wav`
 - `lavender-cc0-sounds/beast_or_animal/Growl.wav`
-- `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardFan2.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace2.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace3.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace4.ogg`
@@ -135,44 +78,24 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_000.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_001.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_concrete_002.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_grass_000.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_grass_001.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_grass_002.ogg`
+- `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_snow_000.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_snow_001.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_snow_002.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_snow_003.ogg`
+- `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_snow_004.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_heavy_000.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_light_001.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_light_002.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_medium_000.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_medium_001.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_medium_002.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_medium_003.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactMetal_medium_004.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPlate_heavy_000.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPlate_heavy_001.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPlate_heavy_002.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPlate_heavy_003.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPlate_heavy_004.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_heavy_000.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_heavy_001.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_heavy_002.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_heavy_003.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_heavy_004.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_000.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_001.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_002.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_003.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactPunch_medium_004.ogg`
 - `lavender-cc0-sounds/kenney_impactsounds/Audio/impactSoft_heavy_001.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactSoft_heavy_002.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_light_000.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_light_001.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_light_002.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_000.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_001.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_002.ogg`
-- `lavender-cc0-sounds/kenney_impactsounds/Audio/impactWood_medium_003.ogg`
 - `lavender-cc0-sounds/kenney_interfacesounds/Audio/open_001.ogg`
 - `lavender-cc0-sounds/kenney_interfacesounds/Audio/switch_001.ogg`
 - `lavender-cc0-sounds/kenney_interfacesounds/Audio/switch_002.ogg`
@@ -187,26 +110,58 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/handleCoins2.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather2.ogg`
-- `lavender-cc0-sounds/kenney_rpgaudio/Audio/knifeSlice.ogg`
-- `lavender-cc0-sounds/kenney_rpgaudio/Audio/knifeSlice2.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/metalLatch.ogg`
 - `lavender-cc0-sounds/metal_interactions/metal_button_press2.wav`
 - `lavender-cc0-sounds/sci-fi-sounds/Audio/explosionCrunch_000.ogg`
 - `lavender-cc0-sounds/sci-fi-sounds/Audio/explosionCrunch_001.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/explosionCrunch_002.ogg`
 - `lavender-cc0-sounds/sci-fi-sounds/Audio/explosionCrunch_003.ogg`
 - `lavender-cc0-sounds/sci-fi-sounds/Audio/explosionCrunch_004.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/impactMetal_000.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/laserLarge_000.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/laserLarge_001.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/laserLarge_002.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/laserLarge_003.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/laserLarge_004.ogg`
 - `lavender-cc0-sounds/sci-fi-sounds/Audio/lowFrequency_explosion_000.ogg`
 - `lavender-cc0-sounds/sci-fi-sounds/Audio/lowFrequency_explosion_001.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/thrusterFire_000.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/thrusterFire_001.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/thrusterFire_002.ogg`
+- `lavender-cc0-sounds/sci-fi-sounds/Audio/thrusterFire_003.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_hitflsh1.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_hitflsh2.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_hitflsh3.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_hitwall1.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_hitwall2.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_strike1.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_strike2.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/blade_strike3.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/bladegun_strong_hit_1.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/bladegun_strong_hit_2.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/bladegun_strong_hit_3.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/electrobolt_strong.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/gren_strong_explosion1.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/gren_strong_explosion2.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/instagun_strong.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/laser_strong_stop.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/machinegun_fire.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/plasmagun_strong1.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/plasmagun_strong2.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/plasmagun_strong_explosion.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/plasmagun_strong_fly.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/riotgun_fire_strong.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/riotgun_strong_hit.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/rocket_fire_strong.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/rocket_fly_strong.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/weapons/rocket_strong_explosion.ogg`
+- `lavender-cc0-sounds/warfork-cc0/sounds/world/launchpad.ogg`
 - `redeclipse-ambience/eerie_ambience.ogg`
 - `redeclipse-ambience/eerie_wind.ogg`
 - `redeclipse-ambience/fire_loop.ogg`
 - `sfx-kit/booms-and-bass/bass-rumble-long.wav`
-- `sfx-kit/booms-and-bass/bass-rumble-medium.wav`
-- `sfx-kit/booms-and-bass/bass-sub-drop-long.wav`
-- `sfx-kit/booms-and-bass/bass-sub-drop-medium.wav`
 - `sfx-kit/booms-and-bass/bass-sub-drop-short.wav`
 - `sfx-kit/booms-and-bass/boom-drop-strong.wav`
-- `sfx-kit/booms-and-bass/boom-hit-medium.wav`
 - `sfx-kit/booms-and-bass/boom-hit-strong.wav`
 - `sfx-kit/cinematic-hits/cinematic-drum-big.wav`
 - `sfx-kit/cinematic-hits/cinematic-drum-massive.wav`
@@ -214,16 +169,13 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/cinematic-hits/cinematic-metal-massive.wav`
 - `sfx-kit/cinematic-hits/cinematic-slam-massive.wav`
 - `sfx-kit/cinematic-hits/cinematic-thunder-massive.wav`
-- `sfx-kit/foley/foley-card-touch.wav`
 - `sfx-kit/foley/foley-wood-touch.wav`
 - `sfx-kit/impacts/impact-deep-hard.wav`
 - `sfx-kit/impacts/impact-heavy-firm.wav`
 - `sfx-kit/impacts/impact-heavy-hard.wav`
-- `sfx-kit/impacts/impact-heavy-soft.wav`
 - `sfx-kit/impacts/impact-light-soft.wav`
 - `sfx-kit/impacts/impact-medium-firm.wav`
 - `sfx-kit/interface/click-hover-soft.wav`
-- `sfx-kit/interface/click-latch-soft.wav`
 - `sfx-kit/interface/click-snap-firm.wav`
 - `sfx-kit/interface/click-snap-soft.wav`
 - `sfx-kit/interface/click-tap-soft.wav`
@@ -233,7 +185,6 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/mechanical/mechanical-switch-heavy.wav`
 - `sfx-kit/money/money-coin-stack.wav`
 - `sfx-kit/reverse-whooshes/reverse-whoosh-long-strong.wav`
-- `sfx-kit/reverse-whooshes/reverse-whoosh-medium-strong.wav`
 - `sfx-kit/reverse-whooshes/reverse-whoosh-short-strong.wav`
 - `sfx-kit/risers-and-fallers/faller-2s-strong.wav`
 - `sfx-kit/risers-and-fallers/riser-1s-strong.wav`
@@ -243,6 +194,7 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/swishes-and-zips/swish-hard.wav`
 - `sfx-kit/swishes-and-zips/swish-medium.wav`
 - `sfx-kit/swishes-and-zips/swish-soft.wav`
+- `sfx-kit/swishes-and-zips/zip-in-hard.wav`
 - `sfx-kit/whooshes/whoosh-fast-hard.wav`
 - `sfx-kit/whooshes/whoosh-fast-medium.wav`
 - `sfx-kit/whooshes/whoosh-fast-soft.wav`
@@ -250,21 +202,12 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/whooshes/whoosh-medium-medium.wav`
 - `sfx-kit/whooshes/whoosh-slow-hard.wav`
 - `sfx-kit/whooshes/whoosh-slow-medium.wav`
-- `soundkit/sfx/crystal-shimmer.wav`
 - `soundkit/sfx/cymbal-reverse-riser.wav`
 - `soundkit/sfx/explosive-impact-whoosh.wav`
 - `soundkit/sfx/fast-cloth-whoosh.wav`
-- `soundkit/sfx/fast-metal-whoosh.wav`
 - `soundkit/sfx/glass-ding.wav`
-- `soundkit/sfx/glassy-shimmer.wav`
 - `soundkit/sfx/metal-hammer-hit-1.wav`
 - `soundkit/sfx/orchestral-tension-riser.wav`
 - `soundkit/sfx/paper-crumple.wav`
-- `soundkit/sfx/paper-rip.wav`
-- `soundkit/sfx/pizzicato-jingle-6.wav`
 - `soundkit/sfx/reverse-impact-riser.wav`
-- `soundkit/sfx/short-crash-cymbal.wav`
 - `soundkit/sfx/warm-crash-cymbal.wav`
-- `stargate-sample-pack/karoryfer/percussion/big_metal_rods.wav`
-- `stargate-sample-pack/karoryfer/percussion/medieval_drum_20.wav`
-- `stargate-sample-pack/karoryfer/percussion/medieval_drum_24.wav`

@@ -238,10 +238,12 @@ RECIPE.update({
 })
 # these go through stereo.py. The menus stay as Rafael picked them
 MONO=re.compile(r'^(ui-|warn-|heart-|orb$|star-note|claim|buy|level|rank-up|forge|melt|unlock|drink|set-out|glint|temple-bell|hush|rise$|fall$|win$|lose$|seal-|reveal-|summon-portal|thunder-far|perfect$)')
-import stereo;stereo.bind(sys.modules[__name__])
-FIGHT={k for k in RECIPE if not MONO.match(k)}
+import stereo,fight,rings;stereo.bind(sys.modules[__name__])
+# the fights have a set of their own, in fight.py. Older recipes of the same name above are not used any more
+G.update(fight.groups(L));_new=fight.build(S);RECIPE.update(_new)
+FIGHT={k for k in RECIPE if k in _new or not MONO.match(k)}
 # The sounds are spread over several files: a page with hundreds of data: addresses in one file can't be opened by people outside the owner's organization
-PARTS=8
+PARTS=8;LIMIT=9
 # MP3, never M4A: the public page is reviewed file by file, and M4A can't be reviewed, which locks everyone else out
 def pack(N):
   k=sorted(N,key=lambda q:-sum(map(len,N[q]['l'])));P=[{} for _ in range(PARTS)]
@@ -257,10 +259,10 @@ if __name__=='__main__':
     subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','libvorbis','-q:a','4',o],input=b,check=True)
     with tempfile.NamedTemporaryFile(suffix='.mp3') as t:
       subprocess.run(['ffmpeg','-v','error','-y',*I,'-c:a','libmp3lame','-b:a','112k' if st else '64k',t.name],input=b,check=True);d=open(t.name,'rb').read()
-    return k,i,'data:audio/mpeg;base64,'+base64.b64encode(d).decode(),len(x)/SR,stereo.loud(x) if st else loud(x),20*np.log10(np.abs(x).max())
+    return k,i,'data:audio/mpeg;base64,'+base64.b64encode(d).decode(),len(x)/SR,stereo.loud(x) if st else loud(x),20*np.log10(np.abs(x).max()),rings.ring(x)
   N={}
   with ThreadPoolExecutor(4) as ex:
-    for k,i,u,d,l,p in ex.map(one,todo):N.setdefault(k,dict(l=[],cd=40 if RECIPE[k]['n']>3 else 60,big=int(RECIPE[k].get('lv',-15)>=-14)))['l'].append(u);print(f'{k}-{i+1} {d:.2f}s {l:.1f} dB peak {p:.1f}')
+    for k,i,u,d,l,p,g in ex.map(one,todo):N.setdefault(k,dict(l=[],cd=40 if RECIPE[k]['n']>3 else 60,big=int(RECIPE[k].get('lv',-15)>=-14)))['l'].append(u);print(f'{k}-{i+1} {d:.2f}s {l:.1f} dB peak {p:.1f} ring {g:.0f}'+('  RINGS' if k in FIGHT and g>LIMIT else ''))
   if not ONLY:
     print(len(N),'sounds',len(todo),'versions',pack(N)//1024,'KB')
     src=''.join(f'- `{f}`\n' for f in sorted(USED));open(A+'SOURCES.md','w').write('# Where the sounds come from\n\nEvery sound effect is built by `tools/sounds/real.py` from these recordings. All of them are CC0 (public domain): free to use, change and sell, no credit needed. They were taken from github.com/Robj1925/free-sfx-library, which keeps each licence text in `licenses/`. Thanks to Kenney (kenney.nl), rubberduck (OpenGameArt), Ben Burnes, Wyzowl, Soundza, NazdyNate and garsipal.\n\n'+src)

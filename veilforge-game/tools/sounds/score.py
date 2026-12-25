@@ -1,5 +1,5 @@
 """Lays the game's sounds under a film made by e2e/soundfilm.mjs, the way the game would play them, first with one set of sounds and then with the other.
-Run: python tools/sounds/score.py <film folder> <old folder with sfx-1.js to sfx-8.js> <new folder> <out.mp4> move[:from:to] ...    (each move is a folder inside the film folder)"""
+Run: python tools/sounds/score.py <film folder> <old folder with sfx-1.js to sfx-8.js, or - for the new set only, with NAMES as captions> <new folder> <out.mp4> move[:from:to] ...    (each move is a folder inside the film folder)"""
 import sys,json,re,base64,subprocess,tempfile,os,numpy as np
 SR=44100;FPS=30;FILM,OLD,NEW,OUT=sys.argv[1:5];rng=np.random.default_rng(3)
 class Set:
@@ -27,7 +27,7 @@ def mix(S,log,a,z):
   if miss:print('silent in this set:',*miss)
   p=np.abs(m).max(1);w=int(.002*SR);g=np.minimum(1,.94/(p+1e-9));g=np.lib.stride_tricks.sliding_window_view(np.pad(g,(w,w),mode='edge'),2*w+1).min(1);g=np.convolve(np.pad(g,(w,w),mode='edge'),np.ones(2*w+1)/(2*w+1),'valid');m=m*g[:,None]
   m=m[:int((z-a)*SR)];k=int(.12*SR);m[-k:]*=np.linspace(1,0,k)[:,None];return m
-sets=[('BEFORE',Set(OLD)),('NEW',Set(NEW))];au=[];cuts=[]
+NAMES=json.loads(os.environ.get('NAMES','{}'));sets=([('BEFORE',Set(OLD))] if OLD!='-' else [])+[('NEW',Set(NEW))];au=[];cuts=[]
 for mv in sys.argv[5:]:
   q=mv.split(':');log=json.load(open(f'{FILM}/{q[0]}/log.json'))[0];a=float(q[1]) if len(q)>1 else 0;z=float(q[2]) if len(q)>2 else log['frames']/FPS
   for nm,S in sets:au.append(mix(S,log,a,z));cuts.append((q[0],nm,a,z))
@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as T:
   np.concatenate(au).astype(np.float32).tofile(T+'/a');I=[];F=''
   for i,(d,nm,a,z) in enumerate(cuts):
     I+=['-framerate',str(FPS),'-start_number',str(round(a*FPS)),'-t',f'{z-a:.4f}','-i',f'{FILM}/{d}/f/%05d.jpg']
-    F+=f"[{i}]drawtext=text='{nm}':x=28:y=24:fontsize=44:fontcolor=white:box=1:boxcolor={'0x444444' if nm=='BEFORE' else '0x0f8f7c'}@0.9:boxborderw=12,setsar=1[v{i}];"
+    F+=f"[{i}]drawtext=text='{nm if OLD!='-' else NAMES.get(d,d)}':x=28:y=24:fontsize=44:fontcolor=white:box=1:boxcolor={'0x444444' if nm=='BEFORE' else '0x0f8f7c'}@0.9:boxborderw=12,setsar=1[v{i}];"
   F+=''.join(f'[v{i}]' for i in range(len(cuts)))+f'concat=n={len(cuts)}:v=1,scale=1280:-2,format=yuv420p[v]'
   subprocess.run(['ffmpeg','-v','error','-y',*I,'-f','f32le','-ar',str(SR),'-ac','2','-i',T+'/a','-filter_complex',F,'-map','[v]','-map',f'{len(cuts)}:a','-c:v','libx264','-preset','veryfast','-crf','20','-c:a','aac','-b:a','192k','-movflags','+faststart',OUT],check=True)
 def band(x):

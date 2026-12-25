@@ -183,6 +183,8 @@ Rafael found the sounds made in code "like a Sega" (24 Dec 2026): never add beep
 
 Fight sounds are stereo (25 Dec 2026): everything in `FIGHT` in `real.py` goes through `tools/sounds/stereo.py`, which keeps the deep end and places layers left and right; the menu sounds stay mono as he picked them. A fighter gets their own sound simply by a recipe with the effect's name (`ginka-slam`, `ginka-aura`). To judge sounds, film the moves with `node e2e/soundfilm.mjs <folder>/<move> <fighter> <move>` and lay two sets under the film with `tools/sounds/score.py`.
 
+Fight sounds live in `tools/sounds/fight.py`. Rafael, 25 Dec 2026: no "tinks", no "pan rattling", it has to sound like a game. So no struck metal, glass, bells, chains or cymbals in a fight: air, snap, body, deep push, short element tail. `rings.py` measures ringing; `real.py` marks a sound that rings.
+
 Music: Rafael's own songs. `python tools/sounds/tracks.py <folder of songs> [ids]` cuts each into a loop of 75 to 110 seconds and packs it as `dist/art/m-<id>.js`. `src/core/music.js` lists them and says which plays where: `songOf(screen)` and `songOfFight(fight)`. `A.play(id|null)` changes it. Only two songs stay unpacked in memory. "Classic" is the last song made by `music.py`. A swoosh plays with a movement, never when a picture arrives.
 
 Voices: see `tools/sounds/voices.py`. `Voice.say(id,'ult'|'reveal')` returns 0 when there is no voice, so callers never check. Never use the voice of a real person other than Rafael, or of a character from another work.

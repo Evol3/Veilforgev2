@@ -4,7 +4,7 @@ the deep end stays in (a phone skips it, headphones don't), and a blow keeps its
 New layer keys: pan and to from -1 to 1, w width of the recording (0 is mono)."""
 import os,subprocess,numpy as np
 from functools import lru_cache
-from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly,fftconvolve
+from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly,fftconvolve,iirnotch,lfilter
 SR=44100
 def bind(q):
   global Q;Q=q
@@ -45,6 +45,19 @@ def room(size):
     o[d:d+n,c]=ir
     for k in range(6):o[int((.009+.0113*k+r.uniform(0,.006))*SR),c]+=(1 if k%2 else -1)*7*.72**k
   return o/np.sqrt((o**2).sum()/2)
+# finds the narrow tones that hang on after a blow (a pan, a bell) and takes each one out
+def unring(x,limit=6.5):
+  from scipy.ndimage import median_filter
+  n=2048;h=512;w=np.hanning(n);f=np.fft.rfftfreq(n,1/SR);b=np.where((f>850)&(f<10500))[0]
+  for _ in range(14):
+    y=np.concatenate([x.mean(1),np.zeros(4096)]);d=20*np.log10(np.abs(np.fft.rfft(np.lib.stride_tricks.sliding_window_view(y,n)[::h]*w,axis=1))[:,b]+1e-7);top=d.max();P=np.where(d>top-34,d-median_filter(d,(1,25)),0)
+    if len(P)<9:return x
+    m=np.lib.stride_tricks.sliding_window_view(P,8,axis=0).min(-1).max(0);l=[]
+    while m.max()>limit and len(l)<10:
+      k=int(m.argmax());l.append(f[b[k]]);m[max(0,k-4):k+5]=0
+    if not l:break
+    for q in l:x=lfilter(*iirnotch(q,min(30,q/70),SR),x,axis=0)
+  return x
 def loud(x):return max(Q.loud(x[:,0]),Q.loud(x[:,1]),Q.loud(x.mean(1)))
 def make(name,v):
   r=Q.RECIPE[name];parts=[layer(v,j,l) for j,l in enumerate(r['l'])];n=max(t+len(x) for t,x in parts);rv=r.get('room',0);m=np.zeros((n+int((rv or .02)*SR)+SR//10,2))
@@ -62,7 +75,7 @@ def make(name,v):
     k=int(r['len']*SR);m=m[:k].copy();z=min(len(m),int(k*.45));m[len(m)-z:]*=(np.cos(np.linspace(0,np.pi/2,z))**1.5)[:,None]
   if r.get('loop'):
     k=int(.4*SR);a=np.linspace(0,1,k)[:,None];m[:k]=m[:k]*np.sqrt(a)+m[-k:]*np.sqrt(1-a);m=m[:-k]
-  lv=r.get('lv',-15);m=m/np.abs(m).max()
+  m=unring(m);lv=r.get('lv',-15);m=m/np.abs(m).max()
   # only the loudest instants are held back, over a few milliseconds, so the blow keeps its shape
   for _ in range(4):
     m=m*10**((lv-loud(m))/20);p=np.abs(m).max(1)
