@@ -341,8 +341,9 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Wishes:** `src/core/asks.js`. A fighter asks for something at the start of a turn, at most every other round. Yes acts at once and does not use the turn, no gives a spark. Winning after a yes or no adds friendship. Off for story parts 1 to 8.
 - **Clash:** `Battle.clash()`. When an enemy lets go of its ultimate, a charged ally can throw theirs against it. Tapping decides it; `CLASH_WIN` turns it back, less still softens it.
 - **Launch:** a Broken enemy flies up while the follow-ups hit, and is slammed down at the end.
-- **On screen:** `src/view/will.js`. New sound names (`ask`, `launch`, `slam-down`, `clash-start`) borrow old sounds in `FXSND` (`weather.js`) until the sound branch brings its own.
+- **On screen:** `src/view/will.js`. The clash, the asks, the launch and an expected blow have sounds of their own.
 - **Bios:** `src/core/bios.js`, `src/view/bio.js`, the Story tab of a fighter.
+- **Sounds:** the fight sounds are stereo now, Saeka has her own set, and Rift Runs play the owner's song Velum Scinditur. Made on branch `claude/sound-overhaul`, not yet judged by the owner.
 - **Voices:** a cutscene can have several lines at their own second (`clip1`, `clip2`… and `at` in `art/voices/lines.json`, played by `Voice.clip()`). Saeka has three. Her takes and Jin's are first choices until the owner picks.
 - **Checked:** 235 rule tests, all browser suites, new `e2e/will.mjs`. Story and tower win rates are practically the same as before, so `tuning.js` was not rebuilt. Fixed on the way: planning with nobody left standing froze a lost fight.
 

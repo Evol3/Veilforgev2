@@ -1,5 +1,5 @@
 // The sound output and the player for the recorded music. The effects are recordings too: SX in weather.js plays them, sound.js says which goes where.
-const MUSIC=.5,LOUD=['ironmoon','arid','perimeter','pride','coldiron','frozen'];
+const MUSIC=.5,LOUD=['velum','ironmoon','arid','perimeter','pride','coldiron','frozen'];
 // The last step only catches the loudest peaks. The browser's own setting squeezed everything and took the punch out of every hit
 const A={ctx:null,on:true,music:true,
  unlock(){if(!this.ctx){try{const C=window.AudioContext||window.webkitAudioContext;this.ctx=new C();const c=this.ctx;this.out=c.createDynamicsCompressor();for(const[k,v]of[['threshold',-5],['knee',4],['ratio',14],['attack',.002],['release',.1]])this.out[k].value=v;this.out.connect(c.destination);this.s=c.createGain();this.s.gain.value=.75;this.s.connect(this.out);this.m=c.createGain();this.m.gain.value=this.vol();this.m.connect(this.out);this.turnOver()}catch(e){this.on=false;return}}if(this.ctx.state==='suspended')this.ctx.resume().catch(()=>{})},

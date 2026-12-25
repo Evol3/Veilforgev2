@@ -79,9 +79,11 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/stones_01.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/stones_02.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/stones_03.ogg`
+- `lavender-cc0-sounds/80-CC0-RPG-SFX/stones_04.ogg`
 - `lavender-cc0-sounds/80-CC0-creature-sfx-2/roar_04.ogg`
 - `lavender-cc0-sounds/80-CC0-creature-sfx-2/roar_05.ogg`
 - `lavender-cc0-sounds/80-CC0-creature-sfx-2/roar_06.ogg`
+- `lavender-cc0-sounds/80-CC0-creature-sfx-2/stomp_01.ogg`
 - `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 4.wav`
 - `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 6.wav`
 - `lavender-cc0-sounds/Micro Pack - Kitchen Knives/Big Knife - Scrape 7.wav`
@@ -97,6 +99,9 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Cell Phone 1.wav`
 - `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Cell Phone 2.wav`
 - `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Cell Phone 3.wav`
+- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - Computer Monitor 3.wav`
+- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - EM Room Noise 1.wav`
+- `lavender-cc0-sounds/Micro Pack - NazdyNate - Electromagnetic Sounds/NazdyNate - EM Room Noise 2.wav`
 - `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Classic Swish 1.wav`
 - `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Classic Swish 2.wav`
 - `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Classic Swish 3.wav`
@@ -104,6 +109,19 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Swish 2.wav`
 - `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Swish 3.wav`
 - `lavender-cc0-sounds/Micro Pack - Organic Wooshes/Swish 6.wav`
+- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 1.wav`
+- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 2.wav`
+- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 5.wav`
+- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 6.wav`
+- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 7.wav`
+- `lavender-cc0-sounds/Micro Pack - Paper Cutter/Cut Paper 8.wav`
+- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 01.wav`
+- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 02.wav`
+- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 03.wav`
+- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 04.wav`
+- `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 05.wav`
+- `lavender-cc0-sounds/beast_or_animal/Growl 1.wav`
+- `lavender-cc0-sounds/beast_or_animal/Growl 2.wav`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace2.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace3.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace4.ogg`
@@ -178,6 +196,10 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `redeclipse-ambience/eerie_ambience.ogg`
 - `redeclipse-ambience/eerie_wind.ogg`
 - `redeclipse-ambience/fire_loop.ogg`
+- `sfx-kit/booms-and-bass/bass-rumble-long.wav`
+- `sfx-kit/booms-and-bass/bass-rumble-medium.wav`
+- `sfx-kit/booms-and-bass/bass-sub-drop-long.wav`
+- `sfx-kit/booms-and-bass/bass-sub-drop-medium.wav`
 - `sfx-kit/booms-and-bass/bass-sub-drop-short.wav`
 - `sfx-kit/booms-and-bass/boom-drop-strong.wav`
 - `sfx-kit/booms-and-bass/boom-hit-medium.wav`
@@ -191,7 +213,9 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/foley/foley-card-touch.wav`
 - `sfx-kit/foley/foley-wood-touch.wav`
 - `sfx-kit/impacts/impact-deep-hard.wav`
+- `sfx-kit/impacts/impact-heavy-firm.wav`
 - `sfx-kit/impacts/impact-heavy-hard.wav`
+- `sfx-kit/impacts/impact-heavy-soft.wav`
 - `sfx-kit/impacts/impact-light-soft.wav`
 - `sfx-kit/impacts/impact-medium-firm.wav`
 - `sfx-kit/interface/click-hover-soft.wav`
@@ -237,3 +261,6 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `soundkit/sfx/reverse-impact-riser.wav`
 - `soundkit/sfx/short-crash-cymbal.wav`
 - `soundkit/sfx/warm-crash-cymbal.wav`
+- `stargate-sample-pack/karoryfer/percussion/big_metal_rods.wav`
+- `stargate-sample-pack/karoryfer/percussion/medieval_drum_20.wav`
+- `stargate-sample-pack/karoryfer/percussion/medieval_drum_24.wav`
