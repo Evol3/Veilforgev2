@@ -14,4 +14,4 @@ const BLAST={
 };
 // stones and dust, for blows that reach the ground
 function grit(x,p){const c=p.dirt||[.5,.47,.44];painted('dust',x,p.gy+10,2.1*p.pw**.4,{col:lit(c,.25),alpha:.8,front:0});V.parts(5*p.pw,x,p.gy-8,shade(c,.75),{k:K.shard,a:-1.57,sp:1,v:820,g:1900,s:15,d:1.2,fl:p.gy,bn:.36,add:0,r:40});for(const s of[-1,1])V.parts(2.4*p.pw,x+s*50,p.gy-2,lit(c,.12),{k:K.smoke,a:s>0?-.12:-3.02,sp:.2,v:760,g:-30,s:38,d:1,gr:1.5,dr:3,add:0,al:.3,r:12,flat:.55})}
-function blast(el,x,y,o={}){const p={pw:1,gy:y+110,dir:1,...o},c=ELEMENTS[el]?hex(ELEMENTS[el].c):GOLD;BLAST[el](x,y,p,c);if(p.pw>=1.5)grit(x,p)}
+function blast(el,x,y,o={}){const p={pw:1,gy:y+110,dir:1,...o},c=ELEMENTS[el]?hex(ELEMENTS[el].c):GOLD;Deep.light(x,y,c,p.pw);BLAST[el](x,y,p,c);if(p.pw>=1.5)grit(x,p)}

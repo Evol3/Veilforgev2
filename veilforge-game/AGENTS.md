@@ -282,6 +282,7 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 ## Battle places that change (0.30)
 - **Painting to place:** `python3 tools/motion/place.py <name> picture.png <ground row> <first row>`, then `HORIZ` and `PLIGHT` in `view/places.js`, `OILS` if it was painted with a calm floor, and weather in `AIRS` (`core/story.js`).
 - **Part of the story:** `PAINTINGS` in `core/story.js` puts a painting on certain chapter parts. Other modes use `WAYS` and `ROADS` in `view/places.js`.
+- **Places with depth:** `view/deep.js`. Outline what stands in front in `art/deep/<place>.json`, run `python3 tools/motion/deep.py <place>`, add it to `DEEPS` and `DSET`. Layers painted separately can replace the cut ones: `art/deep/<place>-<layer>.png`. Depth 1 is the fighters' plane: whatever lies there never moves.
 - **Moving parts and bosses:** `view/living.js`. A second painting `p-<name>_boss.js`, same layout, goes in `BOSSP` and fades in when a boss changes or falls below half health.
 - **Painted effects:** `glow` in `art/motion/<id>-film.json`, then `tools/motion/glow.py`.
 
