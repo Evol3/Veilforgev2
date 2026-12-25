@@ -112,6 +112,11 @@ def build(S):
   s('seraphine-page',[*[('page',.05+.13*i,-2-i,D(pan=-.7+.45*i,d=.5)) for i in range(4)],*slash(.3,-5,-.9,.9,.7,.5),*rip(.02,-5,-.3,1,.14)],3,-19,1,.6,0)
   s('seraphine-stroke',[*slash(.4,1,-1,1,.6,.7),*slash(.42,0,-.9,1,.95,.5),*rip(.42,0,.2,.8,.45),*heavy(.43,-9,.85),('bspl',.44,-6,D(i=2,hp=300,d=.6,pan=.5)),('water',.5,-9,D(p=.8,pan=-.4))],2,-13,1.7,1.1,0,cut=1,deep=.8)
   s('seraphine-petal',[('whs',.45,0,D(pk=1,p=1.1,lp=5000,pan=-.5,to=.6)),('page',.2,-13,D(p=1.2,lp=6000,pan=.4,d=.5)),('page',.55,-15,D(p=1.3,lp=6000,pan=-.4,d=.5))],2,-25,1.3,.8,0)
+  # Nyxara: long sword and crescent blade. Wide, clean cuts with a dark breath under them; her moon breaks as stone, never as glass
+  s('nyxara-crescent',[*push(.13,-4),*slash(.12,1,-1,1,.92,.36),*slash(.13,-4,-.8,.9,1.3,.24),*rip(.13,-6,.2,1.05,.16),('laser',.12,-15,D(p=.5,d=.5))],5,-15,.7,.6,0,cut=1,deep=.9)
+  s('nyxara-cross',[*slash(.09,0,-1,.9,1.05,.26),*rip(.1,-5,-.4,1.1,.12),*push(.27,0),*slash(.26,1,1,-.9,.85,.4),*rip(.27,-2,.4,.92,.24),*el('void',.27,-9,.5)],3,-14.5,1,.7,0,cut=1,deep=.9)
+  s('nyxara-mark',[('revs',.3,-5,D(pk=1,d=.4)),('hit2',.3,-5,D(p=.75)),('laser',.28,-9,D(p=.5,d=.7)),('whs',.4,-7,D(pk=1,p=.85,pan=-.5,to=.5))],2,-22,1.1,.9,0)
+  s('nyxara-moon',[('revs',.3,-6,D(pk=1)),('rock',.3,-2,D(p=.8,hp=300,pan=-.4)),('rock',.38,-4,D(p=1.1,hp=500,pan=.5)),*slash(.44,0,-1,1,.65,.6),*blast(.45,-1,.75),*el('void',.45,-2,1),('rock',.55,-6,D(p=.6,pan=.6)),('rubble',.7,-11,D(p=.7,pan=-.6,lp=5000))],2,-13,2.2,1.6,0,cut=1,deep=1)
   # two ultimates meeting
   s('clash-start',[('revs',.2,-5,D(pk=1)),*blast(.22),('laser',.22,-1,D(p=.7,pan=-.4)),('insta',.22,-2,D(pan=.4)),('ebolt',.24,-6)],1,-14,1.7,1.1)
   s('clash-strain',[*[('thr',2.2*i,-1,D(d=2.9,x=.3,i=i,pan=-.5+i*.33)) for i in range(4)],*[('rfly',1.3*i,-5,D(p=.8+.05*i,pan=.5-i*.17)) for i in range(7)],('rumL',0,-6),('rumL',3.5,-6)],1,-19,8,.4,0,loop=1)
