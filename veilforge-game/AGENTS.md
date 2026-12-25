@@ -280,3 +280,9 @@ Chapter files can use these cues on their own line. `tools/story/import.py` turn
 - **Part of the story:** `PAINTINGS` in `core/story.js` puts a painting on certain chapter parts. Other modes use `WAYS` and `ROADS` in `view/places.js`.
 - **Moving parts and bosses:** `view/living.js`. A second painting `p-<name>_boss.js`, same layout, goes in `BOSSP` and fades in when a boss changes or falls below half health.
 - **Painted effects:** `glow` in `art/motion/<id>-film.json`, then `tools/motion/glow.py`.
+
+## Cunning, wishes and clashes
+- Rules in `src/core/mind.js` and `src/core/asks.js`, screen in `src/view/will.js`. `opts.mind` (0 to 4) and `opts.ask` switch them on per fight.
+- `think()` must stay free of side effects: the badge over an enemy calls it to say what comes next, and it has to be true.
+- A new fighter needs at least two wishes in `WISHES` (60 characters or fewer) and a bio in `src/core/bios.js`. Tests check both.
+- Browser tests start with `seen.mind` set, so the explanation does not cover the screen. `e2e/will.mjs` tests it.

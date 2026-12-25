@@ -1,0 +1,42 @@
+// Three moments where a fight stops being a list of commands: a fighter asks for something, two ultimates meet, and the enemy shows that it has learned.
+// The rules are in core/asks.js, core/mind.js and battle.js (wish, answer, clash). This file shows them and takes the taps.
+Object.assign(F,{
+ duel:null,
+ // a wish: a face, their own words, what it does, and two answers. The fight goes on if nobody answers
+ wishUp(){const b=this.b,w=b.wish(),e=$('ask');if(!w){e.className='';return}const u=b.all.find(x=>x.k===w.k),t=b.all.find(x=>x.k===w.to),a=ASKS[w.kind];if(e.dataset.w!==w.k+w.kind){e.dataset.w=w.k+w.kind;e.style.setProperty('--c',ELEMENTS[u.el].c);
+   e.innerHTML=`<i data-th="${u.id}" style="${face(u.id,2.1)}"></i><div><b>${short(u.id)}</b><p>${WISHES[u.id][w.kind]}</p><small>${a.t}${w.kind==='cover'?`: ${short(t.id)}`:''}</small></div><span><button data-a="askgo" data-v="1">Go</button><button data-a="askgo" data-v="0">Not now<em>+1</em></button></span>`;fill(e);cue('ask');buzz(12)}e.className='on';},
+ wishDown(){const e=$('ask');e.className='';e.dataset.w='';if(this.b)this.b.wishing=null},
+ reply(yes){if(!this.pick||!this.b.wishing||this.chg||this.duel)return;const r=this.pick;this.pick=null;A.tap();r({wish:!!yes})},
+ async granted(yes){const id=this.id,b=this.b,r=b.answer(yes);$('ask').className='';$('ask').dataset.w='';if(!r)return;if(!S.seen.ask){keep({...S,seen:{...S.seen,ask:1}});UI.toast('Your fighters ask you things now. A yes acts at once, a no saves strength')}const{u,t}=r,[x,y]=this.mid(u),el=elc(u.id),v=this.v[u.k];if(!yes){this.word('Saves strength',u,0,'#bfe9ff');Snd.ui('claim');this.hud();await this.wait(.25);return}
+  this.word(ASKS[r.kind].n,u,0,ELEMENTS[u.el].c,1);V.f(K.ring,x,y,300,300,0,el,.5);
+  if(r.kind==='finish'&&r.hits.length){await this.leap(u,t,r);if(id!==this.id)return}
+  else{this.play(u,helpOf(u.id));if(r.kind==='cover'){const[px,py]=this.pos(u),[qx,qy]=this.pos(t);V.to(v,{dx:qx-px+this.size(t)*20,dy:qy-py+8},.22,'out');Snd.charge(.3);await this.wait(.4);if(id!==this.id)return;V.x('buff-power-up',px+v.dx,py+v.dy+8,this.size(u)*.45,{col:[.55,.85,1]});await this.wait(.3);V.to(v,{dx:0,dy:0},.3,'io')}
+   else{V.x(r.kind==='rest'||r.kind==='give'?'heal-sparkle':'buff-power-up',x,r.kind==='rest'||r.kind==='give'?y:this.pos(u)[1]+8,this.size(u)*.5,{col:el});if(r.kind==='anger'){V.shake=18;v.flash=1;V.to(v,{flash:0},.4);cue('awaken')}else Snd.charge(.3);if(r.kind==='risk'){v.flash=.8;V.to(v,{flash:0},.3)}}await this.wait(.35)}
+  if(id!==this.id)return;this.show(r.ev);this.hud();await this.wait(.2);if(b.rushed&&id===this.id)await this.rush(id)},
+ // one fighter runs in and strikes outside their turn
+ async leap(u,f,r){const id=this.id,v=this.v[u.k],[ax,ay]=this.pos(u),[tx,ty]=this.pos(f),far=RANGED.includes(u.id),mo=MOTION.includes(u.id),ha=hitAt(u.id,'atk'),lead=mo?ha+.2:.42;this.lens(tx,ty-this.size(f)*30,1.15);if(!far){this.play(u,'walk',{loop:1});V.to(v,{dx:tx-ax-this.size(f)*(FILMS[u.id]?.reach||34),dy:ty-ay},lead-ha+.02,'out')}if(!mo)this.launch(basicX(u.id),u,f,lead+.1,far?[ax,ay]:[tx-this.size(f)*34,ty+6]);await this.wait(Math.max(.02,lead-ha+(mo?.09:0)));if(id!==this.id)return;this.play(u,'atk');A.whoosh();await this.wait(ha);if(id!==this.id)return;await this.land(u,r.hits,{mv:{on:'one'},tm:'good',dir:1,type:'strike',el:elc(u.id)});if(id!==this.id)return;this.lens(tx,ty,1,.3);V.to(v,{dx:0,dy:0},.24,'io',.08)},
+ // An enemy lets go of its ultimate while somebody on our side is charged: throw one against the other. Returns true when the blow was turned back
+ async clashing(a,act){const id=this.id,b=this.b,l=b.clashers();if(!l.length)return false;const e=$('cls'),nm=this.g.as?.[a.id]||short(a.id),mv=b.move(a,act.type);
+  e.innerHTML=`<p><b>${nm}</b> lets go of ${mv.n}</p><div>${l.slice(0,4).map(u=>`<button data-a="meet" data-v="${u.k}" style="--c:${ELEMENTS[u.el].c}"><i data-th="${u.id}" style="${face(u.id,2.1)}"></i><b>Clash!</b><small>${short(u.id)}</small></button>`).join('')}</div><u></u><small>Or let it come, and block</small>`;fill(e);e.className='on';document.body.dataset.cls=1;cue('ult-cutin-sting',.7);buzz([20,30,20]);this.lens(...this.mid(a),1.2,.3);
+  this.met=null;this.meeting=1;for(let t=0;t<2.6&&!this.met;t+=.05){await this.wait(.05);if(id!==this.id)return false}this.meeting=0;e.className='';delete document.body.dataset.cls;const u=this.met&&b.all.find(x=>x.k===this.met);if(!u)return false;this.want=this.want.filter(w=>w.k!==u.k);
+  const ids=[u.id,a.id];await Promise.all([needS(ids),need(ids)]);if(id!==this.id)return false;V.clear();document.body.dataset.chg=1;$('chant').innerHTML='';const D=this.duel={u,a,v:.42,t:0,d:3.4,push:.105+.012*b.mind,hit:0};$('dul').className='on';$('dul').innerHTML=`<b>Tap! Tap! Tap!</b><i><u></u></i>`;Snd.charge(1);Voice.say(u.id,'ult');cue('clash-start');V.shake=26;
+  while(D.t<D.d&&D.v<1&&D.v>.04){await this.wait(.03);if(id!==this.id)return false}const v=clamp(D.v,0,1),win=v>=CLASH_WIN;D.end=win?1:-1;$('dul').className='';cue(win?'ult-release':'ult-quake');V.shake=36;buzz([40,30,80]);await this.wait(.32);if(id!==this.id)return false;this.duel=null;delete document.body.dataset.chg;V.clear();Clip.white(ELEMENTS[win?u.el:a.el].c);
+  const r=b.clash(u,a,v);this.hud();if(!r)return false;if(!win){this.word(v>.6?'Nearly! Block the rest!':'It breaks through! Block!',u,0,'#ffb1b9',1);await this.wait(.35);return false}
+  document.body.dataset.blow=1;this.blow={t:0,hit:null,end:null,c:elc(u.id),e:u.el,x:this.mid(a)[0],one:true};this.word('Turned back!',a,0,'#ffe9a8',1);await this.land(u,r.hits,{mv:{on:'one'},big:true,tm:'none',dir:1,type:'ult',el:elc(u.id)});if(id!==this.id)return true;if(this.blow)this.blow.end=this.blow.t;this.show(r.ev);this.lens(...this.mid(a),1,.3);this.hud();await this.wait(.7);if(id===this.id&&b.rushed)await this.rush(id);return true},
+ meet(k){if(this.meeting&&!this.met){this.met=k;A.tap()}},
+ pushIt(){const D=this.duel;if(!D||D.end)return;D.v=Math.min(1,D.v+.065);D.hit=1;buzz(8);A.orb(D.v);V.shake=Math.max(V.shake,10+D.v*14)},
+ // two beams and the point where they meet. Tapping pushes it across
+ struggle(dt){const D=this.duel,W=G.W,cu=elc(D.u.id),ca=elc(D.a.id),T=G.T,c2=D.a.el===D.u.el?[1,.3,.25]:ca;D.t+=dt;if(!D.end)D.v=Math.max(0,D.v-dt*D.push*(1+D.t*.35));D.hit=Math.max(0,D.hit-dt*6);const e=ease.out(clamp(D.t/.35,0,1)),v=D.end?D.end>0?1.25:-.25:D.v;D.s=D.s==null?.42:D.s+(v-D.s)*Math.min(1,dt*(D.end?14:9));const X=W*(.24+.52*D.s)+Math.sin(T*47)*5,Y=430+Math.sin(T*61)*3,px=W*(.13-.2*(1-e)),qx=W*(.87+.2*(1-e)),bar=$('dul').querySelector('u');if(bar)bar.style.width=clamp(D.v,0,1)*100+'%';
+  G.full(K.fill,[.02,.01,.05],.97,0,0,0);const half=(x0,x1,c)=>{G.q(K.fill,(x0+x1)/2,450,Math.abs(x1-x0)/2,450,0,c.map(q=>q*.2),1,0,0,0)};half(0,X,cu);half(X,W,c2);
+  G.q(K.lines,X,Y,W,W,0,cu.map((q,i)=>(q+c2[i])*.5),.35);
+  const beam=(x0,c,sd)=>{const cx=(x0+X)/2,L=Math.abs(X-x0)/2,j=1+.12*Math.sin(T*38+sd)+D.hit*.25;G.q(K.glow,cx,Y,L*1.25,230*j,0,c,.55*e);G.q(K.fill,cx,Y,L,54*j*e,0,c,.95,0,0,1);G.q(K.fill,cx,Y,L,25*j*e,0,[1,1,1],.95,0,0,0);for(let i=0;i<5;i++){const q=(T*2.6+i/5+sd*.13)%1;G.q(K.slash,x0+(X-x0)*q,Y+(i%2?-1:1)*46*j,150,40,0,c,.8*Math.sin(q*3.14),.35,i)}};
+  beam(px+W*.05,cu,0);beam(qx-W*.05,c2,3);
+  const who=(u,x,dir,c)=>{const s=11.5;G.q(K.glow,x,470,330,460,0,c,.5);{const An=flow_(u.id,'ult'),n=timeOf(u.id,'ult').reduce((p,q)=>p+q,0);spr(u.id,An,frameAt(An,n*.42,0,u.id),x,470+s*30,s,{flip:dir<0,rim:[...c,1],flash:D.end===(u===D.u?-1:1)?.8:0})}};
+  V.draw(0);who(D.u,px,1,cu);who(D.a,qx,-1,c2);
+  G.q(K.glow,X,Y,300+D.hit*90,300+D.hit*90,0,[1,1,1],.95);G.q(K.burst,X,Y,250+40*Math.sin(T*30),250,T*3,cu,.9,.35,1);G.q(K.burst,X,Y,210,210,-T*4,c2,.9,.35,2);for(let i=0;i<3;i++){const q=(T*2.2+i/3)%1;G.q(K.ring,X,Y,120+q*420,120+q*420,0,i%2?cu:c2,1-q,.94)}if(!reduced)for(let i=0;i<2;i++)G.q(K.bolt,X+rnd(-90,90),Y,120,330,rnd(-.6,.6),[1,1,1],.7,Math.random(),i);
+  V.parts(3,X,Y,Math.random()<.5?cu:c2,{v:900,s:10,d:.45});if(V.shake<7)V.shake=7;V.draw(1);return{bloom:.75,vig:.7,chroma:.004+D.hit*.004,flash:D.end?.8*clamp(D.t/D.d,0,1)*.6:0}},
+ // the first fight against each kind of cunning says what is new, and how to answer it
+ async minds(id){const m=this.b.mind;if(!m||(S.seen.mind||0)>=m)return;keep({...S,seen:{...S.seen,mind:m}});await new Promise(r=>{this.paused=true;UI.mindHelp(m);this.told=r})},
+ // which of your cards the enemy is waiting for
+ waited(t){return this.b.guards(t)}
+});

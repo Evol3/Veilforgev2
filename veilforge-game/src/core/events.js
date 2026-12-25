@@ -12,7 +12,7 @@ export const counterTo=el=>Object.keys(ELEMENTS).find(k=>ELEMENTS[k].beats===el)
 export function trialFoes(day,tier){const r=makeRng(day*7+tier),l=UNITS.filter(u=>u.el===trialEl(day)&&rank(u.rarity)<=[2,3,3][tier]).map(u=>[r(),u.id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);if(l.length<3)l.push(...NPCS.filter(u=>u.army&&u.el===trialEl(day)).map(u=>[r(),u.id]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]));return[0,1,2].map(i=>[l[i%l.length],TIERS[tier].lv])}
 export const RAIDERS=UNITS.filter(u=>u.raid).map(u=>u.id);
 export const raidBoss=day=>RAIDERS[weekOf(day)%RAIDERS.length];
-export const RAID_FOE=day=>[[raidBoss(day),byId[raidBoss(day)].rarity==='UR'?8:12]],RAID_OPTS={seams:1,hp:14,acts:2,boss:true,rounds:RAID_ROUNDS},raidOpts=day=>({...RAID_OPTS,turns:RAID_TURNS[RAIDERS.indexOf(raidBoss(day))%RAID_TURNS.length]});
+export const RAID_FOE=day=>[[raidBoss(day),byId[raidBoss(day)].rarity==='UR'?8:12]],RAID_OPTS={seams:1,mind:3,hp:14,acts:2,boss:true,rounds:RAID_ROUNDS},raidOpts=day=>({...RAID_OPTS,turns:RAID_TURNS[RAIDERS.indexOf(raidBoss(day))%RAID_TURNS.length]});
 export const MILES=[{at:3000,gems:200},{at:12000,dust:200},{at:30000,gems:500},{at:60000,shards:150},{at:100000,fighter:true}];
 export const MISSIONS=[{id:'win',t:'Win 3 battles of any kind',n:3,gems:60},{id:'perfect',t:'Land 10 perfect taps',n:10,gems:60},{id:'trial',t:'Win an element trial',n:1,gems:60},{id:'raid',t:'Fight the raid boss',n:1,gems:60},{id:'all',t:'Finish all four',n:4,gems:160,dust:100,tea:1}];
 const M=MISSIONS.filter(m=>m.id!=='all');

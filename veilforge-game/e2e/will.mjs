@@ -1,0 +1,13 @@
+// The three talking moments of a fight on screen: a wish, the enemy's cunning explained once, and two ultimates that meet. Also: a lost fight must end.
+import {open} from './open.mjs';const{b,p,errs,adv}=await open(844,390),V=(f,a)=>p.evaluate(f,a);let bad=0;const ok=(t,v)=>{console.log(v?'ok  ':'FAIL',t);if(!v)bad++};
+const till=async(f,n=300)=>{for(let i=0;i<n;i++){if(await V(f))return true;await adv(.05)}return false},modal=()=>!document.getElementById('modal').hidden;
+await V(()=>{const s=__vf.S;for(const i of['kael','ginka','aoi','pell','wynn'])s.units[i]={lv:30,xp:0,star:0,n:1};s.squad=['kael','ginka','aoi','pell','wynn'];s.seen.seam=1;s.seen.mind=0;s.cleared=15;__vf.S=s;__vf.UI.battle('14')});
+ok('a new kind of cunning is explained before the first turn',await till(modal)&&await V(()=>/How to answer/i.test(document.getElementById('modal').innerText)));await V(()=>document.querySelector('#modal button').click());
+await till(()=>!!__vf.F.pick);await V(()=>{const F=__vf.F,b=F.b,t=b.side(1)[1];t.hp*=.2;t.sh=0;b.wishing={k:b.all.find(u=>u.id==='ginka').k,kind:'finish',to:t.k};window.was=t.hp;window.who=t.k;F.wishUp()});
+ok('a wish shows a face and two answers',await V(()=>document.getElementById('ask').className==='on'&&document.querySelectorAll('#ask button').length===2));
+await V(()=>document.querySelector('#ask [data-v="1"]').click());await adv(1.5);await till(()=>!!__vf.F.pick);ok('yes acts at once, and the turn stays yours',await V(()=>__vf.F.b.all.find(u=>u.k===who).hp<was&&!__vf.F.actor.side));
+const meet=async()=>{for(let i=0;i<400;i++){if(await V(()=>{const F=__vf.F;for(const u of F.b.side(1)){u.hp=u.max=9e5;u.st={};u.en=100}for(const u of F.b.side(0)){u.sh=0;u.st={};u.hp=u.max;if(F.pick&&u!==F.actor)u.en=100}if(F.pick){F.b.wishing=null;F.b.askAt=99;F.choose('strike')}return document.getElementById('cls').className==='on'}))return true;await adv(.1)}return false};
+ok('an enemy ultimate can be met',await meet());await V(()=>document.querySelector('#cls button').click());ok('two ultimates struggle',await till(()=>!!__vf.F.duel));await V(()=>{window.foe=__vf.F.duel.a});
+for(let i=0;i<60&&await V(()=>!!__vf.F.duel&&!__vf.F.duel.end);i++){await p.mouse.click(420,200);await adv(.05)}await till(()=>!__vf.F.duel);await adv(1.5);ok('tapping the screen turns it back',await V(()=>foe.hp<foe.max&&foe.en<100));
+for(let i=0;i<900&&!await V(modal);i++){await V(()=>{const F=__vf.F;F.b.side(0).forEach(u=>u.hp=Math.min(1,u.hp));if(F.pick)F.choose('strike')});await adv(.1)}ok('a lost fight ends on its page',await V(modal));
+ok('no errors '+errs,!errs.length);await b.close();process.exit(bad?1:0);

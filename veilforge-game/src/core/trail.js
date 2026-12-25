@@ -1,6 +1,7 @@
 // The story map. Every chapter is a road of fifteen story nodes, with ten side nodes on lanes beside it: caches, supplies, guards, a trader, a meeting and a hidden hoard.
 // Story nodes are passed once. Side nodes fill up again every day, and that is what stamina and coins are for. This file holds the rules and every number; src/view/trail.js draws it.
 import {ARMIES} from './data.js';
+import {mindOf} from './mind.js';
 import {CHAPTERS,SCENES,CH_ARMY} from './story.js';
 import {payIn,giveAll,CAMP_ST} from './life.js';
 import {weekOf} from './events.js';
@@ -59,7 +60,7 @@ export const meetGift=(ch,pick)=>({gems:TR_MEET,...(pick==='1'?{coins:200+ch*40}
 const lvOf=ch=>{const c=CHAPTERS[ch-1],l=SCENES.slice(c.from,c.from+c.size).filter(b=>b.foes.length).map(b=>b.foes[0][1]);return Math.max(1,Math.round(l.reduce((a,b)=>a+b,0)/l.length))};
 const SETS=[['foot','bolt','acol'],['wall','bolt','foot'],['serg','pike','skulk'],['pike','acol','wall']];
 // id is a guard's node, or r for the patrol that walks the road
-export function trailFight(ch,id,day){const a=ARMIES.find(x=>x.id===CH_ARMY[ch][(day+ch)%CH_ARMY[ch].length]),r=id==='r',n=r?0:trailOf(ch)[id].k,lv=lvOf(ch)+(r?1:0),set=r?['serg','brute','skulk']:SETS[(day+ch+n)%SETS.length];return{army:a.id,foes:set.map(j=>[byId[a.p+j]?a.p+j:a.p+'foot',lv]),opts:{seams:1,hp:(ch===1?.8:1.1+ch*.02)*(r?.68:1)}}}
+export function trailFight(ch,id,day){const a=ARMIES.find(x=>x.id===CH_ARMY[ch][(day+ch)%CH_ARMY[ch].length]),r=id==='r',n=r?0:trailOf(ch)[id].k,lv=lvOf(ch)+(r?1:0),set=r?['serg','brute','skulk']:SETS[(day+ch+n)%SETS.length];return{army:a.id,foes:set.map(j=>[byId[a.p+j]?a.p+j:a.p+'foot',lv]),opts:{seams:1,mind:mindOf(ch,false),hp:(ch===1?.8:1.1+ch*.02)*(r?.68:1)}}}
 export const patrolPay=(ch,s)=>({coins:Math.round(180*(1+ch*.2)*(s?purse(s):1)/5)*5});
 // a beaten patrol also drops a key
 export const winPatrol=(s,ch)=>({...giveAll(s,patrolPay(ch,s)),trail:{...s.trail,keys:Math.min(KEYS_MAX,s.trail.keys+1),roam:{...s.trail.roam,[ch]:'x'}}});

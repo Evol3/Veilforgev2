@@ -335,6 +335,16 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### Preview after 0.35.0, 25 December 2026, Claude: fights that answer back, and fighter bios
+- **Asked for:** revamp the combat, the mechanics and the enemy AI "as it progresses", ways to stand out, and a bio per fighter without spoilers that grows with the story.
+- **Cunning:** `src/core/mind.js`. Five levels, 0 to 4, by chapter (`mindOf`) or per event. 0 acts on impulse, 1 weighs its moves, 2 goes for one fighter together, 3 expects the third copy of the same kind of attack (30% less, unless a seam is cut) and holds ultimates while the squad guards, 4 covers a Broken friend and hides its beat. The badge over an enemy still always tells the truth.
+- **Wishes:** `src/core/asks.js`. A fighter asks for something at the start of a turn, at most every other round. Yes acts at once and does not use the turn, no gives a spark. Winning after a yes or no adds friendship. Off for story parts 1 to 8.
+- **Clash:** `Battle.clash()`. When an enemy lets go of its ultimate, a charged ally can throw theirs against it. Tapping decides it; `CLASH_WIN` turns it back, less still softens it.
+- **Launch:** a Broken enemy flies up while the follow-ups hit, and is slammed down at the end.
+- **On screen:** `src/view/will.js`. New sound names (`ask`, `launch`, `slam-down`, `clash-start`) borrow old sounds in `FXSND` (`weather.js`) until the sound branch brings its own.
+- **Bios:** `src/core/bios.js`, `src/view/bio.js`, the Story tab of a fighter.
+- **Checked:** 235 rule tests, all browser suites, new `e2e/will.mjs`. Story and tower win rates are practically the same as before, so `tuning.js` was not rebuilt. Fixed on the way: planning with nobody left standing froze a lost fight.
+
 ### 0.35.0, 25 December 2026, Claude: the whole preview is live
 Released on the owner's word (25 Dec, 00:21): everything marked "Part of 0.35.0" below, Homura's cutscene included.
 

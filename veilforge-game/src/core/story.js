@@ -5,6 +5,7 @@ import {byId,ARMIES,HOLD} from './data.js';
 import {TUNE} from './tuning.js';
 import {BOOK} from './book.js';
 import {noteWords} from './words.js';
+import {mindOf} from './mind.js';
 // Raise this when the story is replaced by a different one. Small edits don't need it
 export const STORY_V=2;
 // chapter-part: [army, enemies, options, stand-ins]. foot pike wall bolt skulk acol serg brute are that army's soldiers, and a ! names somebody exactly.
@@ -39,7 +40,7 @@ const PLAIN=['foot,pike,acol','bolt,skulk,foot','wall,foot,bolt','serg,foot,pike
     if(bell){const z=b[side].findLast(x=>x.text);if(z)z.bell=bell}
     if(side==='pre'){b.place??=at;b.stage=spot(c.n,j+1,place)}}
   if(l.b){const F=FIGHTS[id]||[l.e||CH_ARMY[c.n][0],PLAIN[k%4]],[army,foes,o='',as={}]=F,A=ARMIES.find(a=>a.id===army),num=x=>+(o.match(new RegExp(x+'([\\d.]+)'))?.[1]||0),boss=/boss/.test(o),sur=/survive/.test(o),lv=Math.round(c.n===1?1+m/nf*6:c.n===10?35+m/nf*5:5+(c.n-2)*3.6+m/nf*4.2);
-    b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,...(k?{seams:1}:{}),...(boss&&c.n>2?{ward:1}:{}),hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};if(TUNE.story[id])[b.opts.hp,b.opts.atk]=TUNE.story[id];if(STORY_TURNS[id])b.opts.turns=STORY_TURNS[id];b.gems=boss?200:100;b.xp=56+k*3;m++;k++}
+    b.army=army;b.boss=boss;b.foes=foes.split(',').map(f=>[f[0]==='!'?f.slice(1):A.p+f,lv]);b.as=Object.fromEntries(Object.entries(as).map(([x,y])=>[A.p+x,y]));b.opts={boss,...(mindOf(c.n,boss)?{mind:mindOf(c.n,boss)}:{}),...(k?{seams:1}:{}),...(boss&&c.n>2?{ward:1}:{}),hp:(num('hp')||1)*(boss?1.3:1)*(c.n===1?.8:1.2+c.n*.03),...(num('rounds')?{rounds:num('rounds'),survive:sur}:{}),...(boss?{bossRow:1}:{}),...(sur&&boss?{hp:((num('hp')||1)*1.6)*(c.n===1?1:1.2+c.n*.03)}:{})};if(TUNE.story[id])[b.opts.hp,b.opts.atk]=TUNE.story[id];if(STORY_TURNS[id])b.opts.turns=STORY_TURNS[id];b.gems=boss?200:100;b.xp=56+k*3;m++;k++}
   else{b.gems=25;b.xp=8+Math.round(i*.3)}
   b.air=AIRS[b.stage];SCENES.push(b)}}}
 export const STORY_LEN=SCENES.length;
