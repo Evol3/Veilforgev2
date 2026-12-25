@@ -102,6 +102,11 @@ def build(S):
   s('kael-dragon',[('growl',0,0,D(p=.55,d=2)),('roar',.05,-1,D(p=.6,d=2)),('beast',.1,-6,D(p=.5,d=2)),('thr',0,-5,D(d=2.2,x=.2,p=.7)),('fire',.05,-4,D(p=.6)),('rexp',.1,-9,D(p=.6)),('whs',.6,-6,D(pk=1,pan=-.7,to=.7))],1,-14.5,2.5,1.5,0)
   s('toma-map',[('whm',.2,-2,D(pk=1,pan=-.6,to=.6)),('flip',0,-6,D(pan=-.4,to=.4)),('hit2',.2,-6)],1,-20,.8,.5,0);s('toma-line',[*slash(.09,0,-.9,.9,1.15,.22),('ebolt',.1,-14,D(p=1.4,hp=800,d=.3))],3,-17,.5,.45,0,cut=1);s('toma-x',[*slash(.07,-1,-.9,.8,1.15),*rip(.08,-3,-.4,1.15),*slash(.24,1,.9,-.8,.95,.32),*rip(.25,0,.4,1,.22),*body(.25,-10),*el('storm',.25,-9,.4)],3,-14.5,.95,.6,0,cut=1);s('toma-slam',[*heavy(0,0,.85),*el('storm',0,-1,.8),('rock',.02,-7,D(p=.7,pan=.4))],2,-14,1.4,.9)
   s('jin-cut',[*slash(.12,1,-1,1,.85,.42),*slash(.13,-3,-.8,.9,1.2,.3),*rip(.14,-4,.2,1,.2),('water',.15,-12,D(p=1.2,d=.35,pan=.4)),('hvs',.14,-12,D(i=0))],4,-14.5,.85,.6,0,cut=1);s('jin-rain',[('water',0,-3,D(p=1.2,d=.5,pan=-.5)),('water',.06,-5,D(p=1.4,d=.5,pan=.5)),('whm',.15,-2,D(pk=1,pan=.6,to=-.6)),('hit2',0,-8)],3,-19,.8,.5,0)
+  # Seraphine: a brush full of ink, torn pages. Her three strikes come 160 ms and 300 ms apart, so a stroke is short
+  s('seraphine-line',[*slash(.08,0,-.9,.9,.9,.26),*rip(.09,-4,.2,.9,.16),('bspl',.1,-8,D(i=2,hp=500,d=.3,pan=.4))],4,-15.5,.6,.45,0,cut=1)
+  s('seraphine-page',[*[('page',.05+.13*i,-2-i,D(pan=-.7+.45*i,d=.5)) for i in range(4)],*slash(.3,-5,-.9,.9,.7,.5),*rip(.02,-5,-.3,1,.14)],3,-19,1,.6,0)
+  s('seraphine-stroke',[*slash(.4,1,-1,1,.6,.7),*slash(.42,0,-.9,1,.95,.5),*rip(.42,0,.2,.8,.45),*heavy(.43,-9,.85),('bspl',.44,-6,D(i=2,hp=300,d=.6,pan=.5)),('water',.5,-9,D(p=.8,pan=-.4))],2,-13,1.7,1.1,0,cut=1,deep=.8)
+  s('seraphine-petal',[('whs',.45,0,D(pk=1,p=1.1,lp=5000,pan=-.5,to=.6)),('page',.2,-13,D(p=1.2,lp=6000,pan=.4,d=.5)),('page',.55,-15,D(p=1.3,lp=6000,pan=-.4,d=.5))],2,-25,1.3,.8,0)
   # two ultimates meeting
   s('clash-start',[('revs',.2,-5,D(pk=1)),*blast(.22),('laser',.22,-1,D(p=.7,pan=-.4)),('insta',.22,-2,D(pan=.4)),('ebolt',.24,-6)],1,-14,1.7,1.1)
   s('clash-strain',[*[('thr',2.2*i,-1,D(d=2.9,x=.3,i=i,pan=-.5+i*.33)) for i in range(4)],*[('rfly',1.3*i,-5,D(p=.8+.05*i,pan=.5-i*.17)) for i in range(7)],('rumL',0,-6),('rumL',3.5,-6)],1,-19,8,.4,0,loop=1)
