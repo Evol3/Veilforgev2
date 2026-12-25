@@ -117,6 +117,10 @@ def build(S):
   s('nyxara-cross',[*slash(.09,0,-1,.9,1.05,.26),*rip(.1,-5,-.4,1.1,.12),*push(.27,0),*slash(.26,1,1,-.9,.85,.4),*rip(.27,-2,.4,.92,.24),*el('void',.27,-9,.5)],3,-14.5,1,.7,0,cut=1,deep=.9)
   s('nyxara-mark',[('revs',.3,-5,D(pk=1,d=.4)),('hit2',.3,-5,D(p=.75)),('laser',.28,-9,D(p=.5,d=.7)),('whs',.4,-7,D(pk=1,p=.85,pan=-.5,to=.5))],2,-22,1.1,.9,0)
   s('nyxara-moon',[('revs',.3,-6,D(pk=1)),('rock',.3,-2,D(p=.8,hp=300,pan=-.4)),('rock',.38,-4,D(p=1.1,hp=500,pan=.5)),*slash(.44,0,-1,1,.65,.6),*blast(.45,-1,.75),*el('void',.45,-2,1),('rock',.55,-6,D(p=.6,pan=.6)),('rubble',.7,-11,D(p=.7,pan=-.6,lp=5000))],2,-13,2.2,1.6,0,cut=1,deep=1)
+  # Vorr: lightning, rock and iron. His chain is heard as weight dragged over stone, never as rattling links
+  s('vorr-bolt',[('revs',.15,-9,D(pk=1,d=.3)),('ebolt',.03,-7,D(p=1.3,hp=600,d=.14)),('crack',.17,1,D(p=1.6,hp=1400,d=.22)),('ebolt',.17,1,D(p=1.4,hp=1400,d=.35)),*blast(.17,-4,.9),*el('storm',.17,2,.6),('ebolt',.24,-5,D(p=.9,pan=-.5,d=.4))],4,-14,1.3,1)
+  s('vorr-ring',[('rock',0,-5,D(p=.65,d=.3,pan=-.6)),('rock',.1,-4,D(p=.7,d=.3,pan=.6)),('rubble',0,-9,D(p=.6,d=.4,lp=4000)),('hit2',.24,-2,D(p=.75)),('ebolt',.25,-2,D(p=1.1,hp=300,d=.3,pan=-.4)),('ebolt',.38,-4,D(p=1.3,hp=400,d=.25,pan=.5)),('crack',.25,-7,D(p=1.4,hp=900,d=.2)),('rock',.52,-7,D(p=.8,d=.4)),('stone',.56,-11,D(p=.8,pan=.4))],2,-18,1.2,.8,0)
+  s('vorr-burst',[('rock',.02,-6,D(p=.7,d=.25)),*blast(.15,0,.8),('rock',.13,-1,D(p=.65,pan=-.5)),('rock',.17,-3,D(p=.85,pan=.5)),('wall',.12,-10,D(pk=1,d=.2,p=.6)),('stone',.3,-9,D(p=.75,pan=.5)),('stone',.42,-12,D(p=.65,pan=-.5))],4,-14,1.5,1)
   # two ultimates meeting
   s('clash-start',[('revs',.2,-5,D(pk=1)),*blast(.22),('laser',.22,-1,D(p=.7,pan=-.4)),('insta',.22,-2,D(pan=.4)),('ebolt',.24,-6)],1,-14,1.7,1.1)
   s('clash-strain',[*[('thr',2.2*i,-1,D(d=2.9,x=.3,i=i,pan=-.5+i*.33)) for i in range(4)],*[('rfly',1.3*i,-5,D(p=.8+.05*i,pan=.5-i*.17)) for i in range(7)],('rumL',0,-6),('rumL',3.5,-6)],1,-19,8,.4,0,loop=1)
