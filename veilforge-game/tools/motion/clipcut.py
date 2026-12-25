@@ -1,4 +1,4 @@
-"""Cuts the shots of an ultimate clip together and lays the sounds under them.   Run: python3 tools/motion/clipcut.py ginka out.mp4 [voice.wav]
+"""Cuts the shots of an ultimate clip together and lays the sounds under them.   Run: python3 tools/motion/clipcut.py ginka out.mp4 [voice.wav, or a.wav@0.7,b.wav@3.1 for several]
 Shots are in ../art/cinematics-src/<name>/, 1280 by 592 at 24 pictures a second. A shot is [file, first frame, frames, frame of the hit or -1, tint].
 On a hit the picture flares and jolts for three frames. A voice is only for listening: in the game the voice is played by the game itself.
 Sounds are [seconds, file, loudness, speed]: from art/sounds, or 'kit:' for the free CC0 library (path in SFXKIT)."""
@@ -14,6 +14,13 @@ CUTS={'ginka':('saeka-de-colmillo',[['1',0,17,-1,1],['2',0,26,-1,1],['3',0,20,-1
   [4.85,'kit:cinematic-hits/cinematic-drum-big',.55,1],[4.85,'kit:risers-and-fallers/riser-1s-strong',.4,1],[5.5,'kit:whooshes/whoosh-fast-hard',.7,.9],
   [5.77,'kit:cinematic-hits/cinematic-slam-massive',1,1],[5.78,'ginka-claw-1',.8,.85],[5.79,'heavy-impact-burst-1',.9,.95],[5.82,'fire-burst-2',.8,.9],[6.0,'aura-flame-1',.8,1],[6.12,'fire-burst-1',.4,1.1],[6.3,'fire-burst-3',.45,1.05],
   [6.8,'ginka-rip-1',1.1,.9],[6.88,'ult-release-2',.9,1],[6.88,'kit:booms-and-bass/bass-sub-drop-medium',.9,1],[7.3,'fire-burst-2',.7,.8]]),
+ # "The fall", her ultimate as one shot from the tower: lips 0.5 to 2.6, leans back 2.7, tips 3.2, claws alight 3.7, drops 4.5, impact 5.46, shockwave 6.0 to 6.8, X 6.9, light bursts 7.5, white from 7.96
+ 'fall':('saeka-fall',[['1',0,400,-1,1]],lambda h:[[0,'kit:../redeclipse-ambience/eerie_wind.ogg',0.2,1],[0,'kit:booms-and-bass/bass-rumble-long',0.36,1],[0,'aura-flame-1',0.24,.75],[.9,'kit:whooshes/whoosh-slow-soft',0.48,.8],[1.9,'aura-flame-1',0.2,.8],
+  [2.66,'kit:whooshes/whoosh-slow-medium',0.72,.85],[3.1,'kit:whooshes/whoosh-slow-hard',0.6,.7],[3.2,'kit:booms-and-bass/bass-sub-drop-medium',0.36,1],[3.68,'fire-cast-1',0.6,.95],[3.72,'ginka-aura-1',0.64,1],[3.8,'fire-cast-2',0.4,1.1],
+  [4.4,'kit:whooshes/whoosh-slow-hard',0.88,.9],[4.46,'kit:risers-and-fallers/riser-1s-strong',0.36,1],[4.85,'kit:whooshes/whoosh-medium-hard',0.8,.8],[5.2,'kit:whooshes/whoosh-fast-hard',0.72,.9],
+  [5.44,'kit:cinematic-hits/cinematic-slam-massive',0.67,1],[5.45,'ginka-slam-1',0.61,.9],[5.46,'heavy-impact-burst-1',0.55,.9],[5.46,'kit:booms-and-bass/bass-sub-drop-long',0.49,1],[5.52,'ginka-claw-1',0.42,.8],[5.7,'ult-quake-1',0.25,1],
+  [5.98,'kit:whooshes/whoosh-slow-hard',0.42,.75],[6.02,'fire-burst-2',0.29,.85],[6.3,'fire-burst-3',0.23,.9],[6.55,'fire-burst-1',0.21,1],[6.6,'kit:reverse-whooshes/reverse-whoosh-short-strong',0.21,1],
+  [6.86,'ginka-rip-1',0.6,.88],[6.92,'ginka-rip-3',0.41,.85],[6.92,'kit:cinematic-hits/cinematic-drum-massive',0.41,.95],[7.48,'ult-release-2',0.46,.95],[7.5,'kit:booms-and-bass/boom-hit-strong',0.35,.9],[7.55,'fire-burst-2',0.3,.75]]),
  # Homura's ultimate as one shot: arm alight 0.5, dive 1.4, eye 1.8, back out 2.4, spiral of fire 2.6, claw up 4.4, slam 4.95, blast 5.17, dragon 5.4, wings 6.2, white from 7.0
  # Jin's ultimate as one shot: eye lit 1.42, drops hang from 1.5 (the rain stops dead), steps from 3.8, crouch 4.8, cut 5.04 to 5.17, sky torn from 5.3, white from 6.0. Blades are air and tearing, never ringing metal
  'jin':('jin-one-shot',[['1',0,400,-1,1]],lambda h:[[0,'kit:../lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/loop_rain.ogg',4.5,1],[0,'kit:booms-and-bass/bass-rumble-long',.4,1],[.55,'kit:whooshes/whoosh-slow-medium',.55,.9],
@@ -50,11 +57,15 @@ def wav(f,speed=1):
 def hold(a,t): # a loop that ends at t with a short fade
   a=a[:int(t*48000)].copy();n=min(5000,len(a));a[-n:]*=np.linspace(1,0,n)[:,None];return a
 def main(name,out,voice=None):
-  fr,hits,snd=shots(name);L=int(len(fr)*2000);tail=0 if not voice else 36000;mix=np.zeros((L+tail,2),np.float32)
+  fr,hits,snd=shots(name);L=int(len(fr)*2000);tail=0 if not voice or '@' in voice else 36000;mix=np.zeros((L+tail,2),np.float32)
   for t,f,v,s in snd:
-    a=wav(f,s)*v;a=hold(a,1.5) if f.endswith('/loop_rain.ogg') else a;i=max(0,int(t*48000));a=a[:len(mix)-i];mix[i:i+len(a)]+=a
+    a=wav(f,s)*v;a=hold(a,1.5) if f.endswith('/loop_rain.ogg') else hold(a,5.4) if f.endswith('/eerie_wind.ogg') else a;i=max(0,int(t*48000));a=a[:len(mix)-i];mix[i:i+len(a)]+=a
   if voice:
-    a=wav(voice);i=int(.35*48000);a=a[:len(mix)-i];env=np.ones(len(mix),np.float32);env[i:i+len(a)]=.6;mix*=cv2.blur(env.reshape(-1,1),(1,4801));mix[i:i+len(a)]+=a*1.25
+    env=np.ones(len(mix),np.float32);said=[]
+    for v in voice.split(','):
+      f,_,t=v.partition('@');a=wav(f);i=int(float(t or .35)*48000);a=a[:len(mix)-i];env[i:i+len(a)]=.6;said.append((i,a))
+    mix*=cv2.blur(env.reshape(-1,1),(1,4801))
+    for i,a in said:mix[i:i+len(a)]+=a*1.25
   mix=np.tanh(mix*2.1)*.95;n=min(4800,len(mix));mix[-n:]*=np.linspace(1,0,n)[:,None]
   open('/tmp/cut.f32','wb').write(mix.astype(np.float32).tobytes());fr+=[fr[-1]]*(tail//2000)
   p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1280x592','-r','24','-i','-','-f','f32le','-ar','48000','-ac','2','-i','/tmp/cut.f32','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','-shortest',out],stdin=subprocess.PIPE)
