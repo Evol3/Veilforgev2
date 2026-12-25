@@ -337,6 +337,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 
 ### Preview after 0.36.0, 25 December 2026, Claude
 - Nyxara's Crescent Step (`cast`) has its own clip, so every move of hers is drawn now. Preview only.
+- Saeka's ultimate is called **Lunar Fang** now, not Aurora Hunt (owner's choice, 25 Dec, 18:32), like she shouts.
 - Saeka's new cutscene “The fall”: shot in `art/cinematics-src/saeka-fall/`, sounds under `fall` in `tools/motion/clipcut.py` (it takes several voice lines with their seconds now). Lines at 0.65 (`clip1`), 3.1 (`clip2`), 6.25 (`clip3`). In the preview since the owner's yes (25 Dec, 17:37), not live.
 
 ### 0.36.0, 25 December 2026, Claude: the whole preview is live
