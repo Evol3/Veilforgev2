@@ -19,7 +19,8 @@ def mix(S,log,a,z):
     n=S.n[k]
     if t-last.get(k,-9)<max(.04,n['cd']/1000):continue
     last[k]=t;l=len(n['l']);i=int(rng.integers(l));i=(i+1)%l if l>1 and was.get(k)==i else i;was[k]=i;vol=e['vol'];soon=[q for q in soon if t-q[0]<.09]
-    if any(q[1] for q in soon):vol*=.4 if n['big'] else .6
+    if n.get('cut'):pass
+    elif any(q[1] for q in soon):vol*=.4 if n['big'] else .6
     elif len(soon)>2:vol*=.6
     soon.append((t,n['big']))
     if t<a or t>z:continue

@@ -106,10 +106,14 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/bookFlip1.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/bookFlip2.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/bookFlip3.ogg`
+- `lavender-cc0-sounds/kenney_rpgaudio/Audio/drawKnife1.ogg`
+- `lavender-cc0-sounds/kenney_rpgaudio/Audio/drawKnife2.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/handleCoins.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/handleCoins2.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/handleSmallLeather2.ogg`
+- `lavender-cc0-sounds/kenney_rpgaudio/Audio/knifeSlice.ogg`
+- `lavender-cc0-sounds/kenney_rpgaudio/Audio/knifeSlice2.ogg`
 - `lavender-cc0-sounds/kenney_rpgaudio/Audio/metalLatch.ogg`
 - `lavender-cc0-sounds/metal_interactions/metal_button_press2.wav`
 - `lavender-cc0-sounds/sci-fi-sounds/Audio/explosionCrunch_000.ogg`
@@ -156,6 +160,10 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/warfork-cc0/sounds/weapons/rocket_fly_strong.ogg`
 - `lavender-cc0-sounds/warfork-cc0/sounds/weapons/rocket_strong_explosion.ogg`
 - `lavender-cc0-sounds/warfork-cc0/sounds/world/launchpad.ogg`
+- `plinkfx/world/swing-1.wav`
+- `plinkfx/world/swing-2.wav`
+- `plinkfx/world/swing-3.wav`
+- `plinkfx/world/swing-4.wav`
 - `redeclipse-ambience/eerie_ambience.ogg`
 - `redeclipse-ambience/eerie_wind.ogg`
 - `redeclipse-ambience/fire_loop.ogg`
@@ -202,6 +210,8 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/whooshes/whoosh-medium-medium.wav`
 - `sfx-kit/whooshes/whoosh-slow-hard.wav`
 - `sfx-kit/whooshes/whoosh-slow-medium.wav`
+- `soundkit/sfx/air-whoosh.wav`
+- `soundkit/sfx/cover-paper-tear-1.wav`
 - `soundkit/sfx/cymbal-reverse-riser.wav`
 - `soundkit/sfx/explosive-impact-whoosh.wav`
 - `soundkit/sfx/fast-cloth-whoosh.wav`
@@ -209,5 +219,6 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `soundkit/sfx/metal-hammer-hit-1.wav`
 - `soundkit/sfx/orchestral-tension-riser.wav`
 - `soundkit/sfx/paper-crumple.wav`
+- `soundkit/sfx/paper-tear-8.wav`
 - `soundkit/sfx/reverse-impact-riser.wav`
 - `soundkit/sfx/warm-crash-cymbal.wav`

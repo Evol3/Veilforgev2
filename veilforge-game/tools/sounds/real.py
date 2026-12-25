@@ -262,7 +262,7 @@ if __name__=='__main__':
     return k,i,'data:audio/mpeg;base64,'+base64.b64encode(d).decode(),len(x)/SR,stereo.loud(x) if st else loud(x),20*np.log10(np.abs(x).max()),rings.ring(x)
   N={}
   with ThreadPoolExecutor(4) as ex:
-    for k,i,u,d,l,p,g in ex.map(one,todo):N.setdefault(k,dict(l=[],cd=40 if RECIPE[k]['n']>3 else 60,big=int(RECIPE[k].get('lv',-15)>=-14)))['l'].append(u);print(f'{k}-{i+1} {d:.2f}s {l:.1f} dB peak {p:.1f} ring {g:.0f}'+('  RINGS' if k in FIGHT and g>LIMIT else ''))
+    for k,i,u,d,l,p,g in ex.map(one,todo):N.setdefault(k,dict(l=[],cd=40 if RECIPE[k]['n']>3 else 60,big=int(RECIPE[k].get('lv',-15)>=-14),**({'cut':1} if RECIPE[k].get('cut') else {})))['l'].append(u);print(f'{k}-{i+1} {d:.2f}s {l:.1f} dB peak {p:.1f} ring {g:.0f}'+('  RINGS' if k in FIGHT and g>LIMIT else ''))
   if not ONLY:
     print(len(N),'sounds',len(todo),'versions',pack(N)//1024,'KB')
     src=''.join(f'- `{f}`\n' for f in sorted(USED));open(A+'SOURCES.md','w').write('# Where the sounds come from\n\nEvery sound effect is built by `tools/sounds/real.py` from these recordings. All of them are CC0 (public domain): free to use, change and sell, no credit needed. They were taken from github.com/Robj1925/free-sfx-library, which keeps each licence text in `licenses/`. Thanks to Kenney (kenney.nl), rubberduck (OpenGameArt), Ben Burnes, Wyzowl, Soundza, NazdyNate and garsipal.\n\n'+src)
