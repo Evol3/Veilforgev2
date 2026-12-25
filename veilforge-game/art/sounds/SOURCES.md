@@ -211,6 +211,7 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `sfx-kit/whooshes/whoosh-slow-hard.wav`
 - `sfx-kit/whooshes/whoosh-slow-medium.wav`
 - `soundkit/sfx/air-whoosh.wav`
+- `soundkit/sfx/book-page-flip.wav`
 - `soundkit/sfx/cover-paper-tear-1.wav`
 - `soundkit/sfx/cymbal-reverse-riser.wav`
 - `soundkit/sfx/explosive-impact-whoosh.wav`
