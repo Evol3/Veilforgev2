@@ -10,7 +10,7 @@ Loop: win battles, earn gems, summon, build a squad, win harder battles. Nothing
 ## Commands
 | Task | Command |
 |---|---|
-| Rule tests (no install needed, Node 22+) | `npm test`. Only the `*.test.js` files. The `.mjs` files in `test/` are balance tools, and `tune.mjs` and `encounters.mjs` **rewrite `data.js` and `tuning.js`**, so run those by name and on purpose |
+| Rule tests (no install needed, Node 22+) | `npm test`. Only the `*.test.js` files. The `.mjs` files in `test/` are balance tools, and `tune.mjs` and `encounters.mjs` **rewrite `data.js` and `tuning.js`**, so run those by name and on purpose. Never run a bare `node --test`: it starts them too |
 | Build `dist/index.html` | `npm run build` (Python 3) |
 | Click-through test | `PLAYWRIGHT_DIR=/path/to/node_modules/ npm run e2e`. Seven parts, three at a time. `node e2e/run.mjs 5` runs one |
 
