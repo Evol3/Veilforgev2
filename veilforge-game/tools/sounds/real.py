@@ -216,6 +216,16 @@ RECIPE.update({
 'ginka-spark':S([*blow(0),('subl',0,-9,D(d=.4)),('clank',.004,-13,D(hp=1500,d=.25,pan=.3)),('plate',.01,-13,D(d=.3,pan=-.3))],5,room=.55,wet=.15,lv=-15.5,len=.8,hit=1),
 'ginka-slam':S([('whm',.04,-8,D(pk=1)),('slamb',.05,-1),('stomp',.05,-3,D(p=.7)),('cannon',.05,-4,D(d=.9)),('subL',.05,-7,D(d=1.5)),('crack',.052,-3,D(hp=700,d=.4)),('rock',.06,-3,D(p=.8,pan=-.4)),('rock',.1,-7,D(p=.65,pan=.5)),('rubble',.2,-11,D(p=.8,pan=-.6)),('rubble',.34,-14,D(p=.95,pan=.6)),('shard',.12,-17,D(p=.8))],3,room=1.5,wet=.2,lv=-13,len=2.3,hit=1),
 'ginka-aura':S([('beast',.0,-3,D(p=.62,d=1.6)),('growl',.08,-5,D(p=.7,d=1.5)),('flame',0,-7,D(d=1.8,x=.35,p=.75)),('whs',.55,-6,D(pk=1,pan=-.6,to=.6)),('rumb',.05,-6,D(x=.2)),('mdrum',.5,-6,D(p=.6,d=.8))],2,room=1.3,wet=.2,lv=-18,len=2.1),
+# effects that had no sound at all until 25 December: Aoi's hit, Toma's ink, Jin's rain cuts, Homura's dragon
+'aoi-spark':S([*blow(0,-1),('hammer',.002,-9,D(p=1.15,hp=1400,d=.4,pan=.25)),('fire',.0,-9,D(p=1.2,d=.4,pan=-.25)),('subl',0,-10,D(d=.4))],5,room=.5,wet=.15,lv=-15.5,len=.75,hit=1),
+'aoi-eyes':S([('draw',0,0,D(hp=1000,d=.4)),('fire',.02,-9,D(p=.9,d=.6)),('hvs',0,-9,D(i=1))],1,room=.8,lv=-20,len=.9),
+'toma-map':S([('flip',0,0,D(pan=-.5,to=.4)),('fan',.05,-6,D(d=.4)),('whm',.2,-5,D(pk=1,pan=-.6,to=.6)),('mdrum',.2,-7,D(d=.4))],1,room=.5,lv=-20,len=.9),
+'toma-line':S([('whf',.08,0,D(pk=1,pan=-.8,to=.8)),('swh',.06,-3,D(pk=1,pan=-.6,to=.7)),('slice',.1,-4,D(pk=1,hp=900,pan=.4)),('crack',.1,-12,D(p=1.5,hp=1500,d=.12))],3,room=.5,lv=-18,len=.6),
+'toma-x':S([('swh',.05,-2,D(pk=1,pan=-.7,to=.6)),*cut(.06,-1),('swh',.2,-2,D(pk=1,pan=.7,to=-.6)),*cut(.22,0),*blow(.22,-1),('crack',.23,-6,D(p=1.4,hp=900,d=.3))],3,room=.7,lv=-15,len=1.1,hit=1),
+'toma-slam':S([('stomp',0,-2,D(p=.8)),*blow(0),('crack',0,-3,D(p=1.2,d=.4)),('thunder',.03,-9,D(s=.7,d=.9)),('rock',.02,-7,D(p=.8,pan=.4)),('subl',0,-6),('rubble',.15,-14,D(pan=-.5))],2,room=1.1,lv=-14,len=1.6,hit=1),
+'jin-cut':S([('draw',0,-7,D(d=.25)),('swh',.05,-3,D(pk=1,pan=-.8,to=.8)),*cut(.06,0),('sheet',.06,-9,D(p=1.2,hp=1500,d=.5)),('water',.09,-9,D(p=1.2,d=.4,pan=.4)),*blow(.06,-3)],4,room=1,wet=.2,lv=-15,len=1.2,hit=1),
+'jin-rain':S([('water',0,-3,D(p=1.2,d=.6,pan=-.5)),('water',.06,-5,D(p=1.4,d=.6,pan=.5)),('whm',.15,-3,D(pk=1,pan=.6,to=-.6)),('thud',0,-8)],3,room=.7,lv=-19,len=1),
+'kael-dragon':S([('growl',0,0,D(p=.55,d=2)),('roar',.05,-1,D(p=.6,d=2)),('beast',.1,-6,D(p=.5,d=2)),('flame',0,-6,D(d=2.4,x=.2,p=.8)),('fire',.05,-4,D(p=.6)),('rumb',0,-7),('whs',.6,-6,D(pk=1,pan=-.7,to=.7))],1,room=1.7,wet=.24,lv=-14.5,len=2.6),
 # moments of the new combat. A clash: two beams meet, push for up to 3.4 seconds, one side wins
 'clash-start':S([('revs',.2,-7,D(pk=1)),('boomh',.22,0),('cannon',.22,-3,D(d=.8,pan=-.4)),('crack',.225,-3,D(d=.5,pan=.4)),('rods',.22,-10,D(d=1)),('fire',.24,-6,D(p=.7)),('subL',.22,-5,D(d=1.2))],1,room=1.4,wet=.2,lv=-14,len=1.8,hit=1),
 'clash-strain':S([('flame',0,-1,D(p=1.35,d=9,pan=-.55)),('flame',.05,-1,D(p=1.1,d=9,pan=.55)),('rumL',0,-2),('rumL',1.1,-2),('rumL',2.2,-2),('elec',.1,-11,D(d=1.2,hp=600,pan=-.5)),('elec',1.4,-11,D(d=1.2,hp=600,pan=.5)),('elec',2.6,-11,D(d=1.2,hp=600,pan=-.2))],1,lv=-19,len=9,loop=1),

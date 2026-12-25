@@ -44,6 +44,7 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_03.ogg`
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_05.ogg`
 - `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_07.ogg`
+- `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_08.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_02.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_03.ogg`
 - `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_04.ogg`
@@ -68,6 +69,7 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/chain_01.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/chain_02.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/chain_03.ogg`
+- `lavender-cc0-sounds/80-CC0-RPG-SFX/creature_roar_03.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_02.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_03.ogg`
 - `lavender-cc0-sounds/80-CC0-RPG-SFX/item_stone_04.ogg`
@@ -122,6 +124,8 @@ Every sound effect is built by `tools/sounds/real.py` from these recordings. All
 - `lavender-cc0-sounds/bb - Japanese Pull Saw (Oct 2021)/Flick 05.wav`
 - `lavender-cc0-sounds/beast_or_animal/Growl 1.wav`
 - `lavender-cc0-sounds/beast_or_animal/Growl 2.wav`
+- `lavender-cc0-sounds/beast_or_animal/Growl.wav`
+- `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardFan2.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace2.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace3.ogg`
 - `lavender-cc0-sounds/kenney_casinoaudio/Audio/cardPlace4.ogg`
