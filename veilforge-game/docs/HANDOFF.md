@@ -343,6 +343,7 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 - **Launch:** a Broken enemy flies up while the follow-ups hit, and is slammed down at the end.
 - **On screen:** `src/view/will.js`. New sound names (`ask`, `launch`, `slam-down`, `clash-start`) borrow old sounds in `FXSND` (`weather.js`) until the sound branch brings its own.
 - **Bios:** `src/core/bios.js`, `src/view/bio.js`, the Story tab of a fighter.
+- **Voices:** a cutscene can have several lines at their own second (`clip1`, `clip2`… and `at` in `art/voices/lines.json`, played by `Voice.clip()`). Saeka has three. Her takes and Jin's are first choices until the owner picks.
 - **Checked:** 235 rule tests, all browser suites, new `e2e/will.mjs`. Story and tower win rates are practically the same as before, so `tuning.js` was not rebuilt. Fixed on the way: planning with nobody left standing froze a lost fight.
 
 ### 0.35.0, 25 December 2026, Claude: the whole preview is live
