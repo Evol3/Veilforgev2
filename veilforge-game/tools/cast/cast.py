@@ -19,7 +19,7 @@ reika=(N+'ruri-caelestis',51,11,'snow'),kagari=(N+'hiiro-favilla',52.5,11.5,'ash
 SPR=dict(kael='movesets/kael',seraphine='movesets/seraphine')
 # fighters painted anew after the cast (art/looks/<id>.png, full body on plain grey, and <id>-card.jpg): the 2:3 frame cut out of that picture (left, top, width), the eyes in it, home;
 # then the 2:3 part of the card painting (left, top, width) and the eyes in it, in pixels, and the box that holds the painted shadow on the floor. Their battle sprite comes from tools/motion/film.py and is left alone
-LOOK=dict(nyxara=dict(frame=(55,-340,1420),eyes=(958,214),card=(348,0,900),cardeyes=(865,222),shadow=(640,1625,935,1775)))
+LOOK=dict(nyxara=dict(frame=(55,-340,1420),eyes=(958,214),card=(385,0,900),cardeyes=(865,222),shadow=(640,1625,935,1775)))
 HD=.34;CF=(50,29) # how much of the width the sharp face covers, and the eye line on a card
 def eyes(i):
   if i in LOOK:(x,y,w),(a,b)=LOOK[i]['frame'],LOOK[i]['eyes'];return round((a-x)/w*100,2),round((b-y)/w/1.5*100,2)
