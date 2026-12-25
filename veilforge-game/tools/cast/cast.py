@@ -17,8 +17,13 @@ asahi=(B+'asahi',54.5,14,'academy'),yomi=(B+'yomi',49,13.5,'hollow'),rin=(B+'rin
 reika=(N+'ruri-caelestis',51,11,'snow'),kagari=(N+'hiiro-favilla',52.5,11.5,'ashen'),tsurara=(N+'raika-de-ventisca',53,13,'storm'),akemi=(N+'tsubaki-catenata',55,10.5,'hollow'),mikan=(N+'tamao-zarpa',49.5,14,'market'),suzuha=(N+'rin-campana',52,12.5,'market'),mugi=(N+'inaho-dorada',47.5,11.5,'road'),iori=(N+'wakaba-espina',55.5,12,'forest'),ginka=(N+'saeka-de-colmillo',48.5,12.5,'snow'))
 # these two have fifty drawn frames already
 SPR=dict(kael='movesets/kael',seraphine='movesets/seraphine')
+# fighters painted anew after the cast (art/looks/<id>.png, full body on plain grey, and <id>-card.jpg): the 2:3 frame cut out of that picture (left, top, width), the eyes in it, home;
+# then the 2:3 part of the card painting (left, top, width) and the eyes in it, in pixels, and the box that holds the painted shadow on the floor. Their battle sprite comes from tools/motion/film.py and is left alone
+LOOK=dict(nyxara=dict(frame=(55,-340,1420),eyes=(958,214),card=(348,0,900),cardeyes=(865,222),shadow=(640,1625,935,1775)))
 HD=.34;CF=(50,29) # how much of the width the sharp face covers, and the eye line on a card
-eyes=lambda i:(CAST[i][1],round(CAST[i][2]*1152/1296+144/12.96,2)) # in the 2:3 picture, which has empty space on top
+def eyes(i):
+  if i in LOOK:(x,y,w),(a,b)=LOOK[i]['frame'],LOOK[i]['eyes'];return round((a-x)/w*100,2),round((b-y)/w/1.5*100,2)
+  return(CAST[i][1],round(CAST[i][2]*1152/1296+144/12.96,2)) # in the 2:3 picture, which has empty space on top
 TINT=dict(fire=(255,96,48),water=(48,170,255),grass=(88,214,130),storm=(255,206,60),void=(160,110,255))
 def uri(im,q,**o):
   b=io.BytesIO();im.save(b,'WEBP',quality=q,method=5,**o);return'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode()
@@ -72,7 +77,13 @@ def sprite(d):
   for r,l in enumerate(R):
     for c,z in enumerate(l):S.paste(Image.fromarray(z),(c*W_,r*H_))
   return S
+def look(i): # a fighter from art/looks
+  L=LOOK[i];x,y,w=L['frame'];h=round(w*1.5);A=Image.new('RGBA',(w,h));f=np.asarray(cut(H+f'art/looks/{i}.png')).copy();a,b,c,d=L['shadow'];z=f[b:d,a:c]
+  g=((z[...,:3].min(2)>50)|(z[...,3]<250)).astype(np.uint8);n,lab,st,_=cv2.connectedComponentsWithStats(g);z[np.isin(lab,[k for k in range(1,n) if st[k,4]>40 and (z[...,3][lab==k]<9).any()]),3]=0;f=Image.fromarray(f);A.paste(f,(-x,-y));ex,ey=eyes(i);x0=np.clip(ex/100-HD/2,0,1-HD);y0=np.clip(ey/100-HD*.42,0,1-HD);hd=A.crop(tuple(int(v) for v in(x0*w,y0*h,(x0+HD)*w,(y0+HD)*h))).resize((720,1080),Image.LANCZOS)
+  j=dict(cut=uri(A.resize((800,1200),Image.LANCZOS),86),hd=uri(hd,82),hr=[round(float(v),4) for v in(x0,y0,HD,HD)]);open(O+i+'.js','w').write(f'ART.u.{i}='+json.dumps(j))
+  x,y,w=L['card'];U=uri(Image.open(H+f'art/looks/{i}-card.jpg').crop((x,y,x+w,y+round(w*1.5))).resize((320,480),Image.LANCZOS),86);open(H+f'art/cards/t-{i}.js','w').write(f'ART.t.{i}='+json.dumps(U));return i,len(j['cut'])//1024,len(j['hd'])//1024,len(U)//1024,'sprite kept'
 def one(a):
+  if a[1] in LOOK:return look(a[1])
   R,i,el=a;d=R+'/art/character-designs/'+CAST[i][0];fig=cut(d+'/design.png');A=Image.new('RGBA',(864,1296));A.paste(fig,(0,144));ex,ey=eyes(i)
   # the face again, three times as big and with its edges drawn back in
   x0=int(np.clip(ex/100-HD/2,0,1-HD)*864);y0=int(np.clip(ey/100-HD*.42,0,1-HD)*1296);w,h=int(864*HD),int(1296*HD);z=pre(A.crop((x0,y0,x0+w,y0+h)));z=cv2.resize(z,(720,1080),interpolation=cv2.INTER_CUBIC);z=np.clip(z,0,255)
@@ -87,4 +98,4 @@ if __name__=='__main__':
   el=dict(re.findall(r"u\('(\w+)','[^']+','[^']+','\w+','(\w+)'",open(H+'src/core/data.js',encoding='utf-8').read()));L=sys.argv[2:] or list(CAST)
   with Pool(2) as p:
     for r in p.imap(one,[(sys.argv[1],i,el[i]) for i in L]):print(*r)
-  open(H+'src/core/faces.js','w').write('// Written by tools/cast/cast.py: where the eyes are in each figure, in %, and the place each fighter calls home. Do not edit by hand\nexport const CARDFACE='+json.dumps(CF)+';\nexport const FACES='+json.dumps({i:eyes(i) for i in CAST})+';\nexport const HOME='+json.dumps({i:CAST[i][3] for i in CAST})+';\n')
+  open(H+'src/core/faces.js','w').write('// Written by tools/cast/cast.py: where the eyes are in each figure, in %, and the place each fighter calls home. Do not edit by hand\nexport const CARDFACE='+json.dumps(CF)+';\nexport const FACES='+json.dumps({i:eyes(i) for i in CAST})+';\n// where the eyes are on a card that is a painting of its own\nexport const CARDEYES='+json.dumps({i:[round((l['cardeyes'][0]-l['card'][0])/l['card'][2]*100,1),round((l['cardeyes'][1]-l['card'][1])/l['card'][2]/1.5*100,1)] for i,l in LOOK.items()})+';\nexport const HOME='+json.dumps({i:CAST[i][3] for i in CAST})+';\n')

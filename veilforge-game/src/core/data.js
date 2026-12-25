@@ -1,11 +1,11 @@
 import {EXTRA} from './extra.js';
 import {TUNE} from './tuning.js';
-import {FACES,CARDFACE,HOME} from './faces.js';
+import {FACES,CARDFACE,CARDEYES,HOME} from './faces.js';
 // Cast and stages. `art` ids match the artwork files.
 export const ELEMENTS={fire:{n:'Fire',c:'#ff5a2b',beats:'grass'},water:{n:'Water',c:'#22b4ff',beats:'fire'},grass:{n:'Grass',c:'#52e08a',beats:'water'},storm:{n:'Storm',c:'#ffd21f',beats:'void'},void:{n:'Void',c:'#b583ff',beats:'storm'}};
 export const RARITIES=['R','SR','SSR','UR','LR'];
 export const RCOL={R:'#b9c3d6',SR:'#57b7ff',SSR:'#ffd24a',UR:'#ff4d5e',LR:'#f3ecff'};
-const u=(id,name,title,rarity,el,role,hp,atk,def,spd,ult,sig,face)=>({id,name,title,rarity,el,role,hp,atk,def,spd,ult,sig,face:FACES[id]||face,flip:false,...(FACES[id]?{full:1,cf:CARDFACE,home:HOME[id]}:{})});
+const u=(id,name,title,rarity,el,role,hp,atk,def,spd,ult,sig,face)=>({id,name,title,rarity,el,role,hp,atk,def,spd,ult,sig,face:FACES[id]||face,flip:false,...(FACES[id]?{full:1,cf:CARDEYES[id]||CARDFACE,home:HOME[id]}:{})});
 // face: eye line in % of the figure, from faces.js for everybody with a design of their own. home: the place behind them
 // Fighters whose rules, story and banners are finished but whose battle sprites are not. They appear nowhere in the game.
 // To let one in: add a line to CAST in tools/cast/cast.py, run it, and take the id out of this list
