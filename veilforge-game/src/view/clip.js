@@ -9,6 +9,6 @@ const Clip={on:null,ready:{},
  play(id){this.load(id);const v=this.ready[id];if(!v||v.bad)return Promise.resolve(false);return new Promise(done=>{let over=false;const end=ok=>{if(over)return;over=true;clearTimeout(late);v.pause();v.onended=v.onplaying=null;v.classList.remove('see');v.remove();this.on=null;done(ok)};
   const late=setTimeout(()=>end(false),1800);v.onended=()=>end(true);v.onplaying=()=>{clearTimeout(late);if(!UNSPOKEN.includes(id))Voice.say(id,'ult',.35);v.classList.add('see')};v.muted=!S.sound;v.playbackRate=1;try{v.currentTime=0}catch{}$('gl').after(v);this.on=end;
   v.play().catch(()=>{v.muted=true;v.play().catch(()=>end(false))})})},
- // every clip ends in pure white. The same white lies over the fight for a moment and lifts, so clip and hit are one movement
- white(){const e=document.createElement('div');e.className='glare';$('gl').after(e);e.onanimationend=()=>e.remove();setTimeout(()=>e.remove(),1500)},
+ // every clip ends in pure white. The same white lies over the fight for a moment, then breaks along slanted cuts and flies apart, so clip and hit are one movement
+ white(c='#fff'){const e=document.createElement('div');e.className='glare';e.style.setProperty('--el',c);e.innerHTML='<i></i>'.repeat(6);$('gl').after(e);setTimeout(()=>e.remove(),900)},
  skip(){if(!this.on)return false;this.on('cut');return true}};

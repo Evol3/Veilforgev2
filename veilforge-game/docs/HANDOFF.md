@@ -335,6 +335,13 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### Next (not released), 25 December 2026, Claude: fighter showcase, cut frames, painted rarity frames, the blow after an ultimate
+- `src/view/hall.js`: the Fighters screen shows one fighter at a time in their home place, with their name as a texture (`hall.n`) and `Hall.sign` (the emblem of their element) behind them. The row at the bottom holds everybody, "All" (`hgrid`) opens the wall with filters. The fighter page uses the same stage. A swipe on the figure turns to the next one.
+- `src/view/frame.js`: `Frames.cut(r)` is the fighting-game frame (`.tk`, two corners cut off) for choosing fighters: fighter row, wall, party, Rift camp. `Frames.of(r)` is the drawn ornate frame (`.rf`), `Frames.big(r)` the painted one (`.pf`) for large cards, with the drawn one until `art/frames.js` has loaded. Painted frames are cut by `tools/cardframes.py <folder>`.
+- Party and Rift panels: heads rise over the frame. `HAIR` in `art.js` measures where each head begins, `.hed` is a second copy of the picture that shows only that part.
+- `fight.js`: `brace()`, `scar()` and `this.blow` own the moment after an ultimate: white cuts fly apart (`Clip.white`), name band with the eyes (`slate`), dark place with the emblem behind the enemies, one impact frame in black and white, craters, total damage. `body[data-blow]` hides bars and cards meanwhile. Reduced motion gets no impact frame.
+- Class names are shared by the whole game: `.hall`, `.pop` and `HEAD` were taken. Search before naming.
+
 ### Next (not released), 24 December 2026, Claude: party panels, swiping, darker menus
 - **Party screen** (`party.js`, owner: "the new sprites look a bit out of place"): no field and no sprites any more. Five tall slanted panels, three in front and two at the back, each with the fighter's own half-length picture (`hd` in `dist/art/<id>.js`, loaded by `bust()` in `art.js`, `data-bust` in the page). Tap a panel, then a card; dragging still works. The Rift Runs team uses the same panels.
 - **Swiping** (`UI.near`, owner: "every time I swipe it goes to a different page"): a swipe stays in the open menu. Rows of cards roll on after a throw (`glide`). The fighter list is one long row instead of pages. Tested on every screen in `e2e/run.mjs 1`.
