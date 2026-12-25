@@ -2,7 +2,7 @@
  "ginka": {
   "ult": "Lunar Fang! Tear them apart!",
   "reveal": "Saeka de Colmillo. Try to keep up, cariño.",
-  "at": [],
+  "at": [0.65, 3.1, 6.25],
   "clip1": "Eyes on me, cariño.",
   "clip2": "Now... I'll tear you apart!",
   "clip3": "Hrrah... Lunar Fang!",
