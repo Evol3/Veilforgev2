@@ -335,6 +335,10 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### Preview after 0.36.0, 25 December 2026, Claude
+- Nyxara's Crescent Step (`cast`) has its own clip, so every move of hers is drawn now. Preview only.
+- Saeka's new cutscene “The fall”: shot in `art/cinematics-src/saeka-fall/`, sounds under `fall` in `tools/motion/clipcut.py` (it takes several voice lines with their seconds now). Lines at 0.65 (`clip1`), 3.1 (`clip2`), 6.25 (`clip3`). Not in the game: waits for the owner's yes.
+
 ### 0.36.0, 25 December 2026, Claude: the whole preview is live
 Released on the owner's word (25 Dec, 15:58): everything under “Part of 0.36.0” below. Saeka's cutscene is still the old one, without a voice, until “The fall” is done.
 
