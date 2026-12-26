@@ -337,7 +337,9 @@ Newest first. Add yours at the top. Versions before 0.4.0 were written up afterw
 
 ### Preview after 0.37.0, 26 December 2026, Claude
 - The Spire Drake's fire breath (`cast`) has its own clip: the chest lights up as a warning, the fire starts at the open jaw (`Drake.mouth`, `Drake.chest`). The move ends 0.67 s after the hit, because the next turn starts then and puts him back in his stance. His power-up (`aura`) borrows the breath in. Preview only.
-- His wing beat (`cast2`) has its own clip too. The frames are 2132 x 1044, so the move has its own `feet`, and `"room"` in `drake-film.json` widens the sheet's cell (new option in `tools/motion/film.py`). The glass flies when the wings come down. Preview only. His WebP sheet is 5,612 of at most 6,144 rows high: the fall and the ultimate need fewer frames or a lower `"sharp"`.
+- His wing beat (`cast2`) has its own clip too. The frames are 2132 x 1044, so the move has its own `feet`, and `"room"` in `drake-film.json` widens the sheet's cell (new option in `tools/motion/film.py`). The glass flies when the wings come down. Preview only.
+- He falls (`ko`): `"lies"` in `drake-film.json` keeps a fallen enemy on the floor instead of turning it to ash, and `F.fall()` holds the camera and the result until the body lands. Preview only.
+- Sheets may be 8,190 high now (`gl.js` shrinks what a computer can't take). `tools/packed.py` makes a phone page 4,092 wide when 2,046 would get too tall.
 
 ### 0.37.0, 26 December 2026, Claude: the showcase fight is live
 Released on the owner's word (26 Dec, 00:00): the showcase fight, lighter fighter sheets, Saeka's cutscene “The fall”, Lunar Fang and Nyxara's Crescent Step. **Held back:** Nyxara's new look (figure, face, card), because her redrawn battle moves aren't in and she would change clothes when a fight starts. It stays in the preview; on `main` her files are the 0.36.0 ones (`art/cards/t-nyxara.js`, `dist/art/nyxara.js`, her lines in `faces.js`) while `art/looks/` and `cast.py` already have the new one.

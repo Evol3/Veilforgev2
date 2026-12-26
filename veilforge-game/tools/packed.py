@@ -26,7 +26,7 @@ def pages(im,F): # the same frames laid out again on two pages, each frame on wh
   one=lambda k,v:range(v[0],v[0]+(max(v[2])+1 if len(v)>2 else len(v[1])))
   A={i for k,v in F['an'].items() if k.rstrip('~') in FIRST for i in one(k,v)};at=F['at'];spot={i:tuple(a[:4]) for i,a in enumerate(at)};first={spot[i] for i in A if i<len(at)};put={};out=[]
   for p,group in enumerate((first,set(spot.values())-first)):
-    W=2046;x=y=tall=0;P=[]
+    W=2046 if sum(c[2]*c[3] for c in group)<2046*4600 else 4092;x=y=tall=0;P=[] # a page stays well under 8192 high, the most some phones take
     for c in sorted(group,key=lambda c:(-c[3],c)):
       w,h=(-(-c[2]//B)+1)*B,(-(-c[3]//B)+1)*B
       if x+w>W:x=0;y+=tall;tall=0
