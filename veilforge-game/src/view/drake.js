@@ -3,6 +3,8 @@
 const GLASS=[[.15,.85,.95],[.55,.35,.85],[1,.5,.15],[.3,.95,.8]];
 const Drake={jet:null,
  spot(u,a,b){const[x,y]=F.pos(u),v=F.v[u.k],s=F.size(u)*FILMS.drake.z;return[x+v.dx-s*a,y+v.dy-s*b]},mouth(u){return this.spot(u,25.2,31.5)},chest(u){return this.spot(u,8.6,28)},wing(u){const[x,y]=F.pos(u),s=F.size(u)*FILMS.drake.z;return[x+s*rnd(-55,55),y-s*rnd(22,48)]},
+ // throws its head back and roars. Its jaw opens .3 seconds in, and the air shakes for as long as the wings stand wide
+ async roar(u){const id=F.id,s=F.size(u);F.play(u,'aura');F.v[u.k].roar=1;/* no bar over its head meanwhile */document.body.dataset.roar=1;await F.wait(.3);if(id!==F.id)return;cue('kael-dragon');buzz([40,30,120]);for(let i=0;i<6;i++){const[x,y]=this.spot(u,9.5,48);V.shake=Math.max(V.shake,i?15:26);V.f(K.ring,x,y,s*(110+i*8),s*(110+i*8),0,i%2?[1,.75,.45]:[1,.42,.08],.55,{al:.55});if(!reduced){const[a,b]=this.wing(u);V.parts(7,a,b,GLASS[i%4],{k:K.shard,v:420,g:500,d:.9,s:15,r:120});V.parts(6,x,y,[1,.5,.15],{v:520,g:-120,s:8,d:.8})}await F.wait(.18);if(id!==F.id)return}await F.wait(.3);if(id===F.id)delete document.body.dataset.roar},
  // an: which move, lead: seconds until it lands
  act(u,an,lead,foes){if(an==='cast'){this.jet={u,to:foes[0],t:-Math.max(0,lead-.16),d:.68};Deep.surge=.5}
   if(an==='cast2')Deep.surge=.5;if(an==='cast2')for(let i=0;i<(reduced?12:46);i++){const f=foes[i%foes.length],[a,b]=this.wing(u),[x,y]=F.mid(f),d=rnd(.13,.24),w=Math.max(0,lead-d+rnd(0,.2)),q=GLASS[i%4];V.f(K.shard,a,b,rnd(16,44),rnd(9,24),rnd(0,6),q,d,{vx:(x+rnd(-80,80)-a)/d,vy:(y+rnd(-110,130)-b)/d,delay:w,add:.35});V.f(K.glow,a,b,rnd(26,46),5,Math.atan2(y-b,x-a),q,d,{vx:(x-a)/d,vy:(y-b)/d,delay:w,al:.5})}},
