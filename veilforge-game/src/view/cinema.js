@@ -1,6 +1,6 @@
 // Draws summons and supers. It only plays back results that the rules have already decided and saved.
 const mix=(a,b,t)=>a+(b-a)*t,$=id=>document.getElementById(id),PALE=[.85,.9,1],BLUE=[.55,.64,1],GOLD=[1,.78,.3],CUT=-.62;
-const RC=Object.fromEntries(Object.entries(RCOL).map(([k,v])=>[k,hex(v)])),elc=id=>hex(ELEMENTS[byId[id].el].c),VC={blue:[.3,.6,1],gold:[1,.78,.25],crimson:[1,.16,.26]};
+const RC=Object.fromEntries(Object.entries(RCOL).map(([k,v])=>[k,hex(v)])),elc=id=>hex(ELEMENTS[byId[id].el].c),ownc=id=>id==='vorr'?[.5,.78,1]:elc(id),VC={blue:[.3,.6,1],gold:[1,.78,.25],crimson:[1,.16,.26]};
 const prism=o=>[.6+.4*Math.sin(G.T*5+o),.6+.4*Math.sin(G.T*5+o+2.1),.6+.4*Math.sin(G.T*5+o+4.2)],veilCol=v=>v==='prism'?prism(0):VC[v];
 // Whole figures are framed closer in big scenes, so the face lands where a portrait's would. raw:1 draws it as given. CLOSE: how much smaller a face is in a whole figure
 const CLOSE=2.15,frame=(id,o)=>{const u=byId[id];if(!u.full||o.raw)return o;const w=o.w*1.9;return{...o,w,x:o.x+(.5-u.face[0]/100)*w*(o.flip?-1:1),y:o.y-o.w*1.5*.76+(1-u.face[1]/100)*w*1.5}},pic=(id,o)=>G.ch(id+'.cut',{face:byId[id].face,...frame(id,o)});
