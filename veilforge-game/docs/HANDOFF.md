@@ -335,6 +335,9 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### Preview after 0.37.0, 26 December 2026, Claude
+- The Spire Drake's fire breath (`cast`) has its own clip: the chest lights up as a warning, the fire starts at the open jaw (`Drake.mouth`, `Drake.chest`). The move ends 0.67 s after the hit, because the next turn starts then and puts him back in his stance. His power-up (`aura`) borrows the breath in. Preview only.
+
 ### 0.37.0, 26 December 2026, Claude: the showcase fight is live
 Released on the owner's word (26 Dec, 00:00): the showcase fight, lighter fighter sheets, Saeka's cutscene “The fall”, Lunar Fang and Nyxara's Crescent Step. **Held back:** Nyxara's new look (figure, face, card), because her redrawn battle moves aren't in and she would change clothes when a fight starts. It stays in the preview; on `main` her files are the 0.36.0 ones (`art/cards/t-nyxara.js`, `dist/art/nyxara.js`, her lines in `faces.js`) while `art/looks/` and `cast.py` already have the new one.
 
