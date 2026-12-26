@@ -335,7 +335,10 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
-### Showcase fight, 25 December 2026, Claude (branch `claude/showcase-fight`, private preview only)
+### 0.37.0, 26 December 2026, Claude: the showcase fight is live
+Released on the owner's word (26 Dec, 00:00): the showcase fight, lighter fighter sheets, Saeka's cutscene “The fall”, Lunar Fang and Nyxara's Crescent Step. **Held back:** Nyxara's new look (figure, face, card), because her redrawn battle moves aren't in and she would change clothes when a fight starts. It stays in the preview; on `main` her files are the 0.36.0 ones (`art/cards/t-nyxara.js`, `dist/art/nyxara.js`, her lines in `faces.js`) while `art/looks/` and `cast.py` already have the new one.
+
+### Showcase fight, 25 December 2026, Claude (branch `claude/showcase-fight`)
 - **Asked for:** layered backgrounds, 2.5D, particles and fighting effects that make it feel like a published game (owner, 25 Dec, 19:50 to 19:57). He said yes to one showcase fight as the standard for the rest.
 - **Lighter fighters:** `tools/packed.py` (run by `build.py`) stores the redrawn fighters' sheets as ASTC, in two pages: what a fight needs at once, and the rest, which arrives while it runs. Five redrawn fighters: 1,106 MB of graphics memory before, 295 MB after, on a simulated phone. Never measured on a real one. Browsers without ASTC get the WebP sheets as before.
 - **A place with depth:** `src/view/deep.js`. `tools/motion/deep.py moonroof` splits the painting into sky, city, towers and ground; outlines are in `art/deep/moonroof.json`. The camera swings and pushes in, each layer moves by its depth, and the floor turns row by row, so the fighters never slide. `DEEPS` lists the places, `DSET` their light and fires. Graphics on "save" gets the flat painting.
