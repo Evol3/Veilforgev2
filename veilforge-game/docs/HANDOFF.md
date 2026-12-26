@@ -335,6 +335,9 @@ Always build after changing anything in `src`. The game in `dist` does not updat
 ## Change history
 Newest first. Add yours at the top. Versions before 0.4.0 were written up afterwards, so they are summaries.
 
+### 0.38.0, 26 December 2026, Claude: the drake, Nyxara and Vorr are live
+Released on the owner's word (26 Dec, 10:31): what the preview held (listed under “Preview after 0.37.0” and in the notes on Nyxara and Vorr further down): Nyxara's new look (held back from 0.37.0) with her twelve redrawn moves, Vorr's redrawn moves with Star Chain, and every move of the Spire Drake. “Preview only” below is out of date since then.
+
 ### Preview after 0.37.0, 26 December 2026, Claude
 - Every move of the Spire Drake is drawn now. His roar is the row `aura` (and `win`): `Drake.roar(u)` plays it with sound (`kael-dragon`), rings and glass when the fight opens, at each change of rules (`turned`) and when he wins. His bar and signs are hidden meanwhile (`v.roar`, `body[data-roar]`), because his head would be behind them. `walk` and `up` (from the stagger's last picture) have their own clips. The sheet is full (8,082 of 8,190 rows), so `sharp` went from 1.6 to 1.5. `wind` in `ult.js` shows `cast` instead of `aura` for him. Preview only.
 - The Spire Drake's fire breath (`cast`) has its own clip: the chest lights up as a warning, the fire starts at the open jaw (`Drake.mouth`, `Drake.chest`). The move ends 0.67 s after the hit, because the next turn starts then and puts him back in his stance. His power-up (`aura`) borrows the breath in. Preview only.
