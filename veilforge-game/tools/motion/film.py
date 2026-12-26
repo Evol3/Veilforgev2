@@ -1,7 +1,7 @@
 """Animated pictures to a sprite sheet.   Run: python3 tools/motion/film.py <id> <folder with the clips> [quality], then python3 build.py
 Reads art/motion/<id>-film.json: {"scale": size of a drawn pixel in the sheet, "feet": [x, y on the drawing], "lift": how high the leap goes, "light" and "sat": brighter and more colourful than drawn, "size": how large the fighter stands in battle, "gap": seconds between the cuts of the first skill, for one that stays on the ground, "reach": how far from the enemy the fighter stops (34 if left out), "set": seconds of the ultimate's own scene, "raw": the ultimate shows the fighter in battle only, without the portrait shots, "hit": {move: seconds}, "combo": [seconds, three],
  "moves": {name: {"from": clip.mp4 or a folder of pictures, "pick": [frame numbers, or [clip, number, {"sq":,"rot":,"dx":,"dy":,"scale":,"feet":,"cut":}]], "t": seconds each or a list, "feet": [x,y], "scale": n}}}. "same": name uses another move's frames.
-"sharp": finer frames for battle. "flow": [moves] that also show the drawn pictures between the chosen ones, apart from "skip": {clip: [numbers]}, where something is drawn wrong.
+"sharp": finer frames for battle. "room": [left, right, up] more sheet pixels around the 384 x 288 cell, for wings that open wide. "flow": [moves] that also show the drawn pictures between the chosen ones, apart from "skip": {clip: [numbers]}, where something is drawn wrong.
 Writes dist/art/s-<id>.js (frames of 384 x 288 times sharp, feet at 158,261, trimmed and packed; and a small strip for the pages) and the fighter's line in src/view/films.js. The clips are too large for the repo, they are in the owner's Google Drive."""
 import sys,os,json,io,base64,re,cv2,numpy as np
 from concurrent.futures import ThreadPoolExecutor
@@ -45,8 +45,8 @@ def main(id,src,q=84):
   for m,v in J['moves'].items():
     if 'same' in v:an[m]=[an[v['same']][0],v.get('t',an[v['same']][1])]
   # sharp: how much finer the battle frames are than 384 x 288. Each frame is trimmed and packed, so that costs no more memory
-  k=J.get('sharp',1);up=round(HEAD*k);w,h=round(W*k),round(H*k)+up
-  one=lambda x:None if x is None else rgba(fit(key(read(x)),x[1]['scale']*k,*x[1]['feet'],w,h,FX*k,FY*k+up,**{q:x[1][q]*(k if q in('dx','dy') else 1) for q in('sq','rot','dx','dy') if q in x[1]}),J.get('light',1),J.get('sat',1))
+  k=J.get('sharp',1);rl,rr,ru=J.get('room',(0,0,0));up=round((HEAD+ru)*k);le=round(rl*k);w,h=round(W*k)+le+round(rr*k),round(H*k)+up
+  one=lambda x:None if x is None else rgba(fit(key(read(x)),x[1]['scale']*k,*x[1]['feet'],w,h,FX*k+le,FY*k+up,**{q:x[1][q]*(k if q in('dx','dy') else 1) for q in('sq','rot','dx','dy') if q in x[1]}),J.get('light',1),J.get('sat',1))
   kin=[repr(x) for x in S];first=[kin.index(q) for q in kin] # a picture used by several moves is stored once
   with ThreadPoolExecutor(4) as P:Z=list(P.map(lambda i:one(S[i]) if first[i]==i else None,range(len(S))))
   cut=[]
@@ -58,13 +58,13 @@ def main(id,src,q=84):
     a,b,c,d=map(int,cut[i])
     if x+c-a>4096:x=0;y+=tall+2;tall=0
     assert y+d-b<=TALL,'too many frames, lower "sharp"'
-    O[y:y+d-b,x:x+c-a]=Z[i][b:d,a:c];at[i]=[x,y,c-a,d-b,a,b-up];x+=c-a+2;tall=max(tall,d-b)
+    O[y:y+d-b,x:x+c-a]=Z[i][b:d,a:c];at[i]=[x,y,c-a,d-b,a-le,b-up];x+=c-a+2;tall=max(tall,d-b)
   at=[at[i] for i in first];Z=[Z[i] for i in first];high=y+tall;webp=lambda p:(lambda b:(p.save(b,'WEBP',quality=q,method=4),'data:image/webp;base64,'+base64.b64encode(b.getvalue()).decode())[1])(io.BytesIO())
   # the pages play a strip with css: idle, walk and cast2, ten frames each
   L=Image.new('RGBA',(256*C,192*3))
   for r,m in enumerate(PAGE):
     q=len(an[m][1]) # a longer stance is thinned out to ten
-    for n in range(min(C,q)):L.paste(Image.fromarray(Z[an[m][0]+(an[m][2][n*q//C if q>C else n] if len(an[m])>2 and J.get('flow') else n*q//C if C<q and J.get('flow') else n*q//C if C<q<2*C else n)][up:]).resize((256,192),Image.LANCZOS),(n*256,r*192))
+    for n in range(min(C,q)):L.paste(Image.fromarray(Z[an[m][0]+(an[m][2][n*q//C if q>C else n] if len(an[m])>2 and J.get('flow') else n*q//C if C<q and J.get('flow') else n*q//C if C<q<2*C else n)][up:,le:le+round(W*k)]).resize((256,192),Image.LANCZOS),(n*256,r*192))
   O=Image.fromarray(O[:high]);a,b=webp(O),webp(L);open(f'dist/art/s-{id}.js','w').write(f'ART.s.{id}={json.dumps(a)};(ART.l=ART.l||{{}}).{id}={json.dumps(b)}')
   F=open('src/view/films.js').read();D=json.loads(re.search(r'FILMS=(.*);',F).group(1));D[id]=dict(w=4096,h=high,k=k,at=at,an=an,hit=J['hit'],combo=J['combo'],lift=J.get('lift',0),z=J.get('size',1),**{q:J[q] for q in('gap','reach','set','tall','raw') if q in J})
   open('src/view/films.js','w').write(re.sub(r'FILMS=.*;',lambda _:'FILMS='+json.dumps(D,separators=(',',':'))+';',F));O.save(f'/tmp/film-{id}.png');print(len(S),'frames',O.size,len(a)//1024,'+',len(b)//1024,'KB')
